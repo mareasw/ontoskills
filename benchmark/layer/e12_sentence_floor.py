@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from benchmark.layer.budget import prefix_cut  # noqa: E402
+from benchmark.layer.common import items_for  # noqa: E402
 from benchmark.retrieval.baselines import BM25  # noqa: E402
 from benchmark.retrieval.metrics import answer_fact_coverage, answer_fact_support  # noqa: E402
 
@@ -68,13 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     layer = args.layer
-    selection = json.loads((layer / "corpus/selection.json").read_text(encoding="utf-8"))
-    split = json.loads((layer / "runs/split.json").read_text(encoding="utf-8"))
-    wanted = None if args.half == "all" else set(split[args.half])
-    items = [
-        i for i in selection["items"]
-        if (wanted is None or i["qid"] in wanted) and i.get("gold_facts")
-    ]
+    items = items_for(layer, args.half)
 
     started = time.time()
     units: dict[str, str] = {}

@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from benchmark.layer import claim_vectors, select  # noqa: E402
+from benchmark.layer.common import items_for  # noqa: E402
 from benchmark.retrieval.dense import E5_LARGE_V2, SentenceEncoder  # noqa: E402
 from benchmark.retrieval.metrics import tokens  # noqa: E402
 
@@ -145,10 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.fresh and out.exists():
         out.unlink()
 
-    selection = json.loads((layer / "corpus/selection.json").read_text(encoding="utf-8"))
-    split = json.loads((layer / "runs/split.json").read_text(encoding="utf-8"))
-    dev = set(split["dev"])
-    items = [i for i in selection["items"] if i["qid"] in dev and i.get("gold_facts")]
+    items = items_for(layer, "dev")
     if args.limit:
         items = items[: args.limit]
 

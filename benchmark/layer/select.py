@@ -213,8 +213,8 @@ def rrf_order(lexical, dense, rrf_k: int = 60):
     """Reciprocal rank fusion of two orders over the same claims."""
     scores: dict[str, float] = {}
     for order in (lexical, dense):
-        for rank, citation in enumerate(order):
-            scores[citation.claim_id] = scores.get(citation.claim_id, 0.0) + 1.0 / (rrf_k + rank)
+        for place, citation in enumerate(order):
+            scores[citation.claim_id] = scores.get(citation.claim_id, 0.0) + 1.0 / (rrf_k + place)
     position = {citation.claim_id: index for index, citation in enumerate(lexical)}
     ordered = sorted(scores, key=lambda cid: (-scores[cid], position.get(cid, len(position))))
     by_id = {citation.claim_id: citation for citation in lexical}

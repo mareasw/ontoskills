@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from benchmark.layer import claim_vectors, select  # noqa: E402
+from benchmark.layer.common import items_for  # noqa: E402
 from benchmark.retrieval.dense import E5_LARGE_V2, SentenceEncoder  # noqa: E402
 
 BUDGETS = (2000, 5000, 10000, 14830)
@@ -112,14 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     layer = args.layer
-    selection = json.loads((layer / "corpus/selection.json").read_text(encoding="utf-8"))
-    split = json.loads((layer / "runs/split.json").read_text(encoding="utf-8"))
-    wanted = None if args.half == "all" else set(split[args.half])
-    items = [
-        item
-        for item in selection["items"]
-        if (wanted is None or item["qid"] in wanted) and item.get("gold_facts")
-    ]
+    items = items_for(layer, args.half)
 
     corpus = select._corpus(layer / "kb", False)
     by_id = {claim["claim_id"]: claim for claim in corpus.claims}
