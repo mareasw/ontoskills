@@ -62,7 +62,7 @@ done
 echo "== comparison =="
 python3 -m benchmark.layer.e18_nano --layer "$layer"
 
-echo "spent: $(python3 - <<'PY'
+echo "spent: $(METER="$meter" python3 - <<'PY'
 import json, os
 from pathlib import Path
 path = Path(os.environ["METER"])

@@ -28,7 +28,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 SEED = 20261118
 BOOTSTRAP = 4000
-RIVALS = ("graphrag", "ours-statement@5000", "floor@5000", "sentences@5000")
+# `ours-statement@10000` is the row that matches Nano's accuracy (81,01 % against
+# 80,94 % on the same 170 questions); the 5 000 row is the pilot's published budget.
+RIVALS = (
+    "graphrag",
+    "ours-statement@5000",
+    "ours-statement@10000",
+    "floor@5000",
+    "sentences@5000",
+)
 
 
 def nano_rows(runs: Path, mode: str) -> dict[str, dict]:

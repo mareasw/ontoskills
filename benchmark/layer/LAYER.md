@@ -103,6 +103,7 @@ being good at it.
 |---|---|---|---|
 | OntoSkills | this repository, tag recorded with the result | folder of text | **yes** |
 | GraphRAG | `microsoft/graphrag` 3.3.0, PyPI | folder of text | **yes** — 11,09 $ and 21 h 19 min for 279 documents (§6) |
+| Nano-GraphRAG | `nano-graphrag` 0.0.8.2, PyPI | folder of text | **yes** — 0,8929 $ to build, 0,00268 $ per question (§E18) |
 | LightRAG | `lightrag-hku` 1.5.7, PyPI | text, via its Python API | **yes**, if a run completes within budget |
 | vector RAG | this repository, `bm25`/dense path | folder of text | **yes** — the floor |
 | NVIDIA Auto Ontology | `NVIDIA/auto-ontology`, Apache-2.0 | **relational database connections** | **no — different task** |
@@ -442,6 +443,7 @@ once; that per-question price is the one that never stops.
 |---|---|
 | our build, 279 documents | **4,11 $** at the declared table, 2 h 12 min |
 | GraphRAG, same corpus | **11,09 $** measured, 21 h 19 min wall clock, artifact 43,9 MB |
+| Nano-GraphRAG, same corpus | **0,8929 $** for the successful build (3,8092 $ metered across the attempts amendment 1–8 records), 1 h 19 min on CPU |
 | GraphRAG, 200 questions | **0,50 $** measured, 0,0025 $ per question, 23,8 s median |
 | LightRAG, same corpus | 13-18 $ projected from one measured document (0,0639 $) |
 | pilot, everything metered | **15,87 $** at the declared table — ours 4,1115, GraphRAG 11,6153 with its two dead attempts and its smokes, LightRAG 0,1455 — 0 $ billed |
@@ -524,8 +526,25 @@ on the questions it answers, and 7 250 characters is the first budget tested (in
 steps of 250, at the pilot's 4,0 characters per token) at which this layer passes
 it on the same 162 questions.
 
-That claim is **against GraphRAG**, and it is the only system it holds against.
-Three rows beat it, and all three are printed here:
+**The family's cheap member was run afterwards, and it moves the reference.**
+`E6-PROTOCOL.md` §E18 runs Nano-GraphRAG, the lightweight reimplementation people
+actually deploy, pinned at 0.0.8.2 with its own defaults and the pilot's model. On
+the same 192 questions it answers **80,94 %** (170 answered) against GraphRAG's
+77,3 % (162), for **0,00268 $ per question** and **0,8929 $** to build: paired, it
+beats GraphRAG by **+6,47 pp [+1,3; +11,5]**, 22× cheaper per query and 12× cheaper
+to build. The 11,09 $ row is the family's quality floor, not its ceiling.
+
+So the claim is restated on both members, and it is a three-way statement:
+
+> **At Nano's accuracy** — 80,94 % on the 170 questions it answers — this layer
+> needs **10 000 characters: 2 500 context tokens and zero paid tokens per
+> question**, against Nano's 16 970 prompt tokens and 0,00268 $ per question, a
+> 6,8× difference in context; **at GraphRAG's accuracy** it needs 7 250 characters
+> against 12 227 tokens of which 11 807 are paid. The one axis Nano wins is the
+> build: **0,8929 $ against 4,1115 $**, which breaks even at 1 201 questions.
+
+That claim is **against GraphRAG and Nano-GraphRAG**, and it is the only pair it
+holds against. Four rows beat it, and all four are printed here:
 
 * **GraphRAG, per token returned.** On the 162 questions it answers, its generated
   answer reaches the same coverage while occupying a fifth of the context, and it
@@ -534,6 +553,10 @@ Three rows beat it, and all three are printed here:
 * **The sentence floor**, above five thousand characters: BM25 over raw sentences,
   no model, no dollars, and it wins by 1,2 points at ten thousand and 2,1 at
   fourteen thousand.
+* **Nano-GraphRAG, on the build and on nothing else.** 0,8929 $ against 4,1115 $
+  for the same corpus, and 0,00268 $ per question where this layer pays nothing —
+  but at 16 970 prompt tokens per question against 2 500, and 3,15 points behind
+  at 5 000 characters ([−7,6; +1,1], a difference this pilot cannot call).
 * **RAPTOR**, everywhere above two thousand characters, and it builds for **30
   times less money** on the retrieval path — 0,1047 $ against 3,1292 $, with 66
   cluster summaries against the 9 104 verified claims the ranker reads. (The

@@ -1124,3 +1124,51 @@ six minutes.
 Declared before any quality number exists. If the GPU frees up before the build
 finishes, the run is not switched mid-way: a mixture of two devices in one index
 would be a worse confound than either device alone.
+
+### Outcome of E18 — the first reading, the one the protocol said would hurt most
+
+> **Nano ties or beats GraphRAG on accuracy for under 3 $** — the family's price
+> is a tuning property, this pilot compared against the wrong member, and the
+> published claim is restated against Nano.
+
+That is what happened. On the same 192 questions:
+
+| | Nano `local` | Nano `naive` | GraphRAG | this layer, 10 000 chars |
+|---|---:|---:|---:|---:|
+| recall on the questions it answers | **80,94 %** (170) | 78,40 % (169) | 77,3 % (162) | **81,01 %** (170) |
+| strict recall, refusals as zero | 71,67 % | 69,01 % | 65,20 % | 81,23 % |
+| refusals | 11,46 % | 11,98 % | 15,62 % | 0 % |
+| answer tokens, median | 488 | 259 | 420 | 2 515 |
+| prompt tokens per question, median | 16 970 | 12 154 | 12 227 | 0 — 2 500 of local context |
+| $ per question | 0,00268 | 0,00202 | 0,06025 | **0** |
+| build | **0,8929 $** | — | 11,09 $ | 4,1115 $ |
+
+Paired, over the 192: Nano `local` beats GraphRAG by **+6,47 pp [+1,3; +11,5]**,
+at a query 22× cheaper and a build 12× cheaper. The 11,09 $ row is the family's
+quality floor, not its ceiling, and any sentence that called it the reference was
+comparing against the expensive member.
+
+Against this layer, the same pairing: Nano `local` is **−3,15 [−7,6; +1,1]** behind
+at 5 000 characters — not a difference — and **−9,56 [−13,7; −5,6]** behind at
+10 000. `naive` is behind at every budget tested (−5,81 [−9,8; −2,1] at 5 000).
+
+**The restated claim.** At Nano's own accuracy — 80,94 % on the 170 questions it
+answers — this layer needs **10 000 characters: 2 500 context tokens and zero paid
+tokens**, against Nano's **16 970 prompt tokens and 0,00268 $ per question**. On
+the two axes that repeat per query, this layer wins by 6,8× the context and by the
+whole dollar. On the one axis that is paid once, Nano wins: **0,8929 $ to build
+against 4,1115 $**, which breaks even at **1 201 questions**.
+
+So the claim is now a three-way statement, not a comparison against the most
+expensive implementation:
+
+1. against GraphRAG it holds as published, and GraphRAG is no longer the family;
+2. against Nano it holds on context and per-query price, and it loses on build;
+3. the thing neither rival has is unchanged: every returned unit resolves to a
+   document, a quotation and a claim identifier, and nothing is refused.
+
+Cost of the run: **4,7117 $** metered across every attempt, of which the successful
+build and both question sets are **1,7955 $** (0,8929 $ + 0,5151 $ + 0,3875 $). The
+difference is six failed attempts against a gateway that stopped serving, a quota
+that reset, and an encoder that could not fit beside a foreign `llama-server`; all
+of it is in amendments 1–8 above.
