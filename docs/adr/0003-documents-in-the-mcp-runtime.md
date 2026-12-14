@@ -86,7 +86,7 @@ and it comes from two facts that are easy to conflate:
   virtualenv, and without a subprocess per question.
 
 So `documents_ask`, `documents_claim` and `documents_query` are implemented in
-Rust, over the files `ontocore documents` writes. Nothing is delegated to the
+Rust, over the files `ontocore ingest` writes. Nothing is delegated to the
 Python core at query time, and the server does not depend on `ontocore` being
 installed.
 
