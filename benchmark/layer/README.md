@@ -13,6 +13,37 @@ The corpus is a deterministic slice of
 questions, the same model (`deepseek-v4.1-flash`, `temperature=0`), and the scoring
 is the share of the gold answer facts present in the returned text.
 
+## In plain words
+
+Five systems were given the same 279 documents and asked the same 192 questions.
+Each question has an expected answer broken into elementary facts; a system scores
+the share of those facts that appear in what it returns. Then we count the tokens
+it consumes and the dollars it costs.
+
+**Who is who, one line each.**
+
+* **This layer** reads the documents once, extracts fact statements with their
+  source, and at question time returns the most relevant ones. No model is called
+  when a question arrives.
+* **BM25** is keyword search returning raw passages. No model here either.
+* **RAPTOR** has a model summarise clusters of documents into a tree; a question
+  returns summaries plus the passages under them.
+* **GraphRAG / Nano-GraphRAG** have a model build a graph of entities and
+  relations; each question sends graph context to a model that writes an answer.
+
+**The result that matters:** at equal accuracy, how much does a question cost?
+
+| to match the accuracy of… | they spend, per question | we spend | to build the index |
+|---|---|---|---|
+| **GraphRAG** (77 % of the facts) | 12 227 tokens sent to a model, 0,06 $ | **1 800 tokens of text, 0 $** | 4,11 $ against 11,09 $ |
+| **Nano-GraphRAG** (81 %) | 16 970 tokens, 0,0027 $ | **2 500 tokens, 0 $** | 4,11 $ against **0,89 $** |
+
+We read about **7× less context and pay nothing per question**. What we do not
+win: Nano-GraphRAG is cheaper to build (the difference breaks even at about 1 200
+questions); RAPTOR and raw-sentence BM25 find more facts once the context budget is
+wide (over 10 000 characters); GraphRAG's generated answers are shorter. Every one
+of these is a row in `LAYER.md` §7.0, next to the claim, not below it.
+
 ## Read in this order
 
 | document | what it is |
