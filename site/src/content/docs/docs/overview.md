@@ -26,14 +26,14 @@ OntoSkills transforms skills into formal ontologies with **Description Logics (O
 
 - **Deterministic queries** — SPARQL returns exact answers, every time
 - **Entailment reasoning** — Infer dependencies, conflicts, capabilities
-- **Democratized intelligence** — Small models query what large models read
+- **Same knowledge for small models** — they query what large models read
 - **Formal semantics** — No ambiguity in skill relationships
 
 ### Performance comparison
 
 | Operation | Reading Files | Ontology Query |
 |-----------|---------------|----------------|
-| Find skill by intent | O(n) text scan | O(1) indexed lookup |
+| Find skill by intent | O(n) text scan | indexed lookup |
 | Check dependencies | Parse each file | Follow `dependsOnSkill` edges |
 | Detect conflicts | Compare all pairs | Single SPARQL query |
 

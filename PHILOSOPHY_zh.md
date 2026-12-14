@@ -33,6 +33,8 @@ flowchart LR
 
 核心洞察：**技能是编译后的制品，而非解释执行的文档。**
 
+同一范式同样适用于**文档目录**：`ontocore ingest` 将其编译为知识库，其中每条陈述都是带逐字引文和定位信息的原子声明，由确定性校验器把关；`documents_ask`、`documents_claim`、`documents_query` 在同一个 MCP 运行时上提供它，查询时不调用模型。技能编译为本体节点，文档编译为带引用的声明。
+
 ---
 
 ## 1. 生命周期：源代码 vs 制品
@@ -196,7 +198,7 @@ OntoSkills 是**神经符号的**：它结合了神经和符号 AI 范式。
 ```mermaid
 flowchart LR
     NEURAL["神经层<br/>━━━━━━━━━━<br/>LLM 提取<br/>Claude 提取<br/>结构化知识<br/>（概率性）"] -->|"Pydantic"| SYMBOLIC["符号层<br/>━━━━━━━━━━<br/>OWL 2 本体<br/>形式语义<br/>可判定推理<br/>（确定性）"]
-    SYMBOLIC -->|"序列化"| QUERY["查询层<br/>━━━━━━━━━━<br/>SPARQL 引擎<br/>O(1) 索引查找<br/>精确检索<br/>（确定性）"]
+    SYMBOLIC -->|"序列化"| QUERY["查询层<br/>━━━━━━━━━━<br/>SPARQL 引擎<br/>索引查找<br/>精确检索<br/>（确定性）"]
 
     style NEURAL fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
     style SYMBOLIC fill:#9763e1,stroke:#2a2a3e,color:#f0f0f5
@@ -246,7 +248,7 @@ flowchart LR
 
 | 操作 | 文本文件 | OWL 本体 |
 |-----------|------------|--------------|
-| 按意图查找技能 | O(n) 扫描所有文件 | O(1) 索引 SPARQL |
+| 按意图查找技能 | O(n) 扫描所有文件 | 索引查找，无需扫描 |
 | 检查依赖 | 解析每个文件 | 跟随 `oc:dependsOn` 边 |
 | 检测冲突 | 比较所有对 | `oc:contradicts` 查找 |
 | 传递闭包 | 递归扫描 | OWL 推理（可选） |

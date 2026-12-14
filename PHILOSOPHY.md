@@ -27,7 +27,7 @@ flowchart LR
 **OntoSkills** is inspired by OpenClaw, Claude Code, and Cursor — but built for **enterprise** with a focus on:
 
 - **Determinism**: OWL 2 Description Logics guarantee decidable reasoning
-- **Speed**: Rust-based runtime (OntoMCP) for blazing-fast SPARQL queries
+- **Speed**: Rust-based runtime (OntoMCP) for in-process SPARQL queries
 - **Reliability**: SHACL validation ensures ontological consistency
 - **Modularity**: Plug-and-play skill ontologies
 
@@ -198,7 +198,7 @@ OntoSkills is **neuro-symbolic**: it combines neural and symbolic AI paradigms.
 ```mermaid
 flowchart LR
     NEURAL["Neural Layer<br/>━━━━━━━━━━<br/>LLM Extraction<br/>Claude extracts<br/>structured knowledge<br/>(probabilistic)"] -->|"Pydantic"| SYMBOLIC["Symbolic Layer<br/>━━━━━━━━━━<br/>OWL 2 Ontology<br/>Formal semantics<br/>decidable reasoning<br/>(deterministic)"]
-    SYMBOLIC -->|"serialize"| QUERY["Query Layer<br/>━━━━━━━━━━<br/>SPARQL Engine<br/>O(1) indexed lookup<br/>precise retrieval<br/>(deterministic)"]
+    SYMBOLIC -->|"serialize"| QUERY["Query Layer<br/>━━━━━━━━━━<br/>SPARQL Engine<br/>indexed lookup<br/>precise retrieval<br/>(deterministic)"]
 
     style NEURAL fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
     style SYMBOLIC fill:#9763e1,stroke:#2a2a3e,color:#f0f0f5
@@ -248,7 +248,7 @@ This two-stage querying prevents "blind" questions and improves precision.
 
 | Operation | Text Files | OWL Ontology |
 |-----------|------------|--------------|
-| Find skill by intent | O(n) scan all files | O(1) indexed SPARQL |
+| Find skill by intent | O(n) scan all files | indexed lookup, no scan |
 | Check dependencies | Parse each file | Follow `oc:dependsOn` edges |
 | Detect conflicts | Compare all pairs | `oc:contradicts` lookup |
 | Transitive closure | Recursively scan | OWL reasoning (optional) |

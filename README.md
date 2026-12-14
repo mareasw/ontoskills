@@ -76,7 +76,7 @@ flowchart LR
 | LLMs interpret text differently each time | deterministic queries over compiled artifacts |
 | 50+ skill files or a folder of documents = context overflow | query only what is needed, with a character budget |
 | No verifiable structure for relationships or claims | OWL 2 formal semantics; every claim carries a quote and a locator |
-| Small models can't read complex skills or documents | democratized intelligence via graph queries |
+| Small models can't read complex skills or documents | they query only the part they need |
 
 **For 100 skills:** ~500KB text scan → ~1KB query
 
