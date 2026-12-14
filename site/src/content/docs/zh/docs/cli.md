@@ -181,7 +181,7 @@ ontoskills import-source https://github.com/user/skill-repo
 初始化核心本体。
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 创建 `core.ttl`，包含基础类和属性。
@@ -192,16 +192,16 @@ ontoskills init-core
 
 ```bash
 # 编译所有技能
-ontoskills compile
+ontocore compile
 
 # 编译特定技能
-ontoskills compile my-skill
+ontocore compile my-skill
 
 # 带选项编译
-ontoskills compile --force          # 跳过缓存
-ontoskills compile --dry-run        # 仅预览
-ontoskills compile --skip-security  # 跳过 LLM 安全审查
-ontoskills compile -v               # 详细输出
+ontocore compile --force          # 跳过缓存
+ontocore compile --dry-run        # 仅预览
+ontocore compile --skip-security  # 跳过 LLM 安全审查
+ontocore compile -v               # 详细输出
 ```
 
 | 选项 | 描述 |
@@ -220,8 +220,8 @@ ontoskills compile -v               # 详细输出
 对已编译的本体运行 SPARQL 查询。
 
 ```bash
-ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
-ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ```
 
 ### `list-skills`
@@ -229,7 +229,7 @@ ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 列出所有已编译的技能。
 
 ```bash
-ontoskills list-skills
+ontocore list-skills
 ```
 
 ### `security-audit`
@@ -237,7 +237,7 @@ ontoskills list-skills
 对所有技能运行安全审计。
 
 ```bash
-ontoskills security-audit
+ontocore security-audit
 ```
 
 ---

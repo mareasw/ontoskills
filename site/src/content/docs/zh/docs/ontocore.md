@@ -128,7 +128,7 @@ skills/                          →    ontoskills/
 ### 初始化核心本体
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 创建 `core.ttl`，包含基础 TBox 本体（类、属性、状态定义）。
@@ -137,16 +137,16 @@ ontoskills init-core
 
 ```bash
 # 编译 skills/ 中的所有技能
-ontoskills compile
+ontocore compile
 
 # 编译特定技能
-ontoskills compile office
+ontocore compile office
 
 # 带选项编译
-ontoskills compile --force          # 跳过缓存
-ontoskills compile --dry-run        # 预览但不保存
-ontoskills compile --skip-security  # 跳过 LLM 安全审查
-ontoskills compile -v               # 详细日志
+ontocore compile --force          # 跳过缓存
+ontocore compile --dry-run        # 预览但不保存
+ontocore compile --skip-security  # 跳过 LLM 安全审查
+ontocore compile -v               # 详细日志
 ```
 
 | 选项 | 描述 |
@@ -163,7 +163,7 @@ ontoskills compile -v               # 详细日志
 ### 查询图谱
 
 ```bash
-ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
 ```
 
 对编译后的本体运行 SPARQL 查询。
@@ -172,10 +172,10 @@ ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
 
 ```bash
 # 列出所有已编译的技能
-ontoskills list-skills
+ontocore list-skills
 
 # 运行安全审计
-ontoskills security-audit
+ontocore security-audit
 ```
 
 ---
@@ -201,7 +201,7 @@ ontoskills/
 
 - **在线服务**于 `https://ontoskills.sh/ontology/core.ttl`
 - **由 `ontoskills install mcp` 自动下载**到 `~/.ontoskills/ontologies/core.ttl`
-- 在开发时由 `ontoskills init-core` 或 `ontoskills compile` **本地重新生成**
+- 在开发时由 `ontocore init-core` 或 `ontocore compile` **本地重新生成**
 
 已编译的技能模块通过 `owl:imports <https://ontoskills.sh/ontology/core.ttl>` 引用核心本体。MCP 将此解析为本体根目录中的本地副本。
 

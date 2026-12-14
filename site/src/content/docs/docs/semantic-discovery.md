@@ -156,7 +156,7 @@ pip install ontocore[embeddings]
 ### Export ONNX model (one-time)
 
 ```bash
-ontoskills export-embeddings --ontology-root ./ontoskills --output-dir ./embeddings
+ontocore export-embeddings --ontology-root ./ontoskills --output-dir ./embeddings
 ```
 
 This creates the global model artifacts (`model.onnx` + `tokenizer.json`) that the MCP server uses for query inference. Published once to the registry by the maintainer.

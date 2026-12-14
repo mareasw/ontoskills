@@ -82,7 +82,7 @@ ontoskills install mareasw/greeting/hello
 Now let's query the installed skill using SPARQL:
 
 ```bash
-ontoskills query "SELECT ?skill ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?skill ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }"
 ```
 
 **Expected output:**
@@ -115,7 +115,7 @@ Requirements:
 
 ```bash
 export ANTHROPIC_API_KEY="your-key-here"
-ontoskills init-core
+ontocore init-core
 ```
 
 This creates `core.ttl` — the base ontology with classes and properties.
@@ -154,7 +154,7 @@ Use when the user wants a friendly greeting.
 Compile it:
 
 ```bash
-ontoskills compile my-first-skill
+ontocore compile my-first-skill
 ```
 
 **Expected output:**
@@ -167,7 +167,7 @@ ontoskills compile my-first-skill
 Query your skill:
 
 ```bash
-ontoskills query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?intent }"
 ```
 
 ---
@@ -227,5 +227,5 @@ Your skill is missing required fields. Check:
 Run with `-v` for details:
 
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ```

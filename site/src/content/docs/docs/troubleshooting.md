@@ -110,7 +110,7 @@ ontoskills install core
 Then initialize the ontology foundation:
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 ### "ANTHROPIC_API_KEY not set"
@@ -119,7 +119,7 @@ The compiler requires an Anthropic API key for LLM-based knowledge extraction:
 
 ```bash
 export ANTHROPIC_API_KEY="your-key-here"
-ontoskills compile my-skill
+ontocore compile my-skill
 ```
 
 Add to your shell profile (`~/.bashrc`, `~/.zshrc`) to persist.
@@ -135,7 +135,7 @@ Your skill is missing required fields. Check:
 Run with verbose output for details:
 
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ```
 
 ### "Nature not extracted"
@@ -345,7 +345,7 @@ This checks:
 Most commands support `-v` for detailed logging:
 
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ontoskills install mcp -v
 ```
 
@@ -369,7 +369,7 @@ ontoskills uninstall --all
 ontoskills uninstall --all
 ontoskills install mcp
 ontoskills install core  # if needed
-ontoskills init-core     # if needed
+ontocore init-core     # if needed
 # Re-install skills
 ontoskills install mareasw/greeting/hello
 ```

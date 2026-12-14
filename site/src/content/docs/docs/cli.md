@@ -181,7 +181,7 @@ These commands require `ontocore` to be installed.
 Initialize the core ontology.
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 Creates `core.ttl` with base classes and properties.
@@ -192,16 +192,16 @@ Compile skills to ontology modules.
 
 ```bash
 # Compile all skills
-ontoskills compile
+ontocore compile
 
 # Compile specific skill
-ontoskills compile my-skill
+ontocore compile my-skill
 
 # With options
-ontoskills compile --force          # Bypass cache
-ontoskills compile --dry-run        # Preview only
-ontoskills compile --skip-security  # Skip LLM security review
-ontoskills compile -v               # Verbose output
+ontocore compile --force          # Bypass cache
+ontocore compile --dry-run        # Preview only
+ontocore compile --skip-security  # Skip LLM security review
+ontocore compile -v               # Verbose output
 ```
 
 | Option | Description |
@@ -220,8 +220,8 @@ ontoskills compile -v               # Verbose output
 Run a SPARQL query against compiled ontologies.
 
 ```bash
-ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
-ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ```
 
 ### `list-skills`
@@ -229,7 +229,7 @@ ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 List all compiled skills.
 
 ```bash
-ontoskills list-skills
+ontocore list-skills
 ```
 
 ### `ingest <folder>`
@@ -265,9 +265,9 @@ ontocore view --kb kb
 Run structural lint checks on a compiled TTL file.
 
 ```bash
-ontoskills lint ontoskills/index.ttl
-ontoskills lint ontoskills/index.ttl --errors-only
-ontoskills lint ontoskills/index.ttl --json
+ontocore lint ontoskills/index.ttl
+ontocore lint ontoskills/index.ttl --errors-only
+ontocore lint ontoskills/index.ttl --json
 ```
 
 Checks for dead states, circular dependencies, duplicate intents, unreachable skills, and workflow cycles.
@@ -284,7 +284,7 @@ Exit codes: 0 if clean, 1 if errors found.
 Run security audit on all skills.
 
 ```bash
-ontoskills security-audit
+ontocore security-audit
 ```
 
 ---

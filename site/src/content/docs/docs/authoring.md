@@ -442,8 +442,8 @@ After writing your SKILL.md, compile it:
 
 ```bash
 ontoskills install core
-ontoskills init-core
-ontoskills compile my-skill
+ontocore init-core
+ontocore compile my-skill
 ```
 
 > **Note:** Embedding generation is optional. Install with `pip install ontocore[embeddings]` to produce semantic search vectors alongside each compiled skill. Without it, compilation succeeds but embeddings are skipped.
@@ -466,7 +466,7 @@ ontoskills compile my-skill
 
 Run with `-v` for details:
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ```
 
 ### SHACL validation rules

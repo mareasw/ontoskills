@@ -217,7 +217,7 @@ ls ~/.ontoskills/ontologies/system/
 If missing, compile skills first:
 
 ```bash
-ontoskills compile
+ontocore compile
 ```
 
 ### "Embeddings not available"
@@ -233,7 +233,7 @@ export ORT_DYLIB_PATH=/path/to/libonnxruntime.so
 To generate embedding files:
 
 ```bash
-ontoskills export-embeddings
+ontocore export-embeddings
 ```
 
 ### "Server not initialized"

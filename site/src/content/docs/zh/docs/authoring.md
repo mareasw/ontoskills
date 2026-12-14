@@ -445,8 +445,8 @@ reader = PdfReader("file.pdf")
 
 ```bash
 ontoskills install core
-ontoskills init-core
-ontoskills compile my-skill
+ontocore init-core
+ontocore compile my-skill
 ```
 
 > **注意：** 嵌入生成是可选的。安装 `pip install ontocore[embeddings]` 可在编译时生成语义搜索向量。未安装时编译正常完成，但跳过嵌入生成。
@@ -469,7 +469,7 @@ ontoskills compile my-skill
 
 使用 `-v` 查看详情：
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ```
 
 ### SHACL 验证规则

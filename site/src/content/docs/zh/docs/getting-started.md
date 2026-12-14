@@ -83,7 +83,7 @@ ontoskills install mareasw/greeting/hello
 现在让我们用 SPARQL 查询已安装的技能：
 
 ```bash
-ontoskills query "SELECT ?skill ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?skill ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }"
 ```
 
 **预期输出：**
@@ -116,7 +116,7 @@ ontoskills install core
 
 ```bash
 export ANTHROPIC_API_KEY="你的-key"
-ontoskills init-core
+ontocore init-core
 ```
 
 这会创建 `core.ttl` — 包含类和属性的基础本体。
@@ -155,7 +155,7 @@ mkdir -p skills/my-first-skill
 编译它：
 
 ```bash
-ontoskills compile my-first-skill
+ontocore compile my-first-skill
 ```
 
 **预期输出：**
@@ -168,7 +168,7 @@ ontoskills compile my-first-skill
 查询你的技能：
 
 ```bash
-ontoskills query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?intent }"
 ```
 
 ---
@@ -228,5 +228,5 @@ ontoskills enable mareasw/greeting/hello
 使用 `-v` 查看详细信息：
 
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ```

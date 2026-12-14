@@ -165,7 +165,7 @@ pip install ontocore[embeddings]
 ### 导出 ONNX 模型（一次性）
 
 ```bash
-ontoskills export-embeddings --ontology-root ./ontoskills --output-dir ./embeddings
+ontocore export-embeddings --ontology-root ./ontoskills --output-dir ./embeddings
 ```
 
 这会创建全局模型产物（`model.onnx` + `tokenizer.json`），MCP 服务器使用它们进行查询推理。由维护者一次性发布到注册表。
