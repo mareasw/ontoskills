@@ -6,6 +6,21 @@ Benchmark suite comparing **OntoSkills MCP** vs **Traditional SKILL.md** skill d
 
 ## Benchmarks
 
+### Layer pilot (document retrieval)
+
+Different question, different harness: not "does an agent solve tasks with our
+skills", but "given the same documents and the same questions, who answers with
+fewer tokens and less money". Compares the claim layer behind `documents_ask`
+with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor on a 279-document slice of
+EnterpriseRAG-Bench, 192 questions, one model, with a protocol fixed before each
+run. The claim is cost at equal accuracy; the rows that beat it are printed beside
+it.
+
+**Start here: [`layer/README.md`](layer/README.md)** — then `layer/LAYER.md` for
+the result and `layer/E6-PROTOCOL.md` for the protocol and its outcomes. The
+"Status: experimental" banner above applies to the SkillsBench harness below, not
+to the layer pilot, which has its own pre-registered protocol and metered budget.
+
 ### SkillsBench (primary)
 
 Deterministic code-generation benchmark. The agent receives a task, generates a Python solution, and a pytest test suite scores the result inside the task's Docker container.
