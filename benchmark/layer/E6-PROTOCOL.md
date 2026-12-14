@@ -1105,3 +1105,22 @@ proxy on 8096 if it is not already listening, runs build, `local`, `naive`, both
 scores and the paired comparison, and prints the spend at the end. The graph the
 dead run saved in its `finally` is moved aside by the adapter (amendment 6), so the
 resume needs no manual cleanup.
+
+### Amendment 8 to E18 — the embeddings run on the CPU, because the GPU is taken
+
+The resume (14 December) failed with `torch.OutOfMemoryError` before writing a
+single vector: a third-party `llama-server` (pid 3244, 3 472 MiB of a 4 096 MiB
+card) holds the GPU, and E5-large at fp32 needs about 1,5 GB. That process is not
+ours and was not touched.
+
+The build and the questions embed on the CPU instead. What this does **not** change:
+the same E5-large-v2 weights, still fp32, still with the same `passage:`/`query:`
+prefixes, still one encoder for both phases. What it does change is the hardware the
+matmuls run on, which can move the last bits of a vector; cosine ranking is not
+sensitive to that, and the measured throughput makes it practical — 64 short entity
+texts in 2,6 s, one query in 0,09 s, so the 8 700 vectors of the build cost about
+six minutes.
+
+Declared before any quality number exists. If the GPU frees up before the build
+finishes, the run is not switched mid-way: a mixture of two devices in one index
+would be a worse confound than either device alone.

@@ -19,6 +19,13 @@ meter=${METER:-$layer/runs/nanographrag.meter.jsonl}
 port=${PORT:-8096}
 python=${PYTHON:-$repo/../pilot-work/venv-nano/bin/python}
 
+# Pass DEVICE=cpu when the GPU is taken. The weights and the precision do not
+# change; only which arithmetic unit multiplies them.
+device_flag=()
+if [ -n "${DEVICE:-}" ]; then
+  device_flag=(--device "$DEVICE")
+fi
+
 set -a
 # shellcheck disable=SC1091
 . "$repo/.env"
@@ -39,12 +46,14 @@ cd "$repo"
 
 echo "== build =="
 "$python" -m benchmark.layer.run_nanographrag \
-  --phase build --layer "$layer" --working "$work" --meter "$meter"
+  --phase build --layer "$layer" --working "$work" --meter "$meter" \
+  ${device_flag[@]+"${device_flag[@]}"}
 
 for mode in local naive; do
   echo "== ask ($mode) =="
   "$python" -m benchmark.layer.run_nanographrag \
-    --phase ask --mode "$mode" --layer "$layer" --working "$work" --meter "$meter"
+    --phase ask --mode "$mode" --layer "$layer" --working "$work" --meter "$meter" \
+    ${device_flag[@]+"${device_flag[@]}"}
   echo "== score ($mode) =="
   "$python" -m benchmark.layer.run_nanographrag \
     --phase score --mode "$mode" --layer "$layer" --working "$work" --meter "$meter"
