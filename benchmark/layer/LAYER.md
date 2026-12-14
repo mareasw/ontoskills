@@ -462,53 +462,19 @@ this section can be regenerated from the artifacts in `runs/`. A system whose
 run is missing gets an em dash and its note — never a zero, which would read as a
 bad score instead of an absent one.
 
-<!-- PILOT-TABLE -->
+### 7.0 The claim this pilot licenses, and the rows that beat it
 
-## Build
-
-| system | modality | calls | failed | in | out | $ at table | build | artifact |
-|---|---|---:|---:|---:|---:|---:|---|---|
-| ontoskills | evidence | 880 | 0 | 1 418 617 | 6 497 798 | 4,1115 | 2 h 12 min | 52,2 MB |
-| graphrag | answer | 4 522 | 52 | 7 844 460 | 16 520 437 | 11,0889 | 21 h 19 min | 43,9 MB |
-| lightrag | answer | — | — | — | — | — | — | — |
-| vector-rag-floor | evidence | 0 | 0 | 0 | 0 | 0,0000 | 3 s | 2,0 MB |
-
-## Query
-
-| system | query calls | failed | in | out | $ at table | median reply |
-|---|---:|---:|---:|---:|---:|---:|
-| ontoskills | 0 | 0 | 0 | 0 | 0,0000 | 747 ms |
-| graphrag | 200 | 0 | 2 034 174 | 327 324 | 0,5015 | 23 814 ms |
-| lightrag | — | — | — | — | — | — |
-| vector-rag-floor | 0 | 0 | 0 | 0 | 0,0000 | 4 ms |
-
-## Quality on the pilot slice
-
-| system | n | k | chars | coverage | support | numeric | false refusal | abstention |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ontoskills | 192 | 10 | 4 948 | 72,0 % | 46,9 % | 82,2 % | 0,0 % | 0,0 % |
-| graphrag | 152 | 10 | 1 673 | 78,4 % | 78,4 % | 90,0 % | 20,8 % | 62,5 % |
-| lightrag | — | — | — | — | — | — | — | — |
-| vector-rag-floor | 192 | 10 | 45 885 | 92,4 % | 77,7 % | 94,1 % | 0,0 % | 0,0 % |
-
-`n` is the number of questions the three quality columns average over. A
-system that refuses a question carries no quality value for it — the refusal
-is an outcome, and counting it as a zero would be a different measurement, so
-it is reported in its own column: the false-refusal rate is a share of the
-answerable questions, and abstention a share of the unanswerable ones.
-
-### 7.0 The table above is not the comparison you want, and the replacement is
-
-Two things in it are misleading, and both were found after publication.
+The tables in the next region are the pilot's first publication, kept for the record.
+Two things in that first table are misleading, and both were found after publication.
 
 **The volumes are not equal.** This layer returns 4 948 characters, the floor
 returns 45 885. At equal volume the floor's advantage is much smaller and the
-"volume wins" sentence in §7 is the correct reading only of the 45 885-character
-column. `E6-PROTOCOL.md` carries the corrected curve, cut the way the floor cuts:
+"volume wins" sentence under *Quality on the pilot slice* below is the correct
+reading only of the 45 885-character column. `E6-PROTOCOL.md` carries the corrected curve, cut the way the floor cuts:
 parity at five and ten thousand characters, a loss from fourteen thousand upward.
 
-**The unit is not optimised.** Every row above renders each chosen claim as its
-first quotation. Rendering it as the claim's own one-sentence statement, at the
+**The unit is not optimised.** Every row in that first table renders each chosen
+claim as its first quotation. Rendering it as the claim's own one-sentence statement, at the
 same character budget, is worth +5,33 points on the test half at two thousand
 characters and +2,22 at five thousand, both with intervals that exclude zero.
 
@@ -586,6 +552,46 @@ RAPTOR produces 5,8× more compressed text per dollar (15,0× compression agains
 Amortised over ten thousand questions the per-question cost is 0,00041 $ against
 RAPTOR's 0,00001 $ and GraphRAG's 0,00361 $. RAPTOR is cheaper per question at
 every workload; the claim layer's only measured advantage is the tight budget.
+
+The sections from *Build* to *Notes* below are the pilot's first publication,
+rendered by `report.py` from the manifest and kept for the record: they compare
+unequal volumes and render each claim as its quotation. The comparison to quote is
+§7.0 above.
+
+<!-- PILOT-TABLE -->
+
+## Build
+
+| system | modality | calls | failed | in | out | $ at table | build | artifact |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| ontoskills | evidence | 880 | 0 | 1 418 617 | 6 497 798 | 4,1115 | 2 h 12 min | 52,2 MB |
+| graphrag | answer | 4 522 | 52 | 7 844 460 | 16 520 437 | 11,0889 | 21 h 19 min | 43,9 MB |
+| lightrag | answer | — | — | — | — | — | — | — |
+| vector-rag-floor | evidence | 0 | 0 | 0 | 0 | 0,0000 | 3 s | 2,0 MB |
+
+## Query
+
+| system | query calls | failed | in | out | $ at table | median reply |
+|---|---:|---:|---:|---:|---:|---:|
+| ontoskills | 0 | 0 | 0 | 0 | 0,0000 | 747 ms |
+| graphrag | 200 | 0 | 2 034 174 | 327 324 | 0,5015 | 23 814 ms |
+| lightrag | — | — | — | — | — | — |
+| vector-rag-floor | 0 | 0 | 0 | 0 | 0,0000 | 4 ms |
+
+## Quality on the pilot slice
+
+| system | n | k | chars | coverage | support | numeric | false refusal | abstention |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ontoskills | 192 | 10 | 4 948 | 72,0 % | 46,9 % | 82,2 % | 0,0 % | 0,0 % |
+| graphrag | 152 | 10 | 1 673 | 78,4 % | 78,4 % | 90,0 % | 20,8 % | 62,5 % |
+| lightrag | — | — | — | — | — | — | — | — |
+| vector-rag-floor | 192 | 10 | 45 885 | 92,4 % | 77,7 % | 94,1 % | 0,0 % | 0,0 % |
+
+`n` is the number of questions the three quality columns average over. A
+system that refuses a question carries no quality value for it — the refusal
+is an outcome, and counting it as a zero would be a different measurement, so
+it is reported in its own column: the false-refusal rate is a share of the
+answerable questions, and abstention a share of the unanswerable ones.
 
 ## By question kind
 
