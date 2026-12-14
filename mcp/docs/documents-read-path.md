@@ -42,6 +42,14 @@ That pipeline is `Corpus.search`. `ask` wraps it in one more step: it calls `sea
 The window above is therefore the pool's own cut, not the answer's, and the tensions are
 computed from the chosen citations, never from the pool.
 
+One optional argument is not in the Python pipeline: `documents_ask` accepts `budget`, a cap
+in characters on the claim text (statement plus quote). It is applied **after** `cover`, with
+`benchmark/layer/budget.py::prefix_cut`'s rule — first citation whole, cut at the first that
+does not fit, nothing packed around it — and then the tensions are computed from the kept
+citations. With `budget` unset the answer is the one Python produces, so the gates above still
+prove the port: the cut is a transport decision over an identical ranking, not a second
+ranking.
+
 The read path never opens `spans.jsonl`, `rejected.jsonl`, `graph.ttl`, `evidence.csv`,
 `view.html`, or `text/<doc_id>.txt`. Quotes come from `claims.jsonl`; a citation carries no
 document body text.

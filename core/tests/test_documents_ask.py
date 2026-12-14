@@ -8,6 +8,7 @@ from compiler.documents.ask import (
     Corpus,
     ask,
     cover,
+    cut_to_budget,
     durations,
     find_tensions,
     render_text,
@@ -323,3 +324,39 @@ def test_semantic_fusion_is_not_applied_in_a_language_the_model_does_not_know():
     # The same corpus declared English still fuses, as does an undeclared one.
     assert corpus.enable_semantic(vectors, _StubEmbedder(), {"en"}) is True
     assert corpus.semantic_ranking("a breach")
+
+
+def _sized_citation(chars: int) -> Citation:
+    return Citation(
+        claim_id="c", doc_id="d", title="", statement="s" * chars, quote="",
+        page=None, section_path=[], url="",
+    )
+
+
+def test_budget_keeps_the_first_citation_whole_and_cuts_at_the_first_that_does_not_fit():
+    kept, used = cut_to_budget([_sized_citation(100), _sized_citation(400), _sized_citation(50)], 300)
+    assert [len(citation.statement) for citation in kept] == [100]
+    assert used == 100
+
+
+def test_budget_counts_statement_and_quote_and_skips_empty_units():
+    first = _sized_citation(100)
+    first.quote = "q" * 50
+    kept, used = cut_to_budget([_sized_citation(0), first], 150)
+    assert kept == [first]
+    assert used == 150
+
+
+def test_ask_with_a_budget_reports_the_chars_it_returned():
+    corpus = Corpus(CLAIMS, DOCS)
+    unbounded = ask("How quickly must a personal data breach be notified?", corpus, limit=10)
+    bounded = ask(
+        "How quickly must a personal data breach be notified?",
+        corpus,
+        limit=10,
+        budget=150,
+    )
+    assert bounded.chars == sum(len(c.statement) + len(c.quote) for c in bounded.citations)
+    assert bounded.chars <= 150 or len(bounded.citations) == 1
+    assert len(bounded.citations) <= len(unbounded.citations)
+    assert len(bounded.citations) >= 1

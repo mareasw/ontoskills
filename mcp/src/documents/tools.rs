@@ -45,16 +45,24 @@ pub fn ask(arguments: &Value) -> Result<(Value, String), String> {
         .get("include_unverified")
         .and_then(Value::as_bool)
         .unwrap_or(false);
+    let budget = arguments
+        .get("budget")
+        .and_then(Value::as_u64)
+        .map(|chars| chars as usize);
 
     let kb = knowledge_base(arguments)?;
-    let answer = rank::ask(&kb, question, limit, include_unverified);
-    let structured = json!({
+    let answer = rank::ask(&kb, question, limit, include_unverified, budget);
+    let mut structured = json!({
         "question": answer.question,
         "documents": answer.documents(),
         "claims_searched": answer.searched,
+        "chars": answer.chars,
         "citations": answer.citations.iter().map(citation_json).collect::<Vec<_>>(),
         "tensions": answer.tensions.iter().map(tension_json).collect::<Vec<_>>(),
     });
+    if let Some(budget) = budget {
+        structured["budget"] = json!(budget);
+    }
     let text = render_answer(&answer.citations, &answer.tensions);
     Ok((structured, text))
 }
@@ -399,6 +407,36 @@ mod tests {
             .filter_map(|citation| citation["verdict"].as_str())
             .collect();
         assert!(!verdicts.is_empty());
+    }
+
+    #[test]
+    fn ask_honours_a_character_budget() {
+        let question = "What are the default size limits for file uploads?";
+        let (structured, _) = ask(&arguments(json!({ "q": question, "k": 10, "budget": 400 })))
+            .expect("ask works");
+        let citations = structured["citations"].as_array().expect("citations");
+        let chars = structured["chars"].as_u64().expect("chars");
+        assert_eq!(structured["budget"].as_u64(), Some(400));
+        assert!(
+            chars <= 400 || citations.len() == 1,
+            "the cut fits the budget unless a single citation cannot: {chars} chars, {} citations",
+            citations.len()
+        );
+        let (unbounded, _) = ask(&arguments(json!({ "q": question }))).expect("ask works");
+        assert!(
+            citations.len() < unbounded["citations"].as_array().unwrap().len(),
+            "a 400-character budget must return fewer citations than none at all"
+        );
+    }
+
+    #[test]
+    fn a_budget_larger_than_the_answer_changes_nothing() {
+        let question = "What are the default size limits for file uploads?";
+        let (bounded, _) = ask(&arguments(json!({ "q": question, "budget": 10_000_000 })))
+            .expect("ask works");
+        let (loose, _) = ask(&arguments(json!({ "q": question }))).expect("ask works");
+        assert_eq!(bounded["citations"], loose["citations"]);
+        assert_eq!(bounded["chars"], loose["chars"]);
     }
 
     #[test]

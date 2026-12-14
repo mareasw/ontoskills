@@ -116,6 +116,28 @@ def test_view_writes_html(tmp_path):
     assert "copy citation" in html
 
 
+def test_ask_json_honours_the_budget(tmp_path):
+    import json
+
+    kb = _kb(tmp_path)
+    full = CliRunner().invoke(
+        cli, ["ask", "breach notification deadline", "-k", str(kb.root), "--json"]
+    )
+    bounded = CliRunner().invoke(
+        cli,
+        ["ask", "breach notification deadline", "-k", str(kb.root), "--json", "--budget", "200"],
+    )
+    assert bounded.exit_code == 0, bounded.output
+    payload = json.loads(bounded.output[bounded.output.index("{"):])
+    assert payload["budget"] == 200
+    assert payload["chars"] == sum(
+        len(citation["statement"]) + len(citation["quote"]) for citation in payload["citations"]
+    )
+    assert payload["chars"] <= 200 or len(payload["citations"]) == 1
+    unbounded = json.loads(full.output[full.output.index("{"):])
+    assert len(payload["citations"]) <= len(unbounded["citations"])
+
+
 def test_ask_without_a_knowledge_base_fails_cleanly(tmp_path):
     result = CliRunner().invoke(cli, ["ask", "anything", "-k", str(tmp_path)])
     assert result.exit_code != 0
