@@ -1,74 +1,33 @@
 ---
 title: 路线图
-description: 从核心到自主智能体 — OntoSkills 生态系统
+description: OntoSkills 的现状与下一步
 sidebar:
   order: 15
 ---
 
-> 此路线图随项目发展而演变。
+按层列出的项目现状。*完成* 表示已发布并有测试；*已测量* 表示有公开的数据；*进行中* 表示已开始但未完成。
 
-## 阶段 1：OntoCore
+## 已完成并发布
 
-**状态：** 完成
+| 层 | 作用 |
+|---|---|
+| **OntoCore**（Python） | 将 `SKILL.md` 编译为经过验证的 OWL 2 本体，并将文档目录编译为声明图——原子声明带逐字引文、定位信息和确定性校验器（`ok` / `weak` / `no`） |
+| **OntoSkills store** | 编译后、带版本的技能 |
+| **OntoMCP**（Rust） | 本地 MCP 运行时：`skill` 工具；对文档知识库提供 `documents_ask`、`documents_claim`、`documents_query`，运行在内存 SPARQL 图上。查询时不调用模型 |
 
-基础。OntoCore 是我们的神经符号核心，将自然语言技能定义转换为经过验证的 OWL 2 DL 本体。
+## 已测量
 
-- [x] 使用 Claude 进行自然语言解析
-- [x] OWL 2 DL 序列化（RDF/Turtle）
-- [x] SHACL 验证守门员
-- [x] 安全审计管道
-- [x] 156+ 测试
+- **文档层**：在 EnterpriseRAG-Bench 的 279 个文档切片和 192 个问题上，以相同上下文大小与 GraphRAG、Nano-GraphRAG、RAPTOR 及 BM25 floor 比较。结论、成立范围以及胜出的行见 `benchmark/layer/README.md`。
+- **文档抽取**：在 14 个文档的演示语料上，5 680 条声明，校验器 99.8 % `ok`，花费 $1.27 —— 见 `benchmark/docbench/RESULTS.md`。
 
-## 阶段 2：OntoSkills
+## 进行中
 
-**状态：** 完成
+- **文档检索**：在 20 个问题的演示金集上，预注册的门槛未达到——BM25 13/20，混合检索 16/20，门槛为 18/20。诊断见 `benchmark/docbench/RESULTS.md`。
+- **OntoStore**：版本管理、团队协作、社区贡献。
 
-知识库。OntoSkills 是从 OntoCore 发布的已编译、已验证技能 — 准备好被智能体查询。
+## 计划中
 
-- [x] 核心技能库编译
-- [x] 公共技能商店
-- [x] 技能版本控制和更新
-- [x] 依赖管理
-
-## 阶段 3：OntoMCP
-
-**状态：** 完成
-
-接口。OntoMCP 通过模型上下文协议暴露 OntoSkills，使任何 MCP 兼容的智能体能够通过亚毫秒级 SPARQL 查询即时访问结构化知识。
-
-- [x] 具有 stdio 传输的 Rust MCP 服务器
-- [x] Oxigraph 内存图存储
-- [x] SPARQL 1.1 查询接口
-- [x] 统一的 mcp__onto__skill 工具（搜索 + 上下文检索 + 知识查询合一）
-- [x] 每技能预计算的嵌入（可选，需要 ontocore[embeddings]）
-- [x] 安装时下载嵌入（--with-embeddings 标志）
-- [x] 类别和 is_user_invocable 搜索过滤器
-- [x] Claude Code 集成
-
-## 阶段 4：OntoStore
-
-**状态：** 开发中
-
-市场。OntoStore 是一个集中式仓库，团队可以在其中发布、发现和共享本体。
-
-- [x] 带嵌入文件引用的每包清单
-- [x] 带全局嵌入模型声明的注册表索引
-- [x] 具有实时市场的本体商店
-- [x] 3D 知识图谱可视化
-- [ ] 版本管理
-- [ ] 团队协作功能
-- [ ] 社区贡献
-
-## 阶段 5：OntoClaw
-
-**状态：** 计划中
-
-智能体。由结构化知识驱动的自主智能体 — 以精确而非幻觉进行推理。
-
-- [ ] 智能体架构设计
-- [ ] 多智能体协作
-- [ ] 知识图谱推理
-- [ ] 生产部署
+- **OntoClaw** —— 基于编译知识的智能体。
 
 ---
 
@@ -76,4 +35,4 @@ sidebar:
 
 在 [GitHub](https://github.com/mareasw/ontoskills) 上关注开发。
 
-有想法？[提出问题](https://github.com/mareasw/ontoskills/issues)。
+有想法？[提交 issue](https://github.com/mareasw/ontoskills/issues)。

@@ -160,6 +160,16 @@ ontoskills compile -v               # Verbose logging
 | `-v, --verbose` | Enable debug logging |
 | `-q, --quiet` | Suppress progress output |
 
+### Compile documents
+
+`ontocore ingest <folder> -o <kb>` compiles a folder of PDF and text documents into a knowledge base; `ontocore ask` and `ontocore view` serve it. See the [document knowledge base](/docs/documents/).
+
+```bash
+ontocore ingest ./documents -o kb
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore view --kb kb
+```
+
 ### Query the graph
 
 ```bash

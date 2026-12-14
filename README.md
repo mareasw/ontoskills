@@ -166,6 +166,7 @@ corpus manifest, licences and sources. Measured extraction results are in
 - **[Getting Started](https://ontoskills.sh/docs/getting-started/)** — Installation and first steps
 - **[Architecture](https://ontoskills.sh/docs/architecture/)** — How the system works
 - **[Knowledge Extraction](https://ontoskills.sh/docs/knowledge-extraction/)** — Extracting value from skills
+- **[Document knowledge base](https://ontoskills.sh/docs/documents/)** — Compile a folder of documents into cited claims
 - **[OntoStore](https://ontoskills.sh/ontostore/)** — Browse and install skills
 - **[Roadmap](https://ontoskills.sh/docs/roadmap/)** — Development phases
 

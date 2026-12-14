@@ -133,6 +133,8 @@ ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 - **[快速开始](https://ontoskills.sh/zh/docs/getting-started/)** — 安装和入门
 - **[架构](https://ontoskills.sh/zh/docs/architecture/)** — 系统如何工作
 - **[知识提取](https://ontoskills.sh/zh/docs/knowledge-extraction/)** — 从技能中提取价值
+- **[文档知识库](https://ontoskills.sh/zh/docs/documents/)** — 把文档目录编译为带引用的声明
+- **[文档知识库](https://ontoskills.sh/zh/docs/documents/)** — 把文档目录编译为带引用的声明
 - **[OntoStore](https://ontoskills.sh/zh/ontostore/)** — 浏览和安装技能
 - **[路线图](https://ontoskills.sh/zh/docs/roadmap/)** — 开发阶段
 

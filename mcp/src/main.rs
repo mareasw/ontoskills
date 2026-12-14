@@ -515,7 +515,7 @@ fn handle_tool_call(
                 }
             }
         }
-        // Document layer: read-only over a knowledge base `ontocore documents`
+        // Document layer: read-only over a knowledge base `ontocore ingest`
         // wrote. No arm here compiles, writes, or calls a model.
         "documents_ask" => documents::tools::ask(&arguments)?,
         "documents_claim" => documents::tools::claim(&arguments)?,
@@ -921,7 +921,7 @@ fn tool_definitions() -> Vec<Value> {
                 "type": "object",
                 "properties": {
                     "q": { "type": "string", "description": "The question, in the language of the documents" },
-                    "kb": { "type": "string", "description": "Knowledge-base directory written by `ontocore documents ingest`. Defaults to ONTOSKILLS_KB_ROOT." },
+                    "kb": { "type": "string", "description": "Knowledge-base directory written by `ontocore ingest`. Defaults to ONTOSKILLS_KB_ROOT." },
                     "k": { "type": "integer", "description": "Maximum citations to return (default 10)", "default": 10 },
                     "include_unverified": { "type": "boolean", "description": "Also cite claims the verifier rejected (weak/no), each with its verdict. Default false: only claims the verifier passed.", "default": false }
                 },

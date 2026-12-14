@@ -1,4 +1,4 @@
-//! Read-only SPARQL over the graph `ontocore documents` writes.
+//! Read-only SPARQL over the graph `ontocore ingest` writes.
 //!
 //! The graph is the reason the layer exists: a vector store cannot answer
 //! "which obligations in the annex contradict the master agreement". This module
@@ -154,7 +154,7 @@ impl fmt::Display for SparqlError {
             SparqlError::Io(path, error) => write!(f, "{}: {error}", path.display()),
             SparqlError::Load(path, message) => write!(
                 f,
-                "{}: {message}; the file must be the Turtle `ontocore documents ingest` writes",
+                "{}: {message}; the file must be the Turtle `ontocore ingest` writes",
                 path.display()
             ),
             SparqlError::Vocabulary(message) => f.write_str(message),
@@ -666,7 +666,7 @@ fn validate_vocabulary(store: &Store, path: &Path) -> Result<(), SparqlError> {
     Err(SparqlError::Vocabulary(format!(
         "the graph uses doc: terms this server does not know at documents 1.0.0: {}{more}; \
          the knowledge base and ontomcp disagree on the vocabulary version — rebuild the graph \
-         with the matching `ontocore documents` or install the matching ontomcp",
+         with the matching `ontocore ingest` or install the matching ontomcp",
         named.join(", ")
     )))
 }

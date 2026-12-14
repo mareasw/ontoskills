@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong>Deterministic AI Skills via OWL 2 Ontologies</strong>
+  <strong>A neuro-symbolic knowledge compiler: skills and documents → verified, queryable knowledge</strong>
 </p>
 
 <p align="center">
@@ -15,8 +15,8 @@
 </p>
 
 <p align="center">
-  Compile natural language skills into verified, queryable knowledge graphs —<br>
-  an alternative to probabilistic agent skills with a lightning-fast Rust MCP.
+  Compile natural-language skills and folders of documents into verified, queryable knowledge —<br>
+  deterministic answers, with no model call at query time.
 </p>
 
 <p align="center">
@@ -30,9 +30,12 @@
 
 ## What is OntoCore?
 
-OntoCore is the Python compiler at the heart of the **OntoSkills** platform. It acts as a **neuro-symbolic compiler** that transforms unstructured, human-readable AI skills (`SKILL.md`) into strictly validated, queryable **OWL 2 ontologies**.
+OntoCore is the Python compiler at the heart of the **OntoSkills** platform. It is a **neuro-symbolic compiler** with two inputs:
 
-By combining the natural language understanding of LLMs with the deterministic formal logic of RDF and SHACL validation, OntoCore ensures that AI agents operate on exact, verifiable knowledge graphs rather than probabilistic prompts.
+- human-readable AI skills (`SKILL.md`) → strictly validated, queryable **OWL 2 ontologies**;
+- folders of documents → a **claim graph** where every statement carries a verbatim quote and a locator (document, page, section, URL), gated by a deterministic verifier.
+
+By combining the natural language understanding of LLMs with the deterministic formal logic of RDF and SHACL validation, OntoCore ensures that AI agents operate on exact, verifiable knowledge rather than probabilistic prompts.
 
 ### Key Capabilities
 
@@ -42,6 +45,7 @@ By combining the natural language understanding of LLMs with the deterministic f
 - **OWL 2 Compilation**: Outputs self-contained `.ttl` (Turtle) graphs ready for deterministic SPARQL querying.
 - **Local Registry Management**: Handles the installation, enabling, and indexing of distributed skills packages.
 - **Security Auditing**: Analyzes the graph for conflicting intents, missing dependencies, or shadowed skills.
+- **Document Knowledge Bases**: `ontocore ingest` compiles a folder of PDF and text documents into atomic claims with a verbatim quote and a locator; `ontocore ask` answers with citations and no model call; `ontocore view` renders a read-only HTML view.
 
 ---
 
@@ -109,6 +113,9 @@ The package provides the `ontocore` command-line tool. Here are the main command
 - `ontocore security-audit`: Run security checks against the knowledge graph to find issues.
 - `ontocore init-core`: Initialize an empty OntoSkills registry in the current directory.
 - `ontocore list-skills`: List all successfully compiled skills in the domain graph.
+- `ontocore ingest <folder> -o <kb>`: Compile a folder of documents into a knowledge base (claims, verifier verdicts, `graph.ttl`, `evidence.csv`, `view.html`).
+- `ontocore ask "<question>" --kb <kb>`: Answer from the claim set with citations, no model call.
+- `ontocore view --kb <kb>`: Render or re-render the read-only HTML view of a knowledge base.
 
 ### Registry & Packages
 - `ontocore install-package <path>`: Install a `.tar.gz` skill package.

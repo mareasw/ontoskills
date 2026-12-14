@@ -232,6 +232,34 @@ List all compiled skills.
 ontoskills list-skills
 ```
 
+### `ingest <folder>`
+
+Compile a folder of documents into a knowledge base: atomic claims with a verbatim quote and a locator, verifier verdicts, `graph.ttl`, `evidence.csv` and a static `view.html`. See the [document knowledge base](/docs/documents/).
+
+```bash
+ontocore ingest ./documents -o kb --estimate   # cost estimate, no API calls
+ontocore ingest ./documents -o kb              # compile (paid, one model call per chunk)
+ontocore ingest ./documents -o kb --resume     # continue an interrupted build
+ontocore ingest ./documents -o kb --semantic   # add local vectors for hybrid retrieval
+```
+
+### `ask <question>`
+
+Answer a question from a compiled knowledge base, with citations. No model call at query time.
+
+```bash
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore ask "..." --kb kb --json
+```
+
+### `view --kb <kb>`
+
+Render (or re-render) the read-only HTML view of a knowledge base; every claim shows its verifier badge.
+
+```bash
+ontocore view --kb kb
+```
+
 ### `lint <ttl-path>`
 
 Run structural lint checks on a compiled TTL file.

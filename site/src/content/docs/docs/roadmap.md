@@ -1,74 +1,41 @@
 ---
 title: Roadmap
-description: From core to autonomous agent — the OntoSkills ecosystem
+description: Where OntoSkills is today, and what comes next
 sidebar:
   order: 15
 ---
 
-> This roadmap evolves with the project.
+Where the project stands, by layer. *Done* means it ships and is tested;
+*measured* means there is a public number behind it; *in progress* means it is
+started and not finished.
 
-## Phase 1: OntoCore
+## Done and shipped
 
-**Status:** Complete
+| layer | what it does |
+|---|---|
+| **OntoCore** (Python) | compiles `SKILL.md` into validated OWL 2 ontologies, and a folder of documents into a claim graph — atomic claims with a verbatim quote, a locator and a deterministic verifier (`ok` / `weak` / `no`) |
+| **OntoSkills store** | the compiled, versioned skills |
+| **OntoMCP** (Rust) | local MCP runtime: the `skill` tool and, for document knowledge bases, `documents_ask`, `documents_claim`, `documents_query` over an in-memory SPARQL graph. No model call at query time |
 
-The foundation. OntoCore is our neuro-symbolic core that transforms natural language skill definitions into validated OWL 2 DL ontologies.
+## Measured
 
-- [x] Natural language parsing with Claude
-- [x] OWL 2 DL serialization (RDF/Turtle)
-- [x] SHACL validation gatekeeper
-- [x] Security audit pipeline
-- [x] 156+ tests
+- **Document layer**: on a 279-document slice of EnterpriseRAG-Bench and 192
+  questions, compared at equal context size with GraphRAG, Nano-GraphRAG, RAPTOR
+  and a BM25 floor. The claim, the envelope it holds in and the rows that beat it
+  are in `benchmark/layer/README.md`.
+- **Document extraction**: on the 14-document demo corpus, 5 680 claims, 99.8 %
+  `ok` at the verifier, $1.27 — `benchmark/docbench/RESULTS.md`.
 
-## Phase 2: OntoSkills
+## In progress
 
-**Status:** Complete
+- **Document retrieval**: the pre-registered gate on the 20-question demo gold set
+  is not met — BM25 13/20 and the hybrid 16/20 against a gate of 18/20. The
+  diagnosis is in `benchmark/docbench/RESULTS.md`.
+- **OntoStore**: version management, team collaboration, community contributions.
 
-The knowledge base. OntoSkills are the compiled, validated skills published from OntoCore — ready to be queried by agents.
+## Planned
 
-- [x] Core skill library compilation
-- [x] Public skill store
-- [x] Skill versioning and updates
-- [x] Dependency management
-
-## Phase 3: OntoMCP
-
-**Status:** Complete
-
-The interface. OntoMCP exposes OntoSkills via the Model Context Protocol, giving any MCP-compatible agent instant access to structured knowledge with sub-millisecond SPARQL queries.
-
-- [x] Rust MCP server with stdio transport
-- [x] Oxigraph in-memory graph store
-- [x] SPARQL 1.1 query interface
-- [x] Unified mcp__onto__skill tool (search + context retrieval + knowledge querying in one call)
-- [x] Per-skill pre-computed embeddings (optional, requires ontocore[embeddings])
-- [x] Embedding download at install time (--with-embeddings flag)
-- [x] Category and is_user_invocable search filters
-- [x] Claude Code integration
-
-## Phase 4: OntoStore
-
-**Status:** In Development
-
-The marketplace. OntoStore is a centralized repository where teams can publish, discover, and share ontologies.
-
-- [x] Per-package manifests with embedding file references
-- [x] Registry index with global embedding model declaration
-- [x] Ontology store with live marketplace
-- [x] 3D knowledge graph visualization
-- [ ] Version management
-- [ ] Team collaboration features
-- [ ] Community contributions
-
-## Phase 5: OntoClaw
-
-**Status:** Planned
-
-The agent. An autonomous agent powered by structured knowledge — reasoning with precision, not hallucination.
-
-- [ ] Agent architecture design
-- [ ] Multi-agent collaboration
-- [ ] Knowledge graph reasoning
-- [ ] Production deployment
+- **OntoClaw** — an agent built on the compiled knowledge.
 
 ---
 
