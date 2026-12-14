@@ -137,7 +137,7 @@ cargo build --features embeddings
 ```
 1. 智能体读取 ontology://schema → 了解所有属性和约定
 2. 用户："我需要创建一个 PDF"
-3. 智能体调用：search(query: "创建 PDF", top_k: 3)
+3. 智能体调用：skill(q: "创建 PDF", top_k: 3)
 4. 智能体查询：SELECT ?skill WHERE { ?skill oc:resolvesIntent "create_pdf" }
 5. 智能体调用：skill(q: "pdf")
 ```
