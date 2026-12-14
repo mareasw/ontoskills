@@ -160,6 +160,16 @@ ontocore compile -v               # 详细日志
 | `-v, --verbose` | 启用调试日志 |
 | `-q, --quiet` | 抑制进度输出 |
 
+### 编译文档
+
+`ontocore ingest <folder> -o <kb>` 把 PDF 与文本文档目录编译为知识库；`ontocore ask` 与 `ontocore view` 提供查询与查看。详见[文档知识库](/zh/docs/documents/)。
+
+```bash
+ontocore ingest ./documents -o kb
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore view --kb kb
+```
+
 ### 查询图谱
 
 ```bash

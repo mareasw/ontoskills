@@ -232,6 +232,35 @@ ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ontocore list-skills
 ```
 
+### `ingest <folder>`
+
+把一个文档目录编译为知识库：原子声明（带逐字引文和定位信息）、校验结论、`graph.ttl`、`evidence.csv` 和静态 `view.html`。详见[文档知识库](/zh/docs/documents/)。
+
+```bash
+ontocore ingest ./documents -o kb --estimate   # 成本估算，不调用 API
+ontocore ingest ./documents -o kb              # 编译（付费，每个分块一次模型调用）
+ontocore ingest ./documents -o kb --resume     # 继续中断的构建
+ontocore ingest ./documents -o kb --semantic   # 加本地向量以做混合检索
+```
+
+### `ask <question>`
+
+从编译后的知识库回答问题，带引用；查询时不调用模型。
+
+```bash
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore ask "..." --kb kb --json
+ontocore ask "..." --kb kb --budget 5000   # 按字符数限制返回的声明文本
+```
+
+### `view --kb <kb>`
+
+渲染（或重新渲染）知识库的只读 HTML 视图；每条声明显示校验标记。
+
+```bash
+ontocore view --kb kb
+```
+
 ### `security-audit`
 
 对所有技能运行安全审计。

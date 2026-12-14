@@ -250,6 +250,7 @@ Answer a question from a compiled knowledge base, with citations. No model call 
 ```bash
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore ask "..." --kb kb --json
+ontocore ask "..." --kb kb --budget 5000   # cap the returned claim text in characters
 ```
 
 ### `view --kb <kb>`
