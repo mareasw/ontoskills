@@ -292,7 +292,6 @@ def test_force_flag_accepted():
 
 def test_force_flag_bypasses_hash(tmp_path):
     """Test that --force flag bypasses hash check and triggers recompilation."""
-    from unittest.mock import patch, MagicMock
     from compiler.cli import cli  # Use correct import path
     from compiler.loader import scan_skill_directory
     from compiler.config import BASE_URI
@@ -698,7 +697,6 @@ def test_compile_warns_on_orphan_sub_skills(tmp_path):
 
 def test_dry_run_does_not_write_sub_skill_modules(tmp_path):
     """Compile --dry-run should not write sub-skill .ttl files or copy assets."""
-    from unittest.mock import patch, MagicMock
     from compiler.cli import cli
 
     # Create skill directory with SKILL.md, auxiliary .md, and an asset

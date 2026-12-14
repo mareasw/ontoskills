@@ -1,7 +1,6 @@
 """Tests for embeddings module."""
 
 import json
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -258,7 +257,6 @@ class TestExportSkillEmbeddings:
 
     def test_compile_succeeds_without_sentence_transformers(self, tmp_path: Path):
         """ontocore compile should succeed (skipping embeddings) when sentence_transformers missing."""
-        from unittest.mock import patch, MagicMock
         from click.testing import CliRunner
         from compiler.cli import cli
 

@@ -1,5 +1,6 @@
 """Tests for the content_parser module — content extraction tree builder."""
 import pytest
+from compiler.content_parser import extract_flat_blocks
 from compiler.content_parser import extract_structural_content
 
 
@@ -224,9 +225,6 @@ class TestGuardrails:
         proc = result.sections[0].content[0]
         assert proc.block_type == "ordered_procedure"
         assert len(proc.items) == 2
-
-
-from compiler.content_parser import extract_flat_blocks
 
 
 class TestFlatExtraction:
