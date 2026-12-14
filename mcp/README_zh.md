@@ -139,7 +139,7 @@ cargo build --features embeddings
 2. 用户："我需要创建一个 PDF"
 3. 智能体调用：search(query: "创建 PDF", top_k: 3)
 4. 智能体查询：SELECT ?skill WHERE { ?skill oc:resolvesIntent "create_pdf" }
-5. 智能体调用：get_skill_context("pdf")
+5. 智能体调用：skill(q: "pdf")
 ```
 
 ### 性能目标
@@ -244,10 +244,10 @@ claude mcp add ontomcp -- \
 
 ```mermaid
 flowchart LR
-    CLAUDE["Claude Code"] -->|"search"| TOOLS["OntoMCP"]
-    CLAUDE -->|"get_skill_context"| TOOLS
-    CLAUDE -->|"evaluate_execution_plan"| TOOLS
-    CLAUDE -->|"query_epistemic_rules"| TOOLS
+    CLAUDE["Claude Code"] -->|"skill"| TOOLS["OntoMCP"]
+    CLAUDE -->|"documents_ask"| TOOLS
+    CLAUDE -->|"documents_claim"| TOOLS
+    CLAUDE -->|"documents_query"| TOOLS
 
     style CLAUDE fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
     style TOOLS fill:#92eff4,stroke:#2a2a3e,color:#0d0d14

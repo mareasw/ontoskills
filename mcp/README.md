@@ -150,9 +150,9 @@ A compact (~2KB) JSON schema describing available classes, properties, and examp
 ```
 1. Agent reads ontology://schema → Knows all properties and conventions
 2. User: "I need to create a PDF"
-3. Agent calls: search(query: "create a pdf", top_k: 3)
+3. Agent calls: skill(q: "create a pdf", top_k: 3)
 4. Agent queries: SELECT ?skill WHERE { ?skill oc:resolvesIntent "create_pdf" }
-5. Agent calls: get_skill_context("pdf")
+5. Agent calls: skill(q: "pdf")
 ```
 
 ### Performance Targets
@@ -257,10 +257,10 @@ After registration, Claude Code can call:
 
 ```mermaid
 flowchart LR
-    CLAUDE["Claude Code"] -->|"search"| TOOLS["OntoMCP"]
-    CLAUDE -->|"get_skill_context"| TOOLS
-    CLAUDE -->|"evaluate_execution_plan"| TOOLS
-    CLAUDE -->|"query_epistemic_rules"| TOOLS
+    CLAUDE["Claude Code"] -->|"skill"| TOOLS["OntoMCP"]
+    CLAUDE -->|"documents_ask"| TOOLS
+    CLAUDE -->|"documents_claim"| TOOLS
+    CLAUDE -->|"documents_query"| TOOLS
 
     style CLAUDE fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
     style TOOLS fill:#92eff4,stroke:#2a2a3e,color:#0d0d14
