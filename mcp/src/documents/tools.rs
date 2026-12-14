@@ -264,11 +264,10 @@ fn locator_json(locator: &super::kb::Locator) -> Value {
 
 fn locator_label(locator: &super::kb::Locator, document: Option<&super::kb::Document>) -> String {
     let mut bits = Vec::new();
-    if let Some(document) = document {
-        if !document.title.is_empty() {
+    if let Some(document) = document
+        && !document.title.is_empty() {
             bits.push(document.title.clone());
         }
-    }
     if let Some(page) = locator.page.filter(|page| *page != 0) {
         bits.push(format!("p. {page}"));
     }
@@ -399,7 +398,7 @@ mod tests {
             .iter()
             .filter_map(|citation| citation["verdict"].as_str())
             .collect();
-        assert!(verdicts.len() >= 1);
+        assert!(!verdicts.is_empty());
     }
 
     #[test]

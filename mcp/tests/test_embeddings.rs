@@ -117,12 +117,10 @@ fn test_semantic_similarity_ranking() {
     // Simulate the ranking logic of search_intents
     let query = create_normalized_embedding(&[1.0, 0.0, 0.0]); // Similar to "create_pdf"
 
-    let intents = vec![
-        ("create_pdf", create_normalized_embedding(&[1.0, 0.0, 0.0])),
+    let intents = [("create_pdf", create_normalized_embedding(&[1.0, 0.0, 0.0])),
         ("send_email", create_normalized_embedding(&[0.0, 1.0, 0.0])),
         ("export_document", create_normalized_embedding(&[0.0, 0.0, 1.0])),
-        ("create_document", create_normalized_embedding(&[0.9, 0.1, 0.0])),
-    ];
+        ("create_document", create_normalized_embedding(&[0.9, 0.1, 0.0]))];
 
     // Compute scores
     let mut scores: Vec<(f32, &str)> = intents
@@ -182,7 +180,7 @@ fn test_embedding_engine_loads_and_searches() {
     let intents_content = fs::read_to_string(test_dir.join("intents.json")).unwrap();
     let intents: serde_json::Value = serde_json::from_str(&intents_content).unwrap();
 
-    assert!(intents["intents"].as_array().unwrap().len() > 0, "Should have at least one intent");
+    assert!(!intents["intents"].as_array().unwrap().is_empty(), "Should have at least one intent");
 
     for intent in intents["intents"].as_array().unwrap() {
         assert_eq!(

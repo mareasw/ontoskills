@@ -289,11 +289,10 @@ impl Kb {
         // A poisoned lock means another thread panicked while holding it; the
         // map is still readable, and refusing to answer would be worse.
         let mut map = cache.lock().unwrap_or_else(|error| error.into_inner());
-        if let Some(kb) = map.get(&lookup) {
-            if kb.signature == signature(&lookup) {
+        if let Some(kb) = map.get(&lookup)
+            && kb.signature == signature(&lookup) {
                 return Ok(Arc::clone(kb));
             }
-        }
         let kb = Arc::new(Kb::load(&lookup)?);
         map.insert(lookup, Arc::clone(&kb));
         Ok(kb)

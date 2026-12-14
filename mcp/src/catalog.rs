@@ -481,23 +481,20 @@ impl Catalog {
 
         let mut results = Vec::new();
         for skill in self.list_skills()? {
-            if let Some(filter_type) = &params.skill_type {
-                if &skill.skill_type != filter_type {
+            if let Some(filter_type) = &params.skill_type
+                && &skill.skill_type != filter_type {
                     continue;
                 }
-            }
 
-            if let Some(filter_category) = &params.category {
-                if skill.category.as_deref() != Some(filter_category.as_str()) {
+            if let Some(filter_category) = &params.category
+                && skill.category.as_deref() != Some(filter_category.as_str()) {
                     continue;
                 }
-            }
 
-            if let Some(filter_invocable) = params.is_user_invocable {
-                if skill.is_user_invocable.unwrap_or(true) != filter_invocable {
+            if let Some(filter_invocable) = params.is_user_invocable
+                && skill.is_user_invocable.unwrap_or(true) != filter_invocable {
                     continue;
                 }
-            }
 
             let mut matched_by = Vec::new();
 
@@ -977,8 +974,8 @@ impl Catalog {
         );
 
         for row in self.select_rows(&query)? {
-            if let Some(skill_id) = row.optional_literal("skillId") {
-                if let Ok(skill) = self.get_skill(&skill_id) {
+            if let Some(skill_id) = row.optional_literal("skillId")
+                && let Ok(skill) = self.get_skill(&skill_id) {
                     let category =
                         self.get_optional_literal_for_uri(&skill.uri, "oc:hasCategory")?;
                     let is_user_invocable =
@@ -1000,7 +997,6 @@ impl Catalog {
                         is_user_invocable,
                     });
                 }
-            }
         }
         results.sort_by(|left, right| left.qualified_id.cmp(&right.qualified_id));
         Ok(results)
@@ -1177,11 +1173,10 @@ impl Catalog {
         // Attach accumulated template_variables and links to each node
         let mut nodes: Vec<KnowledgeNodeInfo> = by_uri.into_values().collect();
         for node in &mut nodes {
-            if let Some(vars) = template_vars_by_uri.remove(&node.uri) {
-                if !vars.is_empty() {
+            if let Some(vars) = template_vars_by_uri.remove(&node.uri)
+                && !vars.is_empty() {
                     node.template_variables = Some(vars);
                 }
-            }
             if let Some(links) = links_by_uri.remove(&node.uri) {
                 node.links = links;
             }
@@ -1357,11 +1352,10 @@ impl Catalog {
                     let candidate = finalize_frame(frame);
 
                     if let Some(parent) = stack.last_mut() {
-                        if let Some(pending) = parent.pending_requirement.as_mut() {
-                            if is_better_candidate(&candidate, pending.best_subplan.as_ref()) {
+                        if let Some(pending) = parent.pending_requirement.as_mut()
+                            && is_better_candidate(&candidate, pending.best_subplan.as_ref()) {
                                 pending.best_subplan = Some(candidate);
                             }
-                        }
                     } else {
                         return Ok(candidate);
                     }
@@ -1560,14 +1554,13 @@ impl Catalog {
             return Ok(record);
         }
 
-        if let Some((package_id, short_id)) = skill_ref.split_once('/') {
-            if let Some(record) = self.skill_index.iter().find(|record| {
+        if let Some((package_id, short_id)) = skill_ref.split_once('/')
+            && let Some(record) = self.skill_index.iter().find(|record| {
                 record.package_id.eq_ignore_ascii_case(package_id)
                     && record.id.eq_ignore_ascii_case(short_id)
             }) {
                 return Ok(record);
             }
-        }
 
         let mut candidates: Vec<&SkillRecord> = self
             .skill_index
@@ -1815,8 +1808,8 @@ fn collect_skill_records_from_file(
                 last_subject_uri = Some(subject.trim_matches(|c| c == '<' || c == '>').to_string());
             }
         }
-        if let Some((_, suffix)) = line.split_once("dcterms:identifier ") {
-            if let Some(skill_id) = extract_turtle_literal(suffix) {
+        if let Some((_, suffix)) = line.split_once("dcterms:identifier ")
+            && let Some(skill_id) = extract_turtle_literal(suffix) {
                 let record = build_skill_record(
                     &skill_id,
                     last_subject_uri.clone().unwrap_or_default(),
@@ -1831,7 +1824,6 @@ fn collect_skill_records_from_file(
                     skill_index.push(record);
                 }
             }
-        }
     }
 
     Ok(())

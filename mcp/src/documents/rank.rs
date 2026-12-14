@@ -470,14 +470,15 @@ pub fn cover_select(
         remaining.retain(|(term, _)| !present[best].contains(term));
     }
 
-    for position in 0..citations.len() {
-        if picked.len() >= k {
-            break;
-        }
-        if !taken[position] {
-            picked.push(position);
-            taken[position] = true;
-        }
+    let missing: Vec<usize> = taken
+        .iter()
+        .enumerate()
+        .filter_map(|(position, chosen)| (!chosen).then_some(position))
+        .take(k.saturating_sub(picked.len()))
+        .collect();
+    for position in missing {
+        picked.push(position);
+        taken[position] = true;
     }
 
     let mut slots: Vec<Option<Citation>> = citations.into_iter().map(Some).collect();

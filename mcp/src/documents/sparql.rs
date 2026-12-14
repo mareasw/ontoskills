@@ -247,11 +247,10 @@ impl GraphStore {
             let slot = cache_slot()
                 .lock()
                 .unwrap_or_else(|poison| poison.into_inner());
-            if let Some(entry) = slot.as_ref() {
-                if entry.path == path && entry.modified == modified && entry.len == len {
+            if let Some(entry) = slot.as_ref()
+                && entry.path == path && entry.modified == modified && entry.len == len {
                     return Ok(Arc::clone(&entry.store));
                 }
-            }
         }
 
         let store = Arc::new(GraphStore::open_path(&path)?);
@@ -672,11 +671,10 @@ fn validate_vocabulary(store: &Store, path: &Path) -> Result<(), SparqlError> {
 }
 
 fn collect_unknown(iri: &str, known: &HashSet<String>, unknown: &mut BTreeSet<String>) {
-    if let Some(local) = iri.strip_prefix(DOC_NAMESPACE) {
-        if !known.contains(local) {
+    if let Some(local) = iri.strip_prefix(DOC_NAMESPACE)
+        && !known.contains(local) {
             unknown.insert(local.to_string());
         }
-    }
 }
 
 /// The terms the embedded vocabulary defines, parsed once per process.
@@ -703,11 +701,10 @@ fn load_vocabulary() -> Result<HashSet<String>, String> {
     let mut known = HashSet::new();
     for quad in store.iter() {
         let quad = quad.map_err(|error| error.to_string())?;
-        if let NamedOrBlankNode::NamedNode(node) = &quad.subject {
-            if let Some(local) = node.as_str().strip_prefix(DOC_NAMESPACE) {
+        if let NamedOrBlankNode::NamedNode(node) = &quad.subject
+            && let Some(local) = node.as_str().strip_prefix(DOC_NAMESPACE) {
                 known.insert(local.to_string());
             }
-        }
         if let Some(local) = quad.predicate.as_str().strip_prefix(DOC_NAMESPACE) {
             known.insert(local.to_string());
         }
