@@ -1,6 +1,6 @@
 ---
 title: 基准测试方法论与结果
-description: OntoSkills MCP 与传统技能的对比 — 100% 与 BenchFlow 对齐的 SkillsBench 确定性评估
+description: OntoSkills MCP 与传统技能的对比 — 与 SkillsBench 对齐的确定性评估
 sidebar:
   order: 15.5
 ---
@@ -21,7 +21,7 @@ import BenchmarkApp from '../../../components/benchmark/BenchmarkApp.astro';
 
 ## SkillsBench：确定性代码生成评估
 
-我们使用 [SkillsBench](https://github.com/benchflow-ai/skillsbench) 对两种方法进行了评估，该基准测试是 [BenchFlow](https://github.com/benchflow-ai/benchflow) 评估套件的一部分。评估**100% 与 SkillsBench 对齐**——代理通过 ACP（代理通信协议）在 Docker 容器内运行，完全遵循官方 SkillsBench 方法论。
+我们使用 [SkillsBench](https://github.com/benchflow-ai/skillsbench) 对两种方法进行了评估，该基准测试是 [BenchFlow](https://github.com/benchflow-ai/benchflow) 评估套件的一部分。评估遵循 SkillsBench 方法论——代理通过 ACP（代理通信协议）在 Docker 容器内运行，与其规范一致。
 
 ### 评估方式
 
@@ -31,7 +31,7 @@ import BenchmarkApp from '../../../components/benchmark/BenchmarkApp.astro';
 4. 分数 = `通过测试数 / 总测试数`（CTRF 报告）
 5. 指数退避重试——取最佳奖励
 
-这不是 LLM 评审。评估完全确定且可重复。两种模式使用相同的容器管理（BenchFlow Trial）和相同的验证（Harbor Verifier）。唯一的区别是**技能知识的传递方式**。
+这不是 LLM 评审：每个分数都来自 pytest 测试套件。两种模式使用相同的容器管理（BenchFlow Trial）和相同的验证（Harbor Verifier）。唯一的区别是**技能知识的传递方式**。
 
 ### 实验设置
 
@@ -46,9 +46,9 @@ import BenchmarkApp from '../../../components/benchmark/BenchmarkApp.astro';
 
 ### 代理模式
 
-**传统模式（`acp`）** — SKILL.md 文件通过 BenchFlow 的 `_inject_skills_into_dockerfile()` 注入到 Docker 镜像中。代理使用原生文件读取功能发现和加载技能——与生产环境中的工作方式完全一致。100% 与 SkillsBench 对齐。
+**传统模式（`acp`）** — SKILL.md 文件通过 BenchFlow 的 `_inject_skills_into_dockerfile()` 注入到 Docker 镜像中。代理使用原生文件读取功能发现和加载技能——与生产环境中的工作方式一致，并使用 SkillsBench 自身的投递路径。
 
-**OntoSkills MCP 模式（`acp-mcp`）** — 技能编译为 OWL 2 本体，通过容器内的 **OntoMCP** 提供。`ontomcp` 二进制文件、TTL 包和 `.mcp_config.json` 在容器启动和代理安装之间注入。代理通过单一的 `mcp__onto__skill` 工具调用发现和加载技能知识，接收经过优先级排序的结构化上下文，知识元素之间相互关联。100% 与 SkillsBench 对齐。
+**OntoSkills MCP 模式（`acp-mcp`）** — 技能编译为 OWL 2 本体，通过容器内的 **OntoMCP** 提供。`ontomcp` 二进制文件、TTL 包和 `.mcp_config.json` 在容器启动和代理安装之间注入。代理通过单一的 `mcp__onto__skill` 工具调用发现和加载技能知识，接收经过优先级排序的结构化上下文，知识元素之间相互关联。
 
 **基线模式（`baseline`）** — 无技能、无提示。原始代理仅在容器内接收任务描述。这测量模型的零样本能力。
 
@@ -152,7 +152,7 @@ python benchmark/run.py --benchmark skillsbench --mode acp --max-tasks 25 --resu
 
 ## 结果
 
-结果即将发布——五组对照实验正在运行中，25 个任务 x 5 次尝试，完全与 BenchFlow 对齐。
+结果即将发布——五组对照实验（25 个任务 x 5 次尝试）尚未完成。
 
 <BenchmarkApp />
 

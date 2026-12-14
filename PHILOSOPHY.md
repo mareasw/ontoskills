@@ -213,12 +213,12 @@ The neural layer handles ambiguity and interpretation. The symbolic layer ensure
 
 ---
 
-## 5. Democratizing Intelligence
+## 5. Smaller models, the same knowledge
 
 A key ambition: **enable smaller models to reason about large skill ecosystems**.
 
 Consider an agent with 100 skills:
-- **Without ontology**: Must read 100 SKILL.md files (~500KB of text) to understand capabilities
+- **Without ontology**: must read every SKILL.md file to understand capabilities
 - **With ontology**: Queries `SELECT ?skill WHERE { ?skill oc:resolvesIntent ?intent }` in milliseconds
 
 This is especially valuable for:
@@ -253,9 +253,9 @@ This two-stage querying prevents "blind" questions and improves precision.
 | Detect conflicts | Compare all pairs | `oc:contradicts` lookup |
 | Transitive closure | Recursively scan | OWL reasoning (optional) |
 
-For 100 skills with average 5KB each:
-- **Text scan**: ~500KB to read
-- **SPARQL query**: ~1KB index lookup
+For the same skill set:
+- **Text scan**: every skill file
+- **SPARQL query**: only the nodes the query returns
 
 The gap widens with scale.
 

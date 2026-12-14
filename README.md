@@ -78,7 +78,7 @@ flowchart LR
 | No verifiable structure for relationships or claims | OWL 2 formal semantics; every claim carries a quote and a locator |
 | Small models can't read complex skills or documents | they query only the part they need |
 
-**For 100 skills:** ~500KB text scan → ~1KB query
+**What the agent reads:** the knowledge nodes a query returns, not the whole skill file.
 
 [→ Read the full philosophy](PHILOSOPHY.md)
 

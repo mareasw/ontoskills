@@ -37,7 +37,7 @@ OntoSkills transforms skills into formal ontologies with **Description Logics (O
 | Check dependencies | Parse each file | Follow `dependsOnSkill` edges |
 | Detect conflicts | Compare all pairs | Single SPARQL query |
 
-**For 100 skills:** ~500KB text scan → ~1KB query
+**What the agent reads:** the knowledge nodes a query returns, not the whole skill file.
 
 ---
 

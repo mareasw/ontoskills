@@ -269,9 +269,9 @@ SELECT ?skill ?content WHERE {
 | Before (Reading Files) | After (Ontology Query) |
 |------------------------|------------------------|
 | Parse 50 SKILL.md files | Single SPARQL query |
-| ~500KB text scan | ~1KB query |
+| Read every skill file | Read only the nodes the query returns |
 | Non-deterministic | Exact results |
 | Context overflow | Query only what you need |
 | LLM interprets | Graph returns |
 
-**Knowledge becomes queryable. Intelligence becomes democratized.**
+**Knowledge becomes queryable. Only what is needed gets read.**
