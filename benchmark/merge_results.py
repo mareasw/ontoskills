@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -66,9 +67,6 @@ def merge_results(
     if benchmark == "skillsbench":
         from benchmark.wrappers.skillsbench import SkillsBenchWrapper
 
-        wrapper = SkillsBenchWrapper(
-            repo_path=os.path.expanduser("~/.ontoskills/skillsbench"),
-        )
         # Load ALL tasks that appear in merged results (no filtering).
         tasks = []
         for r in all_results:

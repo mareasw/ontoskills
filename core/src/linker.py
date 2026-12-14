@@ -12,7 +12,7 @@ infer_links() returns the total.
 import logging
 import re
 
-from rdflib import Graph, Literal, URIRef
+from rdflib import Graph, URIRef
 from rdflib.namespace import RDF
 
 logger = logging.getLogger(__name__)

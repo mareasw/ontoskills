@@ -54,11 +54,12 @@ def cli(ctx, verbose, quiet):
     ctx.obj['quiet'] = quiet
 
 
-# Import and register commands
-from .compile import compile_cmd
-from .query import query_cmd, list_skills
-from .registry import registry_group
-from .install import (
+# Command modules import from this module's parent package, so they are imported
+# after `cli` exists. Keep the imports here, not at the top of the file.
+from .compile import compile_cmd  # noqa: E402
+from .query import query_cmd, list_skills  # noqa: E402
+from .registry import registry_group  # noqa: E402
+from .install import (  # noqa: E402
     install_package_cmd,
     import_source_repo_cmd,
     install_cmd,
@@ -66,11 +67,11 @@ from .install import (
     disable_cmd,
     list_installed_cmd,
 )
-from .dev import init_core, rebuild_index_cmd
-from .audit import security_audit, diff_cmd
-from .export import export_embeddings_cmd
-from .lint import lint_cmd
-from .documents import ingest_cmd, ask_cmd, view_cmd
+from .dev import init_core, rebuild_index_cmd  # noqa: E402
+from .audit import security_audit, diff_cmd  # noqa: E402
+from .export import export_embeddings_cmd  # noqa: E402
+from .lint import lint_cmd  # noqa: E402
+from .documents import ingest_cmd, ask_cmd, view_cmd  # noqa: E402
 
 # Register commands
 cli.add_command(compile_cmd, name='compile')

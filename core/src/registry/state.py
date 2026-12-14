@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 from rdflib import Graph, RDF, URIRef
 from rdflib.namespace import DCTERMS
 
-from compiler.config import CORE_ONTOLOGY_FILENAME, ONTOLOGY_SYSTEM_DIR, ONTOLOGY_AUTHOR_DIR
+from compiler.config import ONTOLOGY_AUTHOR_DIR
 from compiler.core_ontology import get_oc_namespace
 
 from .models import (
@@ -21,7 +21,6 @@ from .models import (
     RegistrySources,
 )
 from .paths import (
-    enabled_index_path,
     ontology_root,
     registry_lock_path,
     registry_sources_path,

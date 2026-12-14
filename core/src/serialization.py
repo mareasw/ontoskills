@@ -14,9 +14,8 @@ from rdflib.namespace import DCTERMS, SKOS, PROV, XSD
 
 from compiler.schemas import ExtractedSkill, FileInfo, ContentExtraction
 from compiler.exceptions import OntologyValidationError
-from compiler.config import BASE_URI, CORE_ONTOLOGY_FILENAME, CORE_ONTOLOGY_URL, OUTPUT_DIR, resolve_ontology_root
+from compiler.config import BASE_URI, CORE_ONTOLOGY_FILENAME, CORE_ONTOLOGY_URL, OUTPUT_DIR
 from compiler.core_ontology import get_oc_namespace
-from compiler.extractor import generate_skill_id
 from compiler.validator import validate_and_raise
 
 logger = logging.getLogger(__name__)

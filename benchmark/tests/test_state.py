@@ -2,8 +2,6 @@
 """Tests for BenchmarkState — resume per-attempt persistence."""
 
 import json
-import pytest
-from pathlib import Path
 from benchmark.state import BenchmarkState
 
 

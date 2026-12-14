@@ -25,8 +25,6 @@ import json
 import logging
 import os
 import random
-import re
-import shlex
 import shutil
 import signal
 import inspect
@@ -38,7 +36,8 @@ from typing import Any
 
 from benchmark.agents.utils import extract_python_code
 from benchmark.agents.base import AgentResult, BaseAgent
-from benchmark.engines import AgentEngine, ClaudeEngine, OpencodeEngine, create_engine
+from benchmark.state import BenchmarkState
+from benchmark.engines import AgentEngine, ClaudeEngine
 
 logger = logging.getLogger(__name__)
 
@@ -312,7 +311,8 @@ def _classify_trial_error(error: str | None) -> str:
     return "other"
 
 
-_is_rate_limit_error = lambda e: _classify_trial_error(e) == "rate_limit"
+def _is_rate_limit_error(e) -> bool:
+    return _classify_trial_error(e) == "rate_limit"
 
 
 def _load_task_toml(toml_path: Path) -> dict:
