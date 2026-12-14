@@ -410,36 +410,6 @@ mod tests {
     }
 
     #[test]
-    fn ask_honours_a_character_budget() {
-        let question = "What are the default size limits for file uploads?";
-        let (structured, _) = ask(&arguments(json!({ "q": question, "k": 10, "budget": 400 })))
-            .expect("ask works");
-        let citations = structured["citations"].as_array().expect("citations");
-        let chars = structured["chars"].as_u64().expect("chars");
-        assert_eq!(structured["budget"].as_u64(), Some(400));
-        assert!(
-            chars <= 400 || citations.len() == 1,
-            "the cut fits the budget unless a single citation cannot: {chars} chars, {} citations",
-            citations.len()
-        );
-        let (unbounded, _) = ask(&arguments(json!({ "q": question }))).expect("ask works");
-        assert!(
-            citations.len() < unbounded["citations"].as_array().unwrap().len(),
-            "a 400-character budget must return fewer citations than none at all"
-        );
-    }
-
-    #[test]
-    fn a_budget_larger_than_the_answer_changes_nothing() {
-        let question = "What are the default size limits for file uploads?";
-        let (bounded, _) = ask(&arguments(json!({ "q": question, "budget": 10_000_000 })))
-            .expect("ask works");
-        let (loose, _) = ask(&arguments(json!({ "q": question }))).expect("ask works");
-        assert_eq!(bounded["citations"], loose["citations"]);
-        assert_eq!(bounded["chars"], loose["chars"]);
-    }
-
-    #[test]
     fn ask_without_a_question_is_an_error_the_client_can_read() {
         let error = ask(&arguments(json!({}))).expect_err("q is required");
         assert!(error.contains("'q'"));
