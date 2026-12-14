@@ -44,7 +44,7 @@ OntoCore 是 **OntoSkills** 平台核心的 Python 编译器。它是一个**神
 - **OWL 2 编译**：输出自包含的 `.ttl`（Turtle）图，可直接进行确定性 SPARQL 查询。
 - **本地注册表管理**：处理分布式技能包的安装、启用和索引。
 - **安全审计**：分析图谱中的冲突意图、缺失依赖或隐藏技能。
-- **文档知识库**：`ontocore ingest` 把 PDF 与文本文档目录编译为原子声明（带逐字引文和定位信息）；`ontocore ask` 带引用回答且不调用模型；`ontocore view` 渲染只读 HTML 视图。
+- **文档知识库**：`ontocore ingest` 把 PDF、Word、HTML、Markdown 与文本文档目录编译为原子声明（带逐字引文和定位信息）；`ontocore ask` 带引用回答且不调用模型；`ontocore view` 渲染只读 HTML 视图。
 
 ---
 

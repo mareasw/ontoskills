@@ -5,7 +5,7 @@ sidebar:
   order: 5.5
 ---
 
-OntoCore compiles a **folder of documents** (PDF and plain text) into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator. Queries are answered from those claims, with citations — **no model is called at query time**.
+OntoCore compiles a **folder of documents** (PDF, DOCX/ODT, HTML, Markdown and plain text) into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator. Queries are answered from those claims, with citations — **no model is called at query time**.
 
 ## Quick start
 

@@ -45,7 +45,7 @@ By combining the natural language understanding of LLMs with the deterministic f
 - **OWL 2 Compilation**: Outputs self-contained `.ttl` (Turtle) graphs ready for deterministic SPARQL querying.
 - **Local Registry Management**: Handles the installation, enabling, and indexing of distributed skills packages.
 - **Security Auditing**: Analyzes the graph for conflicting intents, missing dependencies, or shadowed skills.
-- **Document Knowledge Bases**: `ontocore ingest` compiles a folder of PDF and text documents into atomic claims with a verbatim quote and a locator; `ontocore ask` answers with citations and no model call; `ontocore view` renders a read-only HTML view.
+- **Document Knowledge Bases**: `ontocore ingest` compiles a folder of PDF, Word, HTML, Markdown and text documents into atomic claims with a verbatim quote and a locator; `ontocore ask` answers with citations and no model call; `ontocore view` renders a read-only HTML view.
 
 ---
 
