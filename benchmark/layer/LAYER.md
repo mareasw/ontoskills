@@ -1422,7 +1422,7 @@ variance it would measure, is in §6's full-run budget, not in this pilot.
 client-facing surface is three tools in `ontomcp` — `documents_ask`,
 `documents_claim`, `documents_query` — and that the ranking they answer with is a
 Rust port of `compiler.documents.ask`, not a call into Python. The compiler is
-untouched: `ontocore documents ingest` still writes the artifact, and the server
+untouched: `ontocore ingest` still writes the artifact, and the server
 only reads it — no model call, no network, no file written.
 
 | tool | input | answer |
