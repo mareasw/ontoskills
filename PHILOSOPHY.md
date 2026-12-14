@@ -33,6 +33,8 @@ flowchart LR
 
 The key insight: **Skills are compiled artifacts, not interpreted documents.**
 
+The same paradigm covers **folders of documents**: `ontocore ingest` compiles them into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator, checked by a deterministic verifier; `documents_ask`, `documents_claim` and `documents_query` serve it over the same MCP runtime, with no model call at query time. Where skills compile into OWL 2 ontology nodes, documents compile into cited claims.
+
 ---
 
 ## 1. The Lifecycle: Source Code vs Artifact

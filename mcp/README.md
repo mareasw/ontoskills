@@ -10,7 +10,7 @@ Rust-based local MCP (Model Context Protocol) server for the OntoSkills ecosyste
 
 ## Overview
 
-OntoMCP is the **runtime layer** of OntoSkills. It loads compiled ontologies (`.ttl` files) into an in-memory RDF graph and provides blazing-fast SPARQL queries to AI agents via the Model Context Protocol.
+OntoMCP is the **runtime layer** of OntoSkills. It loads compiled ontologies (`.ttl` files) and document knowledge bases into memory and serves them to AI agents through the Model Context Protocol: the `skill` tool for compiled skills, and `documents_ask` / `documents_claim` / `documents_query` for compiled document corpora. Queries call no model.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
     style TTL fill:#9763e1,stroke:#2a2a3e,color:#f0f0f5
 ```
 
-**SKILL.md files DO NOT EXIST in the agent's context.** Only compiled `.ttl` artifacts are loaded.
+**SKILL.md files DO NOT EXIST in the agent's context.** Only compiled artifacts are loaded: `.ttl` ontologies for skills, and the claim graph and normalised texts for document knowledge bases.
 
 ---
 
@@ -69,12 +69,16 @@ flowchart LR
 
 ## Implemented Tools
 
+Advertised by `tools/list`:
+
 | Tool | Purpose |
 |------|---------|
-| `search` | Search skills by keyword query, alias, or structured filters. Dispatches by parameter: `query` → BM25 keyword search (with optional semantic fallback), `alias` → alias resolution, otherwise → structured skill search |
-| `get_skill_context` | Return the complete execution context for a skill, including payload and all knowledge nodes (epistemic + operational) |
-| `evaluate_execution_plan` | Evaluate applicability and generate a plan for a target intent or skill |
-| `query_epistemic_rules` | Query normalized knowledge nodes across the ontology with guided filters |
+| `skill` | Find or load a skill by id or natural-language query: an exact skill id returns that skill's structured context, otherwise BM25 keyword search (with optional semantic fallback) over the catalog |
+| `documents_ask` | Answer a question from a compiled corpus of documents: cited claims in rank order, each with its verbatim quote, locator, score and verifier verdict, plus the documents cited and any cross-document tensions. `budget` caps the returned claim text in characters |
+| `documents_claim` | Open one claim by id: every evidence item with role, quote and locator — re-checked against the source at query time — the verifier's verdict and reasons, its conflicts, the source document |
+| `documents_query` | Read-only SPARQL `SELECT`/`ASK` over the knowledge base's `graph.ttl`; mutations are refused with the keyword named, answers capped at 2 000 rows and 2 s |
+
+The older granular skill tools (`search`, `get_skill_context`, `evaluate_execution_plan`, `query_epistemic_rules`, `prefetch_knowledge`) are still dispatched for existing clients but are not advertised in `tools/list`.
 
 ---
 
@@ -285,7 +289,7 @@ cargo test
 
 | Component | Language | Description |
 |-----------|----------|-------------|
-| **OntoCore** | Python | Neuro-symbolic skill compiler |
+| **OntoCore** | Python | Neuro-symbolic compiler: skills → OWL 2 ontology, documents → cited claim graph |
 | **OntoMCP** | Rust | Runtime server (this) |
 | **OntoStore** | GitHub | Versioned skill registry |
 | **CLI** | Node.js | One-command installer (`npx ontoskills`) |

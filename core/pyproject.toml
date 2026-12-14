@@ -1,7 +1,7 @@
 [project]
 name = "ontocore"
 version = "1.1.0"
-description = "OntoCore — Neuro-symbolic skill compiler. Compiles SKILL.md into validated OWL 2 ontologies."
+description = "OntoCore — Neuro-symbolic knowledge compiler. Compiles SKILL.md into validated OWL 2 ontologies and document folders into cited claim graphs."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}

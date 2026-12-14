@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-**OntoSkills** 是一个面向确定性智能体的神经符号技能平台。它将 `SKILL.md` 源文件转换为经过验证的 OWL 2 本体，通过本地 MCP 运行时提供已编译的技能，并通过 OntoStore 分发已发布的包。
+**OntoSkills** 是一个面向确定性智能体的神经符号知识编译器。它将自然语言知识——`SKILL.md` 源文件和文档目录——编译为经过验证、可查询的制品（OWL 2 本体，以及每条声明都带逐字引文和定位信息的声明图），通过本地 MCP 运行时提供服务，并通过 OntoStore 分发已发布的技能。
 
 ---
 
@@ -98,7 +98,7 @@ OntoSkills 使用 **描述逻辑 (OWL 2)** 将技能转换为形式化本体：
 | 组件 | 语言 | 描述 |
 |------|------|------|
 | **ontoskills** | CLI | 面向用户的安装器和管理器 |
-| **OntoCore** | Python | `SKILL.md` 源文件的技能编译器 |
+| **OntoCore** | Python | 神经符号编译器：`SKILL.md` → OWL 2 本体，文档目录 → 带引用的声明图 |
 | **OntoMCP** | Rust | 统一的 mcp__onto__skill 工具（搜索 + 上下文检索） |
 | **OntoStore** | GitHub 仓库 | 官方编译技能商店 |
 | `skills/` | Markdown | 人工编写的源技能 |
