@@ -916,13 +916,14 @@ fn tool_definitions() -> Vec<Value> {
         ),
         tool(
             "documents_ask",
-            "Answer a question from a compiled corpus of documents. Returns cited claims in rank order: the claim, its verbatim quote, the locator (section path, character offsets, page, url), the BM25 score and the verifier verdict, plus the documents cited and any durations on the same topic that disagree across documents. Read-only: no model call, no network, no file written.",
+            "Answer a question from a compiled corpus of documents. Returns cited claims in rank order: the claim, its verbatim quote, the locator (section path, character offsets, page, url), the BM25 score and the verifier verdict, plus the documents cited and any durations on the same topic that disagree across documents. Read-only: no model call, no network, no file written. Measured envelope: at 5 000 characters of context this layer is level with a raw-text BM25 floor (70,6 % against 71,1 % of the gold facts) and above 10 000 the floor covers more per character, so a large `budget` buys volume, not accuracy.",
             json!({
                 "type": "object",
                 "properties": {
                     "q": { "type": "string", "description": "The question, in the language of the documents" },
                     "kb": { "type": "string", "description": "Knowledge-base directory written by `ontocore documents ingest`. Defaults to ONTOSKILLS_KB_ROOT." },
                     "k": { "type": "integer", "description": "Maximum citations to return (default 10)", "default": 10 },
+                    "budget": { "type": "integer", "description": "Maximum characters of claim text (statement + quote) to return. Unset by default, when `k` alone decides. The first citation is always kept whole and the cut lands at the first one that does not fit — the rule the published budget curves were cut with. Use it when the answer must fit a context window." },
                     "include_unverified": { "type": "boolean", "description": "Also cite claims the verifier rejected (weak/no), each with its verdict. Default false: only claims the verifier passed.", "default": false }
                 },
                 "required": ["q"]

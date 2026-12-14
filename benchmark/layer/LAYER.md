@@ -1398,9 +1398,23 @@ only reads it — no model call, no network, no file written.
 
 | tool | input | answer |
 |---|---|---|
-| `documents_ask` | `q`, `kb`, `k` (10), `include_unverified` (false) | citations in rank order, each with its quote, locator, score and verdict; the documents they come from; the durations the corpus disagrees about |
+| `documents_ask` | `q`, `kb`, `k` (10), `include_unverified` (false), `budget` (unset) | citations in rank order, each with its quote, locator, score and verdict; the documents they come from; the durations the corpus disagrees about; `chars`, the claim text returned |
 | `documents_claim` | `claim_id`, `kb` | every evidence item with role, quote and locator — each quote re-checked against the document at query time — the verifier's reasons and notes, `conflicts_with`, the source document |
 | `documents_query` | `sparql`, `kb` | the bound rows of a read-only `SELECT` or `ASK` over `graph.ttl` |
+
+`budget` is the knob this curve needed and the tool did not have. `k` counts
+citations, and a citation is not a fixed size: the same ten claims are 4 948
+characters on this corpus and unbounded in principle. `budget` caps the claim text
+(statement plus quote) with `prefix_cut`'s rule from `benchmark/layer/budget.py` —
+the first citation whole, the cut at the first one that does not fit, nothing packed
+around it — and it is applied after the shared ranking, so the parity gates below
+are untouched and the default is exactly the answer the tool gave before.
+
+The envelope that number buys is in §7: at 5 000 characters this layer is level with
+a raw-text BM25 floor (70,6 % against 71,1 % of the gold facts) and past 10 000 the
+floor covers more text per character, because every extra character is more source
+text for it and nothing more for the claims. So a large `budget` buys volume, not
+accuracy, and the tool says so.
 
 A second implementation of the ranking is acceptable only if something proves it
 is not a different system, so eight gates are the price of the port. All eight
