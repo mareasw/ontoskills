@@ -6,7 +6,7 @@
 
 ## 0. Neuro-Symbolic AI Agent Platform
 
-OntoSkills is not just a compiler — it's a **complete neuro-symbolic platform** for building deterministic, enterprise-grade AI agents. The ecosystem consists of five layered components:
+OntoSkills is a neuro-symbolic platform for building deterministic AI agents. It consists of five layered components:
 
 ```mermaid
 flowchart LR
@@ -152,7 +152,7 @@ Each retry consumes the full context window. With 50+ skills, this adds up fast.
 - **No hallucination** — the ontology is the single source of truth
 - **Predictable costs** — you know exactly how many tokens each query costs
 
-**Determinism isn't just about correctness — it's about eliminating waste.**
+**Determinism also removes waste.**
 
 ### The Consistency Gap
 
