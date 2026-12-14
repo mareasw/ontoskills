@@ -174,8 +174,8 @@ SKILL.md:
 [简要说明在此]
 
 ## 高级功能
-- **表单填写**：参见 [FORMS.md](FORMS.md)
-- **API 参考**：参见 [reference.md](reference.md)
+- **表单填写**：参见 `FORMS.md`
+- **API 参考**：参见 `reference.md`
 ```
 
 ### 保持引用只有一层深度

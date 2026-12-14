@@ -171,8 +171,8 @@ SKILL.md:
 [Brief instructions here]
 
 ## Advanced Features
-- **Form filling**: See [FORMS.md](FORMS.md)
-- **API reference**: See [reference.md](reference.md)
+- **Form filling**: See `FORMS.md`
+- **API reference**: See `reference.md`
 ```
 
 ### Keep references one level deep

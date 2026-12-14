@@ -357,6 +357,6 @@ bash mcp/tests/e2e_search.sh
 
 ## Related
 
-- [OntoCore Compiler](./ontocore/) — Compilation reference
-- [MCP Runtime](./mcp/) — Tool reference
-- [CLI Reference](./cli/) — Install and merge commands
+- [OntoCore Compiler](/docs/ontocore/) — Compilation reference
+- [MCP Runtime](/docs/mcp/) — Tool reference
+- [CLI Reference](/docs/cli/) — Install and merge commands
