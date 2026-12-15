@@ -129,3 +129,28 @@ jobs:
       - name: The harness imports
         run: |
           python -c "import benchmark.retrieval.adapters, benchmark.retrieval.metrics, benchmark.retrieval.partition, benchmark.retrieval.runner, benchmark.retrieval.baselines, benchmark.retrieval.dense, benchmark.retrieval.summarize, benchmark.retrieval.locator, benchmark.layer.corpus, benchmark.layer.score, benchmark.layer.answers, benchmark.layer.embed_server, benchmark.layer.meter_proxy, benchmark.layer.text_refusal, benchmark.layer.run_lightrag, benchmark.layer.run_graphrag, benchmark.layer.report, benchmark.layer.artifacts, benchmark.layer.capability, benchmark.layer.build_record, benchmark.layer.interval"
+
+  site:
+    name: site (build and internal links)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        working-directory: site
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        working-directory: site
+        run: npm run build
+
+      - name: Every internal link and asset resolves
+        working-directory: site
+        run: npm run check-links

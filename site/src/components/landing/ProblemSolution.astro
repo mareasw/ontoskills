@@ -30,7 +30,7 @@ const t = translations.problemSolution[lang];
             <span>{t.problem.headline}</span>
           ) : (
             <>
-              LLMs waste tokens <span class="text-text-muted">guessing</span>
+              Every question <span class="text-text-muted">re-reads the files</span>
             </>
           )}
         </h2>
@@ -110,7 +110,7 @@ const t = translations.problemSolution[lang];
             <span>{t.solution.headline}</span>
           ) : (
             <>
-              Compile once. <span class="text-[#52c7e8]">Query.</span> Answer.
+              Compile it once, then <span class="text-[#52c7e8]">ask</span>.
             </>
           )}
         </h2>
@@ -227,11 +227,11 @@ const t = translations.problemSolution[lang];
         <p class="text-center text-lg text-text-secondary mt-8">
           {lang === 'zh' ? (
             <>
-              无需阅读。无需猜测。只需 <span class="text-[#52c7e8] font-semibold">查询 → 回答</span>。
+              运行时查出答案，并连同<span class="text-[#52c7e8] font-semibold">出处</span>一起返回。
             </>
           ) : (
             <>
-              No reading. No guessing. Just <span class="text-[#52c7e8] font-semibold">query → answer</span>.
+              The runtime looks the answer up and returns it with <span class="text-[#52c7e8] font-semibold">its source</span>.
             </>
           )}
         </p>

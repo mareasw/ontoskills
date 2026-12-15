@@ -59,6 +59,9 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
           </>
         ))}
       </div>
+      <p class="hero-stats-note">
+        {t.statsNote} · <a href={`${pageHref('benchmark')}#document-layer`}>{t.statsNoteLink}</a>
+      </p>
     </div>
 
     <div class="hero-visual">
@@ -285,6 +288,20 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
 
   .stat-item:nth-child(5) .stat-value {
     background-position: 100% 50%;
+  }
+
+
+  .hero-stats-note {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    animation: fadeInUp 0.6s ease-out 0.55s both;
+  }
+
+  .hero-stats-note a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .stat-label {

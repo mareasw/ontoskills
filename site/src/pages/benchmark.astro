@@ -24,8 +24,8 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <section class="content-section">
       <div class="section-shell">
         <h2>What is SkillsBench?</h2>
-        <p><a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> is an open-source benchmark that measures how well AI coding agents perform on real-world tasks when given skill documentation. Each task requires the agent to generate a working Python script — no human judgment involved.</p>
-        <p>SkillsBench is part of the <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a> evaluation suite. It uses <strong>deterministic Docker evaluation</strong>: the agent's output is executed inside a container and scored by pytest. Either the tests pass or they don't — no ambiguity.</p>
+        <p><a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> is an open-source benchmark that measures how well AI coding agents perform on real-world tasks when given skill documentation. Each task requires the agent to generate a working Python script; no human judgment is involved.</p>
+        <p>SkillsBench is part of the <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a> evaluation suite. It uses <strong>deterministic Docker evaluation</strong>: the agent's output is executed inside a container and scored by pytest. Either the tests pass or they don't. There is no ambiguity.</p>
       </div>
     </section>
 
@@ -33,8 +33,8 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <section class="content-section">
       <div class="section-shell">
         <h2>The Question</h2>
-        <p>AI coding agents like Claude Code rely on skill documentation to solve specialized tasks — generating DOCX files, processing PDFs, analyzing financial data. Today, these skills are delivered as plain markdown files (<code>SKILL.md</code>). The agent reads the raw text and must extract instructions, heuristics, and anti-patterns on its own.</p>
-        <p><strong>OntoSkills</strong> takes a different approach: skill knowledge is compiled into structured OWL 2 ontologies and served through OntoMCP (<code>mcp__onto__skill</code> in Claude Code). The agent queries for skill knowledge — receiving typed knowledge nodes with severity ratings, anti-patterns with rationale, and curated code examples.</p>
+        <p>AI coding agents like Claude Code rely on skill documentation to solve specialized tasks such as generating DOCX files, processing PDFs, or analyzing financial data. Today, these skills are delivered as plain markdown files (<code>SKILL.md</code>). The agent reads the raw text and must extract instructions, heuristics, and anti-patterns on its own.</p>
+        <p><strong>OntoSkills</strong> takes a different approach: skill knowledge is compiled into structured OWL 2 ontologies and served through OntoMCP (<code>mcp__onto__skill</code> in Claude Code). The agent queries for skill knowledge and receives typed knowledge nodes with severity ratings, anti-patterns with rationale, and curated code examples.</p>
         <p>Which approach produces better results?</p>
       </div>
     </section>
@@ -52,7 +52,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
               <li>Agent receives task description + skill docs</li>
               <li>Generates a Python solution script</li>
               <li>Script runs inside the task's <strong>Docker container</strong> (via BenchFlow Trial + Harbor)</li>
-              <li><strong>Harbor Verifier</strong> runs pytest — deterministic, no human judgment</li>
+              <li><strong>Harbor Verifier</strong> runs pytest: deterministic, with no human judgment</li>
             </ol>
           </div>
 
@@ -72,7 +72,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
           <div class="mode-grid">
             <div class="mode-card">
               <span class="mode-label" style="color: var(--accent-cyan);">Baseline</span>
-              <p>Agent alone — no skill documentation. Measures raw performance on each task.</p>
+              <p>The agent alone, with no skill documentation. Measures raw performance on each task.</p>
             </div>
             <div class="mode-vs">vs</div>
             <div class="mode-card">
@@ -82,7 +82,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
             <div class="mode-vs">vs</div>
             <div class="mode-card">
               <span class="mode-label" style="color: var(--accent-cyan);">OntoSkills MCP</span>
-              <p>Skills compiled to OWL 2, served via <strong>OntoMCP</strong>. Agent queries structured knowledge via MCP — tool name is <code>mcp__onto__skill</code> (Claude) or <code>onto_skill</code> (opencode).</p>
+              <p>Skills compiled to OWL 2, served via <strong>OntoMCP</strong>. The agent queries structured knowledge via MCP; the tool is <code>mcp__onto__skill</code> (Claude) or <code>onto_skill</code> (opencode).</p>
             </div>
           </div>
         <p class="note">Same base instruction, same model, same BenchFlow container management, same Harbor Verifier. All prompts end with <em>"Implement the complete solution by writing the required output files"</em>. The only difference is <strong>how skill knowledge is delivered</strong> (or absent for baseline).</p>
@@ -102,11 +102,11 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <section class="content-section" id="document-layer">
       <div class="section-shell">
         <h2>Document-layer pilot</h2>
-        <p>A second, larger measurement asks a different question: given the same <strong>279 documents</strong> and the same <strong>192 questions</strong>, who returns the answer facts with fewer tokens and less money — the claim layer behind <code>documents_ask</code>, or GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor?</p>
+        <p>A second, larger measurement asks a different question: given the same <strong>279 documents</strong> and the same <strong>192 questions</strong>, who returns the answer facts with fewer tokens and less money: the claim layer behind <code>documents_ask</code>, or GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor?</p>
         <p>The corpus is a deterministic slice of <a href="https://github.com/onyx-dot-app/EnterpriseRAG-Bench" target="_blank" rel="noopener">EnterpriseRAG-Bench</a> (MIT). Every system read the same documents and questions, with the same model (<code>deepseek-v4.1-flash</code>, temperature 0) and the same encoder (e5-large-v2, fp32). The metric is the share of the gold answer facts present in the returned text; the budget is counted in characters of context.</p>
 
         <div class="method-card glass-panel" style="margin: 20px 0 8px;">
-          <h3>The claim it licenses — cost at equal accuracy</h3>
+          <h3>The claim at equal accuracy</h3>
           <div class="table-scroll">
             <table class="pilot-table">
               <thead>
@@ -122,13 +122,13 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
                   <td><strong>GraphRAG 3.3.0</strong></td>
                   <td>77.3 % on 162 answers</td>
                   <td>12 227 prompt tokens (11 807 paid) · $0.06025 / question · $11.09 build</td>
-                  <td><strong>7 250 characters</strong> — 1 800 context tokens, <strong>0 paid</strong></td>
+                  <td><strong>7 250 characters</strong>: 1 800 context tokens, <strong>0 paid</strong></td>
                 </tr>
                 <tr>
                   <td><strong>Nano-GraphRAG 0.0.8.2</strong>, local</td>
                   <td>80.94 % on 170 answers</td>
                   <td>16 970 prompt tokens · $0.00268 / question · $0.8929 build</td>
-                  <td><strong>10 000 characters</strong> — 2 500 context tokens, <strong>0 paid</strong></td>
+                  <td><strong>10 000 characters</strong>: 2 500 context tokens, <strong>0 paid</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -139,7 +139,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
         <h3>What the layer does not win</h3>
         <ul>
           <li><strong>GraphRAG, per token returned.</strong> Its generated answers are denser: 420 tokens against 1 250 at 5 000 characters.</li>
-          <li><strong>Nano-GraphRAG, on the build.</strong> $0.8929 against $4.1115 — the difference breaks even at 1 201 questions.</li>
+          <li><strong>Nano-GraphRAG, on the build.</strong> $0.8929 against $4.1115; the difference breaks even at 1 201 questions.</li>
           <li><strong>RAPTOR, above 2 000 characters.</strong> A tie at 5 000 (−0.91 [−2.6; +0.8]), ahead at 10 000 and 14 830; it also builds for 30 times less on the retrieval path.</li>
           <li><strong>A sentence BM25 floor, above 10 000 characters.</strong> Raw sentences cover more gold facts than the claim layer once the budget is wide.</li>
         </ul>
@@ -168,7 +168,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
           <li>Curated, prioritized view instead of a wall of text</li>
           <li>Up to 88 % fewer response tokens through the compact server-side format</li>
         </ul>
-        <p>On the SkillsBench pilot above the structured side passed 11 of 23 tasks against 9 of 23, at lower token and dollar cost — a direction, not a proof at that sample size.</p>
+        <p>On the SkillsBench pilot above the structured side passed 11 of 23 tasks against 9 of 23, at lower token and dollar cost. That is a direction, not a proof at this sample size.</p>
       </div>
     </section>
 
@@ -178,9 +178,9 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
         <h2>Limitations</h2>
         <ul>
             <li><strong>SkillsBench sample</strong>: one run of 23 tasks (30 April 2026, <code>glm-5.1</code>), partial credit per task. Results vary by engine and task pool.</li>
-            <li><strong>Engine support</strong>: two engines — <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash).</li>
+            <li><strong>Engine support</strong>: two engines: <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash).</li>
             <li><strong>MCP naming</strong>: Claude exposes MCP tools as <code>mcp__onto__skill</code>; opencode exposes them as <code>onto_skill</code>. Both query the same ontology.</li>
-            <li><strong>Document pilot limits</strong>: see the list above — 192 questions, gold-document slice, lexical metric, one model, tuned side versus default rivals.</li>
+            <li><strong>Document pilot limits</strong>: see the list above: 192 questions, gold-document slice, lexical metric, one model, tuned side versus default rivals.</li>
           </ul>
       </div>
     </section>

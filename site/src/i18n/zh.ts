@@ -12,12 +12,14 @@ export default {
       { value: '~7×', label: '同等准确率下更少的上下文' },
       { value: 'OWL 2', label: '本体 + 带引用的声明' },
     ],
+    statsNote: '在 279 个文档和 192 个问题上测量',
+    statsNoteLink: '测量方法',
   },
   problemSolution: {
     problem: {
       label: '问题',
-      headline: 'LLM 浪费令牌在猜测',
-      subheadline: '每个问题都让智能体重新阅读冗长的技能文件和文档——缓慢、昂贵，而且每次结果都不同。',
+      headline: '每个问题都要重新读一遍',
+      subheadline: '每个问题都让智能体重新阅读冗长的技能文件和文档，进程缓慢、成本高，而且每次结果都不同。',
       steps: [
         { name: '阅读', desc: '解析文档' },
         { name: '理解', desc: '构建上下文' },
@@ -33,15 +35,15 @@ export default {
     },
     solution: {
       label: '解决方案',
-      headline: '编译一次。查询。回答。',
-      subheadline: 'OntoSkills 将技能编译为 OWL 2 本体，将文档编译为带引用的声明。答案来自查找，而不是生成。',
+      headline: '编译一次，然后提问。',
+      subheadline: '技能编译为 OWL 2 本体，文档编译为带引用的声明。答案由运行时查出，查询时不生成任何内容。',
       codeExample: {
         agent: '“个人数据泄露必须在多长时间内通知？”',
         sparql: 'documents_ask(q: "breach notification deadline", budget: 5000)',
         result: 'MT_SCH20-0001 · 48 小时',
         action: '带引用的声明 · 不调用模型',
       },
-      tagline: '无需阅读。无需猜测。只需 查询 → 回答。',
+      tagline: '运行时查出答案，并连同出处一起返回。',
     },
   },
   products: {
@@ -77,7 +79,7 @@ export default {
         label: '已交付',
         items: [
           'OntoCore：SKILL.md → OWL 2 本体；文档目录 → 带引用的声明',
-          'OntoMCP：四个工具 — skill、documents_ask、documents_claim、documents_query',
+          'OntoMCP：四个工具：skill、documents_ask、documents_claim 和 documents_query',
           'OntoStore：带版本的已编译技能',
         ],
       },
@@ -85,7 +87,7 @@ export default {
         tone: 'measured',
         label: '已测量',
         items: [
-          '文档层对比 GraphRAG、Nano-GraphRAG、RAPTOR 与 BM25 floor — 279 个文档，192 个问题',
+          '文档层对比 GraphRAG、Nano-GraphRAG、RAPTOR 与 BM25 floor，在 279 个文档和 192 个问题上',
           '演示语料：5 680 条声明，校验器 99.8 % ok，花费 $1.27',
         ],
       },
@@ -101,7 +103,7 @@ export default {
         tone: 'planned',
         label: '计划中',
         items: [
-          'OntoClaw — 基于编译知识的智能体',
+          'OntoClaw：基于编译知识的智能体',
         ],
       },
     ],
@@ -138,7 +140,7 @@ export default {
     steps: [
       {
         title: '1. 来源',
-        description: '把技能写成 SKILL.md，或让 OntoCore 读取一个文档目录——PDF、Word、HTML、Markdown 或纯文本。',
+        description: '把技能写成 SKILL.md，或让 OntoCore 读取一个文档目录（PDF、Word、HTML、Markdown 或纯文本）。',
         code: '# 一个技能\nskills/my-skill/SKILL.md\n\n# 或者一个文档目录\ndocuments/*.pdf',
       },
       {
@@ -153,7 +155,7 @@ export default {
       },
       {
         title: '4. 回答',
-        description: '调用方得到类型化知识或带引用的声明——文档、页码、引文——查询时不生成任何内容。',
+        description: '调用方得到类型化知识或带引用的声明：文档、页码、引文。查询时不生成任何内容。',
         code: '// documents_ask 返回\n{\n  "claim_id": "MT_SCH20-0001",\n  "quote": "…48 小时内…",\n  "locator": { "page": 4 }\n}',
       },
     ],
@@ -163,7 +165,7 @@ export default {
     },
   },
   ontostore: {
-    title: 'OntoStore — 浏览本体技能',
+    title: 'OntoStore：浏览本体技能',
     headline: '浏览本体技能。复制安装命令。',
     subtitle: '通过意图、名称或描述查找技能。直接复制安装命令。',
     storeLabel: '商店',
