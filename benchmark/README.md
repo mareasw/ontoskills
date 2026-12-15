@@ -1,12 +1,8 @@
 # OntoSkills Benchmarks
 
-Benchmark suite comparing **OntoSkills MCP** vs **Traditional SKILL.md** skill delivery, using deterministic evaluation inside Docker containers via [BenchFlow](https://github.com/benchflow-ai/benchflow) ACP.
+Two efforts with separate evidence status.
 
-> **Status: experimental.** The harness and results in this directory are under active development. They are not yet a validated benchmark: numbers are preliminary and should not be cited as final.
-
-## Benchmarks
-
-### Layer pilot (document retrieval)
+## Layer pilot (document retrieval)
 
 Different question, different harness: not "does an agent solve tasks with our
 skills", but "given the same documents and the same questions, who answers with
@@ -17,178 +13,118 @@ run. The claim is cost at equal accuracy; the rows that beat it are printed besi
 it.
 
 **Start here: [`layer/README.md`](layer/README.md)** — then `layer/LAYER.md` for
-the result and `layer/E6-PROTOCOL.md` for the protocol and its outcomes. The
-"Status: experimental" banner above applies to the SkillsBench harness below, not
-to the layer pilot, which has its own pre-registered protocol and metered budget.
+the result and `layer/E6-PROTOCOL.md` for the protocol and its outcomes.
 
-### SkillsBench (primary)
+## SkillsBench harness (experimental)
 
-Deterministic code-generation benchmark. The agent receives a task, generates a Python solution, and a pytest test suite scores the result inside the task's Docker container.
+> **Status: experimental.** The harness and results in this directory are under
+> active development. They are not yet a validated benchmark: numbers are
+> preliminary and should not be cited as final.
 
-- **Dataset**: [SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks (70+ available)
-- **Evaluation**: [BenchFlow](https://github.com/benchflow-ai/benchflow) Trial + [Harbor](https://github.com/benchflow-ai/harbor) Verifier
-- **Metric**: Fractional score = `tests_passed / tests_total` per task (CTRF report)
-- **Agent mode**: ACP — agent runs inside container via BenchFlow Trial
+`run.py` compares how skill knowledge is delivered to an agent on
+[SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks. The agent runs
+inside the task's Docker container, writes a Python solution script, and the
+script is scored by pytest — no human judgment.
 
-Both modes are **SkillsBench/BenchFlow aligned**: the agent runs inside the container via ACP. The only difference is how skills are delivered:
+- **Dataset**: SkillsBench tasks (clone the repo next to the harness)
+- **Evaluation**: [BenchFlow](https://github.com/benchflow-ai/benchflow) Trial for
+  the Docker lifecycle + [Harbor](https://github.com/benchflow-ai/harbor) Verifier
+  for scoring
+- **Metric**: `tests_passed / tests_total` per task (CTRF report)
+- **Engines**: `--engine claude` (Claude Code CLI) and `--engine opencode`
+- **Modes**: `baseline` (no skills), `acp` (Traditional, raw `SKILL.md` files),
+  `acp-mcp` (OntoSkills MCP, compiled OWL 2 served by `ontomcp` through the
+  `skill` tool), plus `both`, `all5` and `taskwise`
 
-- **`acp` (Traditional)**: SKILL.md files injected into the Dockerfile
-- **`acp-mcp` (MCP)**: ontomcp binary + TTLs + `.mcp.json` injected into the container
+The only difference between modes is how skill knowledge is delivered: the same
+engine, task, container and verifier are used for all of them.
 
-#### 5-case experimental design
+### Running
 
-| Run | Mode    | Skills   | Hints | Tests            |
-|-----|---------|----------|-------|------------------|
-| 1   | acp     | None     | No    | Baseline (agent only) |
-| 2   | acp     | SKILL.md | Yes   | Knowledge quality |
-| 3   | acp-mcp | ontomcp  | Yes   | Knowledge quality |
-| 4   | acp     | SKILL.md | No    | Discovery         |
-| 5   | acp-mcp | ontomcp  | No    | Discovery         |
+Prerequisites:
 
-- **Baseline (Run 1)**: Raw agent with no skills — measures base capability
-- **Knowledge quality (Runs 2-3)**: Skills hinted in prompt — measures how well knowledge is delivered
-- **Discovery (Runs 4-5)**: No skill hints — measures whether the agent can find skills on its own
-
-### GAIA (API-mode, not ACP)
-
-General AI Assistant benchmark. Agents answer questions with file attachments.
-
-- **Dataset**: `gaia-benchmark/GAIA` (HuggingFace)
-- **Metric**: Exact-match accuracy
-- **Agent mode**: API-mode (Anthropic direct), not ACP
-- **Status**: Secondary benchmark, not BenchFlow-aligned
-
-### SWE-bench (API-mode, not ACP)
-
-Software engineering benchmark. Agents produce unified-diff patches.
-
-- **Dataset**: `princeton-nlp/SWE-bench_Verified` (HuggingFace)
-- **Metric**: Resolve rate (external harness)
-- **Agent mode**: API-mode (Anthropic direct), not ACP
-- **Status**: Secondary benchmark, not BenchFlow-aligned
-
-## Quick Start
+- Python with the packages in `benchmark/requirements.txt`, plus the `benchflow` and
+  `harbor` packages (`pip install git+https://github.com/benchflow-ai/benchflow.git`)
+- `ANTHROPIC_API_KEY` (or `ANTHROPIC_AUTH_TOKEN` + `ANTHROPIC_BASE_URL`) for the
+  `claude` engine; `OPENCODE_API_KEY` for the `opencode` engine
+- Docker (or Podman with a `docker` alias)
+- `ontomcp` and compiled TTL packages for the MCP modes
+- A clone of the SkillsBench repository
 
 ```bash
-# Prerequisites: clone SkillsBench repo
+# Clone SkillsBench tasks (default path used by the harness)
 git clone --depth 1 https://github.com/benchflow-ai/skillsbench ~/.ontoskills/skillsbench
 
-# Run ACP mode (Traditional)
-python benchmark/run.py --benchmark skillsbench --mode acp --max-tasks 25 \
-  --model glm-5.1 --output-dir benchmark/results \
-  --skillsbench-repo ~/.ontoskills/skillsbench -v --attempts 5
+# Three-case run on the Claude Code engine
+python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 \
+  --attempts 5 --workers 2
 
-# Run ACP-MCP mode (OntoSkills)
-python benchmark/run.py --benchmark skillsbench --mode acp-mcp --max-tasks 25 \
-  --model glm-5.1 --output-dir benchmark/results \
-  --skillsbench-repo ~/.ontoskills/skillsbench -v --attempts 5
+# Same on opencode
+python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 \
+  --attempts 5 --workers 2
 
-# Run both modes for comparison
-python benchmark/run.py --benchmark skillsbench --mode both --max-tasks 25 \
-  --model glm-5.1 --output-dir benchmark/results \
-  --skillsbench-repo ~/.ontoskills/skillsbench -v --attempts 5
-
-# No-skill-hints variant (test discovery mechanism)
-python benchmark/run.py --benchmark skillsbench --mode acp --max-tasks 25 \
-  --no-skill-hints ...
-
-# Incremental: start with 15 tasks, extend to 25 later
-python benchmark/run.py --benchmark skillsbench --mode acp --max-tasks 15 ...
-python benchmark/run.py --benchmark skillsbench --mode acp --max-tasks 25 --resume ...
+# One mode, Traditional, without skill hints (discovery): preview only
+python benchmark/run.py --mode acp --engine claude --no-skill-hints \
+  --max-tasks 25 --dry-run
 ```
 
-## CLI Options
+### CLI flags
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--benchmark` | `skillsbench` | `skillsbench`, `gaia`, `swebench`, or `all` |
-| `--mode` | `both` | `acp`, `acp-mcp`, or `both` |
-| `--skills-dir` | `benchmark/skills/` | SKILL.md files for traditional agent |
-| `--ttl-dir` | `~/.ontoskills/packages` | TTL ontology packages for OntoSkills agent |
-| `--ontomcp-bin` | `~/.ontoskills/bin/ontomcp` | Path to ontomcp binary |
-| `--model` | `glm-5.1` | Model ID for the agent |
-| `--max-tasks` | all | Limit tasks per benchmark |
-| `--attempts` | `5` | Clean retries per task (BenchFlow RetryConfig) |
-| `--workers` | `2` | Parallel Docker workers |
-| `--resume` | enabled | Resume from previous state file |
-| `--force-restart` | off | Ignore existing state, start fresh |
+| `--mode` | `both` | `baseline`, `acp`, `acp-mcp`, `both`, `all5`, `taskwise` |
+| `--engine` | `claude` | `claude` or `opencode` |
+| `--model` | engine default | Model id for the agent |
+| `--max-tasks` | all | Limit tasks per run |
+| `--attempts` | 5 | Attempts per task |
+| `--workers` | 2 | Parallel Docker workers |
+| `--skillsbench-repo` | `~/.ontoskills/skillsbench` | Cloned SkillsBench repo |
+| `--output-dir` | `benchmark/results/` | Where results are written |
+| `--resume` | on | Resume from the state file |
+| `--force-restart` | off | Ignore existing state and start fresh |
 | `--state-file` | auto | Custom state file path |
-| `--no-skill-hints` | off | Omit skill names from prompts (discovery test) |
-| `--only-tasks` | all | Run specific task IDs only (comma-separated) |
-| `--skip-first` | `0` | Skip first N tasks |
-| `--output-dir` | `benchmark/results/` | Where to write results |
-| `--skillsbench-repo` | required | Path to cloned SkillsBench repo |
+| `--no-skill-hints` | off | Omit skill names from prompts (discovery) |
+| `--only-tasks` / `--skip-tasks` | — | Comma-separated task ids to run or skip |
+| `--shuffle` / `--no-shuffle` | shuffle on | Task order; `--seed` (default 42) |
+| `--skip-first` | 0 | Skip the first N tasks |
+| `--dry-run` | off | Print the task summary and estimated duration, then exit |
 | `-v` | off | Verbose logging |
 
-## Structure
+### What it records
+
+Per task and mode: the fractional score (`tests_passed / tests_total`), the
+attempts and their outcomes, tool calls and duration. Token and cost fields are
+recorded when the engine reports them. Reports are written as `results.json`,
+`score.json`, `chart_data.json` and `benchmark_state.json` under `--output-dir`.
+
+### Structure
 
 ```
 benchmark/
-├── run.py                    # Main CLI orchestrator
-├── state.py                  # BenchmarkState — resume, incremental save
-├── content_coverage.py       # Parser coverage + knowledge yield (no API calls)
-├── config.py                 # Model pricing, benchmark definitions
-├── agents/
-│   ├── base.py               # BaseAgent with Anthropic API, run-loop, retry
-│   ├── claudecode.py         # ClaudeCodeAgent: legacy host-based CLI agent
-│   ├── traditional.py        # Skill registry + read_skill tool (API mode)
-│   ├── ontoskills.py         # Single mcp__onto__skill MCP tool in API mode
-│   └── utils.py              # Shared utilities (extract_python_code)
-├── wrappers/
-│   ├── skillsbench.py        # SkillsBench: ACP + ACP-MCP via BenchFlow Trial
-│   ├── gaia.py               # GAIA: Q&A with file attachments (API mode)
-│   ├── perpackage.py         # Per-package: run selected packages only
-│   ├── swebench.py           # SWE-bench: repo checkout + diff patch (API mode)
-│   └── tau2bench.py          # tau2-bench: agent benchmarking wrapper
-├── reporting/
-│   ├── metrics.py            # compute_comparison()
-│   ├── comparison.py         # generate_comparison_report()
-│   └── chart_data.py         # chart-ready JSON generation
-├── mcp_client/
-│   └── client.py             # JSON-RPC MCP client for ontomcp subprocess
-├── tests/                    # Unit tests for benchmark framework
-├── data/                     # Downloaded datasets
-└── results/                  # Benchmark output (JSON + comparison.md)
+├── run.py                  # CLI orchestrator
+├── state.py                # BenchmarkState: resume, incremental save
+├── config.py               # Model pricing, benchmark definitions
+├── engines/                # Agent engines: Claude Code CLI, opencode
+├── agents/                 # Shared agent helpers
+├── wrappers/skillsbench.py # SkillsBench: BenchFlow Trial + Harbor Verifier
+├── reporting/              # Metrics, comparison, chart data
+├── mcp_client/             # JSON-RPC client for ontomcp subprocesses
+├── tests/                  # Harness tests
+├── data/                   # Downloaded datasets
+└── results/                # Local run output (ignored by git)
 ```
 
-## What Gets Measured
+### Results
 
-For each task and agent mode:
+No number is published from this harness. An earlier version of the site showed
+a 23-task pilot from 30 April 2026 (glm-5.1: 9/23 Traditional against 11/23
+OntoSkills MCP). It predates the current harness and the unified `skill` tool,
+has no reproducible artifact tracked in this repository, and is withdrawn; later
+runs were mixed and did not reproduce its direction. `benchmark/results/` is
+ignored by git, so runs there are local until a clean run is committed.
 
-- **Quality**: Fractional score = `tests_passed / tests_total`
-- **Tokens**: Input, output, and total tokens per task
-- **Latency**: Wall-clock time per task
-- **Cost**: Projected cost using `config.MODEL_PRICING`
-- **Retries**: How many attempts were needed
-
-When multiple modes are run, a comparison report is generated with:
-
-1. **Quality** — score delta between modes
-2. **Efficiency** — tokens and latency comparison
-3. **Cost** — cost projections
-4. **Aggregate** — weighted averages, overall improvement
-
-## Prerequisites
-
-- Python 3.10+ with `anthropic`, `datasets`, `benchflow`, `harbor`, `rdflib` packages
-- `ANTHROPIC_API_KEY` env var (required for both agents)
-- `ontomcp` binary at `~/.ontoskills/bin/ontomcp` (for MCP mode)
-- TTL ontology packages at `~/.ontoskills/packages/` (for MCP mode)
-- Docker (or Podman with docker alias) for container-based evaluation
-- Cloned SkillsBench repo for task definitions
-
-## Content Coverage Benchmark
-
-Separate tool that measures how much of each SKILL.md is captured as typed RDF content blocks. Runs instantly with no API calls.
+## Running tests
 
 ```bash
-python benchmark/content_coverage.py --verbose
-```
-
-Target: 95%+ line-level coverage across real skills.
-
-## Running Tests
-
-```bash
-python -m pytest benchmark/tests/ -q
+python -m pytest benchmark/tests -q
 ```

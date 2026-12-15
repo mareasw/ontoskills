@@ -2,10 +2,9 @@
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import Header from '../../components/landing/Header.astro';
 import Footer from '../../components/landing/Footer.astro';
-import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
 ---
 
-<LandingLayout title="基准测试结果 — OntoSkills" description="两项研究：文档层在 279 个文档、192 个问题上的试点，对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor；以及 SkillsBench 上技能知识传递方式的对比。" lang="zh">
+<LandingLayout title="基准测试结果 — OntoSkills" description="文档层在 279 个文档、192 个问题上的试点，对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor；以及实验性 SkillsBench harness 的现状。" lang="zh">
   <Header lang="zh" />
 
   <main class="benchmark-page">
@@ -16,8 +15,8 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
         <div class="hero-inner">
           <h1>我们测了什么，<span class="accent">代价是多少</span></h1>
           <p class="hero-subtitle">
-            两项关于 AI 智能体编译知识的研究。第一项在同一批 279 个文档和 192 个问题上，把文档层与
-            GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 对比。第二项在 SkillsBench 上比较技能知识如何到达智能体。
+            文档层在 279 个文档、192 个问题上的实测试点，在同等准确率下与 GraphRAG、Nano-GraphRAG、RAPTOR 和
+            BM25 floor 对比；以及我们的 SkillsBench harness 的现状——实验性，且不公布数字。
           </p>
         </div>
 
@@ -38,16 +37,17 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
 
           <a href="#skillsbench" class="study-card">
             <div class="study-top">
-              <span class="study-name">SkillsBench</span>
-              <span class="study-meta">23 个任务 · glm-5.1</span>
+              <span class="study-name">SkillsBench · 实验性</span>
+              <span class="study-meta">harness，暂无已发表结果</span>
             </div>
             <p class="study-result">
-              23 个任务中通过 <strong>11 个</strong>，原始 SKILL.md 文件为 9 个
+              早期的 23 任务试点已<strong>撤回</strong>；harness 尚未通过验证
             </p>
             <p class="study-desc">
-              2026 年 4 月 30 日的一次运行：平均得分 56 % 对 50 %，令牌少 26 %，成本低 34 %。样本较小，请当作试点阅读。
+              这里之前展示的数字早于当前 harness 和统一的 skill 工具，且后续运行没有复现它。
+              在有干净、已提交的运行之前，我们不引用任何 SkillsBench 数字。
             </p>
-            <span class="study-more">阅读研究 <span aria-hidden="true">→</span></span>
+            <span class="study-more">阅读现状 <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -128,14 +128,15 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
               <p>$0.8929 对比 $4.1115；差值在 1 201 个问题时打平。</p>
             </div>
             <div class="lose">
-              <h4>RAPTOR，2 000 字符以上</h4>
+              <h4>RAPTOR，宽预算与构建成本</h4>
               <p>
-                5 000 字符时打平（−0.91 [−2.6; +0.8]）；10 000 和 14 830 时领先。它在检索路径上的构建成本也低 30 倍。
+                5 000 字符时打平（−0.91 [−2.6; +0.8]）；点估计在 10 000 和 14 830 时领先。它在检索路径上的
+                构建成本约低 30 倍：$0.1047 对比 $3.1292。
               </p>
             </div>
             <div class="lose">
-              <h4>句子级 BM25 floor，10 000 字符以上</h4>
-              <p>预算放宽后，原始句子覆盖的标准答案事实多于声明层。</p>
+              <h4>句子级 BM25 floor，宽预算下</h4>
+              <p>10 000 字符时领先 1.2 个百分点，14 830 时领先 2.1 个；5 000 时两者持平。</p>
             </div>
           </div>
         </div>
@@ -161,9 +162,10 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <!-- SkillsBench -->
     <section id="skillsbench" class="study-section">
       <div class="section-shell">
-        <h2>SkillsBench：知识如何传递</h2>
+        <h2>SkillsBench：一个 harness，而不是一个结果</h2>
         <p class="lede">
-          当技能知识被编译并通过 MCP 查询时，智能体完成任务是否比直接粘贴原始 markdown 更好？我们进行了一次对照试点。
+          当技能知识被编译并通过 MCP 查询时，智能体完成任务是否比直接粘贴原始 markdown 更好？我们搭建了一个
+          harness 来回答这个问题。它仍处于实验阶段，我们不公布任何数字。
         </p>
 
         <p class="body-copy">
@@ -173,9 +175,9 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
           的 Docker 容器中运行并由 pytest 评分。无需人工判断。
         </p>
         <p class="body-copy">
-          原始 <code>SKILL.md</code> 文件把指令、示例、注意事项和反模式混在非结构化文本中，智能体必须全部解析。
-          OntoSkills 将技能编译为结构化的 OWL 2 本体，通过 OntoMCP 提供（<code>skill</code> 工具，在 Claude Code 中为
-          <code>mcp__onto__skill</code>），让智能体得到带有严重性评级的类型化知识节点、带解释的反模式和精选代码示例。
+          <code>benchmark/</code> 中的 harness 在相同任务和引擎上比较三种模式：无技能的基线、使用原始
+          <code>SKILL.md</code> 文件的传统模式，以及将技能编译为 OWL 2 并通过 OntoMCP 的 <code>skill</code>
+          工具提供的 OntoSkills MCP。它支持两个智能体引擎：Claude Code CLI 和 opencode。
         </p>
 
         <div class="method-grid">
@@ -190,15 +192,14 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
           </div>
 
           <div class="method-card">
-            <h3>实验设置</h3>
+            <h3>Harness 设置</h3>
             <table class="setup-table">
-              <tr><th>引擎</th><td><code>--engine claude</code> 或 <code>--engine opencode</code></td></tr>
-              <tr><th>Claude 模型</th><td>glm-5.1，经 API 代理</td></tr>
-              <tr><th>Opencode 模型</th><td>opencode-go/deepseek-v4-flash</td></tr>
+              <tr><th>引擎</th><td><code>--engine claude</code>（Claude Code CLI）或 <code>--engine opencode</code></td></tr>
+              <tr><th>模式</th><td><code>baseline</code>、<code>acp</code>（传统）、<code>acp-mcp</code>（OntoSkills MCP）、<code>both</code>、<code>all5</code>、<code>taskwise</code></td></tr>
               <tr><th>基础设施</th><td>Docker（BenchFlow Trial）+ Harbor Verifier</td></tr>
               <tr><th>评分</th><td>Docker + pytest CTRF</td></tr>
-              <tr><th>重试</th><td>每任务 5 次</td></tr>
-              <tr><th>此处报告的一次运行</th><td>23 个任务，2026 年 4 月 30 日，glm-5.1</td></tr>
+              <tr><th>尝试次数</th><td><code>--attempts</code>（默认 5）</td></tr>
+              <tr><th>状态</th><td><strong>实验性</strong>：数字为初步结果，不应作为最终结论引用</td></tr>
             </table>
           </div>
         </div>
@@ -210,7 +211,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
           </div>
           <div class="mode-card">
             <span class="mode-label mode-traditional">传统</span>
-            <p>将 <code>SKILL.md</code> 文件部署到引擎的技能目录。智能体读取原始 markdown。</p>
+            <p><code>SKILL.md</code> 文件以纯 markdown 形式提供给智能体。</p>
           </div>
           <div class="mode-card">
             <span class="mode-label mode-onto">OntoSkills MCP</span>
@@ -218,55 +219,20 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
           </div>
         </div>
 
-        <p class="fine-print">
-          相同的基础指令、相同的模型、相同的容器管理和相同的验证器。每个提示都以
-          <em>“Implement the complete solution by writing the required output files”</em> 结尾。
-          唯一的区别是技能知识的传递方式。
-        </p>
-
-        <div class="subsection">
-          <h3>结果</h3>
-          <p class="fine-print results-note">
-            23 个任务的一次运行，2026 年 4 月 30 日，<code>glm-5.1</code>。请把这些数字当作试点：样本很小，比较的是同一批技能的两种传递格式。
+        <div class="status-block">
+          <h3>为什么这一节没有数字</h3>
+          <p>
+            本页早先版本展示过一次 2026 年 4 月 30 日的 23 任务 SkillsBench 试点（glm-5.1：传统 9/23，OntoSkills MCP
+            11/23）。该试点早于当前 harness 和统一的 <code>skill</code> 工具，仓库中没有可复现的制品的记录，现已<strong>撤回</strong>。
+            后来的 harness 运行结果不一，没有复现它的方向。harness 仍处于实验阶段；在有干净、已提交的运行之前，我们不公布任何
+            SkillsBench 数字。
           </p>
-          <BenchmarkReact client:only="react" lang="zh" />
-        </div>
-
-        <div class="subsection">
-          <h3>结构化知识改变了什么</h3>
-          <div class="change-grid">
-            <div class="change">
-              <h4><code>CRITICAL</code> 规则优先</h4>
-              <p>智能体先看到重要的规则，而不是长篇的尾部指引。</p>
-            </div>
-            <div class="change">
-              <h4>带原因的反模式</h4>
-              <p>每个反模式都附有明确的 <code>rationale</code>，解释为什么避免。</p>
-            </div>
-            <div class="change">
-              <h4>精选视图</h4>
-              <p>经过优先级排序的知识节点取代一大片非结构化文本。</p>
-            </div>
-            <div class="change">
-              <h4>响应令牌最多减少 88 %</h4>
-              <p>通过服务端紧凑格式。</p>
-            </div>
-          </div>
-          <p class="fine-print">
-            在上面的 SkillsBench 试点中，结构化一侧通过了 23 个任务中的 11 个，传统一侧为 9 个，且令牌和费用更低。
-            这是方向，而非该样本量下的证明。
+          <p>
+            Harness 及其状态见
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark" target="_blank" rel="noopener">GitHub 上的 benchmark/</a>。
           </p>
         </div>
 
-        <div class="subsection">
-          <h3>本研究的局限</h3>
-          <ul class="limits-list">
-            <li><strong>样本小</strong>：23 个任务的一次运行（2026 年 4 月 30 日，glm-5.1），每个任务按部分得分。结果因引擎和任务池而异。</li>
-            <li><strong>两个引擎</strong>：<code>--engine claude</code>（glm-5.1 经 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。</li>
-            <li><strong>MCP 命名差异</strong>：Claude 的工具名为 <code>mcp__onto__skill</code>；opencode 的为 <code>onto_skill</code>。两者查询相同的本体。</li>
-            <li><strong>不是检索器对比</strong>：任务是同一批技能知识的两种传递方式；23 个任务无法区分微小差异。</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -274,7 +240,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <section class="cta-section">
       <div class="section-shell">
         <div class="cta-box">
-          <p class="cta-lede">所有基准测试代码均为开源。您可以自行运行：</p>
+          <p class="cta-lede">所有基准测试代码均为开源。运行 SkillsBench harness：</p>
           <div class="command-row">
             <code class="command-pill">python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
             <code class="command-pill">python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
@@ -445,7 +411,6 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
   .body-copy code,
   .fine-print code,
   .mode-card code,
-  .change code,
   .limits-list code,
   .setup-table code {
     font-family: 'JetBrains Mono Variable', monospace;
@@ -735,38 +700,40 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     color: var(--text-muted);
   }
 
-  .results-note {
-    margin: 0 0 1.25rem;
+  .status-block {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 16px;
+    background: rgba(251, 191, 36, 0.04);
   }
-
-  /* What changes */
-  .change-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: 0.25rem;
-  }
-  @media (min-width: 760px) {
-    .change-grid {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 2.5rem;
-    }
-  }
-  .change {
-    padding: 0.95rem 0;
-    border-top: 1px solid var(--border);
-  }
-  .change h4 {
-    margin: 0 0 0.25rem;
-    font-size: 0.88rem;
+  .status-block h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--text-primary);
   }
-  .change p {
-    margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.65;
-    color: var(--text-muted);
+  .status-block p {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 75ch;
+  }
+  .status-block p:last-child {
+    margin-bottom: 0;
+  }
+  .status-block a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .status-block code {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.84em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
   }
 
   /* CTA */
