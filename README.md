@@ -124,6 +124,13 @@ The same compiler ingests a **folder of documents** into a knowledge base. Every
 statement is an atomic claim with a verbatim quote and a locator (document, page,
 section, URL), and answers are deterministic — no model is called at query time.
 
+Try it with no API key on the prebuilt six-document demo KB:
+
+```bash
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
+```
+
 ```bash
 cd examples/demo-corpus && ./fetch.sh     # 14 public documents, hashes checked
 

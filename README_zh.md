@@ -121,6 +121,13 @@ ontocore query 'PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHER
 
 同一个编译器也能把**一个文档目录**摄取为知识库。每条陈述都是带逐字引文和定位信息（文档、页码、章节、URL）的原子声明，查询时答案确定——不调用模型。
 
+可以在预构建的六文档 demo 知识库上无需 API key 试用：
+
+```bash
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
+```
+
 ```bash
 cd examples/demo-corpus && ./fetch.sh     # 14 份公开文档，已校验哈希
 

@@ -7,14 +7,59 @@ sidebar:
 
 OntoCore 把**一个文档目录**（PDF、DOCX/ODT、HTML、Markdown 与纯文本）编译为知识库：每条陈述都是原子声明，带逐字引文和定位信息。查询直接在这些声明上回答并给出引用——**查询时不调用任何模型**。
 
-## 快速开始
+## 无需 API key 立即试用
+
+仓库中包含一个预构建的六文档知识库 `examples/demo-kb`（528 条通过校验的声明，BM25 排序，不带向量）。克隆后运行：
 
 ```bash
-ontocore ingest ./documents -o kb --estimate   # 成本估算，不调用 API
+git clone --depth 1 https://github.com/mareasw/ontoskills
+cd ontoskills
+
+npx ontoskills install core
+export PATH="$HOME/.ontoskills/bin:$PATH"
+
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
+```
+
+`ask` 是确定性的，不调用模型。输出包含声明、文档、页码、章节和逐字引文：
+
+```text
+== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
+  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+```
+
+`view` 会写入 `examples/demo-kb/view.html`，这是一个自包含的只读页面，展示每条声明及其校验标记。子集的来源说明见 `examples/demo-kb/README.md`。
+
+## 示例：政策与合规文档
+
+预构建的 demo 是一个政策与合规子集：英国 Mid-Tier 合同核心条款、NIST 网络安全框架 2.0、NCSC 云安全原则、英国网络安全标准，以及两份国家档案馆保留期限表。可以试试这些问题：
+
+- *How long should contractual records be kept after the end of the contract?*
+- *What should happen when a cybersecurity incident is detected?*
+- *How many years of records must a supplier keep?*（见合同条款）
+- *What counts as a voucher in accounting records?*
+
+`examples/demo-kb/questions.txt` 是 `view` 使用的问题集合。同一流水线在完整的 14 文档语料上得到 556 页的 5,680 条声明，
+确定性校验器 99.8 % `ok`，花费 **$1.27**（`deepseek-v4.1-flash`，一次运行；见 `benchmark/docbench/RESULTS.md`）。
+在为新语料付费之前，先运行下界估算——它不调用任何 API：
+
+```bash
+ontocore ingest ./documents -o kb --estimate
+```
+
+## 编译自己的文档目录
+
+```bash
 ontocore ingest ./documents -o kb              # 编译（付费，每个分块一次模型调用）
+ontocore ingest ./documents -o kb --semantic   # 可选的本地向量，仍然不联网
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore view --kb kb                          # 自包含的只读 HTML 视图
 ```
+
+编译需要 OpenAI 兼容模型：设置 `OPENAI_API_KEY`（可选 `OPENAI_BASE_URL`、`OPENAI_MODEL`）。查询生成的知识库不需要。
 
 ## `ingest` 产出的文件
 
