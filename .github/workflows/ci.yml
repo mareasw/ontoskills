@@ -124,7 +124,7 @@ jobs:
         # and never call an adapter that streams from the Hub. The locator tests
         # that need the compiled corpora skip themselves, because those corpora
         # are derived artifacts and are not in the repository.
-        run: python -m pytest -q benchmark/tests/test_retrieval_*.py benchmark/tests/test_layer_*.py
+        run: python -m pytest -q benchmark/tests/test_retrieval_*.py benchmark/tests/test_layer_*.py benchmark/tests/test_skills_study.py
 
       - name: The harness imports
         run: |
