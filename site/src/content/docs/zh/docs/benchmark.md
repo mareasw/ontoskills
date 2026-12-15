@@ -1,37 +1,29 @@
 ---
 title: 基准测试
-description: 已测量的文档层试点，以及仍处于实验阶段的 SkillsBench harness
+description: 已测量的文档层试点：在同等准确率下与 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 比较成本
 sidebar:
   order: 15.5
 ---
 
-两种不同状态的证据，分开陈述。
-
 ## 文档层试点
 
-已测量的比较是文档层试点：279 个文档、192 个问题，所有系统使用相同的模型和编码器，并在同等准确率下与
-GraphRAG、Nano-GraphRAG 比较成本。结论、本层没有赢的四个地方以及测量的局限，见[基准测试页面](/zh/benchmark/)
-和 `benchmark/layer/`。
+已测量的比较是文档层试点：279 个 EnterpriseRAG-Bench 文档、192 个问题（96 开发 / 96 测试）、
+同一个模型（`deepseek-v4.1-flash`）和同一个编码器（`e5-large-v2`），并在每次运行前固定协议。
+指标是返回文本中出现的标准答案事实的比例。
 
-## SkillsBench harness（实验性）
+### 同等准确率下的结论
 
-`benchmark/run.py` 驱动一项 SkillsBench 比较，考察技能知识如何传递给智能体。智能体在任务的 Docker 容器
-（BenchFlow Trial）中运行，编写一个 Python 解决方案脚本，由 Harbor Verifier 用 pytest 评分：
-`tests_passed / tests_total`。无需人工判断。
+| 参照系统 | 其准确率 | 每问题成本 | 构建成本 | 本层在同等准确率下 |
+|---|---:|---|---|---|
+| GraphRAG 3.3.0 | 77.3 %（162 个回答） | 12 227 个提示令牌（11 807 个计费），$0.06025 | $11.09 | 7 250 字符，1 800 个上下文令牌，0 个计费令牌 |
+| Nano-GraphRAG 0.0.8.2（`local`） | 80.94 %（170 个回答） | 16 970 个提示令牌，$0.00268 | $0.8929 | 10 000 字符，2 500 个上下文令牌，0 个计费令牌 |
 
-| 部分 | 当前行为 |
-|---|---|
-| 引擎 | `--engine claude`（Claude Code CLI）和 `--engine opencode` |
-| 模式 | `baseline`（无技能）、`acp`（传统，原始 `SKILL.md`）、`acp-mcp`（OntoSkills MCP，经 OntoMCP 提供 OWL 2） |
-| 参数 | `--model`、`--max-tasks`、`--attempts`（默认 5）、`--workers`、`--resume`、`--only-tasks`、`--skip-tasks`、`--dry-run` |
-| 评分 | 任务容器内的确定性 pytest（Harbor Verifier） |
-| 状态 | **实验性。** Harness 仍在积极开发；数字为初步结果，不应作为最终结论引用。 |
+本层没有赢的地方：Nano-GraphRAG 构建更便宜（差值在 1 201 个问题时打平）；RAPTOR 在 10 000
+和 14 830 字符时点估计领先，且其检索路径上的构建成本低 30 倍；句子级 BM25 floor 在 10 000
+字符时领先 1.2 个百分点、14 830 时领先 2.1 个；GraphRAG 按返回令牌数计算答案更紧凑。
 
-### 尚未公布数字
+局限：192 个问题；语料是问题的标准文档；指标是词法的；我方在开发集上调过参而对手使用默认配置；
+单一模型、单一语言、每个系统一次运行。
 
-[基准测试页面](/zh/benchmark/) 的早先版本展示过一次 2026 年 4 月 30 日的 23 任务试点（glm-5.1：传统 9/23，
-OntoSkills MCP 11/23）。该试点早于当前 harness 和统一的 `skill` 工具，仓库中没有可复现的制品记录，现已**撤回**。
-后来的 harness 运行结果不一，没有复现它的方向。在有干净、已提交的运行之前，我们不公布任何 SkillsBench 数字。
-
-Harness、它的参数与状态记录在
-[`benchmark/README.md`](https://github.com/mareasw/ontoskills/tree/main/benchmark)。
+完整报告见[基准测试页面](/zh/benchmark/)；协议与表格见 `benchmark/layer/`。工具见
+[文档知识库](/zh/docs/documents/)。

@@ -4,7 +4,7 @@ import Header from '../components/landing/Header.astro';
 import Footer from '../components/landing/Footer.astro';
 ---
 
-<LandingLayout title="Benchmark results — OntoSkills" description="A 279-document, 192-question pilot of the document layer against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor, and the status of the experimental SkillsBench harness.">
+<LandingLayout title="Benchmark results — OntoSkills" description="A 279-document, 192-question pilot of the document layer against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor.">
   <Header />
 
   <main class="benchmark-page">
@@ -16,8 +16,8 @@ import Footer from '../components/landing/Footer.astro';
           <h1>What we measured, and <span class="accent">what it costs</span></h1>
           <p class="hero-subtitle">
             A measured pilot of the document layer on 279 documents and 192 questions, compared at
-            equal accuracy with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor; and the status of
-            our SkillsBench harness, which is experimental and publishes no number.
+            equal accuracy with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor. The claim, the
+            four places where it loses, and the limits of the measurement.
           </p>
         </div>
 
@@ -38,21 +38,6 @@ import Footer from '../components/landing/Footer.astro';
             <span class="study-more">Read the pilot <span aria-hidden="true">→</span></span>
           </a>
 
-          <a href="#skillsbench" class="study-card">
-            <div class="study-top">
-              <span class="study-name">SkillsBench · experimental</span>
-              <span class="study-meta">harness, no published result</span>
-            </div>
-            <p class="study-result">
-              An early 23-task pilot is <strong>withdrawn</strong>; the harness is not validated
-            </p>
-            <p class="study-desc">
-              The number that used to sit here predates the current harness and the unified skill
-              tool, and later runs did not reproduce it. No SkillsBench number is cited until a
-              clean, committed run exists.
-            </p>
-            <span class="study-more">Read the status <span aria-hidden="true">→</span></span>
-          </a>
         </div>
       </div>
     </section>
@@ -170,98 +155,13 @@ import Footer from '../components/landing/Footer.astro';
       </div>
     </section>
 
-    <!-- SkillsBench -->
-    <section id="skillsbench" class="study-section">
-      <div class="section-shell">
-        <h2>SkillsBench: a harness, not yet a result</h2>
-        <p class="lede">
-          Do agents complete tasks better when skill knowledge is compiled and queried through
-          MCP than when it is pasted as raw markdown? We built a harness to find out. It is
-          experimental, and we are not publishing a number from it.
-        </p>
-
-        <p class="body-copy">
-          <a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> is an
-          open-source benchmark: each task asks the agent to generate a working Python script,
-          which runs inside <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a>'s
-          Docker container and is scored by pytest. There is no human judgment.
-        </p>
-        <p class="body-copy">
-          Our harness in <code>benchmark/</code> compares three modes on the same tasks and
-          engines: a baseline with no skills, Traditional with raw <code>SKILL.md</code> files,
-          and OntoSkills MCP with skills compiled to OWL 2 and served by OntoMCP through the
-          <code>skill</code> tool. It runs on two agent engines, Claude Code CLI and opencode.
-        </p>
-
-        <div class="method-grid">
-          <div class="method-card">
-            <h3>How a task is scored</h3>
-            <ol>
-              <li>The agent receives the task description and the skill docs of its mode.</li>
-              <li>It writes a Python solution script.</li>
-              <li>The script runs in the task's Docker container (BenchFlow Trial + Harbor).</li>
-              <li>pytest scores it: deterministic, no human judgment.</li>
-            </ol>
-          </div>
-
-          <div class="method-card">
-            <h3>Harness setup</h3>
-            <table class="setup-table">
-              <tr><th>Engines</th><td><code>--engine claude</code> (Claude Code CLI) or <code>--engine opencode</code></td></tr>
-              <tr><th>Modes</th><td><code>baseline</code>, <code>acp</code> (Traditional), <code>acp-mcp</code> (OntoSkills MCP), <code>both</code>, <code>all5</code>, <code>taskwise</code></td></tr>
-              <tr><th>Infrastructure</th><td>Docker (BenchFlow Trial) + Harbor Verifier</td></tr>
-              <tr><th>Scoring</th><td>Docker + pytest CTRF</td></tr>
-              <tr><th>Attempts</th><td><code>--attempts</code> (default 5)</td></tr>
-              <tr><th>Status</th><td><strong>Experimental</strong>: numbers are preliminary and not to be cited as final</td></tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="mode-grid">
-          <div class="mode-card">
-            <span class="mode-label mode-baseline">Baseline</span>
-            <p>The agent alone, with no skill documentation. Measures raw performance on each task.</p>
-          </div>
-          <div class="mode-card">
-            <span class="mode-label mode-traditional">Traditional</span>
-            <p><code>SKILL.md</code> files available to the agent as plain markdown.</p>
-          </div>
-          <div class="mode-card">
-            <span class="mode-label mode-onto">OntoSkills MCP</span>
-            <p>Skills compiled to OWL 2 and served through <strong>OntoMCP</strong>; the tool is <code>mcp__onto__skill</code> in Claude Code or <code>onto_skill</code> in opencode.</p>
-          </div>
-        </div>
-
-        <div class="status-block">
-          <h3>Why this section has no number</h3>
-          <p>
-            An earlier version of this page showed a 23-task SkillsBench pilot from 30 April 2026
-            (glm-5.1: 9/23 Traditional against 11/23 OntoSkills MCP). That pilot predates the
-            current harness and the unified <code>skill</code> tool, has no reproducible artifact
-            tracked in the repository, and is <strong>withdrawn</strong>. Later harness runs were
-            mixed and did not reproduce its direction. The harness is still experimental; we
-            publish no SkillsBench number until a clean, committed run exists.
-          </p>
-          <p>
-            The harness and its status live in
-            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark" target="_blank" rel="noopener">benchmark/ on GitHub</a>.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
     <!-- CTA -->
     <section class="cta-section">
       <div class="section-shell">
         <div class="cta-box">
-          <p class="cta-lede">All benchmark code is open source. Run the SkillsBench harness yourself:</p>
-          <div class="command-row">
-            <code class="command-pill">python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
-            <code class="command-pill">python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
-          </div>
+          <p class="cta-lede">Protocol, tables and reproduction commands are in the repository.</p>
           <div class="cta-links">
-            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark" target="_blank" rel="noopener">benchmark/ on GitHub →</a>
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer on GitHub →</a>
             <a href="/docs/documents/">Document knowledge base →</a>
           </div>
         </div>
@@ -321,14 +221,9 @@ import Footer from '../components/landing/Footer.astro';
 
   .study-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 820px);
     gap: 1rem;
     margin-top: 2.5rem;
-  }
-  @media (min-width: 860px) {
-    .study-grid {
-      grid-template-columns: 1fr 1fr;
-    }
   }
   .study-card {
     display: flex;
@@ -425,9 +320,7 @@ import Footer from '../components/landing/Footer.astro';
   }
   .body-copy code,
   .fine-print code,
-  .mode-card code,
-  .limits-list code,
-  .setup-table code {
+  .limits-list code {
     font-family: 'JetBrains Mono Variable', monospace;
     font-size: 0.84em;
     background: rgba(255, 255, 255, 0.06);
@@ -619,138 +512,6 @@ import Footer from '../components/landing/Footer.astro';
     max-width: 75ch;
   }
 
-  /* SkillsBench method */
-  .method-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin: 1.75rem 0 0;
-  }
-  @media (min-width: 820px) {
-    .method-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .method-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--bg-elevated);
-    padding: 1.35rem 1.5rem;
-  }
-  .method-card h3 {
-    margin: 0 0 0.75rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-  .method-card ol {
-    margin: 0;
-    padding-left: 1.2rem;
-    display: grid;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
-  .setup-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .setup-table th {
-    width: 36%;
-    padding: 0.45rem 0.75rem 0.45rem 0;
-    text-align: left;
-    vertical-align: top;
-    font-weight: 500;
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .setup-table td {
-    padding: 0.45rem 0;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .mode-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  @media (min-width: 860px) {
-    .mode-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .mode-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.015);
-    padding: 1.2rem 1.25rem;
-  }
-  .mode-label {
-    display: inline-block;
-    margin-bottom: 0.55rem;
-    font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .mode-baseline {
-    color: var(--text-muted);
-  }
-  .mode-traditional {
-    color: var(--accent-purple);
-  }
-  .mode-onto {
-    color: var(--accent-cyan);
-  }
-  .mode-card p {
-    margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.65;
-    color: var(--text-muted);
-  }
-
-  .status-block {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border: 1px solid rgba(251, 191, 36, 0.25);
-    border-radius: 16px;
-    background: rgba(251, 191, 36, 0.04);
-  }
-  .status-block h3 {
-    margin: 0 0 0.75rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-  .status-block p {
-    margin: 0 0 0.75rem;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 75ch;
-  }
-  .status-block p:last-child {
-    margin-bottom: 0;
-  }
-  .status-block a {
-    color: var(--accent-cyan);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .status-block code {
-    font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.84em;
-    background: rgba(255, 255, 255, 0.06);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-
   /* CTA */
   .cta-section {
     padding: 4rem 0 5rem;
@@ -778,26 +539,6 @@ import Footer from '../components/landing/Footer.astro';
     margin: 0 0 1rem;
     font-size: 0.95rem;
     color: var(--text-secondary);
-  }
-  .command-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-  .command-pill {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 0.65rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg-primary);
-    font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.76rem;
-    color: var(--accent-cyan);
-    white-space: nowrap;
   }
   .cta-links {
     display: flex;
