@@ -56,7 +56,7 @@ code is written.
 
 | tool | input | output |
 |---|---|---|
-| `documents_ask` | `q`, `kb`, `k` (default 10), `include_unverified` (default false) | citations in rank order: `claim_id`, `doc_id`, `title`, `statement`, `quote`, `locator`, `score`, `verdict`; `documents` |
+| `documents_ask` | `q`, `kb`, `k` (default 10), `include_unverified` (default false), `budget` (default unset) | citations in rank order: `claim_id`, `doc_id`, `title`, `statement`, `quote`, `locator`, `score`, `verdict`; `documents`; `chars` |
 | `documents_claim` | `claim_id`, `kb` | the claim, **all** its evidence with roles and locators, the verifier verdict with reasons, `conflicts_with` |
 | `documents_query` | `sparql`, `kb` | bound rows of a read-only `SELECT`/`ASK` |
 
@@ -86,7 +86,7 @@ and it comes from two facts that are easy to conflate:
   virtualenv, and without a subprocess per question.
 
 So `documents_ask`, `documents_claim` and `documents_query` are implemented in
-Rust, over the files `ontocore documents` writes. Nothing is delegated to the
+Rust, over the files `ontocore ingest` writes. Nothing is delegated to the
 Python core at query time, and the server does not depend on `ontocore` being
 installed.
 

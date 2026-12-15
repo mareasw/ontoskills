@@ -103,6 +103,7 @@ being good at it.
 |---|---|---|---|
 | OntoSkills | this repository, tag recorded with the result | folder of text | **yes** |
 | GraphRAG | `microsoft/graphrag` 3.3.0, PyPI | folder of text | **yes** — 11,09 $ and 21 h 19 min for 279 documents (§6) |
+| Nano-GraphRAG | `nano-graphrag` 0.0.8.2, PyPI | folder of text | **yes** — 0,8929 $ to build, 0,00268 $ per question (§E18) |
 | LightRAG | `lightrag-hku` 1.5.7, PyPI | text, via its Python API | **yes**, if a run completes within budget |
 | vector RAG | this repository, `bm25`/dense path | folder of text | **yes** — the floor |
 | NVIDIA Auto Ontology | `NVIDIA/auto-ontology`, Apache-2.0 | **relational database connections** | **no — different task** |
@@ -442,6 +443,7 @@ once; that per-question price is the one that never stops.
 |---|---|
 | our build, 279 documents | **4,11 $** at the declared table, 2 h 12 min |
 | GraphRAG, same corpus | **11,09 $** measured, 21 h 19 min wall clock, artifact 43,9 MB |
+| Nano-GraphRAG, same corpus | **0,8929 $** for the successful build (3,8092 $ metered across the attempts amendment 1–8 records), 1 h 19 min on CPU |
 | GraphRAG, 200 questions | **0,50 $** measured, 0,0025 $ per question, 23,8 s median |
 | LightRAG, same corpus | 13-18 $ projected from one measured document (0,0639 $) |
 | pilot, everything metered | **15,87 $** at the declared table — ours 4,1115, GraphRAG 11,6153 with its two dead attempts and its smokes, LightRAG 0,1455 — 0 $ billed |
@@ -459,6 +461,102 @@ from the meter logs, the build records and the score files, and every figure in
 this section can be regenerated from the artifacts in `runs/`. A system whose
 run is missing gets an em dash and its note — never a zero, which would read as a
 bad score instead of an absent one.
+
+### 7.0 The claim this pilot licenses, and the rows that beat it
+
+The tables in the next region are the pilot's first publication, kept for the record.
+Two things in that first table are misleading, and both were found after publication.
+
+**The volumes are not equal.** This layer returns 4 948 characters, the floor
+returns 45 885. At equal volume the floor's advantage is much smaller and the
+"volume wins" sentence under *Quality on the pilot slice* below is the correct
+reading only of the 45 885-character column. `E6-PROTOCOL.md` carries the corrected curve, cut the way the floor cuts:
+parity at five and ten thousand characters, a loss from fourteen thousand upward.
+
+**The unit is not optimised.** Every row in that first table renders each chosen
+claim as its first quotation. Rendering it as the claim's own one-sentence statement, at the
+same character budget, is worth +5,33 points on the test half at two thousand
+characters and +2,22 at five thousand, both with intervals that exclude zero.
+
+With those two corrections, over all 192 questions and all systems on the same
+questions, the defensible claim is a cost claim:
+
+> at equal accuracy — 77,3 % of the gold answer facts, on the 162 questions
+> GraphRAG answers — this layer reaches 77,7 % at a budget of 7 250 characters,
+> a median of 1 800 context tokens and **zero** API tokens per question, against
+> 12 227 tokens for GraphRAG, of which 11 807 are paid; and it costs 4,11 $ to
+> build the corpus against 11,09 $, in 2 h 12 against 21 h 19.
+
+That 1 800 is not a chosen point on the curve: 77,27 % is GraphRAG's own coverage
+on the questions it answers, and 7 250 characters is the first budget tested (in
+steps of 250, at the pilot's 4,0 characters per token) at which this layer passes
+it on the same 162 questions.
+
+**The family's cheap member was run afterwards, and it moves the reference.**
+`E6-PROTOCOL.md` §E18 runs Nano-GraphRAG, the lightweight reimplementation people
+actually deploy, pinned at 0.0.8.2 with its own defaults and the pilot's model. On
+the same 192 questions it answers **80,94 %** (170 answered) against GraphRAG's
+77,3 % (162), for **0,00268 $ per question** and **0,8929 $** to build: paired, it
+beats GraphRAG by **+6,47 pp [+1,3; +11,5]**, 22× cheaper per query and 12× cheaper
+to build. The 11,09 $ row is the family's quality floor, not its ceiling.
+
+So the claim is restated on both members, and it is a three-way statement:
+
+> **At Nano's accuracy** — 80,94 % on the 170 questions it answers — this layer
+> needs **10 000 characters: 2 500 context tokens and zero paid tokens per
+> question**, against Nano's 16 970 prompt tokens and 0,00268 $ per question, a
+> 6,8× difference in context; **at GraphRAG's accuracy** it needs 7 250 characters
+> against 12 227 tokens of which 11 807 are paid. The one axis Nano wins is the
+> build: **0,8929 $ against 4,1115 $**, which breaks even at 1 201 questions.
+
+That claim is **against GraphRAG and Nano-GraphRAG**, and it is the only pair it
+holds against. Four rows beat it, and all four are printed here:
+
+* **GraphRAG, per token returned.** On the 162 questions it answers, its generated
+  answer reaches the same coverage while occupying a fifth of the context, and it
+  is denser on precision. A generated answer is a denser artifact; an evidence
+  layer that never refuses and costs nothing per query is a different one.
+* **The sentence floor**, above five thousand characters: BM25 over raw sentences,
+  no model, no dollars, and it wins by 1,2 points at ten thousand and 2,1 at
+  fourteen thousand.
+* **Nano-GraphRAG, on the build and on nothing else.** 0,8929 $ against 4,1115 $
+  for the same corpus, and 0,00268 $ per question where this layer pays nothing —
+  but at 16 970 prompt tokens per question against 2 500, and 3,15 points behind
+  at 5 000 characters ([−7,6; +1,1], a difference this pilot cannot call).
+* **RAPTOR**, everywhere above two thousand characters, and it builds for **30
+  times less money** on the retrieval path — 0,1047 $ against 3,1292 $, with 66
+  cluster summaries against the 9 104 verified claims the ranker reads. (The
+  full build is 4,1115 $; the 0,9823 $ difference is the conflict pass, which
+  retrieval never reads.) At five thousand characters the two are tied (−0,91
+  [−2,6; +0,8]); the claim layer wins only at two thousand, by 5,8 points
+  ([−8,3; −3,3]), which is where a tight budget makes granularity decide the
+  number.
+
+So the honest one-line answer to "why pay 4,11 $ instead of 0,10 $" is **not**
+coverage above five thousand characters. It is coverage at a tight budget, plus
+the thing the metric cannot see: every unit this layer returns resolves to a
+document, a quotation and a claim identifier. `E6-PROTOCOL.md` §E16 carries the
+whole comparison, including the prediction the run falsified.
+
+The bill has been audited, so the answer is not a guess. Across all 192 questions
+(`E6-PROTOCOL.md` §E17), **79,95 % of the claims are shown at least once at
+fourteen thousand characters**, and at the two thousand characters this claim is
+about, 30,25 % of the index is ever reached, carrying 32,90 % of the bill. The
+waste is 18,29 % of the index never chosen and 1,76 % never even in a pool, and it
+is spread across every document — the median document has 93,1 % of its claims
+used at the wide budget — so there is no document to prune. The four dollars are
+not an index nobody reads. They are granularity RAPTOR does not have to buy:
+RAPTOR produces 5,8× more compressed text per dollar (15,0× compression against
+2,23×), and at a tight budget 15× compression leaves no resolution.
+
+Amortised over ten thousand questions the per-question cost is 0,00041 $ against
+RAPTOR's 0,00001 $ and GraphRAG's 0,00361 $. RAPTOR is cheaper per question at
+every workload; the claim layer's only measured advantage is the tight budget.
+
+The sections from *Build* to *Notes* below are the pilot's first publication,
+rendered by `report.py` from the manifest and kept for the record: they compare
+unequal volumes and render each claim as its quotation. The comparison to quote is
+§7.0 above.
 
 <!-- PILOT-TABLE -->
 
@@ -1324,14 +1422,28 @@ variance it would measure, is in §6's full-run budget, not in this pilot.
 client-facing surface is three tools in `ontomcp` — `documents_ask`,
 `documents_claim`, `documents_query` — and that the ranking they answer with is a
 Rust port of `compiler.documents.ask`, not a call into Python. The compiler is
-untouched: `ontocore documents ingest` still writes the artifact, and the server
+untouched: `ontocore ingest` still writes the artifact, and the server
 only reads it — no model call, no network, no file written.
 
 | tool | input | answer |
 |---|---|---|
-| `documents_ask` | `q`, `kb`, `k` (10), `include_unverified` (false) | citations in rank order, each with its quote, locator, score and verdict; the documents they come from; the durations the corpus disagrees about |
+| `documents_ask` | `q`, `kb`, `k` (10), `include_unverified` (false), `budget` (unset) | citations in rank order, each with its quote, locator, score and verdict; the documents they come from; the durations the corpus disagrees about; `chars`, the claim text returned |
 | `documents_claim` | `claim_id`, `kb` | every evidence item with role, quote and locator — each quote re-checked against the document at query time — the verifier's reasons and notes, `conflicts_with`, the source document |
 | `documents_query` | `sparql`, `kb` | the bound rows of a read-only `SELECT` or `ASK` over `graph.ttl` |
+
+`budget` is the knob this curve needed and the tool did not have. `k` counts
+citations, and a citation is not a fixed size: the same ten claims are 4 948
+characters on this corpus and unbounded in principle. `budget` caps the claim text
+(statement plus quote) with `prefix_cut`'s rule from `benchmark/layer/budget.py` —
+the first citation whole, the cut at the first one that does not fit, nothing packed
+around it — and it is applied after the shared ranking, so the parity gates below
+are untouched and the default is exactly the answer the tool gave before.
+
+The envelope that number buys is in §7: at 5 000 characters this layer is level with
+a raw-text BM25 floor (70,6 % against 71,1 % of the gold facts) and past 10 000 the
+floor covers more text per character, because every extra character is more source
+text for it and nothing more for the claims. So a large `budget` buys volume, not
+accuracy, and the tool says so.
 
 A second implementation of the ranking is acceptable only if something proves it
 is not a different system, so eight gates are the price of the port. All eight

@@ -148,6 +148,11 @@ assumed: against a 20-question gold set declared before the first run, BM25 hits
 0.60 recall), and `RESULTS.md` reports the numbers with the diagnosis. The
 `weak` breakdown and both measurements are in `benchmark/docbench/RESULTS.md`.
 
+The retrieval layer was then compared, on a 279-document slice of
+EnterpriseRAG-Bench and 192 gold questions, with GraphRAG, Nano-GraphRAG, RAPTOR
+and a BM25 floor at equal context: the claim, the envelope it holds in and the
+rows that beat it are in **`benchmark/layer/README.md`**.
+
 See `docs/phase2-plan.md` for the pipeline and `examples/demo-corpus/` for the
 corpus manifest, licences and sources. Measured extraction results are in
 `benchmark/docbench/RESULTS.md`.

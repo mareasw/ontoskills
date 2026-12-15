@@ -95,6 +95,11 @@ pub struct Citation {
 }
 
 impl Citation {
+    /// Characters this citation contributes to an answer: what the reader reads.
+    fn text_chars(&self) -> usize {
+        self.statement.chars().count() + self.quote.chars().count()
+    }
+
     /// `Title, p. 3, Section > Subsection`, the label the CLI prints.
     pub fn label(&self) -> String {
         let mut bits = vec![if self.title.is_empty() {
@@ -130,6 +135,8 @@ pub struct Answer {
     /// How many claims the question was ranked against. Provenance for a reader
     /// asking "did this search the whole corpus or a slice of it?".
     pub searched: usize,
+    /// Characters of claim text returned, counted the way `budget` is.
+    pub chars: usize,
 }
 
 impl Answer {
@@ -144,6 +151,31 @@ impl Answer {
         }
         seen
     }
+}
+
+/// The longest prefix of `citations` whose claim text fits `budget`.
+///
+/// Mirrors `benchmark/layer/budget.py::prefix_cut`, the single definition the
+/// published budget curves were cut with: an empty unit spends nothing, the first
+/// non-empty unit is kept whole whatever its size, and the cut happens at the
+/// first unit that does not fit instead of packing smaller ones after it. Packing
+/// would buy text the rival is not allowed to buy, and the difference would land
+/// in the coverage column as if it were quality.
+pub fn cut_to_budget(citations: Vec<Citation>, budget: Option<usize>) -> (Vec<Citation>, usize) {
+    let mut kept = Vec::new();
+    let mut used = 0;
+    for citation in citations {
+        let chars = citation.text_chars();
+        if chars == 0 {
+            continue;
+        }
+        if !kept.is_empty() && budget.is_some_and(|budget| used + chars > budget) {
+            break;
+        }
+        used += chars;
+        kept.push(citation);
+    }
+    (kept, used)
 }
 
 /// The BM25 index over the claims the verifier passed.
@@ -390,16 +422,25 @@ pub fn round4(value: f64) -> f64 {
 /// exactly as `ask.py` builds it; `cover_select` then decides which of them come
 /// back. The search itself is unchanged, so a corpus whose quotes share no
 /// question term still answers with the ranker's own order.
-pub fn ask(kb: &Kb, question: &str, limit: usize, include_unverified: bool) -> Answer {
+pub fn ask(
+    kb: &Kb,
+    question: &str,
+    limit: usize,
+    include_unverified: bool,
+    budget: Option<usize>,
+) -> Answer {
     let index = kb.index_with(include_unverified);
     let pool = index.search(kb, question, limit.saturating_mul(10).max(100));
     let citations = cover_select(pool, index, question, limit);
+    let (citations, chars) = cut_to_budget(citations, budget);
+    // After the cut, so a tension never cites a claim the caller was not given.
     let tensions = find_tensions(&citations);
     Answer {
         question: question.to_string(),
         citations,
         tensions,
         searched: index.len(),
+        chars,
     }
 }
 
@@ -891,14 +932,14 @@ mod tests {
     #[test]
     fn an_empty_question_ranks_nothing() {
         let kb = fixture();
-        assert!(ask(&kb, "", 10, false).citations.is_empty());
-        assert!(ask(&kb, "the and of", 10, false).citations.is_empty());
+        assert!(ask(&kb, "", 10, false, None).citations.is_empty());
+        assert!(ask(&kb, "the and of", 10, false, None).citations.is_empty());
     }
 
     #[test]
     fn a_question_cites_claims_that_carry_its_words() {
         let kb = fixture();
-        let answer = ask(&kb, "What are the default size limits for file uploads?", 10, false);
+        let answer = ask(&kb, "What are the default size limits for file uploads?", 10, false, None);
         assert!(!answer.citations.is_empty());
         for citation in &answer.citations {
             assert!(!citation.claim_id.is_empty());
@@ -941,7 +982,7 @@ mod tests {
                 .iter()
                 .map(|citation| citation["claim_id"].as_str().expect("claim id"))
                 .collect();
-            let got: Vec<String> = ask(&kb, question, 10, false)
+            let got: Vec<String> = ask(&kb, question, 10, false, None)
                 .citations
                 .into_iter()
                 .map(|citation| citation.claim_id)
@@ -974,6 +1015,65 @@ mod tests {
                 "{doc_id}: token stream differs from Python"
             );
         }
+    }
+
+    fn citation(chars: usize) -> Citation {
+        Citation {
+            claim_id: "claim".to_string(),
+            doc_id: "doc".to_string(),
+            title: String::new(),
+            statement: "s".repeat(chars),
+            quote: String::new(),
+            page: None,
+            char_start: None,
+            char_end: None,
+            section_path: Vec::new(),
+            url: String::new(),
+            score: 0.0,
+            verdict: "strong".to_string(),
+        }
+    }
+
+    #[test]
+    fn a_budget_keeps_the_first_citation_whole_however_large_it_is() {
+        let (kept, used) = cut_to_budget(vec![citation(500)], Some(10));
+        assert_eq!(kept.len(), 1);
+        assert_eq!(used, 500);
+    }
+
+    #[test]
+    fn a_budget_cuts_at_the_first_that_does_not_fit_and_packs_nothing_around_it() {
+        // 100 + 400 + 50 against 300: the 50 would still fit, and keeping it
+        // would buy text the rival is not allowed to buy.
+        let (kept, used) = cut_to_budget(
+            vec![citation(100), citation(400), citation(50)],
+            Some(300),
+        );
+        assert_eq!(kept.len(), 1);
+        assert_eq!(used, 100);
+    }
+
+    #[test]
+    fn an_empty_citation_spends_nothing_of_the_budget() {
+        let (kept, used) = cut_to_budget(vec![citation(0), citation(100)], Some(100));
+        assert_eq!(kept.len(), 1);
+        assert_eq!(used, 100);
+    }
+
+    #[test]
+    fn without_a_budget_every_citation_is_kept() {
+        let (kept, used) = cut_to_budget(vec![citation(10), citation(20)], None);
+        assert_eq!(kept.len(), 2);
+        assert_eq!(used, 30);
+    }
+
+    #[test]
+    fn the_budget_is_counted_in_characters_not_bytes() {
+        let mut wide = citation(0);
+        wide.statement = "è".repeat(100);
+        let (kept, used) = cut_to_budget(vec![wide], Some(100));
+        assert_eq!(kept.len(), 1);
+        assert_eq!(used, 100);
     }
 }
 
