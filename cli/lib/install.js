@@ -8,6 +8,7 @@ const {
   CACHE_DIR,
   CORE_DIR,
   ONTOLOGY_AUTHOR_DIR,
+  SKILLS_DIR,
   EMBEDDINGS_DIR,
   SKILLS_AUTHOR_DIR,
   CORE_ONTOLOGY_PATH,
@@ -26,6 +27,7 @@ const {
 
 const {
   loadRegistryLock,
+  saveRegistryLock,
   loadReleaseLock,
   saveReleaseLock,
   rebuildIndexes,
@@ -473,6 +475,17 @@ function findPython() {
   fail("python3 is required to install ontocore");
 }
 
+function buildOntocoreWrapperScript({ homeRoot, skillsDir, venvDir }) {
+  const script = [
+    "#!/usr/bin/env bash",
+    `export ONTOSKILLS_ONTOLOGY_ROOT="${path.join(homeRoot, "ontologies")}"`,
+    `export ONTOSKILLS_SKILLS_DIR="${skillsDir}"`,
+    `exec "${path.join(venvDir, "bin", "ontocore")}" "$@"`,
+    "",
+  ].join("\n");
+  return script;
+}
+
 async function installCore() {
   await ensureLayout();
   const release = await fetchLatestRelease(DEFAULT_REPOSITORY);
@@ -494,7 +507,7 @@ async function installCore() {
   runCommand(pip, ["install", wheelPath]);
 
   const wrapperPath = path.join(BIN_DIR, "ontocore");
-  const script = `#!/usr/bin/env bash\nexec "${path.join(venvDir, "bin", "ontocore")}" "$@"\n`;
+  const script = buildOntocoreWrapperScript({ homeRoot: HOME_ROOT, skillsDir: SKILLS_DIR, venvDir });
   await fsp.writeFile(wrapperPath, script, "utf-8");
   await fsp.chmod(wrapperPath, 0o755);
 
@@ -638,6 +651,7 @@ async function importSource(repoRef) {
 }
 
 module.exports = {
+  buildOntocoreWrapperScript,
   installSkill,
   installPackage,
   installSingleTarget,

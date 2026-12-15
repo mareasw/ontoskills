@@ -15,8 +15,8 @@ It is backed by OntoStore and exposed in two places:
 ## Quick example
 
 ```bash
-ontoskills search xlsx
-ontoskills install mareasw/office/xlsx
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 Skills are enabled by default on install.
@@ -31,9 +31,9 @@ OntoStore installs use qualified ids:
 
 Examples:
 
-- `mareasw/greeting/hello`
 - `obra/superpowers/test-driven-development`
 - `obra/superpowers/systematic-debugging`
+- `anthropics/claude-office-skills/pdf-form-filler`
 
 Install resolution supports three levels:
 
@@ -50,19 +50,19 @@ Install resolution supports three levels:
 3. Install the skill locally — it's enabled automatically.
 
 ```bash
-ontoskills install mareasw/greeting/hello
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 If you previously disabled a skill and want to re-enable it:
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 To install with semantic search embeddings:
 
 ```bash
-ontoskills install mareasw/greeting/hello --with-embeddings
+npx ontoskills install obra/superpowers/test-driven-development --with-embeddings
 ```
 
 ## Official vs third-party
@@ -72,7 +72,7 @@ The official marketplace is built in by default.
 Third-party stores can be added separately:
 
 ```bash
-ontoskills store add-source acme https://example.com/index.json
+npx ontoskills store add-source acme https://example.com/index.json
 ```
 
 Those stores become visible to `ontoskills search`, but OntoStore remains the default discovery path.

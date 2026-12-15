@@ -17,7 +17,7 @@ Most users don't need it — you only need OntoCore if you want to:
 ## Installation
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 This creates a managed compiler runtime under:
@@ -28,7 +28,7 @@ This creates a managed compiler runtime under:
 
 Requirements:
 - **Python** 3.10+
-- **Anthropic API key** (set `ANTHROPIC_API_KEY` env var)
+- **OpenAI-compatible API key** (set `OPENAI_API_KEY` env var)
 
 > **Optional:** Install `ontocore[embeddings]` to enable per-skill embedding generation for semantic search (recommended for large skill catalogs):
 > ```bash
@@ -64,7 +64,7 @@ SKILL.md → flat blocks → section tree → knowledge nodes
 
 1. **Flat block extraction** — The parser tokenizes markdown into typed blocks: paragraphs, code blocks, tables, bullet lists, ordered procedures, blockquotes, flowcharts, templates, HTML blocks, frontmatter, and headings
 2. **Section tree building** — Blocks are organized into a hierarchical tree based on heading levels, preserving document structure with parent-child relationships
-3. **LLM enhancement** (optional) — If `ANTHROPIC_API_KEY` is set, an LLM skeleton step improves section nesting before falling back to deterministic tree building
+3. **LLM enhancement** (optional) — If `OPENAI_API_KEY` is set, an LLM skeleton step improves section nesting before falling back to deterministic tree building
 
 ### Content block types
 
@@ -173,7 +173,7 @@ ontocore view --kb kb
 ### Query the graph
 
 ```bash
-ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?s WHERE { ?s a oc:Skill }"
 ```
 
 Runs SPARQL queries against the compiled ontology.
@@ -292,7 +292,7 @@ See [Skill Authoring](/docs/authoring/) for practical guidance on writing skills
 | `OrphanSubSkillsError` | `.md` files without parent `SKILL.md` | Create SKILL.md in directory |
 | `SecurityError` | Content blocked by security pipeline | Review content, use `--skip-security` if safe |
 | `OntologyValidationError` | SHACL validation failed | Fix reported constraint violations |
-| `ExtractionError` | LLM extraction failed | Check ANTHROPIC_API_KEY, retry |
+| `ExtractionError` | LLM extraction failed | Check OPENAI_API_KEY, retry |
 
 ---
 
@@ -300,9 +300,10 @@ See [Skill Authoring](/docs/authoring/) for practical guidance on writing skills
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `ANTHROPIC_API_KEY` | Anthropic API key | Required |
-| `ANTHROPIC_BASE_URL` | API base URL | `https://api.anthropic.com` |
-| `SECURITY_MODEL` | Model for security review | `claude-opus-4-6` |
+| `OPENAI_API_KEY` | OpenAI-compatible API key | Required |
+| `OPENAI_BASE_URL` | API base URL | `https://api.openai.com/v1` |
+| `OPENAI_MODEL` | Model used by the compiler | `gpt-4o-mini` |
+| `SECURITY_MODEL` | Model for security review | same as `OPENAI_MODEL` |
 | `DEFAULT_SKILLS_AUTHOR` | Default author for skills with no package structure | `local` |
 
 ---

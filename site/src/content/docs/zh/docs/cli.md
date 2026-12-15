@@ -15,8 +15,8 @@ sidebar:
 # 首次设置
 npx ontoskills install mcp
 
-# 引导后，直接使用
-ontoskills --help
+# CLI 通过 npx 运行；把 ~/.ontoskills/bin 加入 PATH 以便调用 ontocore
+npx ontoskills --help
 ```
 
 ---
@@ -28,10 +28,10 @@ ontoskills --help
 安装 MCP 运行时，或在一条命令中安装并引导一个或多个 MCP 客户端。
 
 ```bash
-ontoskills install mcp
-ontoskills install mcp --claude
-ontoskills install mcp --codex --cursor
-ontoskills install mcp --cursor --vscode --project
+npx ontoskills install mcp
+npx ontoskills install mcp --claude
+npx ontoskills install mcp --codex --cursor
+npx ontoskills install mcp --cursor --vscode --project
 ```
 
 创建：
@@ -62,7 +62,7 @@ ontoskills install mcp --cursor --vscode --project
 安装 OntoCore 编译器（可选）。
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 需要 Python 3.10+。创建 `~/.ontoskills/core/` 作为编译器运行时。
@@ -76,9 +76,9 @@ ontoskills install core
 在 OntoStore 中搜索技能。
 
 ```bash
-ontoskills search hello
-ontoskills search pdf
-ontoskills search "office document"
+npx ontoskills search test-driven
+npx ontoskills search pdf
+npx ontoskills search "office document"
 ```
 
 ### `install <package-id>`
@@ -86,8 +86,8 @@ ontoskills search "office document"
 从 OntoStore 安装技能。
 
 ```bash
-ontoskills install mareasw/greeting/hello
-ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 包 ID 支持多级解析：
@@ -107,7 +107,7 @@ ontoskills install obra/superpowers/test-driven-development
 为 MCP 运行时重新启用已禁用的技能。
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 技能安装后默认启用。使用此命令重新启用之前禁用的技能。
@@ -117,7 +117,7 @@ ontoskills enable mareasw/greeting/hello
 禁用技能但不删除。
 
 ```bash
-ontoskills disable mareasw/greeting/hello
+npx ontoskills disable obra/superpowers/test-driven-development
 ```
 
 ### `remove <package-id>`
@@ -125,7 +125,7 @@ ontoskills disable mareasw/greeting/hello
 移除已安装的技能。
 
 ```bash
-ontoskills remove mareasw/greeting/hello
+npx ontoskills remove obra/superpowers/test-driven-development
 ```
 
 ### `list-installed`
@@ -133,7 +133,7 @@ ontoskills remove mareasw/greeting/hello
 列出所有已安装的技能。
 
 ```bash
-ontoskills list-installed
+npx ontoskills list-installed
 ```
 
 ---
@@ -145,7 +145,7 @@ ontoskills list-installed
 列出配置的技能商店。
 
 ```bash
-ontoskills store list
+npx ontoskills store list
 ```
 
 ### `store add-source <name> <url>`
@@ -153,7 +153,7 @@ ontoskills store list
 添加第三方技能商店。
 
 ```bash
-ontoskills store add-source acme https://example.com/skills/index.json
+npx ontoskills store add-source acme https://example.com/skills/index.json
 ```
 
 ---
@@ -165,7 +165,7 @@ ontoskills store add-source acme https://example.com/skills/index.json
 导入包含 SKILL.md 文件的原始 Git 仓库。
 
 ```bash
-ontoskills import-source https://github.com/user/skill-repo
+npx ontoskills import-source https://github.com/user/skill-repo
 ```
 
 导入的技能存储在 `~/.ontoskills/skills/author/` 下，并编译到 `~/.ontoskills/ontologies/author/`。
@@ -220,8 +220,8 @@ ontocore compile -v               # 详细输出
 对已编译的本体运行 SPARQL 查询。
 
 ```bash
-ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
-ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
+ontocore query "PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ```
 
 ### `list-skills`
@@ -278,9 +278,9 @@ ontocore security-audit
 更新组件或技能。
 
 ```bash
-ontoskills update mcp
-ontoskills update core
-ontoskills update obra/superpowers/test-driven-development
+npx ontoskills update mcp
+npx ontoskills update core
+npx ontoskills update obra/superpowers/test-driven-development
 ```
 
 ### `rebuild-index`
@@ -288,7 +288,7 @@ ontoskills update obra/superpowers/test-driven-development
 重建本体索引。
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 ### `doctor`
@@ -296,7 +296,7 @@ ontoskills rebuild-index
 诊断安装问题。
 
 ```bash
-ontoskills doctor
+npx ontoskills doctor
 ```
 
 检查：
@@ -314,7 +314,7 @@ ontoskills doctor
 删除整个托管主目录。
 
 ```bash
-ontoskills uninstall --all
+npx ontoskills uninstall --all
 ```
 
 **警告：** 这会删除 `~/.ontoskills/` 下的所有内容。
@@ -353,8 +353,9 @@ ontoskills uninstall --all
 
 | 变量 | 描述 | 默认值 |
 |------|------|--------|
-| `ANTHROPIC_API_KEY` | 用于编译的 API key | 编译器必需 |
-| `ANTHROPIC_BASE_URL` | API 基础 URL | `https://api.anthropic.com` |
+| `OPENAI_API_KEY` | 用于编译的 API key | 编译器必需 |
+| `OPENAI_BASE_URL` | API 基础 URL | `https://api.openai.com/v1` |
+| `OPENAI_MODEL` | 编译器使用的模型 | `gpt-4o-mini` |
 | `ONTOSKILLS_HOME` | 托管主目录 | `~/.ontoskills` |
 
 ---

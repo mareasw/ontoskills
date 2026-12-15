@@ -87,13 +87,20 @@ flowchart LR
 ## 快速开始
 
 ```bash
-# 安装 MCP 运行时并引导你的客户端
+# 安装运行时和查询/编译 CLI
 npx ontoskills install mcp --claude
+npx ontoskills install core
 
-# 或单独安装 Python 编译器
-pip install ontocore
-ontocore compile
+# 从 OntoStore 安装一个技能
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
+
+# 把托管可执行文件加入 PATH，然后查询编译后的本体
+export PATH="$HOME/.ontoskills/bin:$PATH"
+ontocore query 'PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }'
 ```
+
+这些步骤不需要 API key。编译自己的技能需要 OpenAI 兼容的 `OPENAI_API_KEY`（见[完整安装指南](https://ontoskills.sh/zh/docs/getting-started/)）。
 
 [→ 完整安装指南](https://ontoskills.sh/zh/docs/getting-started/)
 

@@ -20,8 +20,8 @@ OntoSkills uses a simple distribution model:
 OntoStore ships with the product. No configuration needed.
 
 ```bash
-ontoskills search hello
-ontoskills install mareasw/greeting/hello
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 Skills are automatically enabled on install.
@@ -36,10 +36,10 @@ Opt-in stores maintained by other teams or communities.
 
 ```bash
 # Add a store
-ontoskills store add-source acme https://example.com/index.json
+npx ontoskills store add-source acme https://example.com/index.json
 
 # List configured stores
-ontoskills store list
+npx ontoskills store list
 ```
 
 Third-party packages use the same ID format and install flow.
@@ -49,7 +49,7 @@ Third-party packages use the same ID format and install flow.
 Raw repositories with `SKILL.md` files, compiled locally.
 
 ```bash
-ontoskills import-source https://github.com/user/skill-repo
+npx ontoskills import-source https://github.com/user/skill-repo
 ```
 
 - Cloned to `~/.ontoskills/skills/author/`
@@ -63,7 +63,7 @@ ontoskills import-source https://github.com/user/skill-repo
 ### Install
 
 ```bash
-ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 Downloads compiled `.ttl` from the store and places it in `~/.ontoskills/ontologies/`.
@@ -71,7 +71,7 @@ Downloads compiled `.ttl` from the store and places it in `~/.ontoskills/ontolog
 To also download semantic search embedding artifacts:
 
 ```bash
-ontoskills install obra/superpowers/test-driven-development --with-embeddings
+npx ontoskills install obra/superpowers/test-driven-development --with-embeddings
 ```
 
 Install resolution supports three levels:
@@ -85,8 +85,8 @@ Install resolution supports three levels:
 ### Enable / Disable
 
 ```bash
-ontoskills disable obra/superpowers/test-driven-development
-ontoskills enable obra/superpowers/test-driven-development
+npx ontoskills disable obra/superpowers/test-driven-development
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 Skills are enabled by default on install. Use `disable` to hide a skill from OntoMCP without removing it. Use `enable` to re-enable.
@@ -94,7 +94,7 @@ Skills are enabled by default on install. Use `disable` to hide a skill from Ont
 ### Update
 
 ```bash
-ontoskills update obra/superpowers/test-driven-development
+npx ontoskills update obra/superpowers/test-driven-development
 ```
 
 Fetches the latest version from the store.
@@ -102,7 +102,7 @@ Fetches the latest version from the store.
 ### Remove
 
 ```bash
-ontoskills remove obra/superpowers/test-driven-development
+npx ontoskills remove obra/superpowers/test-driven-development
 ```
 
 Deletes the package from local storage.
@@ -110,7 +110,7 @@ Deletes the package from local storage.
 ### Rebuild index
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 Regenerates `~/.ontoskills/ontologies/system/index.enabled.ttl` from all enabled skills. Run this if you manually modified `.ttl` files.
@@ -189,8 +189,8 @@ Stores serve a static `index.json`:
 If a skill was disabled, re-enable it:
 
 ```bash
-ontoskills enable obra/superpowers/test-driven-development
-ontoskills rebuild-index
+npx ontoskills enable obra/superpowers/test-driven-development
+npx ontoskills rebuild-index
 ```
 
 ### "Source import failed"
@@ -198,7 +198,7 @@ ontoskills rebuild-index
 Ensure OntoCore is installed:
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 Then retry the import.
@@ -218,7 +218,7 @@ This is only needed when built with `--features embeddings` for semantic search.
 Rebuild from scratch:
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 ---

@@ -1,16 +1,16 @@
 ---
 title: Getting Started
-description: Install OntoSkills and query your first skill
+description: Install OntoSkills, install a skill from OntoStore, and query its compiled ontology
 sidebar:
   order: 2
 ---
 
-In this tutorial, you'll install OntoSkills and run your first SPARQL query against a compiled skill ontology.
+In this tutorial you install the managed runtime, install a skill from OntoStore, and query its compiled ontology with SPARQL. No API key is needed for these steps; a key is required only when you compile your own skills.
 
 **What you'll have at the end:**
-- A working OntoSkills installation
-- A skill installed from OntoStore
-- A successful SPARQL query result
+- A working OntoSkills installation with OntoMCP and the OntoCore CLI
+- A skill installed and enabled from OntoStore
+- A successful SPARQL query over the compiled ontology
 
 Time: ~5 minutes
 
@@ -18,17 +18,15 @@ Time: ~5 minutes
 
 ## Prerequisites
 
-Before you start, make sure you have:
-
 - **Node.js** 18+ ([install](https://nodejs.org/))
-- **Git** ([install](https://git-scm.com/))
-- **Anthropic API key** (get one at [console.anthropic.com](https://console.anthropic.com/))
+- **Python** 3.10+ (used by the managed `ontocore` environment in Step 3)
+- A terminal on Linux or macOS
+
+No API key is required for this tutorial. The commands use `npx ontoskills`, so you do not need a global install.
 
 ---
 
-## Step 1: Install the CLI
-
-Open your terminal and run:
+## Step 1: Install the runtime
 
 ```bash
 npx ontoskills install mcp
@@ -36,101 +34,95 @@ npx ontoskills install mcp
 
 This creates a managed home at `~/.ontoskills/` with:
 - `bin/ontomcp` — the MCP runtime
-- `ontologies/` — compiled ontology packages
+- `ontologies/` — the core ontology and installed skill modules
 - `state/` — lockfiles and metadata
 
-**Expected output:**
+To wire the MCP runtime into an AI client at the same time, pass the client flag, for example:
+
+```bash
+npx ontoskills install mcp --claude
 ```
-✓ Installed ontomcp to ~/.ontoskills/bin/ontomcp
-✓ Created ~/.ontoskills/ontologies/
-✓ Created ~/.ontoskills/state/
+
+**Expected output (starts with):**
+```text
+Installed ontomcp ...
 ```
 
 ---
 
 ## Step 2: Install a skill from OntoStore
 
-OntoStore is built in. Let's install a greeting skill:
+OntoStore is built in. Search for a skill and install it:
 
 ```bash
-ontoskills search hello
-```
-
-**Expected output:**
-```
-Found 1 skill:
-  mareasw/greeting/hello - Simple greeting skill
-```
-
-Install it (auto-enabled on install):
-
-```bash
-ontoskills install mareasw/greeting/hello
-```
-
-> **Note:** Install IDs are resolved at three levels: `author/package/skill`, `author/package`, or just `skill`. The CLI finds the best match automatically.
-
-**Expected output:**
-```
-✓ Installed mareasw/greeting/hello
-```
-
----
-
-## Step 3: Query the skill
-
-Now let's query the installed skill using SPARQL:
-
-```bash
-ontocore query "SELECT ?skill ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }"
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 **Expected output:**
 ```text
-?skill                    ?intent
-─────────────────────────────────────
-skill:hello               "say_hello"
+obra/superpowers/test-driven-development - Use when implementing any feature or bugfix, before writing implementation code
+Installed skill obra/superpowers/test-driven-development
 ```
 
-You just queried a compiled ontology. The result is deterministic — same query, same result, every time.
+> **Note:** Install IDs are resolved at three levels: `author/package/skill`, `author/package`, or just `skill`. The CLI finds the best match automatically. Synonyms and longer matches are listed by `npx ontoskills search <query>`.
 
 ---
 
-## Step 4: (Optional) Install the compiler
+## Step 3: Install the OntoCore CLI
 
-If you want to write custom skills from source, install the compiler:
-
-```bash
-ontoskills install core
-```
-
-Requirements:
-- **Python** 3.10+
-- `ANTHROPIC_API_KEY` environment variable set
-
-> **Optional:** Install `ontocore[embeddings]` to enable semantic embedding generation during compilation (recommended for large skill catalogs):
-> ```bash
-> pip install ontocore[embeddings]
-> ```
+`ontocore` is the command used to query the compiled ontology. It runs in a managed Python virtual environment and requires Python 3.10+.
 
 ```bash
-export ANTHROPIC_API_KEY="your-key-here"
-ontocore init-core
+npx ontoskills install core
 ```
 
-This creates `core.ttl` — the base ontology with classes and properties.
+**Expected output (starts with):**
+```text
+Installed ontocore ...
+```
+
+Add the managed binaries to your `PATH` for this terminal:
+
+```bash
+export PATH="$HOME/.ontoskills/bin:$PATH"
+```
+
+Add that line to your shell profile (`~/.bashrc`, `~/.zshrc`) to persist it.
 
 ---
 
-## Step 5: (Optional) Write your first skill
-
-Create a simple skill:
+## Step 4: Query the installed skill
 
 ```bash
-mkdir -p skills/my-first-skill
+ontocore query 'PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }'
 ```
 
-Create `skills/my-first-skill/SKILL.md`:
+**Expected output:** four intents from `test-driven-development`:
+
+```text
+fix bugs with test-first approach
+implement features with TDD
+refactor code safely
+write verified production code
+```
+
+You queried a compiled ontology. The result is deterministic: the same query returns the same rows every time, with no model call.
+
+---
+
+## Step 5: (Optional) Write and compile your own skill
+
+Compiling a new skill calls an OpenAI-compatible model, so set an API key first:
+
+```bash
+export OPENAI_API_KEY="your-key-here"
+# Optional, for another OpenAI-compatible gateway:
+# export OPENAI_BASE_URL="https://your-gateway/v1"
+# export OPENAI_MODEL="gpt-4o-mini"
+```
+
+Create a simple skill in `skills/my-first-skill/SKILL.md`:
 
 ```markdown
 # My First Skill
@@ -154,30 +146,24 @@ Use when the user wants a friendly greeting.
 Compile it:
 
 ```bash
-ontocore compile my-first-skill
+ontocore compile my-first-skill -i ./skills
 ```
 
 **Expected output:**
-```
+```text
 ✓ Compiled my-first-skill
   Nature: A simple demonstration skill
   Intents: greet_user
-```
-
-Query your skill:
-
-```bash
-ontocore query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?intent }"
 ```
 
 ---
 
 ## What you learned
 
-- How to install OntoSkills CLI and MCP runtime
-- How to install skills from OntoStore
-- How to query skills with SPARQL
-- (Optional) How to write and compile your own skill
+- How to install the OntoMCP runtime and the OntoCore CLI
+- How to install a skill from OntoStore
+- How to query the compiled ontology with SPARQL
+- How to set an API key and compile your own skill
 
 ---
 
@@ -190,6 +176,7 @@ Now that you're set up:
 | Learn all CLI commands | [CLI Reference](/docs/cli/) |
 | Browse available skills | [OntoStore](/ontostore/) |
 | Write custom skills | [Skill Authoring](/docs/authoring/) |
+| Compile documents into cited claims | [Document knowledge base](/docs/documents/) |
 | Understand how it works | [Architecture](/docs/architecture/) |
 | Connect to your AI client | [MCP Setup](/docs/mcp/) |
 | Fix issues | [Troubleshooting](/docs/troubleshooting/) |
@@ -198,34 +185,47 @@ Now that you're set up:
 
 ## Common issues
 
-### "Command not found: ontoskills"
+### "Command not found: npx" or "Node.js is required"
 
-Make sure you ran `npx ontoskills install mcp` and the `~/.ontoskills/bin` directory is in your PATH, or use `npx ontoskills` as the command.
+Install Node.js 18+ and reopen your terminal.
 
-### "ANTHROPIC_API_KEY not set"
+### "ontocore: command not found"
+
+Install OntoCore (`npx ontoskills install core`) and add the managed bin directory to your `PATH`:
 
 ```bash
-export ANTHROPIC_API_KEY="your-key-here"
+export PATH="$HOME/.ontoskills/bin:$PATH"
 ```
 
-Add this to your shell profile (`~/.bashrc`, `~/.zshrc`) to persist.
+### "OPENAI_API_KEY not set" / "no base URL" / "no model"
 
-### "No skills found"
+Compiling a skill needs an OpenAI-compatible model. Set the variables in Step 5, then retry. Querying an installed skill does not need them.
 
-Skills are enabled by default on install. If you previously disabled one, re-enable it:
+### "Skill not found"
+
+Search for an existing qualified ID and retry:
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills search test-driven
+```
+
+### "No skills found in ontology"
+
+Install at least one skill (Step 2) and rebuild the index if you changed files by hand:
+
+```bash
+npx ontoskills rebuild-index
 ```
 
 ### "SHACL validation failed"
 
 Your skill is missing required fields. Check:
-- At least one `resolvesIntent`
-- The skill has clear structure
+- At least one intent in the "When To Use" section
+- A clear one-line statement at the top
+- Valid YAML frontmatter with `name` and `description`
 
 Run with `-v` for details:
 
 ```bash
-ontocore compile my-skill -v
+ontocore compile my-skill -i ./skills -v
 ```

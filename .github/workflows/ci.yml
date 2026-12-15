@@ -130,6 +130,20 @@ jobs:
         run: |
           python -c "import benchmark.retrieval.adapters, benchmark.retrieval.metrics, benchmark.retrieval.partition, benchmark.retrieval.runner, benchmark.retrieval.baselines, benchmark.retrieval.dense, benchmark.retrieval.summarize, benchmark.retrieval.locator, benchmark.layer.corpus, benchmark.layer.score, benchmark.layer.answers, benchmark.layer.embed_server, benchmark.layer.meter_proxy, benchmark.layer.text_refusal, benchmark.layer.run_lightrag, benchmark.layer.run_graphrag, benchmark.layer.report, benchmark.layer.artifacts, benchmark.layer.capability, benchmark.layer.build_record, benchmark.layer.interval"
 
+  cli:
+    name: cli (node tests)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test
+        run: node --test cli/tests/*.test.js
+
   site:
     name: site (build and internal links)
     runs-on: ubuntu-latest

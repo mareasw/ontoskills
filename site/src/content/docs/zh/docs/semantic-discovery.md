@@ -173,13 +173,13 @@ ontocore export-embeddings --ontology-root ./ontoskills --output-dir ./embedding
 ### 安装 + 可选嵌入
 
 ```bash
-ontoskills install obra/superpowers
+npx ontoskills install obra/superpowers
 ```
 
 默认仅安装 `ontoskill.ttl` + `package.json`（不包含嵌入）。如需包含每技能嵌入文件用于语义搜索：
 
 ```bash
-ontoskills install obra/superpowers --with-embeddings
+npx ontoskills install obra/superpowers --with-embeddings
 ```
 
 CLI 会下载每技能 `intents.json` 文件到技能目录。MCP 服务器启动时自动扫描本体树发现它们 — 无需集中合并步骤。

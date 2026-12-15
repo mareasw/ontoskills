@@ -17,7 +17,7 @@ sidebar:
 ## 安装
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 这将在以下位置创建托管的编译器运行时：
@@ -28,7 +28,7 @@ ontoskills install core
 
 系统要求：
 - **Python** 3.10+
-- **Anthropic API key**（设置 `ANTHROPIC_API_KEY` 环境变量）
+- **OpenAI-compatible API key**（设置 `OPENAI_API_KEY` 环境变量）
 
 > **可选：** 安装 `ontocore[embeddings]` 以启用每技能嵌入生成，用于语义搜索（大型技能目录推荐）：
 > ```bash
@@ -64,7 +64,7 @@ SKILL.md → 平坦块 → 节树 → 知识节点
 
 1. **平坦块提取** — 解析器将 Markdown 分词为类型化块：段落、代码块、表格、项目列表、有序过程、引用、流程图、模板、HTML 块、前置元数据和标题
 2. **节树构建** — 块根据标题级别组织为层次树，通过父子关系保留文档结构
-3. **LLM 增强**（可选）— 如果设置了 `ANTHROPIC_API_KEY`，LLM 骨架步骤在回退到确定性树构建之前改善节嵌套
+3. **LLM 增强**（可选）— 如果设置了 `OPENAI_API_KEY`，LLM 骨架步骤在回退到确定性树构建之前改善节嵌套
 
 ### 内容块类型
 
@@ -173,7 +173,7 @@ ontocore view --kb kb
 ### 查询图谱
 
 ```bash
-ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?s WHERE { ?s a oc:Skill }"
 ```
 
 对编译后的本体运行 SPARQL 查询。
@@ -292,7 +292,7 @@ OntoCore 是**缓存感知**的：
 | `OrphanSubSkillsError` | `.md` 文件没有父级 `SKILL.md` | 在目录中创建 SKILL.md |
 | `SecurityError` | 内容被安全流水线阻止 | 审查内容，如果安全使用 `--skip-security` |
 | `OntologyValidationError` | SHACL 验证失败 | 修复报告的约束违规 |
-| `ExtractionError` | LLM 提取失败 | 检查 ANTHROPIC_API_KEY，重试 |
+| `ExtractionError` | LLM 提取失败 | 检查 OPENAI_API_KEY，重试 |
 
 ---
 
@@ -300,9 +300,10 @@ OntoCore 是**缓存感知**的：
 
 | 变量 | 描述 | 默认值 |
 |------|------|--------|
-| `ANTHROPIC_API_KEY` | Anthropic API key | 必需 |
-| `ANTHROPIC_BASE_URL` | API 基础 URL | `https://api.anthropic.com` |
-| `SECURITY_MODEL` | 安全审查模型 | `claude-opus-4-6` |
+| `OPENAI_API_KEY` | OpenAI-compatible API key | 必需 |
+| `OPENAI_BASE_URL` | API 基础 URL | `https://api.openai.com/v1` |
+| `OPENAI_MODEL` | 编译器使用的模型 | `gpt-4o-mini` |
+| `SECURITY_MODEL` | 安全审查模型 | 与 `OPENAI_MODEL` 相同 |
 | `DEFAULT_SKILLS_AUTHOR` | 无包结构的技能的默认作者 | `local` |
 
 ---

@@ -1,184 +1,170 @@
 ---
 title: 快速开始
-description: 安装 OntoSkills 并查询你的第一个技能
+description: 安装 OntoSkills，从 OntoStore 安装技能，并查询其编译后的本体
 sidebar:
   order: 2
 ---
 
-在本教程中，你将安装 OntoSkills 并对已编译的技能本体运行你的第一个 SPARQL 查询。
+在本教程中，你将安装托管运行时、从 OntoStore 安装一个技能，并用 SPARQL 查询编译后的本体。这些步骤不需要 API key；只有在编译自己的技能时才需要。
 
 **完成后你将拥有：**
-- 一个可用的 OntoSkills 安装
-- 一个从 OntoStore 安装的技能
+- 可用的 OntoSkills 安装（包含 OntoMCP 和 OntoCore CLI）
+- 一个从 OntoStore 安装并启用的技能
 - 一个成功的 SPARQL 查询结果
 
-预计时间：~5 分钟
+预计时间：约 5 分钟
 
 ---
 
 ## 前置条件
 
-开始之前，确保你有：
-
 - **Node.js** 18+（[安装](https://nodejs.org/)）
-- **Git**（[安装](https://git-scm.com/)）
-- **Anthropic API key**（从 [console.anthropic.com](https://console.anthropic.com/) 获取）
+- **Python** 3.10+（第三步的托管 `ontocore` 环境需要）
+- Linux 或 macOS 终端
+
+本教程不需要 API key。命令使用 `npx ontoskills`，无需全局安装。
 
 ---
 
-## 第一步：安装 CLI
-
-打开终端并运行：
+## 第一步：安装运行时
 
 ```bash
 npx ontoskills install mcp
 ```
 
-这将在 `~/.ontoskills/` 下创建一个托管主目录，包含：
+这将在 `~/.ontoskills/` 下创建托管主目录，包含：
 
 - `bin/ontomcp` — MCP 运行时
-- `ontologies/` — 已编译的本体包
+- `ontologies/` — 核心本体和已安装的技能模块
 - `state/` — 锁定文件和元数据
 
-**预期输出：**
+如果希望同时把 MCP 运行时接入 AI 客户端，传入客户端参数，例如：
+
+```bash
+npx ontoskills install mcp --claude
 ```
-✓ 已安装 ontomcp 到 ~/.ontoskills/bin/ontomcp
-✓ 已创建 ~/.ontoskills/ontologies/
-✓ 已创建 ~/.ontoskills/state/
+
+**预期输出（以如下内容开头）：**
+```text
+Installed ontomcp ...
 ```
 
 ---
 
 ## 第二步：从 OntoStore 安装技能
 
-OntoStore 已内置。让我们安装一个问候技能：
+OntoStore 已内置。搜索并安装一个技能：
 
 ```bash
-ontoskills search hello
-```
-
-**预期输出：**
-```
-找到 1 个技能：
-  mareasw/greeting/hello - 简单的问候技能
-```
-
-安装它（安装后自动启用）：
-
-```bash
-ontoskills install mareasw/greeting/hello
-```
-
-**预期输出：**
-```
-✓ 已安装 mareasw/greeting/hello
-```
-
-> **注意：** 安装支持多层级限定 ID：`author/package/skill`。例如 `obra/superpowers/test-driven-development` 表示 `obra` 作者、`superpowers` 包、`test-driven-development` 技能。你可以使用 `ontoskills search <query>` 发现可用技能。
-
----
-
-## 第三步：查询技能
-
-现在让我们用 SPARQL 查询已安装的技能：
-
-```bash
-ontocore query "SELECT ?skill ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }"
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 **预期输出：**
 ```text
-?skill                    ?intent
-─────────────────────────────────────
-skill:hello               "say_hello"
+obra/superpowers/test-driven-development - Use when implementing any feature or bugfix, before writing implementation code
+Installed skill obra/superpowers/test-driven-development
 ```
 
-你刚刚查询了一个已编译的本体。结果是确定性的 — 相同的查询，相同的结果，每次都是。
+> **注意：** 安装 ID 支持三个层级：`author/package/skill`、`author/package` 或仅 `skill`。CLI 会自动找到最匹配的项。使用 `npx ontoskills search <query>` 可以查看更多匹配结果。
 
 ---
 
-## 第四步：（可选）安装编译器
+## 第三步：安装 OntoCore CLI
 
-如果你想从源文件编写自定义技能，安装编译器：
-
-```bash
-ontoskills install core
-```
-
-系统要求：
-- **Python** 3.10+
-- 设置 `ANTHROPIC_API_KEY` 环境变量
-
-> **可选：** 安装 `ontocore[embeddings]` 以启用编译期间的语义嵌入生成（推荐用于大型技能目录）：
-> ```bash
-> pip install ontocore[embeddings]
-> ```
+`ontocore` 用于查询编译后的本体。它运行在托管的 Python 虚拟环境中，需要 Python 3.10+。
 
 ```bash
-export ANTHROPIC_API_KEY="你的-key"
-ontocore init-core
+npx ontoskills install core
 ```
 
-这会创建 `core.ttl` — 包含类和属性的基础本体。
+**预期输出（以如下内容开头）：**
+```text
+Installed ontocore ...
+```
+
+把托管可执行文件目录加入当前终端的 `PATH`：
+
+```bash
+export PATH="$HOME/.ontoskills/bin:$PATH"
+```
+
+把这一行加入 shell 配置文件（`~/.bashrc`、`~/.zshrc`）即可持久生效。
 
 ---
 
-## 第五步：（可选）编写你的第一个技能
-
-创建一个简单的技能：
+## 第四步：查询已安装的技能
 
 ```bash
-mkdir -p skills/my-first-skill
+ontocore query 'PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }'
 ```
 
-创建 `skills/my-first-skill/SKILL.md`：
+**预期输出：** `test-driven-development` 的四个意图：
+
+```text
+fix bugs with test-first approach
+implement features with TDD
+refactor code safely
+write verified production code
+```
+
+你刚刚查询了一个编译后的本体。结果是确定性的：同一个查询每次返回相同的行，查询时不调用模型。
+
+---
+
+## 第五步：（可选）编写并编译自己的技能
+
+编译新技能会调用 OpenAI 兼容模型，因此先设置 API key：
+
+```bash
+export OPENAI_API_KEY="你的-key"
+# 可选，用于其他 OpenAI 兼容网关：
+# export OPENAI_BASE_URL="https://your-gateway/v1"
+# export OPENAI_MODEL="gpt-4o-mini"
+```
+
+在 `skills/my-first-skill/SKILL.md` 创建一个简单的技能：
 
 ```markdown
-# 我的第一个技能
+# My First Skill
 
-一个简单的演示技能。
+A simple demonstration skill.
 
-## 功能
+## What It Does
 
-这个技能按名字问候用户。
+This skill greets the user by name.
 
-## 何时使用
+## When To Use
 
-当用户想要友好的问候时使用。
+Use when the user wants a friendly greeting.
 
-## 如何使用
+## How To Use
 
-1. 询问用户的名字
-2. 说"你好，{名字}！"
+1. Ask for the user's name
+2. Say "Hello, {name}!"
 ```
 
 编译它：
 
 ```bash
-ontocore compile my-first-skill
+ontocore compile my-first-skill -i ./skills
 ```
 
 **预期输出：**
-```
-✓ 已编译 my-first-skill
-  性质: 一个简单的演示技能
-  意图: greet_user
-```
-
-查询你的技能：
-
-```bash
-ontocore query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?intent }"
+```text
+✓ Compiled my-first-skill
+  Nature: A simple demonstration skill
+  Intents: greet_user
 ```
 
 ---
 
 ## 你学到了什么
 
-- 如何安装 OntoSkills CLI 和 MCP 运行时
+- 如何安装 OntoMCP 运行时和 OntoCore CLI
 - 如何从 OntoStore 安装技能
-- 如何用 SPARQL 查询技能
-- （可选）如何编写和编译自己的技能
+- 如何用 SPARQL 查询编译后的本体
+- 如何设置 API key 并编译自己的技能
 
 ---
 
@@ -191,42 +177,57 @@ ontocore query "SELECT ?intent WHERE { skill:my_first_skill oc:resolvesIntent ?i
 | 学习所有 CLI 命令 | [CLI 参考](/zh/docs/cli/) |
 | 浏览可用技能 | [OntoStore](/zh/ontostore/) |
 | 编写自定义技能 | [技能创作](/zh/docs/authoring/) |
+| 将文档编译为带引用的声明 | [文档知识库](/zh/docs/documents/) |
 | 理解工作原理 | [架构](/zh/docs/architecture/) |
-| 连接到你的 AI 客户端 | [MCP 设置](/zh/docs/mcp/) |
+| 连接到 AI 客户端 | [MCP 设置](/zh/docs/mcp/) |
 | 修复问题 | [故障排除](/zh/docs/troubleshooting/) |
 
 ---
 
 ## 常见问题
 
-### "命令未找到：ontoskills"
+### “找不到 npx 命令”或“需要 Node.js”
 
-确保你运行了 `npx ontoskills install mcp`，并且 `~/.ontoskills/bin` 目录在你的 PATH 中，或者使用 `npx ontoskills` 作为命令。
+安装 Node.js 18+ 并重新打开终端。
 
-### "ANTHROPIC_API_KEY 未设置"
+### “ontocore: 命令未找到”
 
-```bash
-export ANTHROPIC_API_KEY="你的-key"
-```
-
-将此添加到你的 shell 配置文件（`~/.bashrc`、`~/.zshrc`）以持久化。
-
-### "未找到技能"
-
-技能安装后默认启用。如果之前禁用了，重新启用：
+安装 OntoCore（`npx ontoskills install core`），并把托管 bin 目录加入 `PATH`：
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+export PATH="$HOME/.ontoskills/bin:$PATH"
 ```
 
-### "SHACL 验证失败"
+### “OPENAI_API_KEY 未设置”/“no base URL”/“no model”
+
+编译技能需要 OpenAI 兼容模型。按第五步设置变量后重试。查询已安装的技能不需要这些变量。
+
+### “未找到技能”
+
+搜索已有的限定 ID 后重试：
+
+```bash
+npx ontoskills search test-driven
+```
+
+### “本体中没有找到技能”
+
+至少安装一个技能（第二步）；如果手工修改过文件，重建索引：
+
+```bash
+npx ontoskills rebuild-index
+```
+
+### “SHACL 验证失败”
 
 你的技能缺少必需字段。检查：
-- 至少一个 `resolvesIntent`
-- 技能有清晰的结构
+
+- “When To Use”部分中至少有一个意图
+- 顶部有清晰的一句话声明
+- 有效的 YAML 前置元数据，包含 `name` 和 `description`
 
 使用 `-v` 查看详细信息：
 
 ```bash
-ontocore compile my-skill -v
+ontocore compile my-skill -i ./skills -v
 ```

@@ -87,13 +87,21 @@ flowchart LR
 ## Quick Start
 
 ```bash
-# Install the MCP runtime and bootstrap your client
+# Install the runtime and the query/compile CLI
 npx ontoskills install mcp --claude
+npx ontoskills install core
 
-# Or install the Python compiler separately
-pip install ontocore
-ontocore compile
+# Install a skill from OntoStore
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
+
+# Add the managed binaries to PATH, then query the compiled ontology
+export PATH="$HOME/.ontoskills/bin:$PATH"
+ontocore query 'PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHERE { ?skill a oc:Skill . ?skill oc:resolvesIntent ?intent }'
 ```
+
+No API key is needed for these steps. Compiling your own skills needs an OpenAI-compatible
+`OPENAI_API_KEY` (see the [full installation guide](https://ontoskills.sh/docs/getting-started/)).
 
 [→ Full installation guide](https://ontoskills.sh/docs/getting-started/)
 

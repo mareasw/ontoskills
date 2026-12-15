@@ -3,7 +3,8 @@
 const { log, fail, ensureLayout } = require("./lib/paths");
 const { rebuildIndexes, registryPackageVersion, loadRegistryLock, loadReleaseLock, fetchLatestRelease, searchRegistry, registryAddSource, registryList } = require("./lib/registry");
 const { installSkill, installPackage, installSingleTarget, enableSkill, removeInstalled, installCore, installMcp, updateTarget, importSource } = require("./lib/install");
-const { installMcpBootstrap } = require("./lib/mcp-config");
+const mcpConfig = require("./lib/mcp-config");
+const { installMcpBootstrap } = mcpConfig;
 
 function usage() {
   log(`ontoskills commands:
@@ -202,3 +203,5 @@ if (require.main === module) {
     fail(error && error.stack ? error.stack : String(error));
   });
 }
+
+module.exports = { ...mcpConfig, main };

@@ -15,8 +15,8 @@ OntoSkills 市场是已发布、已编译技能的安装界面。
 ## 快速示例
 
 ```bash
-ontoskills search xlsx
-ontoskills install obra/superpowers/test-driven-development
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 技能安装后默认启用。
@@ -31,18 +31,18 @@ ontoskills install obra/superpowers/test-driven-development
 
 支持多层级解析：
 
-- `mareasw/greeting/hello` — 作者/包/技能
 - `obra/superpowers/test-driven-development` — 作者/包/技能
 - `obra/superpowers/systematic-debugging` — 作者/包/技能
+- `anthropics/claude-office-skills/pdf-form-filler` — 作者/包/技能
 
 你也可以在包级别或作者级别安装：
 
 ```bash
 # 安装整个包中的所有技能
-ontoskills install obra/superpowers
+npx ontoskills install obra/superpowers
 
 # 安装某作者的所有包
-ontoskills install mareasw
+npx ontoskills install obra
 ```
 
 ## 安装流程
@@ -52,19 +52,19 @@ ontoskills install mareasw
 3. 在本地安装技能 — 自动启用。
 
 ```bash
-ontoskills install mareasw/greeting/hello
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 要同时安装语义搜索嵌入文件：
 
 ```bash
-ontoskills install mareasw/greeting/hello --with-embeddings
+npx ontoskills install obra/superpowers/test-driven-development --with-embeddings
 ```
 
 如果之前禁用了技能并想重新启用：
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 ## 官方与第三方
@@ -74,7 +74,7 @@ ontoskills enable mareasw/greeting/hello
 第三方商店可以单独添加：
 
 ```bash
-ontoskills store add-source acme https://example.com/index.json
+npx ontoskills store add-source acme https://example.com/index.json
 ```
 
 这些商店对 `ontoskills search` 可见，但 OntoStore 仍是默认发现路径。
