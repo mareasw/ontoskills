@@ -3,8 +3,8 @@ export default {
     badgeTagline: 'Compiled knowledge for AI agents',
     badgeTerms: ['OWL 2 ontologies', 'Cited claims', 'Rust MCP', 'No model call at query time'],
     headline: 'Knowledge your agent can',
-    headlineAccent: 'look up, not guess.',
-    subheadline: 'Compile skills and documents into validated ontologies and cited claims. Query them deterministically, with no model call.',
+    headlineAccent: 'look up and cite.',
+    subheadline: 'Compile skills and documents into validated ontologies and cited claims. Queries are deterministic and call no model.',
     cta: 'Browse OntoStore',
     secondaryCta: 'Get started',
     stats: [
@@ -12,12 +12,14 @@ export default {
       { value: '~7×', label: 'less context at equal accuracy' },
       { value: 'OWL 2', label: 'ontologies + cited claims' },
     ],
+    statsNote: 'Measured on 279 documents and 192 questions',
+    statsNoteLink: 'how we measured',
   },
   problemSolution: {
     problem: {
       label: 'The problem',
       headline: 'LLMs waste tokens guessing',
-      subheadline: 'Every question makes the agent re-read long skill files and documents — slow, expensive, and different each run.',
+      subheadline: 'Every question makes the agent re-read long skill files and documents, which is slow, expensive, and different each run.',
       steps: [
         { name: 'Read', desc: 'parse documents' },
         { name: 'Understand', desc: 'build context' },
@@ -33,15 +35,15 @@ export default {
     },
     solution: {
       label: 'The solution',
-      headline: 'Compile once. Query. Answer.',
-      subheadline: 'OntoSkills compiles skills into OWL 2 ontologies and documents into cited claims. Answers come from lookup, not generation.',
+      headline: 'Compile it once, then ask.',
+      subheadline: 'Skills compile to OWL 2 ontologies and documents to cited claims. The runtime looks the answer up; nothing is generated at query time.',
       codeExample: {
         agent: '"When must a personal-data breach be notified?"',
         sparql: 'documents_ask(q: "breach notification deadline", budget: 5000)',
         result: 'MT_SCH20-0001 · 48 hours',
         action: 'cited claim · no model call',
       },
-      tagline: 'No reading. No guessing. Just query → answer.',
+      tagline: 'The runtime looks the answer up and returns it with its source.',
     },
   },
   products: {
@@ -77,7 +79,7 @@ export default {
         label: 'Shipped',
         items: [
           'OntoCore: SKILL.md → OWL 2 ontology; document folders → cited claims',
-          'OntoMCP: four tools — skill, documents_ask, documents_claim, documents_query',
+          'OntoMCP: four tools, skill, documents_ask, documents_claim and documents_query',
           'OntoStore: versioned compiled skills',
         ],
       },
@@ -85,7 +87,7 @@ export default {
         tone: 'measured',
         label: 'Measured',
         items: [
-          'Document layer vs GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor — 279 documents, 192 questions',
+          'Document layer vs GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor, on 279 documents and 192 questions',
           'Demo corpus: 5 680 claims, 99.8 % ok at the verifier, $1.27',
         ],
       },
@@ -101,7 +103,7 @@ export default {
         tone: 'planned',
         label: 'Planned',
         items: [
-          'OntoClaw — an agent built on the compiled knowledge',
+          'OntoClaw, an agent built on the compiled knowledge',
         ],
       },
     ],
@@ -138,7 +140,7 @@ export default {
     steps: [
       {
         title: '1. Sources',
-        description: 'Author a skill as SKILL.md, or point OntoCore at a folder of documents — PDF, Word, HTML, Markdown or plain text.',
+        description: 'Author a skill as SKILL.md, or point OntoCore at a folder of documents (PDF, Word, HTML, Markdown or plain text).',
         code: '# a skill\nskills/my-skill/SKILL.md\n\n# or a folder of documents\ndocuments/*.pdf',
       },
       {
@@ -153,7 +155,7 @@ export default {
       },
       {
         title: '4. Answer',
-        description: 'The caller gets typed knowledge or cited claims — a document, a page, a quote — with no generation at query time.',
+        description: 'The caller gets typed knowledge or cited claims: a document, a page, a quote. Nothing is generated at query time.',
         code: '// documents_ask result\n{\n  "claim_id": "MT_SCH20-0001",\n  "quote": "…within 48 hours…",\n  "locator": { "page": 4 }\n}',
       },
     ],
@@ -163,7 +165,7 @@ export default {
     },
   },
   ontostore: {
-    title: 'OntoStore — Browse ontological skills',
+    title: 'OntoStore: browse ontological skills',
     headline: 'Browse ontological skills. Copy install commands.',
     subtitle: 'Find skills by intent, name, or description. Copy install commands directly.',
     storeLabel: 'Store',

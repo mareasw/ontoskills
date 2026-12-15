@@ -24,8 +24,8 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <section class="content-section">
       <div class="section-shell">
         <h2>什么是 SkillsBench？</h2>
-        <p><a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> 是一个开源基准测试，用于衡量 AI 编程代理在给定技能文档时执行真实任务的能力。每个任务要求代理生成一个可工作的 Python 脚本——无需人工判断。</p>
-        <p>SkillsBench 是 <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a> 评估套件的一部分。它使用<strong>确定性 Docker 评估</strong>：代理的输出在容器中执行，由 pytest 评分。测试通过或失败——没有歧义。</p>
+        <p><a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> 是一个开源基准测试，用于衡量 AI 编程代理在给定技能文档时执行真实任务的能力。每个任务要求代理生成一个可工作的 Python 脚本，无需人工判断。</p>
+        <p>SkillsBench 是 <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a> 评估套件的一部分。它使用<strong>确定性 Docker 评估</strong>：代理的输出在容器中执行，由 pytest 评分。测试通过或失败，没有歧义。</p>
       </div>
     </section>
 
@@ -33,8 +33,8 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <section class="content-section">
       <div class="section-shell">
         <h2>核心问题</h2>
-        <p>像 Claude Code 这样的 AI 编程代理依赖技能文档来完成专业任务——生成 DOCX 文件、处理 PDF、分析金融数据。如今，这些技能以纯 Markdown 文件（<code>SKILL.md</code>）的形式提供。代理必须阅读原始文本并自行提取指令、启发式规则和反模式。</p>
-        <p><strong>OntoSkills</strong> 采用了不同的方法：技能知识被编译成结构化的 OWL 2 本体，通过 OntoMCP 提供（Claude Code 中为 <code>mcp__onto__skill</code>）。代理查询技能知识——接收带有严重性评级、带解释的反模式和精选代码示例的类型化知识节点。</p>
+        <p>像 Claude Code 这样的 AI 编程代理依赖技能文档来完成专业任务，例如生成 DOCX 文件、处理 PDF、分析金融数据。如今，这些技能以纯 Markdown 文件（<code>SKILL.md</code>）的形式提供。代理必须阅读原始文本并自行提取指令、启发式规则和反模式。</p>
+        <p><strong>OntoSkills</strong> 采用了不同的方法：技能知识被编译成结构化的 OWL 2 本体，通过 OntoMCP 提供（Claude Code 中为 <code>mcp__onto__skill</code>）。代理查询技能知识，接收带有严重性评级、带解释的反模式和精选代码示例的类型化知识节点。</p>
         <p>哪种方法效果更好？</p>
       </div>
     </section>
@@ -52,7 +52,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
               <li>代理接收任务描述和相关的技能文档</li>
               <li>生成一个 Python 解决方案脚本</li>
               <li>脚本在任务的 <strong>Docker 容器</strong>中运行</li>
-              <li><strong>pytest</strong> 验证输出——完全确定性，无需人工判断</li>
+              <li><strong>pytest</strong> 验证输出：完全确定性，无需人工判断</li>
             </ol>
           </div>
 
@@ -71,7 +71,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
           <div class="mode-grid">
             <div class="mode-card">
               <span class="mode-label" style="color: var(--accent-cyan);">基线</span>
-              <p>仅代理 — 无技能文档。测量代理在每项任务上的原始性能。</p>
+              <p>仅代理，无技能文档。测量代理在每项任务上的原始性能。</p>
             </div>
             <div class="mode-vs">vs</div>
             <div class="mode-card">
@@ -81,7 +81,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
             <div class="mode-vs">vs</div>
             <div class="mode-card">
               <span class="mode-label" style="color: var(--accent-cyan);">OntoSkills MCP</span>
-              <p>技能编译为 OWL 2 本体，通过 MCP 工具查询结构化知识 — Claude 使用 <code>mcp__onto__skill</code>，opencode 使用 <code>onto_skill</code>。</p>
+              <p>技能编译为 OWL 2 本体，通过 MCP 工具查询结构化知识：Claude 使用 <code>mcp__onto__skill</code>，opencode 使用 <code>onto_skill</code>。</p>
             </div>
           </div>
         <p class="note">相同的基础指令、相同的模型、相同的 BenchFlow 容器管理、相同的 Harbor Verifier。所有提示都以 <em>"Implement the complete solution by writing the required output files"</em> 结尾。唯一的区别是<strong>技能知识的传递方式</strong>（或基线模式中没有技能）。</p>
@@ -101,11 +101,11 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <section class="content-section" id="document-layer">
       <div class="section-shell">
         <h2>文档层试点</h2>
-        <p>第二项规模更大的测量提出另一个问题：在相同的 <strong>279 个文档</strong> 和相同的 <strong>192 个问题</strong> 下，谁能用更少的令牌和更少的钱返回答案中的事实——<code>documents_ask</code> 背后的声明层，还是 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor？</p>
+        <p>第二项规模更大的测量提出另一个问题：在相同的 <strong>279 个文档</strong> 和相同的 <strong>192 个问题</strong> 下，谁能用更少的令牌和更少的钱返回答案中的事实：<code>documents_ask</code> 背后的声明层，还是 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor？</p>
         <p>语料是 <a href="https://github.com/onyx-dot-app/EnterpriseRAG-Bench" target="_blank" rel="noopener">EnterpriseRAG-Bench</a>（MIT）的一个确定性切片。所有系统读取相同的文档和问题，使用相同的模型（<code>deepseek-v4.1-flash</code>，temperature 0）和相同的编码器（e5-large-v2，fp32）。指标是返回文本中出现的标准答案事实的比例；预算按上下文字符数计算。</p>
 
         <div class="method-card glass-panel" style="margin: 20px 0 8px;">
-          <h3>它支持的结论 — 同等准确率下的成本</h3>
+          <h3>同等准确率下的结论</h3>
           <div class="table-scroll">
             <table class="pilot-table">
               <thead>
@@ -121,13 +121,13 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
                   <td><strong>GraphRAG 3.3.0</strong></td>
                   <td>162 个回答上 77.3 %</td>
                   <td>12 227 个提示令牌（11 807 个计费）· 每问题 $0.06025 · 构建 $11.09</td>
-                  <td><strong>7 250 字符</strong> — 1 800 个上下文令牌，<strong>0 计费令牌</strong></td>
+                  <td><strong>7 250 字符</strong>：1 800 个上下文令牌，<strong>0 计费令牌</strong></td>
                 </tr>
                 <tr>
                   <td><strong>Nano-GraphRAG 0.0.8.2</strong>，local</td>
                   <td>170 个回答上 80.94 %</td>
                   <td>16 970 个提示令牌 · 每问题 $0.00268 · 构建 $0.8929</td>
-                  <td><strong>10 000 字符</strong> — 2 500 个上下文令牌，<strong>0 计费令牌</strong></td>
+                  <td><strong>10 000 字符</strong>：2 500 个上下文令牌，<strong>0 计费令牌</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -138,7 +138,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
         <h3>本层没有赢的地方</h3>
         <ul>
           <li><strong>GraphRAG，按返回的令牌数。</strong>它生成的答案更紧凑：420 个令牌，对比 5 000 字符时本层的 1 250 个。</li>
-          <li><strong>Nano-GraphRAG，构建成本。</strong>$0.8929 对比 $4.1115 —— 差值在 1 201 个问题时打平。</li>
+          <li><strong>Nano-GraphRAG，构建成本。</strong>$0.8929 对比 $4.1115，差值在 1 201 个问题时打平。</li>
           <li><strong>RAPTOR，2 000 字符以上。</strong>5 000 字符时打平（−0.91 [−2.6; +0.8]），10 000 和 14 830 时领先；它在检索路径上的构建成本也低 30 倍。</li>
           <li><strong>句子级 BM25 floor，10 000 字符以上。</strong>预算放宽后，原始句子覆盖的标准答案事实多于声明层。</li>
         </ul>
@@ -167,7 +167,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
           <li>经过筛选、优先排序的知识视图，而非文本墙</li>
           <li>服务端紧凑格式最多减少 88 % 的响应令牌</li>
         </ul>
-        <p>在上面这个 SkillsBench 试点中，结构化一侧通过了 23 个任务中的 11 个，传统一侧为 9 个，且令牌和费用更低——这是方向，而非该样本量下的证明。</p>
+        <p>在上面这个 SkillsBench 试点中，结构化一侧通过了 23 个任务中的 11 个，传统一侧为 9 个，且令牌和费用更低。这是方向，而非该样本量下的证明。</p>
       </div>
     </section>
 
@@ -177,9 +177,9 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
         <h2>局限性</h2>
         <ul>
             <li><strong>SkillsBench 样本</strong>：23 个任务的一次运行（2026 年 4 月 30 日，<code>glm-5.1</code>），每个任务按部分得分。结果因引擎和任务池而异。</li>
-            <li><strong>引擎支持</strong>：两个引擎可用 — <code>--engine claude</code>（glm-5.1 通过 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。</li>
+            <li><strong>引擎支持</strong>：两个引擎可用：<code>--engine claude</code>（glm-5.1 通过 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。</li>
             <li><strong>MCP 命名差异</strong>：Claude 的 MCP 工具名为 <code>mcp__onto__skill</code>；opencode 的为 <code>onto_skill</code>。两者查询相同的本体。</li>
-            <li><strong>文档试点的局限</strong>：见上文 — 192 个问题、标准文档切片、词法指标、单一模型、调参一方对比默认一方。</li>
+            <li><strong>文档试点的局限</strong>：见上文：192 个问题、标准文档切片、词法指标、单一模型、调参一方对比默认一方。</li>
           </ul>
       </div>
     </section>
