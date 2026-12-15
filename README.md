@@ -149,10 +149,12 @@ Measured on that corpus with `deepseek-v4.1-flash`, one full run: **5,680 claims
 from 14 documents and 556 pages, **99.8% `ok`** at the verifier (10 `weak`, 0
 `no`), **$1.27**; all three demo questions cite claims from at least two
 documents, one of them with a cross-document tension. Retrieval is measured, not
-assumed: against a 20-question gold set declared before the first run, BM25 hits
-13/20 and the hybrid 16/20 — both **miss the pre-registered gate** (18/20 and
-0.60 recall), and `RESULTS.md` reports the numbers with the diagnosis. The
-`weak` breakdown and both measurements are in `benchmark/docbench/RESULTS.md`.
+assumed: against a 20-question gold set declared before the first run, on the
+current ranker the hybrid hits 16/20 and recalls 0.658 (BM25 hits 14/20); the
+pre-registered gate asks 18/20 and 0.60 recall, so the hit rate still **misses
+the gate**, and `RESULTS.md` records both the original measurement and the
+re-measurement on the current ranker, with the diagnosis. The `weak` breakdown
+and both measurements are in `benchmark/docbench/RESULTS.md`.
 
 The retrieval layer was then compared, on a 279-document slice of
 EnterpriseRAG-Bench and 192 gold questions, with GraphRAG, Nano-GraphRAG, RAPTOR

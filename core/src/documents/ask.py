@@ -8,9 +8,9 @@ verifier passed are answered; a caller that wants the audit surface asks for
 the rest and sees each verdict badge.
 
 Ranking is BM25 over a claim's statement, actor, conditions, the quotes of its
-evidence, the document title and the section path — words compared by their
-stem, so a question phrased in the plural still finds the rule written in the
-singular. When the knowledge base carries local embeddings, the cosine ranking is
+evidence, the document title and the section path; a word longer than seven
+letters is compared by its first seven, so Italian forms such as "certificato"
+and "certificazioni" meet, while shorter words are compared whole. When the knowledge base carries local embeddings, the cosine ranking is
 fused with the lexical one by Reciprocal Rank Fusion — ranks only, so there is no
 weight to tune — and a claim the question's words cannot reach is still reachable.
 The pool the ranker returns is then *chosen from*, not cut: `cover` takes the

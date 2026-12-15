@@ -2,8 +2,10 @@
 
 - **Status:** complete and measured (real run 2026-11-12: 5,680 claims, $1.27).
   The structural exit criterion is met — all three questions cite at least two
-  documents. The retrieval gate added during Phase 2 is **not** met; see
-  *Retrieval* below.
+  documents. The pre-registered retrieval gate was measured on 2026-11-12 and
+  failed on both criteria; re-measured on the current ranker on 2026-12-15 it
+  gives 16/20 hits and recall 0.658 — recall clears its 0.60 bar, the hit-rate
+  bar of 18/20 is still missed. See *Retrieval* below.
 - **Date:** 2026-11-11 (engineering), 2026-11-12 (run)
 - **Depends on:** ADR 0001 (document-first kernel), ADR 0002 Phase 0
   (deterministic verifier) and Phase 1 (evidence-first prompt), both accepted.
@@ -178,14 +180,31 @@ The gate (not moved after the number was seen): **hit@12 ≥ 18 of 20** and
 | BM25 | 13/20 (0.650) | 0.467 | 0.467 | **FAIL** |
 | BM25 + local MiniLM, RRF k=60 | 16/20 (0.800) | 0.592 | 0.588 | **FAIL** |
 
-The hybrid closes three of the seven baseline misses and regresses none, and
-still lands two hits and 0.008 recall short. Two causes, both diagnosed from the
-claims: a singular/plural mismatch (`voucher` vs `vouchers`) means `tokens` gives
-a relevant claim no lexical score at all, and reciprocal rank fusion then buries
-a semantic-only hit; the other three misses ask for two or three specific rules
-at once, and twelve slots fill before all of them appear. The next step is a new
-measurement — light morphological normalisation and a fusion that does not
-drown a semantic-only match — not a re-tuning of this one.
+In that first measurement the hybrid closed three of the seven baseline misses
+and regressed none, and still landed two hits and 0.008 recall short. Two causes
+were diagnosed from the claims: a singular/plural mismatch (`voucher` vs
+`vouchers`) meant `tokens` gave a relevant claim no lexical score at all, and
+reciprocal rank fusion then buried a semantic-only hit; the other misses asked
+for two or three specific rules at once, and twelve slots filled before all of
+them appeared. The next step named then was a new measurement — light
+morphological normalisation and a fusion that does not drown a semantic-only
+match — not a re-tuning of this one.
+
+**Re-measured 2026-12-15 on the current ranker.** The code changed after the
+first measurement (`d032a92`, `0b7dfce`: stem key, stopwords, section field,
+the `cover` chooser); the questions, the 41 expectations and the gate did not.
+With the MiniLM vectors rebuilt locally for the same 5,680 claims:
+
+| configuration (current code) | hit@12 | recall@12 | MRR@12 | gate |
+|---|---:|---:|---:|---|
+| BM25 | 14/20 (0.700) | 0.517 | 0.472 | **FAIL** |
+| BM25 + local MiniLM, RRF k=60 | 16/20 (0.800) | 0.658 | 0.595 | **FAIL** |
+
+The original result stands as the pre-registered one. Recall clears its 0.60
+bar; the hit rate is still two questions short of 18/20 (misses q04, q06, q18,
+q20). The full diagnosis and the normalisation/fusion variants that were tried
+and rejected are in `benchmark/docbench/RESULTS.md`, under "Re-measured on the
+current ranker".
 
 The local model is MiniLM (`all-MiniLM-L6-v2`, pinned by revision), 384
 dimensions, 22 MB for 5,680 claims, 702 s to embed the corpus once on CPU and
@@ -228,6 +247,7 @@ over the graph.
 - [x] Page furniture removed from section paths
 - [x] Structural references noted, unquoted quantities refused at construction
 - [x] 20-question gold set and retrieval gate, pre-registered
-- [x] Retrieval measured (BM25 and hybrid) — **gate not met**, diagnosis recorded
-- [ ] Light morphological normalisation and a fusion that keeps semantic-only hits
-- [ ] PR merged with the four CI checks green
+- [x] Retrieval measured (BM25 and hybrid) on 2026-11-12 — **gate not met**, diagnosis recorded
+- [x] Re-measured on the current ranker (2026-12-15): hybrid 16/20 hits, recall 0.658; the 18/20 hit bar is still missed
+- [x] Normalisation and fusion variants tried against the same gold set and rejected: none moved hit@12 (see `RESULTS.md`)
+- [x] PRs merged (#98, #99, #100); CI green
