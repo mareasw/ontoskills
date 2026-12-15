@@ -1,0 +1,3642 @@
+{
+ "method": "Deterministic: parser line coverage, Turtle parse, knowledge-node classes, and OntoMCP skill-tool compact context vs full SKILL.md; no model calls.",
+ "summary": {
+  "skills_with_source": 450,
+  "skills_matched_to_ontology": 408,
+  "unique_skill_ids_queried": 393,
+  "ontology_modules": 840,
+  "ontology_modules_parsed": 840,
+  "parser_coverage_avg": 99.99,
+  "parser_coverage_min": 98.04,
+  "context_resolved": 393,
+  "source_chars_median": 8201,
+  "compact_chars_median": 5083,
+  "ratio_median": 0.652,
+  "ratio_mean": 0.711,
+  "ratio_p25": 0.5,
+  "ratio_p75": 0.851,
+  "smaller_or_equal": 334,
+  "smaller_share": 0.85,
+  "larger": 59,
+  "structure": {
+   "triples": 496865,
+   "epistemic_total": 5298,
+   "epistemic": {
+    "NormativeRule": 2157,
+    "StrategicInsight": 1943,
+    "ResilienceTactic": 370,
+    "LifecycleHook": 316,
+    "ExecutionPhysics": 269,
+    "SecurityGuardrail": 116,
+    "Observability": 71,
+    "CognitiveBoundary": 55,
+    "TrustMetric": 1,
+    "ResourceProfile": 0
+   },
+   "operational_total": 1581,
+   "operational": {
+    "CodePattern": 541,
+    "Procedure": 509,
+    "OutputFormat": 293,
+    "Prerequisite": 184,
+    "Command": 54
+   },
+   "section": 15083,
+   "codeexample": 5896,
+   "antipattern": 828,
+   "constraint": 1006,
+   "workflow": 1935
+  },
+  "by_vendor": {
+   "anthropics": {
+    "skills": 295,
+    "source_chars_median": 8624,
+    "compact_chars_median": 5320
+   },
+   "coinbase": {
+    "skills": 9,
+    "source_chars_median": 3840,
+    "compact_chars_median": 4060
+   },
+   "coreyhaines31": {
+    "skills": 31,
+    "source_chars_median": 8590,
+    "compact_chars_median": 4780
+   },
+   "kotlin": {
+    "skills": 4,
+    "source_chars_median": 14383.5,
+    "compact_chars_median": 9439.5
+   },
+   "n8n-io": {
+    "skills": 10,
+    "source_chars_median": 6273.5,
+    "compact_chars_median": 4431.5
+   },
+   "nextlevel-builder": {
+    "skills": 7,
+    "source_chars_median": 8089,
+    "compact_chars_median": 7001
+   },
+   "obra": {
+    "skills": 14,
+    "source_chars_median": 6154.0,
+    "compact_chars_median": 5185.0
+   },
+   "pbakaus": {
+    "skills": 20,
+    "source_chars_median": 7229.0,
+    "compact_chars_median": 3540.5
+   },
+   "remotion-dev": {
+    "skills": 1,
+    "source_chars_median": 4240,
+    "compact_chars_median": 4988
+   },
+   "vercel-labs": {
+    "skills": 2,
+    "source_chars_median": 18846.5,
+    "compact_chars_median": 5119.5
+   }
+  }
+ },
+ "rows": [
+  {
+   "skill": "anthropics/claude-code/agent-development",
+   "id": "agent-development",
+   "source_chars": 10374,
+   "parser_coverage": 100.0,
+   "compact_chars": 8630,
+   "ratio": 0.8319,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/claude-opus-4-5-migration",
+   "id": "claude-opus-4-5-migration",
+   "source_chars": 4734,
+   "parser_coverage": 100.0,
+   "compact_chars": 3527,
+   "ratio": 0.745,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/command-development",
+   "id": "command-development",
+   "source_chars": 18771,
+   "parser_coverage": 100.0,
+   "compact_chars": 7028,
+   "ratio": 0.3744,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/frontend-design",
+   "id": "frontend-design",
+   "source_chars": 4274,
+   "parser_coverage": 100.0,
+   "compact_chars": 2706,
+   "ratio": 0.6331,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/hook-development",
+   "id": "hook-development",
+   "source_chars": 16220,
+   "parser_coverage": 100.0,
+   "compact_chars": 7132,
+   "ratio": 0.4397,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/mcp-integration",
+   "id": "mcp-integration",
+   "source_chars": 12475,
+   "parser_coverage": 100.0,
+   "compact_chars": 7463,
+   "ratio": 0.5982,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/plugin-settings",
+   "id": "plugin-settings",
+   "source_chars": 12077,
+   "parser_coverage": 100.0,
+   "compact_chars": 7421,
+   "ratio": 0.6145,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/plugin-structure",
+   "id": "plugin-structure",
+   "source_chars": 13444,
+   "parser_coverage": 100.0,
+   "compact_chars": 8955,
+   "ratio": 0.6661,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/skill-development",
+   "id": "skill-development",
+   "source_chars": 22537,
+   "parser_coverage": 100.0,
+   "compact_chars": 7198,
+   "ratio": 0.3194,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-code/writing-hookify-rules",
+   "id": "writing-hookify-rules",
+   "source_chars": 8413,
+   "parser_coverage": 100.0,
+   "compact_chars": 5641,
+   "ratio": 0.6705,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/academic-search",
+   "id": "academic-search",
+   "source_chars": 8820,
+   "parser_coverage": 100.0,
+   "compact_chars": 4462,
+   "ratio": 0.5059,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/ads-copywriter",
+   "id": "ads-copywriter",
+   "source_chars": 8426,
+   "parser_coverage": 100.0,
+   "compact_chars": 5490,
+   "ratio": 0.6516,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/ai-agent-builder",
+   "id": "ai-agent-builder",
+   "source_chars": 12332,
+   "parser_coverage": 100.0,
+   "compact_chars": 7345,
+   "ratio": 0.5956,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/ai-slides",
+   "id": "ai-slides",
+   "source_chars": 5675,
+   "parser_coverage": 100.0,
+   "compact_chars": 4910,
+   "ratio": 0.8652,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/airtable-automation",
+   "id": "airtable-automation",
+   "source_chars": 10705,
+   "parser_coverage": 100.0,
+   "compact_chars": 5508,
+   "ratio": 0.5145,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/amazon-seller",
+   "id": "amazon-seller",
+   "source_chars": 11523,
+   "parser_coverage": 100.0,
+   "compact_chars": 8600,
+   "ratio": 0.7463,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/apple-shortcuts-integration",
+   "id": "apple-shortcuts-integration",
+   "source_chars": 3255,
+   "parser_coverage": 100.0,
+   "compact_chars": 3605,
+   "ratio": 1.1075,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/applicant-screening",
+   "id": "applicant-screening",
+   "source_chars": 7082,
+   "parser_coverage": 100.0,
+   "compact_chars": 5097,
+   "ratio": 0.7197,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/asana-automation",
+   "id": "asana-automation",
+   "source_chars": 9420,
+   "parser_coverage": 100.0,
+   "compact_chars": 3642,
+   "ratio": 0.3866,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/batch-convert",
+   "id": "batch-convert",
+   "source_chars": 15371,
+   "parser_coverage": 100.0,
+   "compact_chars": 6995,
+   "ratio": 0.4551,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/batch-processor",
+   "id": "batch-processor",
+   "source_chars": 4333,
+   "parser_coverage": 100.0,
+   "compact_chars": 4253,
+   "ratio": 0.9815,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/brand-guidelines-generator",
+   "id": "brand-guidelines-generator",
+   "source_chars": 6604,
+   "parser_coverage": 100.0,
+   "compact_chars": 5007,
+   "ratio": 0.7582,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/browser-automation",
+   "id": "browser-automation",
+   "source_chars": 3631,
+   "parser_coverage": 100.0,
+   "compact_chars": 5412,
+   "ratio": 1.4905,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/calendar-automation",
+   "id": "calendar-automation",
+   "source_chars": 10648,
+   "parser_coverage": 100.0,
+   "compact_chars": 7538,
+   "ratio": 0.7079,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/changelog-generator",
+   "id": "changelog-generator",
+   "source_chars": 6715,
+   "parser_coverage": 100.0,
+   "compact_chars": 5042,
+   "ratio": 0.7509,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/chart-designer",
+   "id": "chart-designer",
+   "source_chars": 8633,
+   "parser_coverage": 100.0,
+   "compact_chars": 5883,
+   "ratio": 0.6815,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/chat-with-pdf",
+   "id": "chat-with-pdf",
+   "source_chars": 5813,
+   "parser_coverage": 100.0,
+   "compact_chars": 4607,
+   "ratio": 0.7925,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/clickup-automation",
+   "id": "clickup-automation",
+   "source_chars": 10137,
+   "parser_coverage": 100.0,
+   "compact_chars": 6723,
+   "ratio": 0.6632,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/company-research",
+   "id": "company-research",
+   "source_chars": 8667,
+   "parser_coverage": 100.0,
+   "compact_chars": 3833,
+   "ratio": 0.4423,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/competitive-analysis",
+   "id": "competitive-analysis",
+   "source_chars": 8857,
+   "parser_coverage": 98.52,
+   "compact_chars": 8720,
+   "ratio": 0.9845,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/content-research-writer",
+   "id": "content-research-writer",
+   "source_chars": 7336,
+   "parser_coverage": 100.0,
+   "compact_chars": 5404,
+   "ratio": 0.7366,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/contract-review",
+   "id": "contract-review",
+   "source_chars": 15296,
+   "parser_coverage": 100.0,
+   "compact_chars": 6937,
+   "ratio": 0.4535,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/contract-template",
+   "id": "contract-template",
+   "source_chars": 5894,
+   "parser_coverage": 100.0,
+   "compact_chars": 5050,
+   "ratio": 0.8568,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/cover-letter",
+   "id": "cover-letter",
+   "source_chars": 10674,
+   "parser_coverage": 100.0,
+   "compact_chars": 6580,
+   "ratio": 0.6165,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/crm-automation",
+   "id": "crm-automation",
+   "source_chars": 11776,
+   "parser_coverage": 100.0,
+   "compact_chars": 5410,
+   "ratio": 0.4594,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/crypto-report",
+   "id": "crypto-report",
+   "source_chars": 9425,
+   "parser_coverage": 100.0,
+   "compact_chars": 7230,
+   "ratio": 0.7671,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/customer-success",
+   "id": "customer-success",
+   "source_chars": 12795,
+   "parser_coverage": 100.0,
+   "compact_chars": 5230,
+   "ratio": 0.4088,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/cv-builder",
+   "id": "cv-builder",
+   "source_chars": 4444,
+   "parser_coverage": 100.0,
+   "compact_chars": 4536,
+   "ratio": 1.0207,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/data-analysis",
+   "id": "data-analysis",
+   "source_chars": 7316,
+   "parser_coverage": 100.0,
+   "compact_chars": 5423,
+   "ratio": 0.7413,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/data-extractor",
+   "id": "data-extractor",
+   "source_chars": 14036,
+   "parser_coverage": 100.0,
+   "compact_chars": 7534,
+   "ratio": 0.5368,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/data-pipeline",
+   "id": "data-pipeline",
+   "source_chars": 9544,
+   "parser_coverage": 100.0,
+   "compact_chars": 6849,
+   "ratio": 0.7176,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/database-sync",
+   "id": "database-sync",
+   "source_chars": 10546,
+   "parser_coverage": 100.0,
+   "compact_chars": 7321,
+   "ratio": 0.6942,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/dcf-valuation",
+   "id": "dcf-valuation",
+   "source_chars": 8224,
+   "parser_coverage": 100.0,
+   "compact_chars": 4620,
+   "ratio": 0.5618,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/deep-research",
+   "id": "deep-research",
+   "source_chars": 7791,
+   "parser_coverage": 100.0,
+   "compact_chars": 3389,
+   "ratio": 0.435,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/dev-slides",
+   "id": "dev-slides",
+   "source_chars": 4370,
+   "parser_coverage": 100.0,
+   "compact_chars": 3951,
+   "ratio": 0.9041,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/devops-automation",
+   "id": "devops-automation",
+   "source_chars": 10001,
+   "parser_coverage": 100.0,
+   "compact_chars": 6399,
+   "ratio": 0.6398,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/diagram-creator",
+   "id": "diagram-creator",
+   "source_chars": 7965,
+   "parser_coverage": 100.0,
+   "compact_chars": 3925,
+   "ratio": 0.4928,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/discord-bot",
+   "id": "discord-bot",
+   "source_chars": 10273,
+   "parser_coverage": 100.0,
+   "compact_chars": 6828,
+   "ratio": 0.6647,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/doc-parser",
+   "id": "doc-parser",
+   "source_chars": 15548,
+   "parser_coverage": 100.0,
+   "compact_chars": 7327,
+   "ratio": 0.4713,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/doc-pipeline",
+   "id": "doc-pipeline",
+   "source_chars": 4276,
+   "parser_coverage": 100.0,
+   "compact_chars": 4563,
+   "ratio": 1.0671,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/docusign-automation",
+   "id": "docusign-automation",
+   "source_chars": 8934,
+   "parser_coverage": 100.0,
+   "compact_chars": 6653,
+   "ratio": 0.7447,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/docx-manipulation",
+   "id": "docx-manipulation",
+   "source_chars": 9103,
+   "parser_coverage": 100.0,
+   "compact_chars": 6372,
+   "ratio": 0.7,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/email-classifier",
+   "id": "email-classifier",
+   "source_chars": 6155,
+   "parser_coverage": 100.0,
+   "compact_chars": 5099,
+   "ratio": 0.8284,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/email-drafter",
+   "id": "email-drafter",
+   "source_chars": 6655,
+   "parser_coverage": 100.0,
+   "compact_chars": 5888,
+   "ratio": 0.8847,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/email-marketing",
+   "id": "email-marketing",
+   "source_chars": 13165,
+   "parser_coverage": 100.0,
+   "compact_chars": 5734,
+   "ratio": 0.4355,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/etl-pipeline",
+   "id": "etl-pipeline",
+   "source_chars": 9156,
+   "parser_coverage": 100.0,
+   "compact_chars": 4410,
+   "ratio": 0.4817,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/excel-automation",
+   "id": "excel-automation",
+   "source_chars": 11459,
+   "parser_coverage": 100.0,
+   "compact_chars": 7104,
+   "ratio": 0.6199,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/expense-report",
+   "id": "expense-report",
+   "source_chars": 10503,
+   "parser_coverage": 100.0,
+   "compact_chars": 6493,
+   "ratio": 0.6182,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/expense-tracker",
+   "id": "expense-tracker",
+   "source_chars": 7142,
+   "parser_coverage": 100.0,
+   "compact_chars": 6021,
+   "ratio": 0.843,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/facebook-meta-ads",
+   "id": "facebook-meta-ads",
+   "source_chars": 9370,
+   "parser_coverage": 100.0,
+   "compact_chars": 6150,
+   "ratio": 0.6564,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/file-organizer",
+   "id": "file-organizer",
+   "source_chars": 6052,
+   "parser_coverage": 100.0,
+   "compact_chars": 4644,
+   "ratio": 0.7673,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/financial-modeling",
+   "id": "financial-modeling",
+   "source_chars": 8201,
+   "parser_coverage": 100.0,
+   "compact_chars": 6713,
+   "ratio": 0.8186,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/form-builder",
+   "id": "form-builder",
+   "source_chars": 4684,
+   "parser_coverage": 100.0,
+   "compact_chars": 4516,
+   "ratio": 0.9641,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/gmail-workflows",
+   "id": "gmail-workflows",
+   "source_chars": 10333,
+   "parser_coverage": 100.0,
+   "compact_chars": 4777,
+   "ratio": 0.4623,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/google-ads-manager",
+   "id": "google-ads-manager",
+   "source_chars": 11739,
+   "parser_coverage": 100.0,
+   "compact_chars": 6769,
+   "ratio": 0.5766,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/home-assistant-automation",
+   "id": "home-assistant-automation",
+   "source_chars": 4670,
+   "parser_coverage": 100.0,
+   "compact_chars": 6704,
+   "ratio": 1.4355,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/hr-automation",
+   "id": "hr-automation",
+   "source_chars": 9736,
+   "parser_coverage": 100.0,
+   "compact_chars": 7698,
+   "ratio": 0.7907,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/html-slides",
+   "id": "html-slides",
+   "source_chars": 8662,
+   "parser_coverage": 100.0,
+   "compact_chars": 5767,
+   "ratio": 0.6658,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/html-to-ppt",
+   "id": "html-to-ppt",
+   "source_chars": 10761,
+   "parser_coverage": 100.0,
+   "compact_chars": 6039,
+   "ratio": 0.5612,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/image-generation",
+   "id": "image-generation",
+   "source_chars": 8553,
+   "parser_coverage": 100.0,
+   "compact_chars": 6532,
+   "ratio": 0.7637,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/infographic",
+   "id": "infographic",
+   "source_chars": 10087,
+   "parser_coverage": 100.0,
+   "compact_chars": 4051,
+   "ratio": 0.4016,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/intercom-automation",
+   "id": "intercom-automation",
+   "source_chars": 10271,
+   "parser_coverage": 100.0,
+   "compact_chars": 5743,
+   "ratio": 0.5591,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/investment-memo",
+   "id": "investment-memo",
+   "source_chars": 9292,
+   "parser_coverage": 100.0,
+   "compact_chars": 2913,
+   "ratio": 0.3135,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/invoice-automation",
+   "id": "invoice-automation",
+   "source_chars": 6154,
+   "parser_coverage": 100.0,
+   "compact_chars": 5983,
+   "ratio": 0.9722,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/invoice-generator",
+   "id": "invoice-generator",
+   "source_chars": 9749,
+   "parser_coverage": 100.0,
+   "compact_chars": 7315,
+   "ratio": 0.7503,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/invoice-organizer",
+   "id": "invoice-organizer",
+   "source_chars": 8393,
+   "parser_coverage": 100.0,
+   "compact_chars": 7050,
+   "ratio": 0.84,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/invoice-template",
+   "id": "invoice-template",
+   "source_chars": 5948,
+   "parser_coverage": 100.0,
+   "compact_chars": 3992,
+   "ratio": 0.6711,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/jira-automation",
+   "id": "jira-automation",
+   "source_chars": 9361,
+   "parser_coverage": 100.0,
+   "compact_chars": 5719,
+   "ratio": 0.6109,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/job-description-generator",
+   "id": "job-description-generator",
+   "source_chars": 5612,
+   "parser_coverage": 100.0,
+   "compact_chars": 4885,
+   "ratio": 0.8705,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/layout-analyzer",
+   "id": "layout-analyzer",
+   "source_chars": 13476,
+   "parser_coverage": 100.0,
+   "compact_chars": 5392,
+   "ratio": 0.4001,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/lead-qualification",
+   "id": "lead-qualification",
+   "source_chars": 7443,
+   "parser_coverage": 100.0,
+   "compact_chars": 4626,
+   "ratio": 0.6215,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/lead-research-assistant",
+   "id": "lead-research-assistant",
+   "source_chars": 6532,
+   "parser_coverage": 100.0,
+   "compact_chars": 5609,
+   "ratio": 0.8587,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/lead-routing",
+   "id": "lead-routing",
+   "source_chars": 12527,
+   "parser_coverage": 100.0,
+   "compact_chars": 7859,
+   "ratio": 0.6274,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/linear-automation",
+   "id": "linear-automation",
+   "source_chars": 8926,
+   "parser_coverage": 100.0,
+   "compact_chars": 5531,
+   "ratio": 0.6197,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/linkedin-automation",
+   "id": "linkedin-automation",
+   "source_chars": 9149,
+   "parser_coverage": 100.0,
+   "compact_chars": 7055,
+   "ratio": 0.7711,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/mailchimp-automation",
+   "id": "mailchimp-automation",
+   "source_chars": 10201,
+   "parser_coverage": 100.0,
+   "compact_chars": 5080,
+   "ratio": 0.498,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/mcp-hub",
+   "id": "mcp-hub",
+   "source_chars": 3150,
+   "parser_coverage": 100.0,
+   "compact_chars": 2850,
+   "ratio": 0.9048,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/md-slides",
+   "id": "md-slides",
+   "source_chars": 2669,
+   "parser_coverage": 100.0,
+   "compact_chars": 3128,
+   "ratio": 1.172,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/md-to-office",
+   "id": "md-to-office",
+   "source_chars": 10923,
+   "parser_coverage": 100.0,
+   "compact_chars": 7910,
+   "ratio": 0.7242,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/meeting-notes",
+   "id": "meeting-notes",
+   "source_chars": 7132,
+   "parser_coverage": 100.0,
+   "compact_chars": 6154,
+   "ratio": 0.8629,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/microsoft-teams-automation",
+   "id": "microsoft-teams-automation",
+   "source_chars": 4468,
+   "parser_coverage": 100.0,
+   "compact_chars": 5083,
+   "ratio": 1.1376,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/monday.com-automation",
+   "id": "monday-com-automation",
+   "source_chars": 8969,
+   "parser_coverage": 100.0,
+   "compact_chars": 6435,
+   "ratio": 0.7175,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/n8n-workflow",
+   "id": "n8n-workflow",
+   "source_chars": 3540,
+   "parser_coverage": 100.0,
+   "compact_chars": 3287,
+   "ratio": 0.9285,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/nda-generator",
+   "id": "nda-generator",
+   "source_chars": 9446,
+   "parser_coverage": 100.0,
+   "compact_chars": 5732,
+   "ratio": 0.6068,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/news-monitor",
+   "id": "news-monitor",
+   "source_chars": 9426,
+   "parser_coverage": 100.0,
+   "compact_chars": 7300,
+   "ratio": 0.7745,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/notion-automation",
+   "id": "notion-automation",
+   "source_chars": 10204,
+   "parser_coverage": 100.0,
+   "compact_chars": 6148,
+   "ratio": 0.6025,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/obsidian-automation",
+   "id": "obsidian-automation",
+   "source_chars": 4615,
+   "parser_coverage": 100.0,
+   "compact_chars": 5819,
+   "ratio": 1.2609,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/offer-letter-generator",
+   "id": "offer-letter-generator",
+   "source_chars": 6960,
+   "parser_coverage": 100.0,
+   "compact_chars": 4915,
+   "ratio": 0.7062,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/office-mcp",
+   "id": "office-mcp",
+   "source_chars": 5160,
+   "parser_coverage": 100.0,
+   "compact_chars": 4978,
+   "ratio": 0.9647,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/office-to-md",
+   "id": "office-to-md",
+   "source_chars": 12523,
+   "parser_coverage": 100.0,
+   "compact_chars": 5039,
+   "ratio": 0.4024,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-compress",
+   "id": "pdf-compress",
+   "source_chars": 7698,
+   "parser_coverage": 100.0,
+   "compact_chars": 5502,
+   "ratio": 0.7147,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-converter",
+   "id": "pdf-converter",
+   "source_chars": 7080,
+   "parser_coverage": 100.0,
+   "compact_chars": 5751,
+   "ratio": 0.8123,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-extraction",
+   "id": "pdf-extraction",
+   "source_chars": 14117,
+   "parser_coverage": 100.0,
+   "compact_chars": 6158,
+   "ratio": 0.4362,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-form-filler",
+   "id": "pdf-form-filler",
+   "source_chars": 8539,
+   "parser_coverage": 100.0,
+   "compact_chars": 5898,
+   "ratio": 0.6907,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-merge-split",
+   "id": "pdf-merge-split",
+   "source_chars": 6851,
+   "parser_coverage": 100.0,
+   "compact_chars": 5252,
+   "ratio": 0.7666,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-ocr-extraction",
+   "id": "pdf-ocr-extraction",
+   "source_chars": 7029,
+   "parser_coverage": 100.0,
+   "compact_chars": 6236,
+   "ratio": 0.8872,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-to-docx",
+   "id": "pdf-to-docx",
+   "source_chars": 12128,
+   "parser_coverage": 100.0,
+   "compact_chars": 5680,
+   "ratio": 0.4683,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pdf-watermark",
+   "id": "pdf-watermark",
+   "source_chars": 8025,
+   "parser_coverage": 98.04,
+   "compact_chars": 5577,
+   "ratio": 0.695,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pipedrive-automation",
+   "id": "pipedrive-automation",
+   "source_chars": 9792,
+   "parser_coverage": 100.0,
+   "compact_chars": 5383,
+   "ratio": 0.5497,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/podcast-automation",
+   "id": "podcast-automation",
+   "source_chars": 9210,
+   "parser_coverage": 100.0,
+   "compact_chars": 5157,
+   "ratio": 0.5599,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/ppt-visual",
+   "id": "ppt-visual",
+   "source_chars": 11253,
+   "parser_coverage": 100.0,
+   "compact_chars": 5096,
+   "ratio": 0.4529,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/pptx-manipulation",
+   "id": "pptx-manipulation",
+   "source_chars": 10664,
+   "parser_coverage": 100.0,
+   "compact_chars": 7316,
+   "ratio": 0.686,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/proposal-writer",
+   "id": "proposal-writer",
+   "source_chars": 9258,
+   "parser_coverage": 100.0,
+   "compact_chars": 6525,
+   "ratio": 0.7048,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/quickbooks-automation",
+   "id": "quickbooks-automation",
+   "source_chars": 9444,
+   "parser_coverage": 100.0,
+   "compact_chars": 6814,
+   "ratio": 0.7215,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/report-generator",
+   "id": "report-generator",
+   "source_chars": 4876,
+   "parser_coverage": 100.0,
+   "compact_chars": 3828,
+   "ratio": 0.7851,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/resume-tailor",
+   "id": "resume-tailor",
+   "source_chars": 9674,
+   "parser_coverage": 100.0,
+   "compact_chars": 4725,
+   "ratio": 0.4884,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/saas-metrics",
+   "id": "saas-metrics",
+   "source_chars": 12806,
+   "parser_coverage": 100.0,
+   "compact_chars": 7276,
+   "ratio": 0.5682,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/security-monitoring",
+   "id": "security-monitoring",
+   "source_chars": 11399,
+   "parser_coverage": 100.0,
+   "compact_chars": 6692,
+   "ratio": 0.5871,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/seo-optimizer",
+   "id": "seo-optimizer",
+   "source_chars": 11078,
+   "parser_coverage": 100.0,
+   "compact_chars": 7150,
+   "ratio": 0.6454,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/sheets-automation",
+   "id": "sheets-automation",
+   "source_chars": 12611,
+   "parser_coverage": 100.0,
+   "compact_chars": 4665,
+   "ratio": 0.3699,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/shopify-automation",
+   "id": "shopify-automation",
+   "source_chars": 10239,
+   "parser_coverage": 100.0,
+   "compact_chars": 5979,
+   "ratio": 0.5839,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/skill-name",
+   "id": "skill-name",
+   "source_chars": 5680,
+   "parser_coverage": 100.0,
+   "compact_chars": 1933,
+   "ratio": 0.3403,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/slack-workflows",
+   "id": "slack-workflows",
+   "source_chars": 11050,
+   "parser_coverage": 100.0,
+   "compact_chars": 6162,
+   "ratio": 0.5576,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/smart-ocr",
+   "id": "smart-ocr",
+   "source_chars": 12836,
+   "parser_coverage": 100.0,
+   "compact_chars": 7668,
+   "ratio": 0.5974,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/social-publisher",
+   "id": "social-publisher",
+   "source_chars": 12535,
+   "parser_coverage": 100.0,
+   "compact_chars": 7995,
+   "ratio": 0.6378,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/spotify-automation",
+   "id": "spotify-automation",
+   "source_chars": 3758,
+   "parser_coverage": 100.0,
+   "compact_chars": 4619,
+   "ratio": 1.2291,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/stock-analysis",
+   "id": "stock-analysis",
+   "source_chars": 7492,
+   "parser_coverage": 100.0,
+   "compact_chars": 6233,
+   "ratio": 0.832,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/stripe-payments",
+   "id": "stripe-payments",
+   "source_chars": 10082,
+   "parser_coverage": 100.0,
+   "compact_chars": 6877,
+   "ratio": 0.6821,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/subscription-management",
+   "id": "subscription-management",
+   "source_chars": 13089,
+   "parser_coverage": 100.0,
+   "compact_chars": 5819,
+   "ratio": 0.4446,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/suspicious-email-analyzer",
+   "id": "suspicious-email-analyzer",
+   "source_chars": 8325,
+   "parser_coverage": 100.0,
+   "compact_chars": 5467,
+   "ratio": 0.6567,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/table-extractor",
+   "id": "table-extractor",
+   "source_chars": 14330,
+   "parser_coverage": 100.0,
+   "compact_chars": 6771,
+   "ratio": 0.4725,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/telegram-bot",
+   "id": "telegram-bot",
+   "source_chars": 9536,
+   "parser_coverage": 100.0,
+   "compact_chars": 5671,
+   "ratio": 0.5947,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/template-engine",
+   "id": "template-engine",
+   "source_chars": 4597,
+   "parser_coverage": 100.0,
+   "compact_chars": 6855,
+   "ratio": 1.4912,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/tiktok-marketing",
+   "id": "tiktok-marketing",
+   "source_chars": 11661,
+   "parser_coverage": 100.0,
+   "compact_chars": 7151,
+   "ratio": 0.6132,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/transcription-automation",
+   "id": "transcription-automation",
+   "source_chars": 9109,
+   "parser_coverage": 100.0,
+   "compact_chars": 8075,
+   "ratio": 0.8865,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/trello-automation",
+   "id": "trello-automation",
+   "source_chars": 9884,
+   "parser_coverage": 100.0,
+   "compact_chars": 6673,
+   "ratio": 0.6751,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/twilio-sms-automation",
+   "id": "twilio-sms-automation",
+   "source_chars": 9920,
+   "parser_coverage": 100.0,
+   "compact_chars": 6504,
+   "ratio": 0.6556,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/twitter-x-automation",
+   "id": "twitter-x-automation",
+   "source_chars": 9930,
+   "parser_coverage": 100.0,
+   "compact_chars": 4970,
+   "ratio": 0.5005,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/weather-automation",
+   "id": "weather-automation",
+   "source_chars": 2849,
+   "parser_coverage": 100.0,
+   "compact_chars": 3164,
+   "ratio": 1.1106,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/web-search",
+   "id": "web-search",
+   "source_chars": 8102,
+   "parser_coverage": 100.0,
+   "compact_chars": 4839,
+   "ratio": 0.5973,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/webhook-automation",
+   "id": "webhook-automation",
+   "source_chars": 10856,
+   "parser_coverage": 100.0,
+   "compact_chars": 5465,
+   "ratio": 0.5034,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/weekly-report",
+   "id": "weekly-report",
+   "source_chars": 8000,
+   "parser_coverage": 100.0,
+   "compact_chars": 4422,
+   "ratio": 0.5527,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/whatsapp-automation",
+   "id": "whatsapp-automation",
+   "source_chars": 10226,
+   "parser_coverage": 100.0,
+   "compact_chars": 5580,
+   "ratio": 0.5457,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/woocommerce-automation",
+   "id": "woocommerce-automation",
+   "source_chars": 9800,
+   "parser_coverage": 100.0,
+   "compact_chars": 5452,
+   "ratio": 0.5563,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/xlsx-manipulation",
+   "id": "xlsx-manipulation",
+   "source_chars": 10961,
+   "parser_coverage": 100.0,
+   "compact_chars": 4858,
+   "ratio": 0.4432,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/youtube-automation",
+   "id": "youtube-automation",
+   "source_chars": 9221,
+   "parser_coverage": 100.0,
+   "compact_chars": 5370,
+   "ratio": 0.5824,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-office-skills/zendesk-automation",
+   "id": "zendesk-automation",
+   "source_chars": 10016,
+   "parser_coverage": 100.0,
+   "compact_chars": 4965,
+   "ratio": 0.4957,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/access",
+   "id": "access",
+   "source_chars": 4341,
+   "parser_coverage": 100.0,
+   "compact_chars": 3544,
+   "ratio": 0.8164,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/build-mcp-app",
+   "id": "build-mcp-app",
+   "source_chars": 16053,
+   "parser_coverage": 100.0,
+   "compact_chars": 9270,
+   "ratio": 0.5775,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/build-mcp-server",
+   "id": "build-mcp-server",
+   "source_chars": 10834,
+   "parser_coverage": 100.0,
+   "compact_chars": 7844,
+   "ratio": 0.724,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/build-mcpb",
+   "id": "build-mcpb",
+   "source_chars": 7618,
+   "parser_coverage": 100.0,
+   "compact_chars": 8911,
+   "ratio": 1.1697,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/claude-automation-recommender",
+   "id": "claude-automation-recommender",
+   "source_chars": 10837,
+   "parser_coverage": 100.0,
+   "compact_chars": 3667,
+   "ratio": 0.3384,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/claude-md-improver",
+   "id": "claude-md-improver",
+   "source_chars": 6028,
+   "parser_coverage": 100.0,
+   "compact_chars": 5626,
+   "ratio": 0.9333,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/configure",
+   "id": "configure",
+   "source_chars": 4272,
+   "parser_coverage": 100.0,
+   "compact_chars": 2255,
+   "ratio": 0.5279,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/math-olympiad",
+   "id": "math-olympiad",
+   "source_chars": 19808,
+   "parser_coverage": 100.0,
+   "compact_chars": 9119,
+   "ratio": 0.4604,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/playground",
+   "id": "playground",
+   "source_chars": 3796,
+   "parser_coverage": 100.0,
+   "compact_chars": 4693,
+   "ratio": 1.2363,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/claude-plugin-official/skill-creator",
+   "id": "skill-creator",
+   "source_chars": 32189,
+   "parser_coverage": 100.0,
+   "compact_chars": 5675,
+   "ratio": 0.1763,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/3-statement-model",
+   "id": "3-statement-model",
+   "source_chars": 21072,
+   "parser_coverage": 100.0,
+   "compact_chars": 8603,
+   "ratio": 0.4083,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/audit-xls",
+   "id": "audit-xls",
+   "source_chars": 6294,
+   "parser_coverage": 100.0,
+   "compact_chars": 5320,
+   "ratio": 0.8452,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/bond-futures-basis",
+   "id": "bond-futures-basis",
+   "source_chars": 3635,
+   "parser_coverage": 100.0,
+   "compact_chars": 2955,
+   "ratio": 0.8129,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/bond-relative-value",
+   "id": "bond-relative-value",
+   "source_chars": 3628,
+   "parser_coverage": 100.0,
+   "compact_chars": 4569,
+   "ratio": 1.2594,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/clean-data-xls",
+   "id": "clean-data-xls",
+   "source_chars": 2843,
+   "parser_coverage": 100.0,
+   "compact_chars": 3558,
+   "ratio": 1.2515,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/comps-analysis",
+   "id": "comps-analysis",
+   "source_chars": 29409,
+   "parser_coverage": 100.0,
+   "compact_chars": 7096,
+   "ratio": 0.2413,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/datapack-builder",
+   "id": "datapack-builder",
+   "source_chars": 24025,
+   "parser_coverage": 100.0,
+   "compact_chars": 8862,
+   "ratio": 0.3689,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/dcf-model",
+   "id": "dcf-model",
+   "source_chars": 49508,
+   "parser_coverage": 100.0,
+   "compact_chars": 8850,
+   "ratio": 0.1788,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/deck-refresh",
+   "id": "deck-refresh",
+   "source_chars": 6074,
+   "parser_coverage": 100.0,
+   "compact_chars": 4947,
+   "ratio": 0.8145,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/earnings-analysis",
+   "id": "earnings-analysis",
+   "source_chars": 8624,
+   "parser_coverage": 100.0,
+   "compact_chars": 5389,
+   "ratio": 0.6249,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/earnings-preview-single",
+   "id": "earnings-preview-single",
+   "source_chars": 37316,
+   "parser_coverage": 100.0,
+   "compact_chars": 9213,
+   "ratio": 0.2469,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/equity-research",
+   "id": "equity-research",
+   "source_chars": 3725,
+   "parser_coverage": 100.0,
+   "compact_chars": 2550,
+   "ratio": 0.6846,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/fixed-income-portfolio",
+   "id": "fixed-income-portfolio",
+   "source_chars": 3775,
+   "parser_coverage": 100.0,
+   "compact_chars": 3957,
+   "ratio": 1.0482,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/fsi-strip-profile",
+   "id": "fsi-strip-profile",
+   "source_chars": 16355,
+   "parser_coverage": 100.0,
+   "compact_chars": 7071,
+   "ratio": 0.4323,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/funding-digest",
+   "id": "funding-digest",
+   "source_chars": 28989,
+   "parser_coverage": 100.0,
+   "compact_chars": 5935,
+   "ratio": 0.2047,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/fx-carry-trade",
+   "id": "fx-carry-trade",
+   "source_chars": 3756,
+   "parser_coverage": 100.0,
+   "compact_chars": 2550,
+   "ratio": 0.6789,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/ib-check-deck",
+   "id": "ib-check-deck",
+   "source_chars": 3994,
+   "parser_coverage": 100.0,
+   "compact_chars": 2821,
+   "ratio": 0.7063,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/initiating-coverage",
+   "id": "initiating-coverage",
+   "source_chars": 29381,
+   "parser_coverage": 100.0,
+   "compact_chars": 11160,
+   "ratio": 0.3798,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/lbo-model",
+   "id": "lbo-model",
+   "source_chars": 16509,
+   "parser_coverage": 100.0,
+   "compact_chars": 6605,
+   "ratio": 0.4001,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/macro-rates-monitor",
+   "id": "macro-rates-monitor",
+   "source_chars": 4465,
+   "parser_coverage": 100.0,
+   "compact_chars": 3840,
+   "ratio": 0.86,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/option-vol-analysis",
+   "id": "option-vol-analysis",
+   "source_chars": 3999,
+   "parser_coverage": 100.0,
+   "compact_chars": 3270,
+   "ratio": 0.8177,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/pitch-deck",
+   "id": "pitch-deck",
+   "source_chars": 19393,
+   "parser_coverage": 100.0,
+   "compact_chars": 8725,
+   "ratio": 0.4499,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/ppt-template-creator",
+   "id": "ppt-template-creator",
+   "source_chars": 8939,
+   "parser_coverage": 100.0,
+   "compact_chars": 3995,
+   "ratio": 0.4469,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/swap-curve-strategy",
+   "id": "swap-curve-strategy",
+   "source_chars": 4099,
+   "parser_coverage": 100.0,
+   "compact_chars": 4744,
+   "ratio": 1.1574,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/financial-services-plugin/tear-sheet",
+   "id": "tear-sheet",
+   "source_chars": 31060,
+   "parser_coverage": 100.0,
+   "compact_chars": 8195,
+   "ratio": 0.2638,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/accessibility-review",
+   "id": "accessibility-review",
+   "source_chars": 4248,
+   "parser_coverage": 100.0,
+   "compact_chars": 4251,
+   "ratio": 1.0007,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/account-research",
+   "id": "account-research",
+   "source_chars": 7352,
+   "parser_coverage": 100.0,
+   "compact_chars": 5010,
+   "ratio": 0.6814,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/analyze",
+   "id": "analyze",
+   "source_chars": 4432,
+   "parser_coverage": 100.0,
+   "compact_chars": 2344,
+   "ratio": 0.5289,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/architecture",
+   "id": "architecture",
+   "source_chars": 2402,
+   "parser_coverage": 100.0,
+   "compact_chars": 2504,
+   "ratio": 1.0425,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/audit-support",
+   "id": "audit-support",
+   "source_chars": 16655,
+   "parser_coverage": 100.0,
+   "compact_chars": 6589,
+   "ratio": 0.3956,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/brand-review",
+   "id": "brand-review",
+   "source_chars": 12894,
+   "parser_coverage": 100.0,
+   "compact_chars": 6486,
+   "ratio": 0.503,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/brand-voice-enforcement",
+   "id": "brand-voice-enforcement",
+   "source_chars": 5438,
+   "parser_coverage": 100.0,
+   "compact_chars": 3039,
+   "ratio": 0.5588,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/brief",
+   "id": "brief",
+   "source_chars": 7012,
+   "parser_coverage": 100.0,
+   "compact_chars": 5123,
+   "ratio": 0.7306,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/build-dashboard",
+   "id": "build-dashboard",
+   "source_chars": 25426,
+   "parser_coverage": 100.0,
+   "compact_chars": 5195,
+   "ratio": 0.2043,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/call-prep",
+   "id": "call-prep",
+   "source_chars": 7846,
+   "parser_coverage": 100.0,
+   "compact_chars": 5092,
+   "ratio": 0.649,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/call-summary",
+   "id": "call-summary",
+   "source_chars": 5210,
+   "parser_coverage": 100.0,
+   "compact_chars": 4280,
+   "ratio": 0.8215,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/campaign-plan",
+   "id": "campaign-plan",
+   "source_chars": 14145,
+   "parser_coverage": 100.0,
+   "compact_chars": 6174,
+   "ratio": 0.4365,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/capacity-plan",
+   "id": "capacity-plan",
+   "source_chars": 3477,
+   "parser_coverage": 100.0,
+   "compact_chars": 3390,
+   "ratio": 0.975,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/change-request",
+   "id": "change-request",
+   "source_chars": 3756,
+   "parser_coverage": 100.0,
+   "compact_chars": 3333,
+   "ratio": 0.8874,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/close-management",
+   "id": "close-management",
+   "source_chars": 10096,
+   "parser_coverage": 100.0,
+   "compact_chars": 6511,
+   "ratio": 0.6449,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/code-review",
+   "id": "code-review",
+   "source_chars": 3679,
+   "parser_coverage": 100.0,
+   "compact_chars": 3983,
+   "ratio": 1.0826,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/comp-analysis",
+   "id": "comp-analysis",
+   "source_chars": 3255,
+   "parser_coverage": 100.0,
+   "compact_chars": 3232,
+   "ratio": 0.9929,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/competitive-brief",
+   "id": "competitive-brief",
+   "source_chars": 13128,
+   "parser_coverage": 100.0,
+   "compact_chars": 5411,
+   "ratio": 0.4122,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/competitive-intelligence",
+   "id": "competitive-intelligence",
+   "source_chars": 12362,
+   "parser_coverage": 100.0,
+   "compact_chars": 4254,
+   "ratio": 0.3441,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/compliance-check",
+   "id": "compliance-check",
+   "source_chars": 14688,
+   "parser_coverage": 100.0,
+   "compact_chars": 6051,
+   "ratio": 0.412,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/compliance-tracking",
+   "id": "compliance-tracking",
+   "source_chars": 1592,
+   "parser_coverage": 100.0,
+   "compact_chars": 2133,
+   "ratio": 1.3398,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/compose-outreach",
+   "id": "compose-outreach",
+   "source_chars": 5430,
+   "parser_coverage": 100.0,
+   "compact_chars": 3964,
+   "ratio": 0.73,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/contact-research",
+   "id": "contact-research",
+   "source_chars": 5350,
+   "parser_coverage": 100.0,
+   "compact_chars": 5640,
+   "ratio": 1.0542,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/content-creation",
+   "id": "content-creation",
+   "source_chars": 8732,
+   "parser_coverage": 100.0,
+   "compact_chars": 2443,
+   "ratio": 0.2798,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/cowork-plugin-customizer",
+   "id": "cowork-plugin-customizer",
+   "source_chars": 9658,
+   "parser_coverage": 100.0,
+   "compact_chars": 3650,
+   "ratio": 0.3779,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/create-an-asset",
+   "id": "create-an-asset",
+   "source_chars": 24520,
+   "parser_coverage": 100.0,
+   "compact_chars": 5605,
+   "ratio": 0.2286,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/create-cowork-plugin",
+   "id": "create-cowork-plugin",
+   "source_chars": 13252,
+   "parser_coverage": 100.0,
+   "compact_chars": 7285,
+   "ratio": 0.5497,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/create-viz",
+   "id": "create-viz",
+   "source_chars": 5151,
+   "parser_coverage": 100.0,
+   "compact_chars": 4926,
+   "ratio": 0.9563,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/customer-escalation",
+   "id": "customer-escalation",
+   "source_chars": 11165,
+   "parser_coverage": 100.0,
+   "compact_chars": 6794,
+   "ratio": 0.6085,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/customer-research",
+   "id": "customer-research",
+   "source_chars": 10206,
+   "parser_coverage": 100.0,
+   "compact_chars": 6291,
+   "ratio": 0.6164,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/daily-briefing",
+   "id": "daily-briefing",
+   "source_chars": 6752,
+   "parser_coverage": 100.0,
+   "compact_chars": 4192,
+   "ratio": 0.6209,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/data-context-extractor",
+   "id": "data-context-extractor",
+   "source_chars": 7176,
+   "parser_coverage": 100.0,
+   "compact_chars": 4876,
+   "ratio": 0.6795,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/data-visualization",
+   "id": "data-visualization",
+   "source_chars": 11051,
+   "parser_coverage": 100.0,
+   "compact_chars": 6134,
+   "ratio": 0.5551,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/debug",
+   "id": "debug",
+   "source_chars": 3560,
+   "parser_coverage": 100.0,
+   "compact_chars": 4316,
+   "ratio": 1.2124,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/deploy-checklist",
+   "id": "deploy-checklist",
+   "source_chars": 2377,
+   "parser_coverage": 100.0,
+   "compact_chars": 2448,
+   "ratio": 1.0299,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/design-critique",
+   "id": "design-critique",
+   "source_chars": 3898,
+   "parser_coverage": 100.0,
+   "compact_chars": 2586,
+   "ratio": 0.6634,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/design-handoff",
+   "id": "design-handoff",
+   "source_chars": 3939,
+   "parser_coverage": 100.0,
+   "compact_chars": 3519,
+   "ratio": 0.8934,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/design-system",
+   "id": "design-system",
+   "source_chars": 5552,
+   "parser_coverage": 100.0,
+   "compact_chars": 3880,
+   "ratio": 0.6988,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/digest",
+   "id": "digest",
+   "source_chars": 5545,
+   "parser_coverage": 100.0,
+   "compact_chars": 3872,
+   "ratio": 0.6983,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/discover-brand",
+   "id": "discover-brand",
+   "source_chars": 6859,
+   "parser_coverage": 100.0,
+   "compact_chars": 2798,
+   "ratio": 0.4079,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/documentation",
+   "id": "documentation",
+   "source_chars": 1495,
+   "parser_coverage": 100.0,
+   "compact_chars": 2618,
+   "ratio": 1.7512,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/draft-content",
+   "id": "draft-content",
+   "source_chars": 4600,
+   "parser_coverage": 100.0,
+   "compact_chars": 2942,
+   "ratio": 0.6396,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/draft-offer",
+   "id": "draft-offer",
+   "source_chars": 2351,
+   "parser_coverage": 100.0,
+   "compact_chars": 2483,
+   "ratio": 1.0561,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/draft-outreach",
+   "id": "draft-outreach",
+   "source_chars": 10074,
+   "parser_coverage": 100.0,
+   "compact_chars": 5839,
+   "ratio": 0.5796,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/draft-response",
+   "id": "draft-response",
+   "source_chars": 14543,
+   "parser_coverage": 100.0,
+   "compact_chars": 9476,
+   "ratio": 0.6516,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/email-sequence",
+   "id": "email-sequence",
+   "source_chars": 10599,
+   "parser_coverage": 100.0,
+   "compact_chars": 4009,
+   "ratio": 0.3782,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/explore-data",
+   "id": "explore-data",
+   "source_chars": 11518,
+   "parser_coverage": 100.0,
+   "compact_chars": 6080,
+   "ratio": 0.5279,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/financial-statements",
+   "id": "financial-statements",
+   "source_chars": 14681,
+   "parser_coverage": 100.0,
+   "compact_chars": 7537,
+   "ratio": 0.5134,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/forecast",
+   "id": "forecast",
+   "source_chars": 6317,
+   "parser_coverage": 100.0,
+   "compact_chars": 3870,
+   "ratio": 0.6126,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/guideline-generation",
+   "id": "guideline-generation",
+   "source_chars": 6996,
+   "parser_coverage": 100.0,
+   "compact_chars": 4769,
+   "ratio": 0.6817,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/incident-response",
+   "id": "incident-response",
+   "source_chars": 5135,
+   "parser_coverage": 100.0,
+   "compact_chars": 5366,
+   "ratio": 1.045,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/interview-prep",
+   "id": "interview-prep",
+   "source_chars": 1436,
+   "parser_coverage": 100.0,
+   "compact_chars": 1667,
+   "ratio": 1.1609,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/journal-entry",
+   "id": "journal-entry",
+   "source_chars": 5124,
+   "parser_coverage": 100.0,
+   "compact_chars": 2742,
+   "ratio": 0.5351,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/journal-entry-prep",
+   "id": "journal-entry-prep",
+   "source_chars": 7839,
+   "parser_coverage": 100.0,
+   "compact_chars": 3483,
+   "ratio": 0.4443,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/kb-article",
+   "id": "kb-article",
+   "source_chars": 12130,
+   "parser_coverage": 100.0,
+   "compact_chars": 5647,
+   "ratio": 0.4655,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/knowledge-synthesis",
+   "id": "knowledge-synthesis",
+   "source_chars": 8462,
+   "parser_coverage": 100.0,
+   "compact_chars": 6418,
+   "ratio": 0.7584,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/legal-response",
+   "id": "legal-response",
+   "source_chars": 16170,
+   "parser_coverage": 100.0,
+   "compact_chars": 5434,
+   "ratio": 0.3361,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/legal-risk-assessment",
+   "id": "legal-risk-assessment",
+   "source_chars": 12581,
+   "parser_coverage": 100.0,
+   "compact_chars": 5869,
+   "ratio": 0.4665,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/meeting-briefing",
+   "id": "meeting-briefing",
+   "source_chars": 8990,
+   "parser_coverage": 100.0,
+   "compact_chars": 5852,
+   "ratio": 0.6509,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/memory-management",
+   "id": "memory-management",
+   "source_chars": 8670,
+   "parser_coverage": 100.0,
+   "compact_chars": 6053,
+   "ratio": 0.6982,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/metrics-review",
+   "id": "metrics-review",
+   "source_chars": 18018,
+   "parser_coverage": 100.0,
+   "compact_chars": 4269,
+   "ratio": 0.2369,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/onboarding",
+   "id": "onboarding",
+   "source_chars": 3187,
+   "parser_coverage": 100.0,
+   "compact_chars": 2979,
+   "ratio": 0.9347,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/org-planning",
+   "id": "org-planning",
+   "source_chars": 1227,
+   "parser_coverage": 100.0,
+   "compact_chars": 2187,
+   "ratio": 1.7824,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/people-report",
+   "id": "people-report",
+   "source_chars": 2770,
+   "parser_coverage": 100.0,
+   "compact_chars": 3035,
+   "ratio": 1.0957,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/performance-report",
+   "id": "performance-report",
+   "source_chars": 19183,
+   "parser_coverage": 100.0,
+   "compact_chars": 5764,
+   "ratio": 0.3005,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/performance-review",
+   "id": "performance-review",
+   "source_chars": 4886,
+   "parser_coverage": 100.0,
+   "compact_chars": 3732,
+   "ratio": 0.7638,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/pipeline-review",
+   "id": "pipeline-review",
+   "source_chars": 7517,
+   "parser_coverage": 100.0,
+   "compact_chars": 4898,
+   "ratio": 0.6516,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/policy-lookup",
+   "id": "policy-lookup",
+   "source_chars": 3617,
+   "parser_coverage": 100.0,
+   "compact_chars": 3106,
+   "ratio": 0.8587,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/process-doc",
+   "id": "process-doc",
+   "source_chars": 2493,
+   "parser_coverage": 100.0,
+   "compact_chars": 2677,
+   "ratio": 1.0738,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/process-optimization",
+   "id": "process-optimization",
+   "source_chars": 1288,
+   "parser_coverage": 100.0,
+   "compact_chars": 2267,
+   "ratio": 1.7601,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/product-brainstorming",
+   "id": "product-brainstorming",
+   "source_chars": 15796,
+   "parser_coverage": 100.0,
+   "compact_chars": 5456,
+   "ratio": 0.3454,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/prospect",
+   "id": "prospect",
+   "source_chars": 3562,
+   "parser_coverage": 100.0,
+   "compact_chars": 2077,
+   "ratio": 0.5831,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/reconciliation",
+   "id": "reconciliation",
+   "source_chars": 8130,
+   "parser_coverage": 100.0,
+   "compact_chars": 6075,
+   "ratio": 0.7472,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/recruiting-pipeline",
+   "id": "recruiting-pipeline",
+   "source_chars": 1213,
+   "parser_coverage": 100.0,
+   "compact_chars": 2304,
+   "ratio": 1.8994,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/research-synthesis",
+   "id": "research-synthesis",
+   "source_chars": 2996,
+   "parser_coverage": 100.0,
+   "compact_chars": 2790,
+   "ratio": 0.9312,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/review-contract",
+   "id": "review-contract",
+   "source_chars": 16706,
+   "parser_coverage": 100.0,
+   "compact_chars": 5134,
+   "ratio": 0.3073,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/risk-assessment",
+   "id": "risk-assessment",
+   "source_chars": 1630,
+   "parser_coverage": 100.0,
+   "compact_chars": 2193,
+   "ratio": 1.3454,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/roadmap-update",
+   "id": "roadmap-update",
+   "source_chars": 12358,
+   "parser_coverage": 100.0,
+   "compact_chars": 3418,
+   "ratio": 0.2766,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/runbook",
+   "id": "runbook",
+   "source_chars": 2513,
+   "parser_coverage": 100.0,
+   "compact_chars": 3095,
+   "ratio": 1.2316,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/search",
+   "id": "search",
+   "source_chars": 6555,
+   "parser_coverage": 100.0,
+   "compact_chars": 3409,
+   "ratio": 0.5201,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/search-strategy",
+   "id": "search-strategy",
+   "source_chars": 7172,
+   "parser_coverage": 100.0,
+   "compact_chars": 6101,
+   "ratio": 0.8507,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/seo-audit",
+   "id": "seo-audit",
+   "source_chars": 9416,
+   "parser_coverage": 100.0,
+   "compact_chars": 3761,
+   "ratio": 0.3994,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/sequence-load",
+   "id": "sequence-load",
+   "source_chars": 4005,
+   "parser_coverage": 100.0,
+   "compact_chars": 2063,
+   "ratio": 0.5151,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/signature-request",
+   "id": "signature-request",
+   "source_chars": 3409,
+   "parser_coverage": 100.0,
+   "compact_chars": 4469,
+   "ratio": 1.3109,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/slack-messaging",
+   "id": "slack-messaging",
+   "source_chars": 3123,
+   "parser_coverage": 100.0,
+   "compact_chars": 2470,
+   "ratio": 0.7909,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/slack-search",
+   "id": "slack-search",
+   "source_chars": 3944,
+   "parser_coverage": 100.0,
+   "compact_chars": 3247,
+   "ratio": 0.8233,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/source-management",
+   "id": "source-management",
+   "source_chars": 5700,
+   "parser_coverage": 100.0,
+   "compact_chars": 5776,
+   "ratio": 1.0133,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/sox-testing",
+   "id": "sox-testing",
+   "source_chars": 9240,
+   "parser_coverage": 100.0,
+   "compact_chars": 5631,
+   "ratio": 0.6094,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/sprint-planning",
+   "id": "sprint-planning",
+   "source_chars": 3542,
+   "parser_coverage": 100.0,
+   "compact_chars": 3856,
+   "ratio": 1.0887,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/sql-queries",
+   "id": "sql-queries",
+   "source_chars": 11126,
+   "parser_coverage": 100.0,
+   "compact_chars": 6774,
+   "ratio": 0.6088,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/stakeholder-update",
+   "id": "stakeholder-update",
+   "source_chars": 14635,
+   "parser_coverage": 100.0,
+   "compact_chars": 7561,
+   "ratio": 0.5166,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/standup",
+   "id": "standup",
+   "source_chars": 2725,
+   "parser_coverage": 100.0,
+   "compact_chars": 2668,
+   "ratio": 0.9791,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/start",
+   "id": "start",
+   "source_chars": 4891,
+   "parser_coverage": 100.0,
+   "compact_chars": 4844,
+   "ratio": 0.9904,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/statistical-analysis",
+   "id": "statistical-analysis",
+   "source_chars": 10434,
+   "parser_coverage": 100.0,
+   "compact_chars": 7227,
+   "ratio": 0.6926,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/status-report",
+   "id": "status-report",
+   "source_chars": 2543,
+   "parser_coverage": 100.0,
+   "compact_chars": 2406,
+   "ratio": 0.9461,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/synthesize-research",
+   "id": "synthesize-research",
+   "source_chars": 16119,
+   "parser_coverage": 100.0,
+   "compact_chars": 3922,
+   "ratio": 0.2433,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/system-design",
+   "id": "system-design",
+   "source_chars": 1310,
+   "parser_coverage": 100.0,
+   "compact_chars": 2057,
+   "ratio": 1.5702,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/task-management",
+   "id": "task-management",
+   "source_chars": 2604,
+   "parser_coverage": 100.0,
+   "compact_chars": 2086,
+   "ratio": 0.8011,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/tech-debt",
+   "id": "tech-debt",
+   "source_chars": 1456,
+   "parser_coverage": 100.0,
+   "compact_chars": 2309,
+   "ratio": 1.5859,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/testing-strategy",
+   "id": "testing-strategy",
+   "source_chars": 1279,
+   "parser_coverage": 100.0,
+   "compact_chars": 1854,
+   "ratio": 1.4496,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/ticket-triage",
+   "id": "ticket-triage",
+   "source_chars": 11234,
+   "parser_coverage": 100.0,
+   "compact_chars": 5249,
+   "ratio": 0.4672,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/triage-nda",
+   "id": "triage-nda",
+   "source_chars": 14583,
+   "parser_coverage": 100.0,
+   "compact_chars": 4885,
+   "ratio": 0.335,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/update",
+   "id": "update",
+   "source_chars": 5025,
+   "parser_coverage": 100.0,
+   "compact_chars": 4203,
+   "ratio": 0.8364,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/user-research",
+   "id": "user-research",
+   "source_chars": 1751,
+   "parser_coverage": 100.0,
+   "compact_chars": 2571,
+   "ratio": 1.4683,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/ux-copy",
+   "id": "ux-copy",
+   "source_chars": 3424,
+   "parser_coverage": 100.0,
+   "compact_chars": 2989,
+   "ratio": 0.873,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/validate-data",
+   "id": "validate-data",
+   "source_chars": 14914,
+   "parser_coverage": 100.0,
+   "compact_chars": 6738,
+   "ratio": 0.4518,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/variance-analysis",
+   "id": "variance-analysis",
+   "source_chars": 11202,
+   "parser_coverage": 100.0,
+   "compact_chars": 6668,
+   "ratio": 0.5953,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/vendor-check",
+   "id": "vendor-check",
+   "source_chars": 5591,
+   "parser_coverage": 100.0,
+   "compact_chars": 4241,
+   "ratio": 0.7585,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/vendor-review",
+   "id": "vendor-review",
+   "source_chars": 3160,
+   "parser_coverage": 100.0,
+   "compact_chars": 2753,
+   "ratio": 0.8712,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/view-pdf",
+   "id": "view-pdf",
+   "source_chars": 6182,
+   "parser_coverage": 100.0,
+   "compact_chars": 4524,
+   "ratio": 0.7318,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/weekly-prep-brief",
+   "id": "weekly-prep-brief",
+   "source_chars": 5348,
+   "parser_coverage": 100.0,
+   "compact_chars": 4805,
+   "ratio": 0.8985,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/write-query",
+   "id": "write-query",
+   "source_chars": 4753,
+   "parser_coverage": 100.0,
+   "compact_chars": 2830,
+   "ratio": 0.5954,
+   "resolved": true
+  },
+  {
+   "skill": "anthropics/knowledge-work-plugins/write-spec",
+   "id": "write-spec",
+   "source_chars": 12298,
+   "parser_coverage": 100.0,
+   "compact_chars": 3593,
+   "ratio": 0.2922,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/authenticate-wallet",
+   "id": "authenticate-wallet",
+   "source_chars": 3314,
+   "parser_coverage": 100.0,
+   "compact_chars": 3869,
+   "ratio": 1.1675,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/fund",
+   "id": "fund",
+   "source_chars": 2544,
+   "parser_coverage": 100.0,
+   "compact_chars": 2724,
+   "ratio": 1.0708,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/monetize-service",
+   "id": "monetize-service",
+   "source_chars": 12180,
+   "parser_coverage": 100.0,
+   "compact_chars": 6525,
+   "ratio": 0.5357,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/pay-for-service",
+   "id": "pay-for-service",
+   "source_chars": 3389,
+   "parser_coverage": 100.0,
+   "compact_chars": 3412,
+   "ratio": 1.0068,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/query-onchain-data",
+   "id": "query-onchain-data",
+   "source_chars": 8906,
+   "parser_coverage": 100.0,
+   "compact_chars": 5548,
+   "ratio": 0.623,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/search-for-service",
+   "id": "search-for-service",
+   "source_chars": 3021,
+   "parser_coverage": 100.0,
+   "compact_chars": 2698,
+   "ratio": 0.8931,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/send-usdc",
+   "id": "send-usdc",
+   "source_chars": 3840,
+   "parser_coverage": 100.0,
+   "compact_chars": 4060,
+   "ratio": 1.0573,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/trade",
+   "id": "trade",
+   "source_chars": 4837,
+   "parser_coverage": 100.0,
+   "compact_chars": 5055,
+   "ratio": 1.0451,
+   "resolved": true
+  },
+  {
+   "skill": "coinbase/agentic-wallet-skills/x402",
+   "id": "x402",
+   "source_chars": 4471,
+   "parser_coverage": 100.0,
+   "compact_chars": 5002,
+   "ratio": 1.1188,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/ab-test-setup",
+   "id": "ab-test-setup",
+   "source_chars": 7429,
+   "parser_coverage": 100.0,
+   "compact_chars": 4323,
+   "ratio": 0.5819,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/ad-creative",
+   "id": "ad-creative",
+   "source_chars": 13497,
+   "parser_coverage": 100.0,
+   "compact_chars": 8654,
+   "ratio": 0.6412,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/ai-seo",
+   "id": "ai-seo",
+   "source_chars": 17293,
+   "parser_coverage": 100.0,
+   "compact_chars": 9589,
+   "ratio": 0.5545,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/analytics-tracking",
+   "id": "analytics-tracking",
+   "source_chars": 8339,
+   "parser_coverage": 100.0,
+   "compact_chars": 8845,
+   "ratio": 1.0607,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/churn-prevention",
+   "id": "churn-prevention",
+   "source_chars": 17782,
+   "parser_coverage": 100.0,
+   "compact_chars": 6989,
+   "ratio": 0.393,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/cold-email",
+   "id": "cold-email",
+   "source_chars": 7127,
+   "parser_coverage": 100.0,
+   "compact_chars": 4732,
+   "ratio": 0.664,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/competitor-alternatives",
+   "id": "competitor-alternatives",
+   "source_chars": 8305,
+   "parser_coverage": 100.0,
+   "compact_chars": 6496,
+   "ratio": 0.7822,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/content-strategy",
+   "id": "content-strategy",
+   "source_chars": 12134,
+   "parser_coverage": 100.0,
+   "compact_chars": 4819,
+   "ratio": 0.3971,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/copy-editing",
+   "id": "copy-editing",
+   "source_chars": 13410,
+   "parser_coverage": 100.0,
+   "compact_chars": 4552,
+   "ratio": 0.3394,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/copywriting",
+   "id": "copywriting",
+   "source_chars": 7505,
+   "parser_coverage": 100.0,
+   "compact_chars": 3509,
+   "ratio": 0.4676,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/form-cro",
+   "id": "form-cro",
+   "source_chars": 11022,
+   "parser_coverage": 100.0,
+   "compact_chars": 3369,
+   "ratio": 0.3057,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/free-tool-strategy",
+   "id": "free-tool-strategy",
+   "source_chars": 5923,
+   "parser_coverage": 100.0,
+   "compact_chars": 3312,
+   "ratio": 0.5592,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/launch-strategy",
+   "id": "launch-strategy",
+   "source_chars": 12835,
+   "parser_coverage": 100.0,
+   "compact_chars": 2931,
+   "ratio": 0.2284,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/lead-magnets",
+   "id": "lead-magnets",
+   "source_chars": 10965,
+   "parser_coverage": 100.0,
+   "compact_chars": 6350,
+   "ratio": 0.5791,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/marketing-ideas",
+   "id": "marketing-ideas",
+   "source_chars": 5117,
+   "parser_coverage": 100.0,
+   "compact_chars": 2485,
+   "ratio": 0.4856,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/marketing-psychology",
+   "id": "marketing-psychology",
+   "source_chars": 21691,
+   "parser_coverage": 100.0,
+   "compact_chars": 4744,
+   "ratio": 0.2187,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/onboarding-cro",
+   "id": "onboarding-cro",
+   "source_chars": 6565,
+   "parser_coverage": 100.0,
+   "compact_chars": 4826,
+   "ratio": 0.7351,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/page-cro",
+   "id": "page-cro",
+   "source_chars": 6037,
+   "parser_coverage": 100.0,
+   "compact_chars": 3481,
+   "ratio": 0.5766,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/paid-ads",
+   "id": "paid-ads",
+   "source_chars": 10134,
+   "parser_coverage": 100.0,
+   "compact_chars": 7008,
+   "ratio": 0.6915,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/paywall-upgrade-cro",
+   "id": "paywall-upgrade-cro",
+   "source_chars": 5778,
+   "parser_coverage": 100.0,
+   "compact_chars": 4927,
+   "ratio": 0.8527,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/popup-cro",
+   "id": "popup-cro",
+   "source_chars": 11789,
+   "parser_coverage": 100.0,
+   "compact_chars": 3503,
+   "ratio": 0.2971,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/pricing-strategy",
+   "id": "pricing-strategy",
+   "source_chars": 7010,
+   "parser_coverage": 100.0,
+   "compact_chars": 5067,
+   "ratio": 0.7228,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/product-marketing-context",
+   "id": "product-marketing-context",
+   "source_chars": 7541,
+   "parser_coverage": 100.0,
+   "compact_chars": 4689,
+   "ratio": 0.6218,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/programmatic-seo",
+   "id": "programmatic-seo",
+   "source_chars": 7069,
+   "parser_coverage": 100.0,
+   "compact_chars": 3921,
+   "ratio": 0.5547,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/referral-program",
+   "id": "referral-program",
+   "source_chars": 7493,
+   "parser_coverage": 100.0,
+   "compact_chars": 4780,
+   "ratio": 0.6379,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/revops",
+   "id": "revops",
+   "source_chars": 15259,
+   "parser_coverage": 100.0,
+   "compact_chars": 7549,
+   "ratio": 0.4947,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/sales-enablement",
+   "id": "sales-enablement",
+   "source_chars": 14503,
+   "parser_coverage": 100.0,
+   "compact_chars": 8940,
+   "ratio": 0.6164,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/schema-markup",
+   "id": "schema-markup",
+   "source_chars": 5215,
+   "parser_coverage": 100.0,
+   "compact_chars": 4811,
+   "ratio": 0.9225,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/signup-flow-cro",
+   "id": "signup-flow-cro",
+   "source_chars": 10363,
+   "parser_coverage": 100.0,
+   "compact_chars": 3024,
+   "ratio": 0.2918,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/site-architecture",
+   "id": "site-architecture",
+   "source_chars": 13471,
+   "parser_coverage": 100.0,
+   "compact_chars": 6837,
+   "ratio": 0.5075,
+   "resolved": true
+  },
+  {
+   "skill": "coreyhaines31/marketingskills/social-content",
+   "id": "social-content",
+   "source_chars": 8590,
+   "parser_coverage": 100.0,
+   "compact_chars": 4773,
+   "ratio": 0.5556,
+   "resolved": true
+  },
+  {
+   "skill": "kotlin/kotlin-agent-skills/kotlin-backend-jpa-entity-mapping",
+   "id": "kotlin-backend-jpa-entity-mapping",
+   "source_chars": 7134,
+   "parser_coverage": 100.0,
+   "compact_chars": 5865,
+   "ratio": 0.8221,
+   "resolved": true
+  },
+  {
+   "skill": "kotlin/kotlin-agent-skills/kotlin-tooling-agp9-migration",
+   "id": "kotlin-tooling-agp9-migration",
+   "source_chars": 21633,
+   "parser_coverage": 100.0,
+   "compact_chars": 10771,
+   "ratio": 0.4979,
+   "resolved": true
+  },
+  {
+   "skill": "kotlin/kotlin-agent-skills/kotlin-tooling-cocoapods-spm-migration",
+   "id": "kotlin-tooling-cocoapods-spm-migration",
+   "source_chars": 30937,
+   "parser_coverage": 100.0,
+   "compact_chars": 12198,
+   "ratio": 0.3943,
+   "resolved": true
+  },
+  {
+   "skill": "kotlin/kotlin-agent-skills/kotlin-tooling-java-to-kotlin",
+   "id": "kotlin-tooling-java-to-kotlin",
+   "source_chars": 5515,
+   "parser_coverage": 100.0,
+   "compact_chars": 8108,
+   "ratio": 1.4702,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/content-design",
+   "id": "content-design",
+   "source_chars": 13741,
+   "parser_coverage": 100.0,
+   "compact_chars": 5762,
+   "ratio": 0.4193,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/create-issue",
+   "id": "create-issue",
+   "source_chars": 11447,
+   "parser_coverage": 100.0,
+   "compact_chars": 5523,
+   "ratio": 0.4825,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/create-pr",
+   "id": "create-pr",
+   "source_chars": 6536,
+   "parser_coverage": 100.0,
+   "compact_chars": 6250,
+   "ratio": 0.9562,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/create-skill",
+   "id": "create-skill",
+   "source_chars": 6011,
+   "parser_coverage": 100.0,
+   "compact_chars": 3726,
+   "ratio": 0.6199,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/linear-issue",
+   "id": "linear-issue",
+   "source_chars": 9039,
+   "parser_coverage": 100.0,
+   "compact_chars": 2716,
+   "ratio": 0.3005,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/loom-transcript",
+   "id": "loom-transcript",
+   "source_chars": 3630,
+   "parser_coverage": 100.0,
+   "compact_chars": 2578,
+   "ratio": 0.7102,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/n8n-conventions",
+   "id": "n8n-conventions",
+   "source_chars": 2395,
+   "parser_coverage": 100.0,
+   "compact_chars": 4348,
+   "ratio": 1.8154,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/node-add-oauth",
+   "id": "node-add-oauth",
+   "source_chars": 11355,
+   "parser_coverage": 100.0,
+   "compact_chars": 6911,
+   "ratio": 0.6086,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/reproduce-bug",
+   "id": "reproduce-bug",
+   "source_chars": 5206,
+   "parser_coverage": 100.0,
+   "compact_chars": 4515,
+   "ratio": 0.8673,
+   "resolved": true
+  },
+  {
+   "skill": "n8n-io/n8n/spec-driven-development",
+   "id": "spec-driven-development",
+   "source_chars": 3207,
+   "parser_coverage": 100.0,
+   "compact_chars": 2559,
+   "ratio": 0.7979,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ckm-banner-design",
+   "id": "ckm-banner-design",
+   "source_chars": 8089,
+   "parser_coverage": 100.0,
+   "compact_chars": 4218,
+   "ratio": 0.5214,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ckm-brand",
+   "id": "ckm-brand",
+   "source_chars": 2935,
+   "parser_coverage": 100.0,
+   "compact_chars": 5125,
+   "ratio": 1.7462,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ckm-design",
+   "id": "ckm-design",
+   "source_chars": 11881,
+   "parser_coverage": 100.0,
+   "compact_chars": 9079,
+   "ratio": 0.7642,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ckm-design-system",
+   "id": "ckm-design-system",
+   "source_chars": 6837,
+   "parser_coverage": 100.0,
+   "compact_chars": 7677,
+   "ratio": 1.1229,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ckm-slides",
+   "id": "ckm-slides",
+   "source_chars": 1166,
+   "parser_coverage": 100.0,
+   "compact_chars": 4409,
+   "ratio": 3.7813,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ckm-ui-styling",
+   "id": "ckm-ui-styling",
+   "source_chars": 10049,
+   "parser_coverage": 100.0,
+   "compact_chars": 7001,
+   "ratio": 0.6967,
+   "resolved": true
+  },
+  {
+   "skill": "nextlevel-builder/ui-ux-pro-max-skill/ui-ux-pro-max",
+   "id": "ui-ux-pro-max",
+   "source_chars": 44684,
+   "parser_coverage": 100.0,
+   "compact_chars": 7282,
+   "ratio": 0.163,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/brainstorming",
+   "id": "brainstorming",
+   "source_chars": 10598,
+   "parser_coverage": 100.0,
+   "compact_chars": 5357,
+   "ratio": 0.5055,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/dispatching-parallel-agents",
+   "id": "dispatching-parallel-agents",
+   "source_chars": 6417,
+   "parser_coverage": 100.0,
+   "compact_chars": 3701,
+   "ratio": 0.5767,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/executing-plans",
+   "id": "executing-plans",
+   "source_chars": 2459,
+   "parser_coverage": 100.0,
+   "compact_chars": 2451,
+   "ratio": 0.9967,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/finishing-a-development-branch",
+   "id": "finishing-a-development-branch",
+   "source_chars": 4230,
+   "parser_coverage": 100.0,
+   "compact_chars": 5113,
+   "ratio": 1.2087,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/receiving-code-review",
+   "id": "receiving-code-review",
+   "source_chars": 6276,
+   "parser_coverage": 100.0,
+   "compact_chars": 6468,
+   "ratio": 1.0306,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/requesting-code-review",
+   "id": "requesting-code-review",
+   "source_chars": 2933,
+   "parser_coverage": 100.0,
+   "compact_chars": 4184,
+   "ratio": 1.4265,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/subagent-driven-development",
+   "id": "subagent-driven-development",
+   "source_chars": 12121,
+   "parser_coverage": 100.0,
+   "compact_chars": 5243,
+   "ratio": 0.4326,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/systematic-debugging",
+   "id": "systematic-debugging",
+   "source_chars": 9860,
+   "parser_coverage": 100.0,
+   "compact_chars": 6264,
+   "ratio": 0.6353,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/test-driven-development",
+   "id": "test-driven-development",
+   "source_chars": 9857,
+   "parser_coverage": 100.0,
+   "compact_chars": 6237,
+   "ratio": 0.6327,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/using-git-worktrees",
+   "id": "using-git-worktrees",
+   "source_chars": 5633,
+   "parser_coverage": 100.0,
+   "compact_chars": 5367,
+   "ratio": 0.9528,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/using-superpowers",
+   "id": "using-superpowers",
+   "source_chars": 5405,
+   "parser_coverage": 100.0,
+   "compact_chars": 4078,
+   "ratio": 0.7545,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/verification-before-completion",
+   "id": "verification-before-completion",
+   "source_chars": 4149,
+   "parser_coverage": 100.0,
+   "compact_chars": 5127,
+   "ratio": 1.2357,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/writing-plans",
+   "id": "writing-plans",
+   "source_chars": 6032,
+   "parser_coverage": 100.0,
+   "compact_chars": 4765,
+   "ratio": 0.79,
+   "resolved": true
+  },
+  {
+   "skill": "obra/superpowers/writing-skills",
+   "id": "writing-skills",
+   "source_chars": 22538,
+   "parser_coverage": 100.0,
+   "compact_chars": 7023,
+   "ratio": 0.3116,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/adapt",
+   "id": "adapt",
+   "source_chars": 7119,
+   "parser_coverage": 100.0,
+   "compact_chars": 2974,
+   "ratio": 0.4178,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/animate",
+   "id": "animate",
+   "source_chars": 7658,
+   "parser_coverage": 100.0,
+   "compact_chars": 4124,
+   "ratio": 0.5385,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/arrange",
+   "id": "arrange",
+   "source_chars": 7339,
+   "parser_coverage": 100.0,
+   "compact_chars": 4462,
+   "ratio": 0.608,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/audit",
+   "id": "audit",
+   "source_chars": 7600,
+   "parser_coverage": 100.0,
+   "compact_chars": 4913,
+   "ratio": 0.6464,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/bolder",
+   "id": "bolder",
+   "source_chars": 6731,
+   "parser_coverage": 100.0,
+   "compact_chars": 2438,
+   "ratio": 0.3622,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/clarify",
+   "id": "clarify",
+   "source_chars": 6757,
+   "parser_coverage": 100.0,
+   "compact_chars": 3360,
+   "ratio": 0.4973,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/colorize",
+   "id": "colorize",
+   "source_chars": 6882,
+   "parser_coverage": 100.0,
+   "compact_chars": 3448,
+   "ratio": 0.501,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/critique",
+   "id": "critique",
+   "source_chars": 11100,
+   "parser_coverage": 100.0,
+   "compact_chars": 6102,
+   "ratio": 0.5497,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/delight",
+   "id": "delight",
+   "source_chars": 10015,
+   "parser_coverage": 100.0,
+   "compact_chars": 4189,
+   "ratio": 0.4183,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/distill",
+   "id": "distill",
+   "source_chars": 6239,
+   "parser_coverage": 100.0,
+   "compact_chars": 2853,
+   "ratio": 0.4573,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/extract",
+   "id": "extract",
+   "source_chars": 3951,
+   "parser_coverage": 100.0,
+   "compact_chars": 2331,
+   "ratio": 0.59,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/harden",
+   "id": "harden",
+   "source_chars": 9049,
+   "parser_coverage": 100.0,
+   "compact_chars": 5971,
+   "ratio": 0.6599,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/normalize",
+   "id": "normalize",
+   "source_chars": 4187,
+   "parser_coverage": 100.0,
+   "compact_chars": 2984,
+   "ratio": 0.7127,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/onboard",
+   "id": "onboard",
+   "source_chars": 8326,
+   "parser_coverage": 100.0,
+   "compact_chars": 3710,
+   "ratio": 0.4456,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/optimize",
+   "id": "optimize",
+   "source_chars": 7781,
+   "parser_coverage": 100.0,
+   "compact_chars": 4694,
+   "ratio": 0.6033,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/overdrive",
+   "id": "overdrive",
+   "source_chars": 9611,
+   "parser_coverage": 100.0,
+   "compact_chars": 3633,
+   "ratio": 0.378,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/polish",
+   "id": "polish",
+   "source_chars": 8097,
+   "parser_coverage": 100.0,
+   "compact_chars": 4149,
+   "ratio": 0.5124,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/quieter",
+   "id": "quieter",
+   "source_chars": 5130,
+   "parser_coverage": 100.0,
+   "compact_chars": 2637,
+   "ratio": 0.514,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/teach-impeccable",
+   "id": "teach-impeccable",
+   "source_chars": 2871,
+   "parser_coverage": 100.0,
+   "compact_chars": 2441,
+   "ratio": 0.8502,
+   "resolved": true
+  },
+  {
+   "skill": "pbakaus/impeccable/typeset",
+   "id": "typeset",
+   "source_chars": 5757,
+   "parser_coverage": 100.0,
+   "compact_chars": 3356,
+   "ratio": 0.5829,
+   "resolved": true
+  },
+  {
+   "skill": "remotion-dev/skills/remotion-best-practices",
+   "id": "remotion-best-practices",
+   "source_chars": 4240,
+   "parser_coverage": 100.0,
+   "compact_chars": 4988,
+   "ratio": 1.1764,
+   "resolved": true
+  },
+  {
+   "skill": "vercel-labs/agent-browser",
+   "id": "agent-browser",
+   "source_chars": 30564,
+   "parser_coverage": 100.0,
+   "compact_chars": 5022,
+   "ratio": 0.1643,
+   "resolved": true
+  },
+  {
+   "skill": "vercel-labs/vercel-react-best-practices",
+   "id": "vercel-react-best-practices",
+   "source_chars": 7129,
+   "parser_coverage": 100.0,
+   "compact_chars": 5217,
+   "ratio": 0.7318,
+   "resolved": true
+  }
+ ]
+}

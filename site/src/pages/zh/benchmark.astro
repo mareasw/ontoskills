@@ -4,7 +4,7 @@ import Header from '../../components/landing/Header.astro';
 import Footer from '../../components/landing/Footer.astro';
 ---
 
-<LandingLayout title="基准测试结果 — OntoSkills" description="文档层在 279 个文档、192 个问题上的试点，对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor。" lang="zh">
+<LandingLayout title="基准测试结果 — OntoSkills" description="两项测量：文档层在 279 个文档、192 个问题上的试点，对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor；以及技能编译的确定性研究。" lang="zh">
   <Header lang="zh" />
 
   <main class="benchmark-page">
@@ -15,8 +15,8 @@ import Footer from '../../components/landing/Footer.astro';
         <div class="hero-inner">
           <h1>我们测了什么，<span class="accent">代价是多少</span></h1>
           <p class="hero-subtitle">
-            文档层在 279 个文档、192 个问题上的实测试点，在同等准确率下与 GraphRAG、Nano-GraphRAG、RAPTOR 和
-            BM25 floor 对比。包括结论、它输掉的四个地方，以及这次测量的局限。
+            两项测量：文档层在 279 个文档、192 个问题上的试点，在同等准确率下与 GraphRAG、Nano-GraphRAG、RAPTOR 和
+            BM25 floor 对比；以及技能编译的确定性研究——解析覆盖率、类型化知识节点与 OntoMCP 返回的上下文。
           </p>
         </div>
 
@@ -35,6 +35,19 @@ import Footer from '../../components/landing/Footer.astro';
             <span class="study-more">阅读试点 <span aria-hidden="true">→</span></span>
           </a>
 
+          <a href="#skills-study" class="study-card">
+            <div class="study-top">
+              <span class="study-name">技能编译研究</span>
+              <span class="study-meta">408 个技能 · 840 个本体模块</span>
+            </div>
+            <p class="study-result">
+              中位紧凑上下文<strong>约小 35 %</strong>，对比完整 <code>SKILL.md</code>
+            </p>
+            <p class="study-desc">
+              确定性测量解析覆盖率、类型化知识节点以及 <code>skill</code> 工具返回的上下文。测的是编译与上下文，不是任务成功率。
+            </p>
+            <span class="study-more">阅读研究 <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -145,6 +158,62 @@ import Footer from '../../components/landing/Footer.astro';
       </div>
     </section>
 
+    <!-- 技能编译研究 -->
+    <section id="skills-study" class="study-section">
+      <div class="section-shell">
+        <h2>技能编译研究</h2>
+        <p class="lede">
+          智能体在回答任务之前要先读取技能。这项确定性研究测量 OntoCore 从 <code>SKILL.md</code> 中保留了什么，
+          以及 OntoMCP 对同一个技能返回多少上下文。不调用模型。
+        </p>
+
+        <div class="meta-chips">
+          <span>408 个公开技能 · 840 个本体模块</span>
+          <span>查询 393 个唯一技能 ID</span>
+          <span>不调用模型 · 确定性</span>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card">
+            <span class="skill-num">99.99 %</span>
+            <h3>解析覆盖率</h3>
+            <p>
+              408 个源 <code>SKILL.md</code> 文件的平均值；最低 98.04 %，406/408 达到 100 %。门槛为 95 %。
+            </p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-num">5 298 + 1 581</span>
+            <h3>类型化知识节点</h3>
+            <p>
+              840 个本体模块中的认知节点与操作节点——840 个模块全部可解析——包括 828 个反模式和 1 006 个约束。
+            </p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-num">0.652×</span>
+            <h3>上下文中位比值</h3>
+            <p>
+              <code>skill</code> 紧凑上下文对比完整 <code>SKILL.md</code>：每个技能比值中位 0.652，约小 35 %；
+              中位大小 5 083 对比 8 201 字符。
+            </p>
+          </article>
+        </div>
+
+        <div class="subsection">
+          <h3>它测量什么，不测量什么</h3>
+          <p class="body-copy">
+            全部是确定性的：解析、OWL 2 序列化和 <code>skill</code> 工具的紧凑文本，不调用模型。它测量编译保真度与
+            上下文大小，不测量任务成功率。目前唯一一次 25 任务智能体运行（2026 年 5 月 14 日）中，传统投递与
+            OntoMCP 为 14/24 对 14/24 平局，因此不作任务准确率声明。
+          </p>
+          <p class="body-copy">
+            工具并非一律更小：393 个技能中 334 个（85 %）更小或持平，59 个短技能反而变大，因为结构化字段的成本
+            高于短原文。逐技能数据和方法见
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>。
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta-section">
       <div class="section-shell">
@@ -152,6 +221,7 @@ import Footer from '../../components/landing/Footer.astro';
           <p class="cta-lede">协议、表格和复现命令都在仓库中。</p>
           <div class="cta-links">
             <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">GitHub 上的 benchmark/layer →</a>
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">GitHub 上的 benchmark/skills →</a>
             <a href="/zh/docs/documents/">文档知识库 →</a>
           </div>
         </div>
@@ -211,9 +281,14 @@ import Footer from '../../components/landing/Footer.astro';
 
   .study-grid {
     display: grid;
-    grid-template-columns: minmax(0, 820px);
+    grid-template-columns: 1fr;
     gap: 1rem;
     margin-top: 2.5rem;
+  }
+  @media (min-width: 860px) {
+    .study-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .study-card {
     display: flex;
@@ -310,7 +385,8 @@ import Footer from '../../components/landing/Footer.astro';
   }
   .body-copy code,
   .fine-print code,
-  .limits-list code {
+  .limits-list code,
+  .study-result code {
     font-family: 'JetBrains Mono Variable', monospace;
     font-size: 0.84em;
     background: rgba(255, 255, 255, 0.06);
@@ -432,6 +508,53 @@ import Footer from '../../components/landing/Footer.astro';
     line-height: 1.65;
     color: var(--text-muted);
     max-width: 75ch;
+  }
+
+  /* Skill compilation study */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+  @media (min-width: 860px) {
+    .skill-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .skill-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 1.4rem 1.5rem;
+  }
+  .skill-num {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--accent-mint);
+  }
+  .skill-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .skill-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .skill-card code {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.84em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
   }
 
   /* What does not win */

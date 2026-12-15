@@ -4,7 +4,7 @@ import Header from '../components/landing/Header.astro';
 import Footer from '../components/landing/Footer.astro';
 ---
 
-<LandingLayout title="Benchmark results — OntoSkills" description="A 279-document, 192-question pilot of the document layer against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor.">
+<LandingLayout title="Benchmark results — OntoSkills" description="Two measurements: the document-layer pilot against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor, and a deterministic study of compiled skills.">
   <Header />
 
   <main class="benchmark-page">
@@ -15,9 +15,10 @@ import Footer from '../components/landing/Footer.astro';
         <div class="hero-inner">
           <h1>What we measured, and <span class="accent">what it costs</span></h1>
           <p class="hero-subtitle">
-            A measured pilot of the document layer on 279 documents and 192 questions, compared at
-            equal accuracy with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor. The claim, the
-            four places where it loses, and the limits of the measurement.
+            Two measurements: a pilot of the document layer on 279 documents and 192 questions,
+            compared at equal accuracy with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor; and
+            a deterministic study of compiled skills — parser coverage, typed knowledge nodes and
+            the context OntoMCP returns.
           </p>
         </div>
 
@@ -38,6 +39,22 @@ import Footer from '../components/landing/Footer.astro';
             <span class="study-more">Read the pilot <span aria-hidden="true">→</span></span>
           </a>
 
+          <a href="#skills-study" class="study-card">
+            <div class="study-top">
+              <span class="study-name">Skill compilation study</span>
+              <span class="study-meta">408 skills · 840 ontology modules</span>
+            </div>
+            <p class="study-result">
+              Median compact context <strong>35 % smaller</strong> than the full
+              <code>SKILL.md</code>
+            </p>
+            <p class="study-desc">
+              Deterministic measurement of parser coverage, typed knowledge nodes and the context
+              the <code>skill</code> tool returns. It measures compilation and context, not task
+              success.
+            </p>
+            <span class="study-more">Read the study <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -155,6 +172,68 @@ import Footer from '../components/landing/Footer.astro';
       </div>
     </section>
 
+    <!-- Skills compilation study -->
+    <section id="skills-study" class="study-section">
+      <div class="section-shell">
+        <h2>Skill compilation study</h2>
+        <p class="lede">
+          Before an agent answers a task, it has to read the skill. This deterministic study
+          measures what OntoCore preserves from <code>SKILL.md</code> and how much context
+          OntoMCP returns for the same skill. No model is called.
+        </p>
+
+        <div class="meta-chips">
+          <span>408 public skills · 840 ontology modules</span>
+          <span>393 unique skill ids queried</span>
+          <span>no model calls · deterministic</span>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card">
+            <span class="skill-num">99.99 %</span>
+            <h3>Parser coverage</h3>
+            <p>
+              Average across the 408 source <code>SKILL.md</code> files; 98.04 % minimum, with
+              406 of 408 at 100 %. The gate is 95 %.
+            </p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-num">5 298 + 1 581</span>
+            <h3>Typed knowledge nodes</h3>
+            <p>
+              Epistemic and operational nodes across 840 ontology modules — all 840 parse —
+              including 828 anti-patterns and 1 006 constraints.
+            </p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-num">0.652×</span>
+            <h3>Median context ratio</h3>
+            <p>
+              Compact <code>skill</code> context against the full <code>SKILL.md</code>: median
+              per-skill ratio 0.652, about 35 % smaller; medians 5 083 against 8 201 characters.
+            </p>
+          </article>
+        </div>
+
+        <div class="subsection">
+          <h3>What it measures, and what it does not</h3>
+          <p class="body-copy">
+            Everything is deterministic: parsing, OWL 2 serialization and the compact text of the
+            <code>skill</code> tool; no model call is involved. It measures compilation fidelity
+            and context size, not task success. In the only 25-task agent run on record (14 May
+            2026), Traditional delivery and OntoMCP tied at 14/24, so no task-accuracy claim is
+            made.
+          </p>
+          <p class="body-copy">
+            The tool is not uniformly smaller: 334 of 393 skills (85 %) are smaller or equal, while
+            59 short skills expand because structured fields cost more than the short source did.
+            Per-skill rows and the method are in
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta-section">
       <div class="section-shell">
@@ -162,6 +241,7 @@ import Footer from '../components/landing/Footer.astro';
           <p class="cta-lede">Protocol, tables and reproduction commands are in the repository.</p>
           <div class="cta-links">
             <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer on GitHub →</a>
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills on GitHub →</a>
             <a href="/docs/documents/">Document knowledge base →</a>
           </div>
         </div>
@@ -221,9 +301,14 @@ import Footer from '../components/landing/Footer.astro';
 
   .study-grid {
     display: grid;
-    grid-template-columns: minmax(0, 820px);
+    grid-template-columns: 1fr;
     gap: 1rem;
     margin-top: 2.5rem;
+  }
+  @media (min-width: 860px) {
+    .study-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .study-card {
     display: flex;
@@ -320,7 +405,8 @@ import Footer from '../components/landing/Footer.astro';
   }
   .body-copy code,
   .fine-print code,
-  .limits-list code {
+  .limits-list code,
+  .study-result code {
     font-family: 'JetBrains Mono Variable', monospace;
     font-size: 0.84em;
     background: rgba(255, 255, 255, 0.06);
@@ -442,6 +528,53 @@ import Footer from '../components/landing/Footer.astro';
     line-height: 1.65;
     color: var(--text-muted);
     max-width: 75ch;
+  }
+
+  /* Skill compilation study */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+  @media (min-width: 860px) {
+    .skill-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .skill-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 1.4rem 1.5rem;
+  }
+  .skill-num {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--accent-mint);
+  }
+  .skill-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .skill-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .skill-card code {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.84em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
   }
 
   /* What does not win */

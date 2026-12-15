@@ -1,6 +1,6 @@
 ---
 title: Benchmarks
-description: The measured document-layer pilot, compared at equal accuracy with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor
+description: The measured document-layer pilot and the deterministic skill compilation study
 sidebar:
   order: 15.5
 ---
@@ -33,3 +33,19 @@ defaults, and the pilot uses one model, one language and one run per system.
 The full report is the [benchmark page](/benchmark/); the protocol and tables
 are in `benchmark/layer/`. The tools are described in the
 [document knowledge base](/docs/documents/).
+
+## Skill compilation study
+
+A deterministic study with no model calls covers 408 public skills matched to 840
+compiled ontology modules:
+
+- parser line coverage averages 99.99 % (minimum 98.04 %; 406 of 408 skills at 100 %);
+- all 840 modules parse, and they carry 5,298 epistemic and 1,581 operational
+  knowledge nodes, including 828 anti-patterns and 1,006 constraints;
+- OntoMCP's `skill` tool returns a compact context with a median per-skill ratio
+  of 0.652 against the full `SKILL.md` (medians 5,083 against 8,201 characters);
+  334 of 393 skills are smaller or equal, 59 short skills expand.
+
+It measures compilation fidelity and context size, not task success: the only
+25-task agent run on record (14 May 2026) tied at 14/24 Traditional against 14/24
+MCP. See the [benchmark page](/benchmark/) and `benchmark/skills/`.
