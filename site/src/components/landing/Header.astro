@@ -21,7 +21,11 @@ const homeHref = lang === 'en' ? '/' : '/zh/';
 // Determine alternate language URL
 const currentPath = Astro.url.pathname;
 let alternateHref: string;
-if (currentPath === '/' || currentPath === '') {
+// The 404 page is one English document served for any missing path: its
+// language toggle has to land on the other language's home, not on a 404 that
+// does not exist in that language.
+const isNotFound = /(^|\/)404(\.html|\/|$)/.test(currentPath);
+if (currentPath === '/' || currentPath === '' || isNotFound) {
   alternateHref = '/zh/';
 } else if (currentPath === '/zh' || currentPath.startsWith('/zh/')) {
   alternateHref = currentPath.replace(/^\/zh\/?/, '/');
