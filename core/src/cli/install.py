@@ -76,7 +76,6 @@ def install_cmd(ctx, package_ref, ontology_root_arg, with_embeddings):
         resolve_install_ref,
         install_author,
         install_single_skill,
-        install_package_from_sources,
         NotFoundError,
         AmbiguousRefError,
         AuthorTarget,

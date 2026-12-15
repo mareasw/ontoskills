@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ontoskills-banner.png" alt="OntoSkills: Neuro-Symbolic Skill Compiler" width="100%">
+  <img src="assets/ontoskills-banner.png" alt="OntoSkills: Neuro-Symbolic Knowledge Compiler" width="100%">
 </p>
 
 <h1 align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong>The <span style="color:#e91e63">deterministic</span> enterprise AI agent platform.</strong>
+  <strong>Compile your <span style="color:#e91e63">skills and documents</span> into knowledge agents can query deterministically.</strong>
 </p>
 
 <p align="center">
@@ -42,17 +42,24 @@
 
 ## What is OntoSkills?
 
-OntoSkills transforms natural language skill definitions into **validated OWL 2 ontologies** — queryable knowledge graphs that enable deterministic reasoning for AI agents.
+OntoSkills compiles natural-language knowledge into **validated, queryable artifacts** that AI agents consult deterministically. It takes two kinds of input:
 
-**The problem:** LLMs read skills probabilistically. Same query, different results. Long skill files burn tokens and confuse smaller models.
+- **skills** (`SKILL.md`) become a validated **OWL 2 ontology** — typed knowledge nodes, links, SPARQL over an in-memory graph;
+- **document folders** become a **claim graph** — every statement is an atomic claim with a verbatim quote and a locator (document, page, section, URL), validated by a deterministic verifier.
 
-**The solution:** Compile skills to ontologies. Query with SPARQL. Get exact answers, every time.
+A local MCP runtime, **OntoMCP**, serves both to the agent through a small, fixed tool surface. At query time no model is called: answers are deterministic, cited, and cost zero tokens.
+
+**The problem:** LLMs read skills and documents probabilistically, at a token cost that grows with the text. Same question, different answer.
+
+**The solution:** compile once into structured knowledge, query it exactly, every time.
 
 ```mermaid
 flowchart LR
-    CORE["OntoCore<br/>━━━━━━━━━━<br/>SKILL.md → .ttl<br/>LLM + SHACL"] -->|"compiles"| CENTER["OntoSkills<br/>━━━━━━━━━━<br/>OWL 2 Ontologies<br/>.ttl artifacts"]
-    CENTER -->|"loads"| MCP["OntoMCP<br/>━━━━━━━━━━<br/>Rust SPARQL<br/>in-memory graph"]
-    MCP <-->|"queries"| AGENT["AI Agent<br/>━━━━━━━━━━<br/>Deterministic<br/>reasoning"]
+    SKILLS["SKILL.md"] --> CORE["OntoCore<br/>━━━━━━━━━━<br/>compiler<br/>LLM + SHACL"]
+    DOCS["folders of documents"] --> CORE
+    CORE -->|"compiles"| CENTER["OntoSkills artifacts<br/>━━━━━━━━━━<br/>OWL 2 ontology<br/>claim graph"]
+    CENTER -->|"loads"| MCP["OntoMCP<br/>━━━━━━━━━━<br/>Rust MCP runtime<br/>in-memory SPARQL"]
+    MCP <-->|"tools"| AGENT["AI Agent<br/>━━━━━━━━━━<br/>Deterministic<br/>reasoning"]
 
     style CORE fill:#e91e63,stroke:#2a2a3e,color:#f0f0f5
     style CENTER fill:#abf9cc,stroke:#2a2a3e,color:#0d0d14
@@ -66,12 +73,12 @@ flowchart LR
 
 | Problem | Solution |
 |---------|----------|
-| LLMs interpret text differently each time | SPARQL returns exact answers |
-| 50+ skill files = context overflow | Query only what's needed |
-| No verifiable structure for relationships | OWL 2 formal semantics |
-| Small models can't read complex skills | Democratized intelligence via graph queries |
+| LLMs interpret text differently each time | deterministic queries over compiled artifacts |
+| 50+ skill files or a folder of documents = context overflow | query only what is needed, with a character budget |
+| No verifiable structure for relationships or claims | OWL 2 formal semantics; every claim carries a quote and a locator |
+| Small models can't read complex skills or documents | they query only the part they need |
 
-**For 100 skills:** ~500KB text scan → ~1KB query
+**What the agent reads:** the knowledge nodes a query returns, not the whole skill file.
 
 [→ Read the full philosophy](PHILOSOPHY.md)
 
@@ -96,8 +103,8 @@ ontocore compile
 
 | Component | Language | Description |
 |-----------|----------|-------------|
-| **OntoCore** | Python | Neuro-symbolic compiler: SKILL.md → OWL 2 ontology |
-| **OntoMCP** | Rust | MCP server with sub-ms SPARQL queries |
+| **OntoCore** | Python | Neuro-symbolic compiler: SKILL.md → OWL 2 ontology; document folders → claim graph |
+| **OntoMCP** | Rust | Local MCP server: the `skill` tool and `documents_ask` / `documents_claim` / `documents_query`, over an in-memory SPARQL graph |
 | **OntoStore** | GitHub | Versioned skill registry |
 | **CLI** | Node.js | One-command installer (`npx ontoskills`) |
 
@@ -105,10 +112,9 @@ ontocore compile
 
 ## Document knowledge base
 
-OntoCore also compiles a **folder of documents** into a knowledge base, not just
-skills. Every statement is an atomic claim with a verbatim quote and a locator
-(document, page, section, URL), and answers are deterministic — no model is
-called at query time.
+The same compiler ingests a **folder of documents** into a knowledge base. Every
+statement is an atomic claim with a verbatim quote and a locator (document, page,
+section, URL), and answers are deterministic — no model is called at query time.
 
 ```bash
 cd examples/demo-corpus && ./fetch.sh     # 14 public documents, hashes checked
@@ -165,6 +171,7 @@ corpus manifest, licences and sources. Measured extraction results are in
 - **[Getting Started](https://ontoskills.sh/docs/getting-started/)** — Installation and first steps
 - **[Architecture](https://ontoskills.sh/docs/architecture/)** — How the system works
 - **[Knowledge Extraction](https://ontoskills.sh/docs/knowledge-extraction/)** — Extracting value from skills
+- **[Document knowledge base](https://ontoskills.sh/docs/documents/)** — Compile a folder of documents into cited claims
 - **[OntoStore](https://ontoskills.sh/ontostore/)** — Browse and install skills
 - **[Roadmap](https://ontoskills.sh/docs/roadmap/)** — Development phases
 

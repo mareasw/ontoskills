@@ -1,8 +1,6 @@
 # benchmark/tests/test_mcp_inject.py
 """Tests for MCP injection configuration."""
 
-import json
-import pytest
 from benchmark.wrappers.skillsbench import SkillsBenchWrapper
 
 

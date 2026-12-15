@@ -1,6 +1,6 @@
 //! Loading and validating a compiled knowledge base.
 //!
-//! A knowledge base is a directory `ontocore documents` writes; the server only
+//! A knowledge base is a directory `ontocore ingest` writes; the server only
 //! reads it. This module owns the reading half of that contract:
 //!
 //! * the file names and the fields the read path actually uses, with the same
@@ -66,14 +66,14 @@ impl fmt::Display for KbError {
             KbError::NoRoot => write!(
                 f,
                 "no knowledge base given: pass `kb` or set {ROOT_ENV} to a directory \
-                 `ontocore documents ingest` wrote"
+                 `ontocore ingest` wrote"
             ),
             KbError::NotADirectory(path) => {
                 write!(f, "{}: not a directory", path.display())
             }
             KbError::NoClaims(path) => write!(
                 f,
-                "{}: no {CLAIMS}; run `ontocore documents ingest` first",
+                "{}: no {CLAIMS}; run `ontocore ingest` first",
                 path.display()
             ),
             KbError::PathEscape(path) => write!(
@@ -289,11 +289,10 @@ impl Kb {
         // A poisoned lock means another thread panicked while holding it; the
         // map is still readable, and refusing to answer would be worse.
         let mut map = cache.lock().unwrap_or_else(|error| error.into_inner());
-        if let Some(kb) = map.get(&lookup) {
-            if kb.signature == signature(&lookup) {
+        if let Some(kb) = map.get(&lookup)
+            && kb.signature == signature(&lookup) {
                 return Ok(Arc::clone(kb));
             }
-        }
         let kb = Arc::new(Kb::load(&lookup)?);
         map.insert(lookup, Arc::clone(&kb));
         Ok(kb)
@@ -537,7 +536,7 @@ mod tests {
         fs::create_dir_all(&empty).expect("temp dir");
         let error = Kb::load(&empty).expect_err("no claims.jsonl");
         assert!(matches!(error, KbError::NoClaims(_)));
-        assert!(error.to_string().contains("ontocore documents ingest"));
+        assert!(error.to_string().contains("ontocore ingest"));
         let _ = fs::remove_dir(&empty);
     }
 

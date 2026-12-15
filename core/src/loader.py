@@ -14,6 +14,10 @@ from pathlib import Path
 
 import yaml
 
+from compiler.schemas import Frontmatter, FileInfo, DirectoryScan
+from compiler.extractor import resolve_package_id, generate_qualified_skill_id
+from compiler.content_parser import extract_structural_content
+
 # When False (default), skip LLM-based content extraction during scanning.
 # Content extraction is deferred to the compilation phase for better performance.
 _lazy_content_extraction = False
@@ -24,9 +28,6 @@ def enable_eager_content_extraction():
     global _lazy_content_extraction
     _lazy_content_extraction = True
 
-from compiler.schemas import Frontmatter, FileInfo, DirectoryScan
-from compiler.extractor import resolve_package_id, generate_qualified_skill_id
-from compiler.content_parser import extract_structural_content
 
 
 class LoaderError(Exception):

@@ -181,7 +181,7 @@ ontoskills import-source https://github.com/user/skill-repo
 初始化核心本体。
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 创建 `core.ttl`，包含基础类和属性。
@@ -192,16 +192,16 @@ ontoskills init-core
 
 ```bash
 # 编译所有技能
-ontoskills compile
+ontocore compile
 
 # 编译特定技能
-ontoskills compile my-skill
+ontocore compile my-skill
 
 # 带选项编译
-ontoskills compile --force          # 跳过缓存
-ontoskills compile --dry-run        # 仅预览
-ontoskills compile --skip-security  # 跳过 LLM 安全审查
-ontoskills compile -v               # 详细输出
+ontocore compile --force          # 跳过缓存
+ontocore compile --dry-run        # 仅预览
+ontocore compile --skip-security  # 跳过 LLM 安全审查
+ontocore compile -v               # 详细输出
 ```
 
 | 选项 | 描述 |
@@ -220,8 +220,8 @@ ontoskills compile -v               # 详细输出
 对已编译的本体运行 SPARQL 查询。
 
 ```bash
-ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
-ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ```
 
 ### `list-skills`
@@ -229,7 +229,36 @@ ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 列出所有已编译的技能。
 
 ```bash
-ontoskills list-skills
+ontocore list-skills
+```
+
+### `ingest <folder>`
+
+把一个文档目录编译为知识库：原子声明（带逐字引文和定位信息）、校验结论、`graph.ttl`、`evidence.csv` 和静态 `view.html`。详见[文档知识库](/zh/docs/documents/)。
+
+```bash
+ontocore ingest ./documents -o kb --estimate   # 成本估算，不调用 API
+ontocore ingest ./documents -o kb              # 编译（付费，每个分块一次模型调用）
+ontocore ingest ./documents -o kb --resume     # 继续中断的构建
+ontocore ingest ./documents -o kb --semantic   # 加本地向量以做混合检索
+```
+
+### `ask <question>`
+
+从编译后的知识库回答问题，带引用；查询时不调用模型。
+
+```bash
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore ask "..." --kb kb --json
+ontocore ask "..." --kb kb --budget 5000   # 按字符数限制返回的声明文本
+```
+
+### `view --kb <kb>`
+
+渲染（或重新渲染）知识库的只读 HTML 视图；每条声明显示校验标记。
+
+```bash
+ontocore view --kb kb
 ```
 
 ### `security-audit`
@@ -237,7 +266,7 @@ ontoskills list-skills
 对所有技能运行安全审计。
 
 ```bash
-ontoskills security-audit
+ontocore security-audit
 ```
 
 ---

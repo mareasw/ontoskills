@@ -1,7 +1,6 @@
 """Tests for new metadata property TTL serialization."""
 
-import pytest
-from rdflib import Graph, Namespace, RDF, Literal, XSD
+from rdflib import Graph, Namespace, Literal, XSD
 
 from compiler.schemas import ExtractedSkill
 from compiler.serialization import serialize_skill, skill_uri_for_skill

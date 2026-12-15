@@ -181,7 +181,7 @@ These commands require `ontocore` to be installed.
 Initialize the core ontology.
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 Creates `core.ttl` with base classes and properties.
@@ -192,16 +192,16 @@ Compile skills to ontology modules.
 
 ```bash
 # Compile all skills
-ontoskills compile
+ontocore compile
 
 # Compile specific skill
-ontoskills compile my-skill
+ontocore compile my-skill
 
 # With options
-ontoskills compile --force          # Bypass cache
-ontoskills compile --dry-run        # Preview only
-ontoskills compile --skip-security  # Skip LLM security review
-ontoskills compile -v               # Verbose output
+ontocore compile --force          # Bypass cache
+ontocore compile --dry-run        # Preview only
+ontocore compile --skip-security  # Skip LLM security review
+ontocore compile -v               # Verbose output
 ```
 
 | Option | Description |
@@ -220,8 +220,8 @@ ontoskills compile -v               # Verbose output
 Run a SPARQL query against compiled ontologies.
 
 ```bash
-ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
-ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
+ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ```
 
 ### `list-skills`
@@ -229,7 +229,36 @@ ontoskills query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 List all compiled skills.
 
 ```bash
-ontoskills list-skills
+ontocore list-skills
+```
+
+### `ingest <folder>`
+
+Compile a folder of documents into a knowledge base: atomic claims with a verbatim quote and a locator, verifier verdicts, `graph.ttl`, `evidence.csv` and a static `view.html`. See the [document knowledge base](/docs/documents/).
+
+```bash
+ontocore ingest ./documents -o kb --estimate   # cost estimate, no API calls
+ontocore ingest ./documents -o kb              # compile (paid, one model call per chunk)
+ontocore ingest ./documents -o kb --resume     # continue an interrupted build
+ontocore ingest ./documents -o kb --semantic   # add local vectors for hybrid retrieval
+```
+
+### `ask <question>`
+
+Answer a question from a compiled knowledge base, with citations. No model call at query time.
+
+```bash
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore ask "..." --kb kb --json
+ontocore ask "..." --kb kb --budget 5000   # cap the returned claim text in characters
+```
+
+### `view --kb <kb>`
+
+Render (or re-render) the read-only HTML view of a knowledge base; every claim shows its verifier badge.
+
+```bash
+ontocore view --kb kb
 ```
 
 ### `lint <ttl-path>`
@@ -237,9 +266,9 @@ ontoskills list-skills
 Run structural lint checks on a compiled TTL file.
 
 ```bash
-ontoskills lint ontoskills/index.ttl
-ontoskills lint ontoskills/index.ttl --errors-only
-ontoskills lint ontoskills/index.ttl --json
+ontocore lint ontoskills/index.ttl
+ontocore lint ontoskills/index.ttl --errors-only
+ontocore lint ontoskills/index.ttl --json
 ```
 
 Checks for dead states, circular dependencies, duplicate intents, unreachable skills, and workflow cycles.
@@ -256,7 +285,7 @@ Exit codes: 0 if clean, 1 if errors found.
 Run security audit on all skills.
 
 ```bash
-ontoskills security-audit
+ontocore security-audit
 ```
 
 ---

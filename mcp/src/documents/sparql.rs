@@ -1,4 +1,4 @@
-//! Read-only SPARQL over the graph `ontocore documents` writes.
+//! Read-only SPARQL over the graph `ontocore ingest` writes.
 //!
 //! The graph is the reason the layer exists: a vector store cannot answer
 //! "which obligations in the annex contradict the master agreement". This module
@@ -154,7 +154,7 @@ impl fmt::Display for SparqlError {
             SparqlError::Io(path, error) => write!(f, "{}: {error}", path.display()),
             SparqlError::Load(path, message) => write!(
                 f,
-                "{}: {message}; the file must be the Turtle `ontocore documents ingest` writes",
+                "{}: {message}; the file must be the Turtle `ontocore ingest` writes",
                 path.display()
             ),
             SparqlError::Vocabulary(message) => f.write_str(message),
@@ -247,11 +247,10 @@ impl GraphStore {
             let slot = cache_slot()
                 .lock()
                 .unwrap_or_else(|poison| poison.into_inner());
-            if let Some(entry) = slot.as_ref() {
-                if entry.path == path && entry.modified == modified && entry.len == len {
+            if let Some(entry) = slot.as_ref()
+                && entry.path == path && entry.modified == modified && entry.len == len {
                     return Ok(Arc::clone(&entry.store));
                 }
-            }
         }
 
         let store = Arc::new(GraphStore::open_path(&path)?);
@@ -666,17 +665,16 @@ fn validate_vocabulary(store: &Store, path: &Path) -> Result<(), SparqlError> {
     Err(SparqlError::Vocabulary(format!(
         "the graph uses doc: terms this server does not know at documents 1.0.0: {}{more}; \
          the knowledge base and ontomcp disagree on the vocabulary version — rebuild the graph \
-         with the matching `ontocore documents` or install the matching ontomcp",
+         with the matching `ontocore ingest` or install the matching ontomcp",
         named.join(", ")
     )))
 }
 
 fn collect_unknown(iri: &str, known: &HashSet<String>, unknown: &mut BTreeSet<String>) {
-    if let Some(local) = iri.strip_prefix(DOC_NAMESPACE) {
-        if !known.contains(local) {
+    if let Some(local) = iri.strip_prefix(DOC_NAMESPACE)
+        && !known.contains(local) {
             unknown.insert(local.to_string());
         }
-    }
 }
 
 /// The terms the embedded vocabulary defines, parsed once per process.
@@ -703,11 +701,10 @@ fn load_vocabulary() -> Result<HashSet<String>, String> {
     let mut known = HashSet::new();
     for quad in store.iter() {
         let quad = quad.map_err(|error| error.to_string())?;
-        if let NamedOrBlankNode::NamedNode(node) = &quad.subject {
-            if let Some(local) = node.as_str().strip_prefix(DOC_NAMESPACE) {
+        if let NamedOrBlankNode::NamedNode(node) = &quad.subject
+            && let Some(local) = node.as_str().strip_prefix(DOC_NAMESPACE) {
                 known.insert(local.to_string());
             }
-        }
         if let Some(local) = quad.predicate.as_str().strip_prefix(DOC_NAMESPACE) {
             known.insert(local.to_string());
         }

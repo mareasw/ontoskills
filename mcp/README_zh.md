@@ -10,7 +10,7 @@ OntoSkills 生态系统中基于 Rust 的本地 MCP（模型上下文协议）�
 
 ## 概述
 
-OntoMCP 是 OntoSkills 的**运行时层**。它将编译后的本体（`.ttl` 文件）加载到内存 RDF 图中，通过模型上下文协议为 AI 智能体提供极速 SPARQL 查询。
+OntoMCP 是 OntoSkills 的**运行时层**。它将编译后的本体（`.ttl` 文件）和文档知识库加载到内存中，通过模型上下文协议为 AI 智能体提供服务：`skill` 工具用于编译后的技能，`documents_ask` / `documents_claim` / `documents_query` 用于编译后的文档语料。查询时不调用模型。
 
 ```mermaid
 flowchart LR
@@ -69,12 +69,16 @@ flowchart LR
 
 ## 已实现的工具
 
+由 `tools/list` 公布的四个工具：
+
 | 工具 | 用途 |
 |------|------|
-| `search` | 通过关键词查询、别名或结构化过滤器搜索技能。按参数分派：`query` → BM25 关键词搜索（可选语义回退），`alias` → 别名解析，否则 → 结构化技能搜索 |
-| `get_skill_context` | 返回技能的完整执行上下文，包括负载和所有知识节点（认知 + 操作） |
-| `evaluate_execution_plan` | 评估适用性并为目标意图或技能生成执行计划 |
-| `query_epistemic_rules` | 通过引导过滤器查询本体中的规范化知识节点 |
+| `skill` | 按 id 或自然语言查询查找或加载技能：id 精确匹配时返回该技能的结构化上下文，否则在目录上执行 BM25 关键词搜索（可选语义回退） |
+| `documents_ask` | 从编译后的文档语料回答一个问题：按排序返回带引用的声明，每条含逐字引文、定位信息、得分和校验结论，并列出所引文档和跨文档的数值冲突。`budget` 按字符数限制返回的声明文本 |
+| `documents_claim` | 按 id 打开一条声明：全部证据项（角色、引文、定位信息，查询时对源文重新核对）、校验结论与原因、冲突项、来源文档 |
+| `documents_query` | 对知识库的 `graph.ttl` 执行只读 SPARQL `SELECT`/`ASK`；写操作按关键字拒绝，答案上限 2 000 行、2 秒 |
+
+旧版细粒度技能工具（`search`、`get_skill_context`、`evaluate_execution_plan`、`query_epistemic_rules`、`prefetch_knowledge`）仍为既有客户端分派，但不在 `tools/list` 中公布。
 
 ---
 
@@ -133,9 +137,9 @@ cargo build --features embeddings
 ```
 1. 智能体读取 ontology://schema → 了解所有属性和约定
 2. 用户："我需要创建一个 PDF"
-3. 智能体调用：search(query: "创建 PDF", top_k: 3)
+3. 智能体调用：skill(q: "创建 PDF", top_k: 3)
 4. 智能体查询：SELECT ?skill WHERE { ?skill oc:resolvesIntent "create_pdf" }
-5. 智能体调用：get_skill_context("pdf")
+5. 智能体调用：skill(q: "pdf")
 ```
 
 ### 性能目标
@@ -240,10 +244,10 @@ claude mcp add ontomcp -- \
 
 ```mermaid
 flowchart LR
-    CLAUDE["Claude Code"] -->|"search"| TOOLS["OntoMCP"]
-    CLAUDE -->|"get_skill_context"| TOOLS
-    CLAUDE -->|"evaluate_execution_plan"| TOOLS
-    CLAUDE -->|"query_epistemic_rules"| TOOLS
+    CLAUDE["Claude Code"] -->|"skill"| TOOLS["OntoMCP"]
+    CLAUDE -->|"documents_ask"| TOOLS
+    CLAUDE -->|"documents_claim"| TOOLS
+    CLAUDE -->|"documents_query"| TOOLS
 
     style CLAUDE fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
     style TOOLS fill:#92eff4,stroke:#2a2a3e,color:#0d0d14

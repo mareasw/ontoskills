@@ -25,7 +25,7 @@ from compiler.extractor import (
 from compiler.skill_registry import SkillRegistry
 from compiler.transformer import tool_use_loop
 from compiler.security import security_check, SecurityError
-from compiler.core_ontology import get_oc_namespace, create_core_ontology
+from compiler.core_ontology import get_oc_namespace
 from compiler.serialization import serialize_skill_to_module
 from compiler.storage import (
     clean_orphaned_files,
@@ -39,10 +39,9 @@ from compiler.registry import (
 from compiler.exceptions import (
     ExtractionError,
     SkillNotFoundError,
-    OrphanSubSkillsError,
     OntologyValidationError,
 )
-from compiler.config import CORE_ONTOLOGY_FILENAME, SKILLS_DIR, OUTPUT_DIR, resolve_ontology_root
+from compiler.config import SKILLS_DIR, OUTPUT_DIR, resolve_ontology_root
 from compiler.loader import scan_skill_directory, LoaderError
 from compiler.schemas import CompiledSkill
 from compiler.content_parser import extract_structural_content
@@ -214,7 +213,6 @@ def _generate_manifests_from_disk(output_path: Path, ontology_root: Path) -> Non
             # Use oc:hasDescription (the rich description), not oc:nature
             description = str(graph.value(skill_uri, oc.hasDescription) or "")
             category = str(graph.value(skill_uri, getattr(oc, 'hasCategory', None)) or "")
-            extends = [_extract_skill_id(str(o)) for o in graph.objects(skill_uri, oc.extends)]
             depends = [_extract_skill_id(str(o)) for o in graph.objects(skill_uri, oc.dependsOnSkill)]
             intents = [str(o) for o in graph.objects(skill_uri, getattr(oc, 'resolvesIntent', None))]
 
@@ -587,7 +585,6 @@ def compile_cmd(ctx, skill_name, input_dir, output_dir, dry_run, skip_security, 
         # Use Phase 1 data for IDs and hash
         skill_id = dir_scan.skill_id
         skill_hash = dir_scan.content_hash
-        package_id = resolve_package_id(skill_dir, input_path)
 
         logger.info(f"Processing skill: {skill_id}")
 
@@ -861,9 +858,6 @@ def compile_cmd(ctx, skill_name, input_dir, output_dir, dry_run, skip_security, 
         shutil.copy2(asset_file, output_asset_path)
         assets_copied += 1
         logger.debug(f"Copied asset: {asset_file.name}")
-
-    # Collect only parent skill output paths for index (ontoskill.ttl = parent, *.ttl = sub-skill)
-    all_skill_paths = list(output_path.rglob("ontoskill.ttl"))
 
     # Flush error log to output directory
     _write_error_log(output_path)

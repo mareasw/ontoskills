@@ -24,7 +24,7 @@ from pathlib import Path
 # Add core to path for imports
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "core" / "src"))
 
-from compiler.content_parser import extract_flat_blocks, extract_structural_content
+from compiler.content_parser import extract_flat_blocks
 
 # ---------------------------------------------------------------------------
 # Level 2 constants
@@ -109,8 +109,8 @@ def calc_line_coverage(md, blocks):
             if 0 <= line_no < len(lines):
                 covered.add(line_no)
     total_content = sum(
-        1 for i, l in enumerate(lines)
-        if l.strip() and l.strip() not in ("---", "***", "___")
+        1 for i, line in enumerate(lines)
+        if line.strip() and line.strip() not in ("---", "***", "___")
     )
     covered_content = sum(
         1 for i in covered
@@ -336,7 +336,7 @@ def main():
 
     if not _SKILLS_DIR.is_dir():
         print(f"Error: Skills directory not found: {_SKILLS_DIR}")
-        print(f"Set ONTOSKILLS_BENCH_DIR to override.")
+        print("Set ONTOSKILLS_BENCH_DIR to override.")
         sys.exit(1)
 
     sys.exit(run_benchmark(

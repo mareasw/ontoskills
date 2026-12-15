@@ -8,7 +8,6 @@ These tests validate the Phase 1 loader pipeline:
 """
 
 import pytest
-from pathlib import Path
 
 from compiler.loader import (
     scan_skill_directory,

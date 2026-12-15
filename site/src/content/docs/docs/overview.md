@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-**OntoSkills** are a neuro-symbolic skill platform for deterministic agents. They turn `SKILL.md` sources into validated OWL 2 ontologies, serve compiled skills through a local MCP runtime, and distribute published packages through OntoStore.
+**OntoSkills** is a neuro-symbolic knowledge compiler for deterministic agents. It turns natural-language knowledge — `SKILL.md` sources and folders of documents — into validated, queryable artifacts (OWL 2 ontologies and claim graphs where every claim carries a verbatim quote and a locator), serves them through a local MCP runtime, and distributes published skills through OntoStore.
 
 ---
 
@@ -26,18 +26,18 @@ OntoSkills transforms skills into formal ontologies with **Description Logics (O
 
 - **Deterministic queries** — SPARQL returns exact answers, every time
 - **Entailment reasoning** — Infer dependencies, conflicts, capabilities
-- **Democratized intelligence** — Small models query what large models read
+- **Same knowledge for small models** — they query what large models read
 - **Formal semantics** — No ambiguity in skill relationships
 
 ### Performance comparison
 
 | Operation | Reading Files | Ontology Query |
 |-----------|---------------|----------------|
-| Find skill by intent | O(n) text scan | O(1) indexed lookup |
+| Find skill by intent | O(n) text scan | indexed lookup |
 | Check dependencies | Parse each file | Follow `dependsOnSkill` edges |
 | Detect conflicts | Compare all pairs | Single SPARQL query |
 
-**For 100 skills:** ~500KB text scan → ~1KB query
+**What the agent reads:** the knowledge nodes a query returns, not the whole skill file.
 
 ---
 
@@ -97,8 +97,8 @@ Every skill is extracted with:
 | Component | Language | Description |
 |-----------|----------|-------------|
 | **ontoskills** | CLI | User-facing installer and manager |
-| **OntoCore** | Python | Skill compiler for `SKILL.md` sources |
-| **OntoMCP** | Rust | MCP server with unified mcp__onto__skill tool (search + context retrieval) |
+| **OntoCore** | Python | Neuro-symbolic compiler: `SKILL.md` → OWL 2 ontology, document folders → cited claim graph |
+| **OntoMCP** | Rust | Local MCP server: `skill` tool plus `documents_ask` / `documents_claim` / `documents_query` over an in-memory SPARQL graph |
 | **OntoStore** | GitHub repo | Official compiled skill store |
 | `skills/` | Markdown | Human-authored source skills |
 | `ontoskills/` | Turtle | Compiled ontology artifacts |

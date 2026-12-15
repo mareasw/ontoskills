@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ontoskills-banner.png" alt="OntoSkills: 神经符号技能编译器" width="100%">
+  <img src="assets/ontoskills-banner.png" alt="OntoSkills: 神经符号知识编译器" width="100%">
 </p>
 
 <h1 align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong><span style="color:#e91e63">确定性</span>企业级 AI 智能体平台。</strong>
+  <strong>将你的<span style="color:#e91e63">技能和文档</span>编译成智能体可以确定性查询的知识。</strong>
 </p>
 
 <p align="center">
@@ -42,17 +42,24 @@
 
 ## OntoSkills 是什么？
 
-OntoSkills 将自然语言技能定义转换为**经过验证的 OWL 2 本体**——可查询的知识图谱，为 AI 智能体提供确定性推理能力。
+OntoSkills 将自然语言知识编译为**经过验证、可查询的制品**，供 AI 智能体确定性地查询。它接受两类输入：
 
-**问题：** LLM 以概率方式读取技能。相同的查询，不同的结果。冗长的技能文件消耗大量 token 并使小模型困惑。
+- **技能**（`SKILL.md`）编译为经过验证的 **OWL 2 本体**——类型化知识节点与关系，支持在内存图上用 SPARQL 查询；
+- **文档目录**编译为**声明图（claim graph）**——每条陈述都是原子声明，带有逐字引文和定位信息（文档、页码、章节、URL），由确定性校验器把关。
 
-**解决方案：** 将技能编译成本体。用 SPARQL 查询。每次都能获得精确答案。
+本地 MCP 运行时 **OntoMCP** 通过一组固定的小型工具同时提供两者。查询时不调用任何模型：答案是确定性的、带引用的，且零 token 成本。
+
+**问题：** LLM 以概率方式读取技能和文档，token 成本随文本增长。相同的查询，不同的结果。
+
+**解决方案：** 一次编译成结构化知识，之后每次都精确查询。
 
 ```mermaid
 flowchart LR
-    CORE["OntoCore<br/>━━━━━━━━━━<br/>SKILL.md → .ttl<br/>LLM + SHACL"] -->|"编译"| CENTER["OntoSkills<br/>━━━━━━━━━━<br/>OWL 2 本体<br/>.ttl 制品"]
-    CENTER -->|"加载"| MCP["OntoMCP<br/>━━━━━━━━━━<br/>Rust SPARQL<br/>内存图"]
-    MCP <-->|"查询"| AGENT["AI 智能体<br/>━━━━━━━━━━<br/>确定性<br/>推理"]
+    SKILLS["SKILL.md"] --> CORE["OntoCore<br/>━━━━━━━━━━<br/>编译器<br/>LLM + SHACL"]
+    DOCS["文档目录"] --> CORE
+    CORE -->|"编译"| CENTER["OntoSkills 制品<br/>━━━━━━━━━━<br/>OWL 2 本体<br/>声明图"]
+    CENTER -->|"加载"| MCP["OntoMCP<br/>━━━━━━━━━━<br/>Rust MCP 运行时<br/>内存 SPARQL"]
+    MCP <-->|"工具"| AGENT["AI 智能体<br/>━━━━━━━━━━<br/>确定性<br/>推理"]
 
     style CORE fill:#e91e63,stroke:#2a2a3e,color:#f0f0f5
     style CENTER fill:#abf9cc,stroke:#2a2a3e,color:#0d0d14
@@ -66,12 +73,12 @@ flowchart LR
 
 | 问题 | 解决方案 |
 |---------|----------|
-| LLM 每次对文本的解读都不同 | SPARQL 返回精确答案 |
-| 50+ 个技能文件 = 上下文溢出 | 只查询所需内容 |
-| 关系没有可验证的结构 | OWL 2 形式语义 |
-| 小模型无法理解复杂技能 | 通过图查询实现智能民主化 |
+| LLM 每次对文本的解读都不同 | 在编译产物上做确定性查询 |
+| 50+ 个技能文件或一个文档目录 = 上下文溢出 | 只查询所需内容，可设字符预算 |
+| 关系或声明没有可验证的结构 | OWL 2 形式语义；每条声明带引文和定位信息 |
+| 小模型无法理解复杂技能或文档 | 只查询需要的部分 |
 
-**对于 100 个技能：** ~500KB 文本扫描 → ~1KB 查询
+**智能体读取的内容：** 查询返回的知识节点，而不是整个技能文件。
 
 [→ 阅读完整设计理念](PHILOSOPHY_zh.md)
 
@@ -96,10 +103,27 @@ ontocore compile
 
 | 组件 | 语言 | 描述 |
 |-----------|----------|-------------|
-| **OntoCore** | Python | 神经符号编译器：SKILL.md → OWL 2 本体 |
-| **OntoMCP** | Rust | MCP 服务器，亚毫秒级 SPARQL 查询 |
+| **OntoCore** | Python | 神经符号编译器：SKILL.md → OWL 2 本体；文档目录 → 带引用的声明图 |
+| **OntoMCP** | Rust | 本地 MCP 服务器：`skill` 工具与 `documents_ask` / `documents_claim` / `documents_query`，运行在内存 SPARQL 图上 |
 | **OntoStore** | GitHub | 版本化技能注册表 |
 | **CLI** | Node.js | 一键安装器（`npx ontoskills`） |
+
+---
+
+## 文档知识库
+
+同一个编译器也能把**一个文档目录**摄取为知识库。每条陈述都是带逐字引文和定位信息（文档、页码、章节、URL）的原子声明，查询时答案确定——不调用模型。
+
+```bash
+cd examples/demo-corpus && ./fetch.sh     # 14 份公开文档，已校验哈希
+
+ontocore ingest . -o kb --estimate        # 成本估算，不调用 API
+ontocore ingest . -o kb --resume          # 编译（付费，每个分块一次模型调用）
+ontocore ingest . -o kb --resume --semantic  # + 本地向量，仍然不联网
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+```
+
+在 demo 语料上实测（`deepseek-v4.1-flash`，一次完整运行）：14 份文档、556 页共 **5,680 条声明**，校验器 **99.8% `ok`**，花费 **$1.27**。详见 `benchmark/docbench/RESULTS.md`。
 
 ---
 
@@ -109,6 +133,8 @@ ontocore compile
 - **[快速开始](https://ontoskills.sh/zh/docs/getting-started/)** — 安装和入门
 - **[架构](https://ontoskills.sh/zh/docs/architecture/)** — 系统如何工作
 - **[知识提取](https://ontoskills.sh/zh/docs/knowledge-extraction/)** — 从技能中提取价值
+- **[文档知识库](https://ontoskills.sh/zh/docs/documents/)** — 把文档目录编译为带引用的声明
+- **[文档知识库](https://ontoskills.sh/zh/docs/documents/)** — 把文档目录编译为带引用的声明
 - **[OntoStore](https://ontoskills.sh/zh/ontostore/)** — 浏览和安装技能
 - **[路线图](https://ontoskills.sh/zh/docs/roadmap/)** — 开发阶段
 

@@ -276,11 +276,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn parse_ontology_root() -> PathBuf {
     let mut args = env::args().skip(1);
     while let Some(arg) = args.next() {
-        if arg == "--ontology-root" {
-            if let Some(path) = args.next() {
+        if arg == "--ontology-root"
+            && let Some(path) = args.next() {
                 return PathBuf::from(path);
             }
-        }
     }
 
     if let Ok(path) = env::var("ONTOMCP_ONTOLOGY_ROOT") {
@@ -313,13 +312,12 @@ fn discover_ontology_root() -> Option<PathBuf> {
     let legacy_home = env::var_os("HOME")
         .map(PathBuf::from)
         .map(|home| home.join(".ontoskills").join("ontoskills"));
-    if let Some(ref legacy) = legacy_home {
-        if legacy.exists() && has_ontology_data(legacy) {
+    if let Some(ref legacy) = legacy_home
+        && legacy.exists() && has_ontology_data(legacy) {
             eprintln!("[ontomcp] Warning: Using legacy ontology path {:?}. Consider migrating to {:?}",
                 legacy, home_default);
             return Some(legacy.clone());
         }
-    }
 
     // Fall back to home_default even if empty (let Catalog::load handle the error)
     if home_default.exists() {
@@ -329,7 +327,7 @@ fn discover_ontology_root() -> Option<PathBuf> {
     None
 }
 
-fn has_ontology_data(path: &PathBuf) -> bool {
+fn has_ontology_data(path: &Path) -> bool {
     // Check for manifest files in system/
     path.join("system").join("index.enabled.ttl").exists()
         || path.join("system").join("index.ttl").exists()
@@ -357,7 +355,7 @@ fn contains_ttl_recursive(path: &Path, max_depth: usize) -> bool {
             }
         } else if entry_path
             .extension()
-            .map_or(false, |ext| ext == "ttl")
+            .is_some_and(|ext| ext == "ttl")
         {
             return true;
         }
@@ -372,7 +370,7 @@ fn default_ontology_root() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("ontologies"))
 }
 
-fn candidate_roots(start: &PathBuf) -> Vec<PathBuf> {
+fn candidate_roots(start: &Path) -> Vec<PathBuf> {
     let mut candidates = Vec::new();
 
     for dir in start.ancestors() {
@@ -515,7 +513,7 @@ fn handle_tool_call(
                 }
             }
         }
-        // Document layer: read-only over a knowledge base `ontocore documents`
+        // Document layer: read-only over a knowledge base `ontocore ingest`
         // wrote. No arm here compiles, writes, or calls a model.
         "documents_ask" => documents::tools::ask(&arguments)?,
         "documents_claim" => documents::tools::claim(&arguments)?,
@@ -549,7 +547,7 @@ fn handle_tool_call(
                 )?
             } else if has_alias {
                 let alias = required_string(&arguments, "alias")?;
-                let skills = catalog.resolve_alias(&alias).map_err(public_error)?;
+                let skills = catalog.resolve_alias(alias).map_err(public_error)?;
                 let structured = json!({ "mode": "alias", "alias": alias, "skills": skills });
                 let text = if use_compact {
                     compact::compact_search(&structured)
@@ -584,18 +582,18 @@ fn handle_tool_call(
             let query = optional_string(&arguments, "query");
 
             let ctx = catalog
-                .get_skill_context(&skill_id, include_inherited_knowledge)
+                .get_skill_context(skill_id, include_inherited_knowledge)
                 .map_err(public_error)?;
             let structured = json!(ctx);
 
             let text = if use_compact {
                 match query {
                     Some(q) if !q.is_empty() => {
-                        let node_engine = crate::bm25_engine::NodeBm25Engine::from_nodes(&skill_id, &ctx.knowledge_nodes);
+                        let node_engine = crate::bm25_engine::NodeBm25Engine::from_nodes(skill_id, &ctx.knowledge_nodes);
                         let section_engine = crate::bm25_engine::SectionBm25Engine::from_sections(&ctx.sections);
-                        compact::compact_context_with_query(&skill_id, &ctx, Some(&q), Some(&node_engine), Some(&section_engine))
+                        compact::compact_context_with_query(skill_id, &ctx, Some(&q), Some(&node_engine), Some(&section_engine))
                     }
-                    _ => compact::compact_context(&skill_id, &ctx),
+                    _ => compact::compact_context(skill_id, &ctx),
                 }
             } else {
                 serde_json::to_string_pretty(&structured).unwrap_or_default()
@@ -921,7 +919,7 @@ fn tool_definitions() -> Vec<Value> {
                 "type": "object",
                 "properties": {
                     "q": { "type": "string", "description": "The question, in the language of the documents" },
-                    "kb": { "type": "string", "description": "Knowledge-base directory written by `ontocore documents ingest`. Defaults to ONTOSKILLS_KB_ROOT." },
+                    "kb": { "type": "string", "description": "Knowledge-base directory written by `ontocore ingest`. Defaults to ONTOSKILLS_KB_ROOT." },
                     "k": { "type": "integer", "description": "Maximum citations to return (default 10)", "default": 10 },
                     "budget": { "type": "integer", "description": "Maximum characters of claim text (statement + quote) to return. Unset by default, when `k` alone decides. The first citation is always kept whole and the cut lands at the first one that does not fit — the rule the published budget curves were cut with. Use it when the answer must fit a context window." },
                     "include_unverified": { "type": "boolean", "description": "Also cite claims the verifier rejected (weak/no), each with its verdict. Default false: only claims the verifier passed.", "default": false }

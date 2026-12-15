@@ -158,6 +158,7 @@ class Answer:
     question: str
     citations: list[Citation] = field(default_factory=list)
     tensions: list[Tension] = field(default_factory=list)
+    chars: int = 0
 
     @property
     def documents(self) -> list[str]:
@@ -494,7 +495,34 @@ def cover(
     return [citations[index] for index in picked]
 
 
-def ask(question: str, corpus: Corpus, limit: int = 12) -> Answer:
+def cut_to_budget(citations: list[Citation], budget: int | None) -> tuple[list[Citation], int]:
+    """The longest prefix of ``citations`` whose claim text fits ``budget``.
+
+    Mirrors ``benchmark/layer/budget.py::prefix_cut`` and the Rust
+    ``cut_to_budget`` in ``mcp/src/documents/rank.rs``: an empty unit spends
+    nothing, the first non-empty unit is kept whole whatever its size, and the cut
+    happens at the first unit that does not fit instead of packing smaller ones
+    after it.
+    """
+    kept: list[Citation] = []
+    used = 0
+    for citation in citations:
+        chars = len(citation.statement) + len(citation.quote)
+        if chars == 0:
+            continue
+        if budget is not None and kept and used + chars > budget:
+            break
+        used += chars
+        kept.append(citation)
+    return kept, used
+
+
+def ask(
+    question: str,
+    corpus: Corpus,
+    limit: int = 12,
+    budget: int | None = None,
+) -> Answer:
     """The answer to one question: the pool, then the chooser, then the tensions.
 
     The pool is ten times ``limit`` or a hundred citations, whichever is larger,
@@ -508,7 +536,13 @@ def ask(question: str, corpus: Corpus, limit: int = 12) -> Answer:
     semantic = corpus.semantic_ranking(question)
     pool = corpus.search(question, limit=max(limit * 10, 100), semantic_ranking=semantic)
     citations = cover(pool, corpus, question, limit)
-    return Answer(question=question, citations=citations, tensions=find_tensions(citations))
+    citations, chars = cut_to_budget(citations, budget)
+    return Answer(
+        question=question,
+        citations=citations,
+        tensions=find_tensions(citations),
+        chars=chars,
+    )
 
 
 def render_text(answer: Answer) -> str:

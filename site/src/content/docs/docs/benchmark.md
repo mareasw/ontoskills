@@ -1,6 +1,6 @@
 ---
 title: Benchmark Methodology & Results
-description: OntoSkills MCP vs traditional skills — 100% BenchFlow-aligned deterministic evaluation via SkillsBench
+description: OntoSkills MCP vs traditional skills — a SkillsBench-aligned deterministic evaluation
 sidebar:
   order: 15.5
 ---
@@ -21,7 +21,7 @@ Which approach produces better results?
 
 ## SkillsBench: Deterministic Code Generation
 
-We evaluated both approaches using [SkillsBench](https://github.com/benchflow-ai/skillsbench), part of the [BenchFlow](https://github.com/benchflow-ai/benchflow) evaluation suite. The evaluation is **100% SkillsBench aligned** — the agent runs inside the Docker container via ACP (Agent Communication Protocol), exactly as specified by the official SkillsBench methodology.
+We evaluated both approaches using [SkillsBench](https://github.com/benchflow-ai/skillsbench), part of the [BenchFlow](https://github.com/benchflow-ai/benchflow) evaluation suite. The evaluation follows the SkillsBench methodology — the agent runs inside the Docker container via ACP (Agent Communication Protocol), as specified there.
 
 ### How evaluation works
 
@@ -31,7 +31,7 @@ We evaluated both approaches using [SkillsBench](https://github.com/benchflow-ai
 4. Score = `tests_passed / tests_total` per task (CTRF report)
 5. Retries with exponential backoff — best reward wins
 
-This is not LLM-as-judge. The evaluation is fully deterministic and reproducible. Both modes use identical container management (BenchFlow Trial) and identical verification (Harbor Verifier). The only difference is **how skill knowledge is delivered**.
+This is not LLM-as-judge: every score comes from a pytest suite. Both modes use identical container management (BenchFlow Trial) and identical verification (Harbor Verifier). The only difference is **how skill knowledge is delivered**.
 
 ### Setup
 
@@ -46,9 +46,9 @@ This is not LLM-as-judge. The evaluation is fully deterministic and reproducible
 
 ### Agent modes
 
-**Traditional (`acp`)** — SKILL.md files injected into the Docker image via BenchFlow's `_inject_skills_into_dockerfile()`. The agent discovers and loads skills using its native file reading capabilities — exactly how skills work in production. 100% SkillsBench aligned.
+**Traditional (`acp`)** — SKILL.md files injected into the Docker image via BenchFlow's `_inject_skills_into_dockerfile()`. The agent discovers and loads skills using its native file reading capabilities — how skills work in production, with SkillsBench's own delivery path.
 
-**OntoSkills MCP (`acp-mcp`)** — Skills compiled to OWL 2 ontologies, served via **OntoMCP** inside the container. The `ontomcp` binary, TTL packages, and `.mcp.json` are injected between container start and agent installation. The agent discovers and loads skill knowledge through a single `mcp__onto__skill` tool call, receiving structured, prioritized context with interconnections between knowledge elements. 100% SkillsBench aligned.
+**OntoSkills MCP (`acp-mcp`)** — Skills compiled to OWL 2 ontologies, served via **OntoMCP** inside the container. The `ontomcp` binary, TTL packages, and `.mcp.json` are injected between container start and agent installation. The agent discovers and loads skill knowledge through a single `mcp__onto__skill` tool call, receiving structured, prioritized context with interconnections between knowledge elements.
 
 **Baseline (`baseline`)** — No skills, no hints. The raw agent runs inside the container with only the task description. This measures the model's zero-shot capability.
 
@@ -152,7 +152,7 @@ python benchmark/run.py --benchmark skillsbench --mode acp --max-tasks 25 --resu
 
 ## Results
 
-Results coming soon — 5-case benchmark running with 25 tasks x 5 attempts, fully BenchFlow-aligned.
+Results coming soon — the 5-case run (25 tasks x 5 attempts) is not finished.
 
 <BenchmarkApp />
 

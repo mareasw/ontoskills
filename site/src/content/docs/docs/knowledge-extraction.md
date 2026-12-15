@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-A skill is not just code — it's **structured knowledge**. OntoCore extracts this knowledge and compiles it into a queryable ontology.
+A skill is **structured knowledge**. OntoCore extracts it and compiles it into a queryable ontology.
 
 > **Note:** Embedding generation is an optional step in the compilation pipeline. Install `ontocore[embeddings]` to produce per-skill vector embeddings for semantic intent search. When not installed, embedding generation is skipped with a warning — BM25 keyword search remains available in the MCP runtime.
 
@@ -269,9 +269,9 @@ SELECT ?skill ?content WHERE {
 | Before (Reading Files) | After (Ontology Query) |
 |------------------------|------------------------|
 | Parse 50 SKILL.md files | Single SPARQL query |
-| ~500KB text scan | ~1KB query |
+| Read every skill file | Read only the nodes the query returns |
 | Non-deterministic | Exact results |
 | Context overflow | Query only what you need |
 | LLM interprets | Graph returns |
 
-**Knowledge becomes queryable. Intelligence becomes democratized.**
+**Knowledge becomes queryable. Only what is needed gets read.**

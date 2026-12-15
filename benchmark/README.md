@@ -30,7 +30,7 @@ Deterministic code-generation benchmark. The agent receives a task, generates a 
 - **Metric**: Fractional score = `tests_passed / tests_total` per task (CTRF report)
 - **Agent mode**: ACP — agent runs inside container via BenchFlow Trial
 
-Both modes are **100% SkillsBench/BenchFlow aligned**: the agent runs inside the container via ACP. The only difference is how skills are delivered:
+Both modes are **SkillsBench/BenchFlow aligned**: the agent runs inside the container via ACP. The only difference is how skills are delivered:
 
 - **`acp` (Traditional)**: SKILL.md files injected into the Dockerfile
 - **`acp-mcp` (MCP)**: ontomcp binary + TTLs + `.mcp.json` injected into the container

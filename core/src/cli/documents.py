@@ -604,7 +604,9 @@ def _enable_semantic(corpus: Corpus, kb: KnowledgeBase, asked: bool = False) -> 
               help="Also cite claims the verifier did not pass, marked with their verdict")
 @click.option("--semantic/--no-semantic", "semantic", default=None,
               help="Fuse a local embedding ranking with BM25 (default: when the KB has vectors)")
-def ask_cmd(question, kb_dir, limit, as_json, include_unverified, semantic):
+@click.option("--budget", type=int, default=None,
+              help="Max characters of claim text (statement + quote); the first citation is kept whole")
+def ask_cmd(question, kb_dir, limit, as_json, include_unverified, semantic, budget):
     """Answer a question from a compiled corpus, with citations."""
     kb = KnowledgeBase(kb_dir)
     claims = kb.claims()
@@ -613,11 +615,13 @@ def ask_cmd(question, kb_dir, limit, as_json, include_unverified, semantic):
     corpus = _corpus(kb, include_unverified)
     if semantic is not False:
         _enable_semantic(corpus, kb, asked=semantic is True)
-    result = answer(question, corpus, limit=limit)
+    result = answer(question, corpus, limit=limit, budget=budget)
     if as_json:
         click.echo(json.dumps({
             "question": result.question,
             "documents": result.documents,
+            "chars": result.chars,
+            **({"budget": budget} if budget is not None else {}),
             "citations": [citation.__dict__ for citation in result.citations],
             "tensions": [tension.__dict__ for tension in result.tensions],
         }, ensure_ascii=False, indent=1))

@@ -134,16 +134,14 @@ impl NodeBm25Engine {
         for (i, node) in nodes.iter().enumerate() {
             let mut parts = Vec::new();
             parts.push(node.directive_content.clone());
-            if let Some(ctx) = &node.applies_to_context {
-                if !ctx.is_empty() {
+            if let Some(ctx) = &node.applies_to_context
+                && !ctx.is_empty() {
                     parts.push(ctx.clone());
                 }
-            }
-            if let Some(why) = &node.rationale {
-                if !why.is_empty() {
+            if let Some(why) = &node.rationale
+                && !why.is_empty() {
                     parts.push(why.clone());
                 }
-            }
 
             documents.push(bm25::Document {
                 id: i,
@@ -226,11 +224,10 @@ impl SectionBm25Engine {
 
         for (i, section) in sections.iter().enumerate() {
             let mut parts = Vec::new();
-            if let Some(title) = &section.section_title {
-                if !title.is_empty() {
+            if let Some(title) = &section.section_title
+                && !title.is_empty() {
                     parts.push(title.clone());
                 }
-            }
             parts.push(section.content.clone());
             if let Some(lang) = &section.language {
                 parts.push(lang.clone());

@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong>通过 OWL 2 本体实现确定性 AI 技能</strong>
+  <strong>神经符号知识编译器：技能和文档 → 经过验证、可查询的知识</strong>
 </p>
 
 <p align="center">
@@ -15,8 +15,8 @@
 </p>
 
 <p align="center">
-  将自然语言技能编译为经过验证的、可查询的知识图谱 ——<br>
-  替代概率性智能体技能，配合极速 Rust MCP 运行时使用。
+  将自然语言技能和文档目录编译为经过验证的、可查询的知识 ——<br>
+  确定性答案，查询时不调用模型。
 </p>
 
 <p align="center">
@@ -30,7 +30,10 @@
 
 ## OntoCore 是什么？
 
-OntoCore 是 **OntoSkills** 平台核心的 Python 编译器。它是一个**神经符号编译器**，将非结构化的、人类可读的 AI 技能（`SKILL.md`）转换为经过严格验证的、可查询的 **OWL 2 本体**。
+OntoCore 是 **OntoSkills** 平台核心的 Python 编译器。它是一个**神经符号编译器**，有两类输入：
+
+- 人类可读的 AI 技能（`SKILL.md`）→ 经过严格验证、可查询的 **OWL 2 本体**；
+- 文档目录 → **声明图（claim graph）**：每条陈述带逐字引文和定位信息（文档、页码、章节、URL），由确定性校验器把关。
 
 通过结合 LLM 的自然语言理解能力与 RDF 和 SHACL 验证的确定性形式逻辑，OntoCore 确保 AI 智能体基于精确的、可验证的知识图谱运行，而非概率性提示。
 
@@ -41,6 +44,7 @@ OntoCore 是 **OntoSkills** 平台核心的 Python 编译器。它是一个**神
 - **OWL 2 编译**：输出自包含的 `.ttl`（Turtle）图，可直接进行确定性 SPARQL 查询。
 - **本地注册表管理**：处理分布式技能包的安装、启用和索引。
 - **安全审计**：分析图谱中的冲突意图、缺失依赖或隐藏技能。
+- **文档知识库**：`ontocore ingest` 把 PDF、Word、HTML、Markdown 与文本文档目录编译为原子声明（带逐字引文和定位信息）；`ontocore ask` 带引用回答且不调用模型；`ontocore view` 渲染只读 HTML 视图。
 
 ---
 

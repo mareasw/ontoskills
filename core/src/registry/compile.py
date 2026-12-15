@@ -8,7 +8,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from compiler.core_ontology import get_oc_namespace
 
 IGNORED_SOURCE_DIRS = {".git", "node_modules", ".venv", "target", "dist", "build", "__pycache__"}
 SKILL_SCRIPT_PATH_RE = re.compile(r"skills/([A-Za-z0-9._-]+)/([^\s\"']+)")

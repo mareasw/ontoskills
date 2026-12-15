@@ -58,26 +58,24 @@ pub fn compact_search(data: &Value) -> String {
     }
 
     // Structured results (not for alias/bm25 which use different keys)
-    if mode != "alias" && mode != "bm25" {
-        if let Some(skills) = data.get("skills").and_then(Value::as_array) {
+    if mode != "alias" && mode != "bm25"
+        && let Some(skills) = data.get("skills").and_then(Value::as_array) {
             for s in skills.iter().take(5) {
                 let sid = s.get("id").and_then(Value::as_str).unwrap_or("");
                 let nature = s.get("nature").and_then(Value::as_str).unwrap_or("");
                 lines.push(format!("- {} ({})", sid, nature));
             }
         }
-    }
 
     // Alias results
-    if mode == "alias" {
-        if let Some(skills) = data.get("skills").and_then(Value::as_array) {
+    if mode == "alias"
+        && let Some(skills) = data.get("skills").and_then(Value::as_array) {
             for s in skills.iter().take(5) {
                 let sid = s.get("id").or_else(|| s.get("skill_id")).and_then(Value::as_str).unwrap_or("");
                 let tier = s.get("trust_tier").and_then(Value::as_str).unwrap_or("");
                 lines.push(format!("- {} [{}]", sid, tier));
             }
         }
-    }
 
     if lines.len() <= 1 {
         return "No results found.".to_string();
@@ -166,31 +164,26 @@ pub fn compact_context_with_query(
             let mut parts: Vec<String> = Vec::new();
             parts.push(fmt_kind(&node.kind));
 
-            if let Some(ctx_str) = &node.applies_to_context {
-                if !ctx_str.is_empty() {
+            if let Some(ctx_str) = &node.applies_to_context
+                && !ctx_str.is_empty() {
                     parts.push(format!("({})", ctx_str));
                 }
-            }
 
-            if let Some(sev) = &node.severity_level {
-                if sev == "CRITICAL" || sev == "HIGH" {
+            if let Some(sev) = &node.severity_level
+                && (sev == "CRITICAL" || sev == "HIGH") {
                     parts.push(format!("[{}]", sev));
                 }
-            }
 
             lines.push(format!("  {}:", parts.join(" ")));
             lines.push(format!("  {}", content_text));
 
-            if let Some(sev) = &node.severity_level {
-                if sev == "CRITICAL" || sev == "HIGH" {
-                    if let Some(why) = &node.rationale {
-                        if !why.is_empty() {
+            if let Some(sev) = &node.severity_level
+                && (sev == "CRITICAL" || sev == "HIGH")
+                    && let Some(why) = &node.rationale
+                        && !why.is_empty() {
                             lines.push(format!("  Why: {}", why));
                             node_chars += why.len();
                         }
-                    }
-                }
-            }
 
             // Render links (correctAlternative + appliesToStep)
             for link in &node.links {
@@ -240,11 +233,10 @@ pub fn compact_context_with_query(
 
             for idx in &selected_indices {
                 let section = &sections[*idx];
-                if let Some(title) = &section.section_title {
-                    if !title.is_empty() {
+                if let Some(title) = &section.section_title
+                    && !title.is_empty() {
                         lines.push(format!("[{}]", title));
                     }
-                }
 
                 if section.content_type == "code_example" {
                     let lang = section.language.as_deref().unwrap_or("");
@@ -310,17 +302,15 @@ pub fn compact_epistemic_rules(nodes: &[KnowledgeNodeInfo]) -> String {
         let mut parts: Vec<String> = Vec::new();
         parts.push(fmt_kind(&node.kind));
 
-        if let Some(ctx_str) = &node.applies_to_context {
-            if !ctx_str.is_empty() {
+        if let Some(ctx_str) = &node.applies_to_context
+            && !ctx_str.is_empty() {
                 parts.push(format!("({})", ctx_str));
             }
-        }
 
-        if let Some(sev) = &node.severity_level {
-            if sev == "CRITICAL" || sev == "HIGH" {
+        if let Some(sev) = &node.severity_level
+            && (sev == "CRITICAL" || sev == "HIGH") {
                 parts.push(format!("[{}]", sev));
             }
-        }
 
         lines.push(format!("  {}:", parts.join(" ")));
         lines.push(format!("  {}", content_text));

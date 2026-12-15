@@ -33,7 +33,7 @@ def _extract_skill_metadata_from_ttl(ttl_path: Path) -> dict:
 
     Returns a dict with category, version, is_user_invocable, depends_on_skills.
     """
-    from rdflib import Graph, Namespace, RDF, Literal as RDFLiteral
+    from rdflib import Graph, Namespace, RDF
 
     OC = Namespace("https://ontoskills.sh/ontology#")
     metadata: dict = {}

@@ -35,10 +35,12 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
-from benchmark.state import BenchmarkState
-from benchmark.wrappers.skillsbench import SkillsBenchWrapper
-from benchmark.reporting.chart_data import generate_chart_data, save_chart_data
-from benchmark.engines import create_engine, ClaudeEngine
+# Imported after the project root is on sys.path, so a direct `python benchmark/run.py`
+# resolves the package the same way the module invocation does.
+from benchmark.state import BenchmarkState  # noqa: E402
+from benchmark.wrappers.skillsbench import SkillsBenchWrapper  # noqa: E402
+from benchmark.reporting.chart_data import generate_chart_data, save_chart_data  # noqa: E402
+from benchmark.engines import create_engine  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -226,6 +228,7 @@ def _run_skillsbench_acp(
     *,
     mode: str = "acp",
     label: str | None = None,
+    skill_hints: bool = True,
     model: str | None = None,
     engine_name: str = "claude",
     max_tasks: int | None = None,
@@ -390,7 +393,7 @@ def _print_dry_run(tasks: list[dict], cases: list[tuple[str, bool]], workers: in
     avg_timeout = sum(t.get("agent_timeout_sec", 900) for t in tasks) / len(tasks)
     est_hours = total_runs * avg_timeout / 3600 / workers
 
-    print(f"SkillsBench Dry Run")
+    print("SkillsBench Dry Run")
     print(f"{'='*50}")
     print(f"  Tasks:       {len(tasks)}")
     print(f"  Cases:       {len(cases)} ({', '.join(case_labels)})")

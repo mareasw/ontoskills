@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import pytest
-from rdflib import Graph, Namespace, RDF, Literal, XSD
+from rdflib import Graph, Namespace, RDF, XSD
 
 OC = Namespace("https://ontoskills.sh/ontology#")
 CORE_TTL_PATH = "site/public/ontology/core.ttl"

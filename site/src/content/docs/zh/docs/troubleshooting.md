@@ -110,7 +110,7 @@ ontoskills install core
 然后初始化本体基础：
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 ### "ANTHROPIC_API_KEY 未设置"
@@ -119,7 +119,7 @@ ontoskills init-core
 
 ```bash
 export ANTHROPIC_API_KEY="你的-key"
-ontoskills compile my-skill
+ontocore compile my-skill
 ```
 
 添加到你的 shell 配置文件（`~/.bashrc`、`~/.zshrc`）以持久化。
@@ -135,7 +135,7 @@ ontoskills compile my-skill
 使用详细输出查看详情：
 
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ```
 
 ### "Nature not extracted"
@@ -345,7 +345,7 @@ ontoskills doctor
 大多数命令支持 `-v` 获取详细日志：
 
 ```bash
-ontoskills compile my-skill -v
+ontocore compile my-skill -v
 ontoskills install mcp -v
 ```
 
@@ -369,7 +369,7 @@ ontoskills uninstall --all
 ontoskills uninstall --all
 ontoskills install mcp
 ontoskills install core  # 如需要
-ontoskills init-core     # 如需要
+ontocore init-core     # 如需要
 # 重新安装技能
 ontoskills install mareasw/greeting/hello
 ```

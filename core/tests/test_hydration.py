@@ -1,9 +1,7 @@
 """Tests for skeleton building (Phase 1b) and hydration (Phase 1c)."""
 import pytest
 from compiler.schemas import (
-    DocumentSkeleton, FlatBlock, HeadingBlock, Paragraph,
-    CodeBlock, Section, HTMLBlock, FrontmatterBlock,
-    BulletListBlock, BulletItem, OrderedProcedure, ProcedureStep,
+    DocumentSkeleton,
 )
 
 

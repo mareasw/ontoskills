@@ -22,7 +22,7 @@ from rdflib.namespace import DCTERMS, SKOS, PROV
 
 from compiler.schemas import ExtractedSkill
 from compiler.exceptions import OntologyLoadError, OntologyValidationError
-from compiler.config import BASE_URI, COMPILER_VERSION, CORE_ONTOLOGY_FILENAME, CORE_ONTOLOGY_URL, SKILLS_DIR, OUTPUT_DIR, resolve_ontology_root
+from compiler.config import BASE_URI, COMPILER_VERSION, CORE_ONTOLOGY_FILENAME, CORE_ONTOLOGY_URL, SKILLS_DIR, OUTPUT_DIR
 from compiler.core_ontology import get_oc_namespace
 from compiler.serialization import serialize_skill
 from compiler.validator import validate_and_raise

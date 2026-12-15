@@ -55,7 +55,7 @@ ONTOMCP_ONTOLOGY_ROOT=~/.ontoskills/ontologies
 
 ## Tool reference
 
-OntoMCP exposes **1 unified tool** `mcp__onto__skill` that combines skill discovery, context retrieval, and knowledge querying.
+OntoMCP exposes four tools: the unified `skill` tool (`mcp__onto__skill` in Claude Code), which combines skill discovery with context retrieval, and three read-only tools over a compiled document knowledge base — `documents_ask`, `documents_claim`, `documents_query`. The names below are the protocol names; an MCP client prefixes them with its server key (`mcp__onto__skill`).
 
 > **Sparse serialization**: null values and empty arrays are omitted from responses. Only fields with actual values are included. This keeps responses compact and avoids cluttering the context window with empty data.
 
@@ -113,6 +113,28 @@ After (1 tool):
 3. Agent now has everything needed — payload, dependencies, knowledge nodes, code examples — in a single response
 
 No round-trips between search and context retrieval. No separate tools for plan validation or epistemic queries — all knowledge is embedded in the skill context.
+
+### `documents_ask`
+
+Answer a question from a compiled corpus of documents (built with `ontocore ingest`; see the [document knowledge base](/docs/documents/)).
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `q` | string | **Required.** The question, in the language of the documents |
+| `kb` | string | Knowledge-base directory. Defaults to `ONTOSKILLS_KB_ROOT` |
+| `k` | integer | Maximum citations to return (default 10) |
+| `budget` | integer | Maximum characters of claim text (statement + quote) to return. Unset by default; the first citation is always kept whole and the cut lands at the first one that does not fit |
+| `include_unverified` | boolean | Also cite claims the verifier rejected, each with its verdict (default false) |
+
+Returns citations in rank order — statement, verbatim quote, locator (section path, character offsets, page, url), BM25 score and verifier verdict — the documents cited, `chars`, and any tensions where two documents disagree on the same topic.
+
+### `documents_claim`
+
+Open one claim by id: the statement, every evidence item with role, quote and locator (each quote re-checked against the source at query time), the verifier verdict with reasons and notes, the claims it conflicts with, the source document.
+
+### `documents_query`
+
+Run a read-only SPARQL `SELECT` or `ASK` over the knowledge base's `graph.ttl` (the `doc:` vocabulary). Writes are refused with the keyword named; answers are capped at 2 000 rows and 2 seconds. This is what a keyword index cannot do: obligations per document, sections without claims, claims that conflict.
 
 ---
 
@@ -195,7 +217,7 @@ ls ~/.ontoskills/ontologies/system/
 If missing, compile skills first:
 
 ```bash
-ontoskills compile
+ontocore compile
 ```
 
 ### "Embeddings not available"
@@ -211,7 +233,7 @@ export ORT_DYLIB_PATH=/path/to/libonnxruntime.so
 To generate embedding files:
 
 ```bash
-ontoskills export-embeddings
+ontocore export-embeddings
 ```
 
 ### "Server not initialized"

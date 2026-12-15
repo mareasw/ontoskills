@@ -4,8 +4,6 @@
 import asyncio
 import sys
 import types
-import pytest
-from pathlib import Path
 from benchmark.state import BenchmarkState
 
 # Mock benchflow.job.RetryConfig if benchflow is not installed.
@@ -111,7 +109,7 @@ class TestWorkerPool:
             return {"task_id": task["task_id"], "reward": 1.0}
 
         wrapper = SkillsBenchWrapper.__new__(SkillsBenchWrapper)
-        results = asyncio.run(wrapper._run_pooled(
+        asyncio.run(wrapper._run_pooled(
             tasks=tasks,
             state=state,
             trial_runner=mock_runner,

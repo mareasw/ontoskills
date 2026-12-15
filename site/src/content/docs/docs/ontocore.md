@@ -128,7 +128,7 @@ Auxiliary `.md` files in a skill directory become **sub-skills**:
 ### Initialize core ontology
 
 ```bash
-ontoskills init-core
+ontocore init-core
 ```
 
 Creates `core.ttl` with the base TBox ontology (classes, properties, state definitions).
@@ -137,16 +137,16 @@ Creates `core.ttl` with the base TBox ontology (classes, properties, state defin
 
 ```bash
 # Compile all skills in skills/
-ontoskills compile
+ontocore compile
 
 # Compile a specific skill
-ontoskills compile office
+ontocore compile office
 
 # Compile with options
-ontoskills compile --force          # Bypass cache
-ontoskills compile --dry-run        # Preview without saving
-ontoskills compile --skip-security  # Skip LLM security review
-ontoskills compile -v               # Verbose logging
+ontocore compile --force          # Bypass cache
+ontocore compile --dry-run        # Preview without saving
+ontocore compile --skip-security  # Skip LLM security review
+ontocore compile -v               # Verbose logging
 ```
 
 | Option | Description |
@@ -160,10 +160,20 @@ ontoskills compile -v               # Verbose logging
 | `-v, --verbose` | Enable debug logging |
 | `-q, --quiet` | Suppress progress output |
 
+### Compile documents
+
+`ontocore ingest <folder> -o <kb>` compiles a folder of PDF and text documents into a knowledge base; `ontocore ask` and `ontocore view` serve it. See the [document knowledge base](/docs/documents/).
+
+```bash
+ontocore ingest ./documents -o kb
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore view --kb kb
+```
+
 ### Query the graph
 
 ```bash
-ontoskills query "SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
 ```
 
 Runs SPARQL queries against the compiled ontology.
@@ -172,10 +182,10 @@ Runs SPARQL queries against the compiled ontology.
 
 ```bash
 # List all compiled skills
-ontoskills list-skills
+ontocore list-skills
 
 # Run security audit
-ontoskills security-audit
+ontocore security-audit
 ```
 
 ---
@@ -201,7 +211,7 @@ The core ontology (`core.ttl`) is the shared TBox that all skill modules referen
 
 - **Served online** at `https://ontoskills.sh/ontology/core.ttl`
 - **Downloaded automatically** by `ontoskills install mcp` into `~/.ontoskills/ontologies/core.ttl`
-- **Regenerated locally** by `ontoskills init-core` or `ontoskills compile` when developing
+- **Regenerated locally** by `ontocore init-core` or `ontocore compile` when developing
 
 Compiled skill modules reference the core via `owl:imports <https://ontoskills.sh/ontology/core.ttl>`. The MCP resolves this to the local copy in your ontology root.
 

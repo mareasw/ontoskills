@@ -1,6 +1,5 @@
 """Tests for FIELD_ALIASES normalization and author/package derivation."""
 
-import pytest
 from compiler.loader import (
     normalize_field_aliases,
     derive_author_and_package,

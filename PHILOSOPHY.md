@@ -6,7 +6,7 @@
 
 ## 0. Neuro-Symbolic AI Agent Platform
 
-OntoSkills is not just a compiler — it's a **complete neuro-symbolic platform** for building deterministic, enterprise-grade AI agents. The ecosystem consists of five layered components:
+OntoSkills is a neuro-symbolic platform for building deterministic AI agents. It consists of five layered components:
 
 ```mermaid
 flowchart LR
@@ -27,11 +27,13 @@ flowchart LR
 **OntoSkills** is inspired by OpenClaw, Claude Code, and Cursor — but built for **enterprise** with a focus on:
 
 - **Determinism**: OWL 2 Description Logics guarantee decidable reasoning
-- **Speed**: Rust-based runtime (OntoMCP) for blazing-fast SPARQL queries
+- **Speed**: Rust-based runtime (OntoMCP) for in-process SPARQL queries
 - **Reliability**: SHACL validation ensures ontological consistency
 - **Modularity**: Plug-and-play skill ontologies
 
 The key insight: **Skills are compiled artifacts, not interpreted documents.**
+
+The same paradigm covers **folders of documents**: `ontocore ingest` compiles them into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator, checked by a deterministic verifier; `documents_ask`, `documents_claim` and `documents_query` serve it over the same MCP runtime, with no model call at query time. Where skills compile into OWL 2 ontology nodes, documents compile into cited claims.
 
 ---
 
@@ -61,7 +63,7 @@ OntoCore extracts **everything** into the TTL:
 
 ```mermaid
 flowchart LR
-    AGENT["LLM Agent<br/>━━━━━━━━━━<br/>Queries skills<br/>via SPARQL"] <-->|"SELECT ?skill"| MCP["OntoMCP (Rust)<br/>━━━━━━━━━━<br/>In-memory graph<br/>blazing-fast"]
+    AGENT["LLM Agent<br/>━━━━━━━━━━<br/>Queries skills<br/>via SPARQL"] <-->|"SELECT ?skill"| MCP["OntoMCP (Rust)<br/>━━━━━━━━━━<br/>In-memory graph<br/>in-process query"]
     MCP -->|"loads"| TTL[".ttl files<br/>━━━━━━━━━━<br/>Self-contained<br/>modular ontologies"]
 
     style AGENT fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
@@ -150,7 +152,7 @@ Each retry consumes the full context window. With 50+ skills, this adds up fast.
 - **No hallucination** — the ontology is the single source of truth
 - **Predictable costs** — you know exactly how many tokens each query costs
 
-**Determinism isn't just about correctness — it's about eliminating waste.**
+**Determinism also removes waste.**
 
 ### The Consistency Gap
 
@@ -196,7 +198,7 @@ OntoSkills is **neuro-symbolic**: it combines neural and symbolic AI paradigms.
 ```mermaid
 flowchart LR
     NEURAL["Neural Layer<br/>━━━━━━━━━━<br/>LLM Extraction<br/>Claude extracts<br/>structured knowledge<br/>(probabilistic)"] -->|"Pydantic"| SYMBOLIC["Symbolic Layer<br/>━━━━━━━━━━<br/>OWL 2 Ontology<br/>Formal semantics<br/>decidable reasoning<br/>(deterministic)"]
-    SYMBOLIC -->|"serialize"| QUERY["Query Layer<br/>━━━━━━━━━━<br/>SPARQL Engine<br/>O(1) indexed lookup<br/>precise retrieval<br/>(deterministic)"]
+    SYMBOLIC -->|"serialize"| QUERY["Query Layer<br/>━━━━━━━━━━<br/>SPARQL Engine<br/>indexed lookup<br/>precise retrieval<br/>(deterministic)"]
 
     style NEURAL fill:#6dc9ee,stroke:#2a2a3e,color:#0d0d14
     style SYMBOLIC fill:#9763e1,stroke:#2a2a3e,color:#f0f0f5
@@ -211,12 +213,12 @@ The neural layer handles ambiguity and interpretation. The symbolic layer ensure
 
 ---
 
-## 5. Democratizing Intelligence
+## 5. Smaller models, the same knowledge
 
 A key ambition: **enable smaller models to reason about large skill ecosystems**.
 
 Consider an agent with 100 skills:
-- **Without ontology**: Must read 100 SKILL.md files (~500KB of text) to understand capabilities
+- **Without ontology**: must read every SKILL.md file to understand capabilities
 - **With ontology**: Queries `SELECT ?skill WHERE { ?skill oc:resolvesIntent ?intent }` in milliseconds
 
 This is especially valuable for:
@@ -246,14 +248,14 @@ This two-stage querying prevents "blind" questions and improves precision.
 
 | Operation | Text Files | OWL Ontology |
 |-----------|------------|--------------|
-| Find skill by intent | O(n) scan all files | O(1) indexed SPARQL |
+| Find skill by intent | O(n) scan all files | indexed lookup, no scan |
 | Check dependencies | Parse each file | Follow `oc:dependsOn` edges |
 | Detect conflicts | Compare all pairs | `oc:contradicts` lookup |
 | Transitive closure | Recursively scan | OWL reasoning (optional) |
 
-For 100 skills with average 5KB each:
-- **Text scan**: ~500KB to read
-- **SPARQL query**: ~1KB index lookup
+For the same skill set:
+- **Text scan**: every skill file
+- **SPARQL query**: only the nodes the query returns
 
 The gap widens with scale.
 

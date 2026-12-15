@@ -169,7 +169,7 @@ flowchart LR
 
 ```
 ontoskills/
-├── core/                       # OntoCore — Python skill compiler
+├── core/                       # OntoCore — Python neuro-symbolic compiler (skills + documents)
 │   ├── src/
 │   │   ├── cli/                # Click CLI commands
 │   │   │   ├── compile.py      # Compilation command
