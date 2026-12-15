@@ -22,7 +22,7 @@ sidebar:
 
 ```bash
 export HTTPS_PROXY=http://proxy.example.com:8080
-ontoskills install mcp
+npx ontoskills install mcp
 ```
 
 **错误："Release does not contain asset"**
@@ -46,7 +46,7 @@ python3 --version
 
 ```bash
 export PYTHON=/path/to/python3
-ontoskills install core
+npx ontoskills install core
 ```
 
 ---
@@ -60,7 +60,7 @@ ontoskills install core
 - 如果使用第三方商店，验证已配置：
 
 ```bash
-ontoskills store list
+npx ontoskills store list
 ```
 
 ### 商店技能未出现在 OntoMCP 中
@@ -70,19 +70,19 @@ ontoskills store list
 1. 检查是否被禁用：
 
 ```bash
-ontoskills list-installed
+npx ontoskills list-installed
 ```
 
 2. 如需要，重新启用：
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 3. 重建索引：
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 4. 重启 MCP 进程
@@ -104,7 +104,7 @@ MCP 服务器会缓存本体索引。确保：
 先安装编译器：
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 然后初始化本体基础：
@@ -113,13 +113,13 @@ ontoskills install core
 ontocore init-core
 ```
 
-### "ANTHROPIC_API_KEY 未设置"
+### "OPENAI_API_KEY 未设置"
 
-编译器需要 Anthropic API key 进行基于 LLM 的知识提取：
+编译器需要 OpenAI-compatible API key 进行基于 LLM 的知识提取：
 
 ```bash
-export ANTHROPIC_API_KEY="你的-key"
-ontocore compile my-skill
+export OPENAI_API_KEY="你的-key"
+ontocore compile my-skill -i ./skills
 ```
 
 添加到你的 shell 配置文件（`~/.bashrc`、`~/.zshrc`）以持久化。
@@ -135,7 +135,7 @@ ontocore compile my-skill
 使用详细输出查看详情：
 
 ```bash
-ontocore compile my-skill -v
+ontocore compile my-skill -i ./skills -v
 ```
 
 ### "Nature not extracted"
@@ -191,7 +191,7 @@ pip install ontocore[embeddings]
 1. 重建索引：
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 2. 重启 MCP 进程
@@ -199,8 +199,8 @@ ontoskills rebuild-index
 3. 如果仍然不可见且技能之前被禁用过，重新启用它：
 
 ```bash
-ontoskills enable <qualified-id>
-ontoskills rebuild-index
+npx ontoskills enable <qualified-id>
+npx ontoskills rebuild-index
 ```
 
 ### "源导入失败"
@@ -234,7 +234,7 @@ ls -la ~/.ontoskills/bin/ontomcp
 如果缺失，重新安装：
 
 ```bash
-ontoskills install mcp
+npx ontoskills install mcp
 ```
 
 ### "Connection refused" 或 "Timeout"
@@ -288,7 +288,7 @@ export ORT_DYLIB_PATH=/path/to/libonnxruntime.so
 从头重建：
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 如果失败，检查锁定文件：
@@ -329,7 +329,7 @@ chmod -R u+rw ~/.ontoskills/
 运行全面的健康检查：
 
 ```bash
-ontoskills doctor
+npx ontoskills doctor
 ```
 
 这会检查：
@@ -345,8 +345,8 @@ ontoskills doctor
 大多数命令支持 `-v` 获取详细日志：
 
 ```bash
-ontocore compile my-skill -v
-ontoskills install mcp -v
+ontocore compile my-skill -i ./skills -v
+npx ontoskills install mcp -v
 ```
 
 ---
@@ -358,7 +358,7 @@ ontoskills install mcp -v
 删除整个托管主目录：
 
 ```bash
-ontoskills uninstall --all
+npx ontoskills uninstall --all
 ```
 
 **警告：** 这会删除 `~/.ontoskills/` 下的所有内容。
@@ -366,12 +366,12 @@ ontoskills uninstall --all
 ### 从头重新安装
 
 ```bash
-ontoskills uninstall --all
-ontoskills install mcp
-ontoskills install core  # 如需要
+npx ontoskills uninstall --all
+npx ontoskills install mcp
+npx ontoskills install core  # 如需要
 ontocore init-core     # 如需要
 # 重新安装技能
-ontoskills install mareasw/greeting/hello
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 ---

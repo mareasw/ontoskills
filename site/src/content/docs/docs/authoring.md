@@ -441,7 +441,7 @@ reader = PdfReader("file.pdf")
 After writing your SKILL.md, compile it:
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ontocore init-core
 ontocore compile my-skill
 ```

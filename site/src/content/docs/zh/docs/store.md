@@ -20,8 +20,8 @@ OntoSkills 使用简单的分发模型：
 OntoStore 随产品提供。无需配置。
 
 ```bash
-ontoskills search hello
-ontoskills install mareasw/greeting/hello
+npx ontoskills search test-driven
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 技能安装后自动启用。
@@ -32,13 +32,13 @@ ontoskills install mareasw/greeting/hello
 
 ```bash
 # 安装单个技能
-ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
 
 # 安装整个包中的所有技能
-ontoskills install obra/superpowers
+npx ontoskills install obra/superpowers
 
 # 安装某作者的所有包
-ontoskills install mareasw
+npx ontoskills install obra
 ```
 
 示例：`obra/superpowers/test-driven-development`
@@ -49,10 +49,10 @@ ontoskills install mareasw
 
 ```bash
 # 添加商店
-ontoskills store add-source acme https://example.com/index.json
+npx ontoskills store add-source acme https://example.com/index.json
 
 # 列出已配置的商店
-ontoskills store list
+npx ontoskills store list
 ```
 
 第三方包使用相同的 ID 格式和安装流程。
@@ -62,7 +62,7 @@ ontoskills store list
 包含 `SKILL.md` 文件的原始仓库，本地编译。
 
 ```bash
-ontoskills import-source https://github.com/user/skill-repo
+npx ontoskills import-source https://github.com/user/skill-repo
 ```
 
 - 克隆到 `~/.ontoskills/skills/author/`
@@ -76,7 +76,7 @@ ontoskills import-source https://github.com/user/skill-repo
 ### 安装
 
 ```bash
-ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 从商店下载已编译的 `.ttl` 并放入 `~/.ontoskills/ontologies/`。
@@ -84,14 +84,14 @@ ontoskills install obra/superpowers/test-driven-development
 要同时下载语义搜索嵌入文件，使用 `--with-embeddings`：
 
 ```bash
-ontoskills install obra/superpowers/test-driven-development --with-embeddings
+npx ontoskills install obra/superpowers/test-driven-development --with-embeddings
 ```
 
 ### 启用 / 禁用
 
 ```bash
-ontoskills disable obra/superpowers/test-driven-development
-ontoskills enable obra/superpowers/test-driven-development
+npx ontoskills disable obra/superpowers/test-driven-development
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 技能安装后默认启用。使用 `disable` 可以从 OntoMCP 隐藏技能而不删除它。使用 `enable` 重新启用。
@@ -99,7 +99,7 @@ ontoskills enable obra/superpowers/test-driven-development
 ### 更新
 
 ```bash
-ontoskills update obra/superpowers/test-driven-development
+npx ontoskills update obra/superpowers/test-driven-development
 ```
 
 从商店获取最新版本。
@@ -107,7 +107,7 @@ ontoskills update obra/superpowers/test-driven-development
 ### 移除
 
 ```bash
-ontoskills remove obra/superpowers/test-driven-development
+npx ontoskills remove obra/superpowers/test-driven-development
 ```
 
 从本地存储删除包。
@@ -115,7 +115,7 @@ ontoskills remove obra/superpowers/test-driven-development
 ### 重建索引
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 从所有已启用的技能重新生成 `~/.ontoskills/ontologies/system/index.enabled.ttl`。如果手动修改了 `.ttl` 文件，运行此命令。
@@ -176,8 +176,8 @@ ontoskills rebuild-index
 如果技能被禁用了，重新启用它：
 
 ```bash
-ontoskills enable obra/superpowers/test-driven-development
-ontoskills rebuild-index
+npx ontoskills enable obra/superpowers/test-driven-development
+npx ontoskills rebuild-index
 ```
 
 ### "源导入失败"
@@ -185,7 +185,7 @@ ontoskills rebuild-index
 确保已安装 OntoCore：
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 然后重试导入。
@@ -195,7 +195,7 @@ ontoskills install core
 从头重建：
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 ### "嵌入生成失败"
@@ -209,7 +209,7 @@ export ORT_DYLIB_PATH=/path/to/onnxruntime/libonnxruntime.so
 或者要同时下载语义搜索嵌入文件，使用 `--with-embeddings`：
 
 ```bash
-ontoskills install obra/superpowers/test-driven-development --with-embeddings
+npx ontoskills install obra/superpowers/test-driven-development --with-embeddings
 ```
 
 ---

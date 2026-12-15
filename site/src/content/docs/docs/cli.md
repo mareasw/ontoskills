@@ -15,8 +15,8 @@ sidebar:
 # First-time setup
 npx ontoskills install mcp
 
-# After bootstrap, use directly
-ontoskills --help
+# The CLI runs through npx; add ~/.ontoskills/bin to PATH for ontocore
+npx ontoskills --help
 ```
 
 ---
@@ -28,10 +28,10 @@ ontoskills --help
 Install the MCP runtime, or install it and bootstrap one or more MCP clients in one command.
 
 ```bash
-ontoskills install mcp
-ontoskills install mcp --claude
-ontoskills install mcp --codex --cursor
-ontoskills install mcp --cursor --vscode --project
+npx ontoskills install mcp
+npx ontoskills install mcp --claude
+npx ontoskills install mcp --codex --cursor
+npx ontoskills install mcp --cursor --vscode --project
 ```
 
 Creates:
@@ -62,7 +62,7 @@ When a client cannot be configured fully, `ontoskills` still installs `ontomcp` 
 Install the OntoCore compiler (optional).
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 Requires Python 3.10+. Creates `~/.ontoskills/core/` with the compiler runtime.
@@ -76,9 +76,9 @@ Requires Python 3.10+. Creates `~/.ontoskills/core/` with the compiler runtime.
 Search for skills in OntoStore.
 
 ```bash
-ontoskills search hello
-ontoskills search pdf
-ontoskills search "office document"
+npx ontoskills search test-driven
+npx ontoskills search pdf
+npx ontoskills search "office document"
 ```
 
 ### `install <package-id>`
@@ -86,8 +86,8 @@ ontoskills search "office document"
 Install a skill from OntoStore.
 
 ```bash
-ontoskills install mareasw/greeting/hello
-ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 The package ID supports multi-level resolution:
@@ -107,7 +107,7 @@ The package ID supports multi-level resolution:
 Re-enable a disabled skill for the MCP runtime.
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 Skills are enabled by default on install. Use this to re-enable a previously disabled skill.
@@ -117,7 +117,7 @@ Skills are enabled by default on install. Use this to re-enable a previously dis
 Disable a skill without removing it.
 
 ```bash
-ontoskills disable mareasw/greeting/hello
+npx ontoskills disable obra/superpowers/test-driven-development
 ```
 
 ### `remove <package-id>`
@@ -125,7 +125,7 @@ ontoskills disable mareasw/greeting/hello
 Remove an installed skill.
 
 ```bash
-ontoskills remove mareasw/greeting/hello
+npx ontoskills remove obra/superpowers/test-driven-development
 ```
 
 ### `list-installed`
@@ -133,7 +133,7 @@ ontoskills remove mareasw/greeting/hello
 List all installed skills.
 
 ```bash
-ontoskills list-installed
+npx ontoskills list-installed
 ```
 
 ---
@@ -145,7 +145,7 @@ ontoskills list-installed
 List configured skill stores.
 
 ```bash
-ontoskills store list
+npx ontoskills store list
 ```
 
 ### `store add-source <name> <url>`
@@ -153,7 +153,7 @@ ontoskills store list
 Add a third-party skill store.
 
 ```bash
-ontoskills store add-source acme https://example.com/skills/index.json
+npx ontoskills store add-source acme https://example.com/skills/index.json
 ```
 
 ---
@@ -165,7 +165,7 @@ ontoskills store add-source acme https://example.com/skills/index.json
 Import a raw Git repository containing SKILL.md files.
 
 ```bash
-ontoskills import-source https://github.com/user/skill-repo
+npx ontoskills import-source https://github.com/user/skill-repo
 ```
 
 Imported skills are stored under `~/.ontoskills/skills/author/` and compiled to `~/.ontoskills/ontologies/author/`.
@@ -220,8 +220,8 @@ ontocore compile -v               # Verbose output
 Run a SPARQL query against compiled ontologies.
 
 ```bash
-ontocore query "SELECT ?s WHERE { ?s a oc:Skill }"
-ontocore query "SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
+ontocore query "PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?s WHERE { ?s a oc:Skill }"
+ontocore query "PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHERE { ?skill oc:resolvesIntent ?intent }"
 ```
 
 ### `list-skills`
@@ -297,9 +297,9 @@ ontocore security-audit
 Update a component or skill.
 
 ```bash
-ontoskills update mcp
-ontoskills update core
-ontoskills update obra/superpowers/test-driven-development
+npx ontoskills update mcp
+npx ontoskills update core
+npx ontoskills update obra/superpowers/test-driven-development
 ```
 
 ### `rebuild-index`
@@ -307,7 +307,7 @@ ontoskills update obra/superpowers/test-driven-development
 Rebuild the ontology index.
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 ### `doctor`
@@ -315,7 +315,7 @@ ontoskills rebuild-index
 Diagnose installation issues.
 
 ```bash
-ontoskills doctor
+npx ontoskills doctor
 ```
 
 Checks:
@@ -333,7 +333,7 @@ Checks:
 Remove the entire managed home.
 
 ```bash
-ontoskills uninstall --all
+npx ontoskills uninstall --all
 ```
 
 **Warning:** This deletes everything under `~/.ontoskills/`.
@@ -372,8 +372,9 @@ ontoskills uninstall --all
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `ANTHROPIC_API_KEY` | API key for compilation | Required for compiler |
-| `ANTHROPIC_BASE_URL` | API base URL | `https://api.anthropic.com` |
+| `OPENAI_API_KEY` | API key for compilation | Required for compiler |
+| `OPENAI_BASE_URL` | API base URL | `https://api.openai.com/v1` |
+| `OPENAI_MODEL` | Model used by the compiler | `gpt-4o-mini` |
 | `ONTOSKILLS_HOME` | Managed home directory | `~/.ontoskills` |
 
 ---

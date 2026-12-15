@@ -22,7 +22,7 @@ Network connectivity issue. Check your internet connection and try again. If beh
 
 ```bash
 export HTTPS_PROXY=http://proxy.example.com:8080
-ontoskills install mcp
+npx ontoskills install mcp
 ```
 
 **Error: "Release does not contain asset"**
@@ -46,7 +46,7 @@ If Python is installed but not found:
 
 ```bash
 export PYTHON=/path/to/python3
-ontoskills install core
+npx ontoskills install core
 ```
 
 ---
@@ -60,7 +60,7 @@ ontoskills install core
 - If using a third-party store, verify it's configured:
 
 ```bash
-ontoskills store list
+npx ontoskills store list
 ```
 
 ### Store skill does not appear in OntoMCP
@@ -70,19 +70,19 @@ Skills are enabled by default on install. If a skill is not visible:
 1. Check if it was disabled:
 
 ```bash
-ontoskills list-installed
+npx ontoskills list-installed
 ```
 
 2. Re-enable if needed:
 
 ```bash
-ontoskills enable mareasw/greeting/hello
+npx ontoskills enable obra/superpowers/test-driven-development
 ```
 
 3. Rebuild the index:
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 4. Restart the MCP process
@@ -104,7 +104,7 @@ The MCP server caches the ontology index. Ensure:
 Install the compiler first:
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ```
 
 Then initialize the ontology foundation:
@@ -113,13 +113,13 @@ Then initialize the ontology foundation:
 ontocore init-core
 ```
 
-### "ANTHROPIC_API_KEY not set"
+### "OPENAI_API_KEY not set"
 
-The compiler requires an Anthropic API key for LLM-based knowledge extraction:
+The compiler requires an OpenAI-compatible API key for LLM-based knowledge extraction:
 
 ```bash
-export ANTHROPIC_API_KEY="your-key-here"
-ontocore compile my-skill
+export OPENAI_API_KEY="your-key-here"
+ontocore compile my-skill -i ./skills
 ```
 
 Add to your shell profile (`~/.bashrc`, `~/.zshrc`) to persist.
@@ -135,7 +135,7 @@ Your skill is missing required fields. Check:
 Run with verbose output for details:
 
 ```bash
-ontocore compile my-skill -v
+ontocore compile my-skill -i ./skills -v
 ```
 
 ### "Nature not extracted"
@@ -191,7 +191,7 @@ Imported skills are enabled by default. If not visible:
 1. Rebuild the index:
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 2. Restart the MCP process
@@ -199,8 +199,8 @@ ontoskills rebuild-index
 3. If still not visible and the skill was previously disabled, re-enable it:
 
 ```bash
-ontoskills enable <qualified-id>
-ontoskills rebuild-index
+npx ontoskills enable <qualified-id>
+npx ontoskills rebuild-index
 ```
 
 ### "Source import failed"
@@ -234,7 +234,7 @@ ls -la ~/.ontoskills/bin/ontomcp
 If missing, reinstall:
 
 ```bash
-ontoskills install mcp
+npx ontoskills install mcp
 ```
 
 ### "Connection refused" or "Timeout"
@@ -288,7 +288,7 @@ Add to your shell profile (`~/.bashrc`, `~/.zshrc`) to persist.
 Rebuild from scratch:
 
 ```bash
-ontoskills rebuild-index
+npx ontoskills rebuild-index
 ```
 
 If that fails, check the lock file:
@@ -329,7 +329,7 @@ chmod -R u+rw ~/.ontoskills/
 Run a comprehensive health check:
 
 ```bash
-ontoskills doctor
+npx ontoskills doctor
 ```
 
 This checks:
@@ -345,8 +345,8 @@ This checks:
 Most commands support `-v` for detailed logging:
 
 ```bash
-ontocore compile my-skill -v
-ontoskills install mcp -v
+ontocore compile my-skill -i ./skills -v
+npx ontoskills install mcp -v
 ```
 
 ---
@@ -358,7 +358,7 @@ ontoskills install mcp -v
 To remove the entire managed home:
 
 ```bash
-ontoskills uninstall --all
+npx ontoskills uninstall --all
 ```
 
 **Warning:** This deletes everything under `~/.ontoskills/`.
@@ -366,12 +366,12 @@ ontoskills uninstall --all
 ### Reinstall from scratch
 
 ```bash
-ontoskills uninstall --all
-ontoskills install mcp
-ontoskills install core  # if needed
+npx ontoskills uninstall --all
+npx ontoskills install mcp
+npx ontoskills install core  # if needed
 ontocore init-core     # if needed
 # Re-install skills
-ontoskills install mareasw/greeting/hello
+npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 ---

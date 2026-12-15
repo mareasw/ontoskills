@@ -56,16 +56,16 @@ npx ontoskills install mcp --cursor --vscode --project
 
 ```bash
 # Claude Code，全局
-ontoskills install mcp --claude
+npx ontoskills install mcp --claude
 
 # Claude Code + Codex + Cursor 全局
-ontoskills install mcp --claude --codex --cursor
+npx ontoskills install mcp --claude --codex --cursor
 
 # Cursor 和 VS Code 仅限此仓库
-ontoskills install mcp --cursor --vscode --project
+npx ontoskills install mcp --cursor --vscode --project
 
 # 仅安装运行时，不触碰任何客户端
-ontoskills install mcp
+npx ontoskills install mcp
 ```
 
 ## 手动回退

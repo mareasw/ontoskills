@@ -444,7 +444,7 @@ reader = PdfReader("file.pdf")
 编写 SKILL.md 后，编译它：
 
 ```bash
-ontoskills install core
+npx ontoskills install core
 ontocore init-core
 ontocore compile my-skill
 ```

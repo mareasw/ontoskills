@@ -123,7 +123,7 @@ OntoCore 将知识组织为 **10 个维度**，共 **26 种认知节点类型**�
 
 | 类型 | 描述 | 示例 |
 |------|------|------|
-| **PreFlightCheck** | 执行前检查 | "验证 ANTHROPIC_API_KEY 已设置" |
+| **PreFlightCheck** | 执行前检查 | "验证 OPENAI_API_KEY 已设置" |
 | **PostFlightValidation** | 执行后验证 | "使用 SHACL 验证 .ttl" |
 | **RollbackProcedure** | 回滚流程 | "验证失败时从 .bak 恢复" |
 

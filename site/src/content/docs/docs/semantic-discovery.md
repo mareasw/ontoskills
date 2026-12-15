@@ -164,13 +164,13 @@ This creates the global model artifacts (`model.onnx` + `tokenizer.json`) that t
 ### Install + optional embeddings
 
 ```bash
-ontoskills install obra/superpowers
+npx ontoskills install obra/superpowers
 ```
 
 By default, installs only `ontoskill.ttl` + `package.json` (no embeddings). To include per-skill embedding files for semantic search:
 
 ```bash
-ontoskills install obra/superpowers --with-embeddings
+npx ontoskills install obra/superpowers --with-embeddings
 ```
 
 The CLI downloads per-skill `intents.json` files alongside the skill TTLs. The MCP server discovers them automatically at startup by scanning the ontology tree — no centralized merge step needed.

@@ -125,7 +125,7 @@ Lifecycle hooks.
 
 | Type | Description | Example |
 |------|-------------|---------|
-| **PreFlightCheck** | Pre-execution checks | "Verify ANTHROPIC_API_KEY is set" |
+| **PreFlightCheck** | Pre-execution checks | "Verify OPENAI_API_KEY is set" |
 | **PostFlightValidation** | Post-execution validation | "Validate .ttl with SHACL" |
 | **RollbackProcedure** | How to roll back | "Restore from .bak if validation fails" |
 

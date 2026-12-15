@@ -56,16 +56,16 @@ By default `ontomcp` reads compiled ontologies from:
 
 ```bash
 # Claude Code, global
-ontoskills install mcp --claude
+npx ontoskills install mcp --claude
 
 # Claude Code + Codex + Cursor globally
-ontoskills install mcp --claude --codex --cursor
+npx ontoskills install mcp --claude --codex --cursor
 
 # Cursor and VS Code only for this repo
-ontoskills install mcp --cursor --vscode --project
+npx ontoskills install mcp --cursor --vscode --project
 
 # Install runtime without touching any client
-ontoskills install mcp
+npx ontoskills install mcp
 ```
 
 ## Manual fallbacks
