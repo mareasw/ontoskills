@@ -34,7 +34,45 @@ export interface TaskData {
 interface DetailProps {
   task: TaskData;
   onBack: () => void;
+  lang?: 'en' | 'zh';
 }
+
+const COPY = {
+  en: {
+    back: '← Back',
+    case: 'Case',
+    engine: 'Engine',
+    model: 'Model',
+    reward: 'Reward',
+    attempts: 'Attempts',
+    toolCalls: 'Tool Calls',
+    avgDuration: 'Avg Duration',
+    attemptsTitle: (name: string) => `${name}: Attempts`,
+    noAttempts: 'No attempt data available for this case.',
+    colNum: '#',
+    colReward: 'Reward',
+    colTools: 'Tools',
+    colDuration: 'Duration',
+    colError: 'Error',
+  },
+  zh: {
+    back: '← 返回',
+    case: '用例',
+    engine: '引擎',
+    model: '模型',
+    reward: '奖励',
+    attempts: '尝试',
+    toolCalls: '工具调用',
+    avgDuration: '平均时长',
+    attemptsTitle: (name: string) => `${name}：尝试`,
+    noAttempts: '此用例暂无尝试数据。',
+    colNum: '#',
+    colReward: '奖励',
+    colTools: '工具',
+    colDuration: '耗时',
+    colError: '错误',
+  },
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Colors                                                              */
@@ -85,7 +123,8 @@ function fmtToolCalls(tc: Record<string, number>): string {
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
-export default function BenchmarkDetail({ task, onBack }: DetailProps) {
+export default function BenchmarkDetail({ task, onBack, lang = 'en' }: DetailProps) {
+  const L = COPY[lang];
   const caseEntries = useMemo(() => Object.entries(task.cases), [task]);
 
   return (
@@ -102,7 +141,7 @@ export default function BenchmarkDetail({ task, onBack }: DetailProps) {
           background: 'none', border: '1px solid var(--border)', borderRadius: 6,
           padding: '4px 12px', cursor: 'pointer', color: 'var(--text-secondary)',
           fontSize: 13,
-        }}>← Back</button>
+        }}>{L.back}</button>
         <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, fontFamily: "'JetBrains Mono', monospace" }}>
           {task.task_id}
         </h3>
@@ -112,13 +151,13 @@ export default function BenchmarkDetail({ task, onBack }: DetailProps) {
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, marginBottom: 20 }}>
         <thead>
           <tr style={{ borderBottom: '2px solid var(--border)' }}>
-            <th style={{ textAlign: 'left', padding: '8px', fontWeight: 600 }}>Case</th>
-            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>Engine</th>
-            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>Model</th>
-            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>Reward</th>
-            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>Attempts</th>
-            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>Tool Calls</th>
-            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>Avg Duration</th>
+            <th style={{ textAlign: 'left', padding: '8px', fontWeight: 600 }}>{L.case}</th>
+            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>{L.engine}</th>
+            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>{L.model}</th>
+            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>{L.reward}</th>
+            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>{L.attempts}</th>
+            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>{L.toolCalls}</th>
+            <th style={{ textAlign: 'center', padding: '8px', fontWeight: 600 }}>{L.avgDuration}</th>
           </tr>
         </thead>
         <tbody>
@@ -150,21 +189,21 @@ export default function BenchmarkDetail({ task, onBack }: DetailProps) {
       {caseEntries.map(([key, ci]) => (
         <div key={key} style={{ marginBottom: 16 }}>
           <h4 style={{ margin: '8px 0', fontSize: 14, color: modeColor(ci.mode) }}>
-            {modeLabel(ci.mode, ci.hints)} — Attempts
+            {L.attemptsTitle(modeLabel(ci.mode, ci.hints))}
           </h4>
           {ci.attempts.length === 0 ? (
             <p style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic' }}>
-              No attempt data available for this case.
+              {L.noAttempts}
             </p>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th style={{ textAlign: 'left', padding: '6px 8px', fontWeight: 600 }}>#</th>
-                  <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 600 }}>Reward</th>
-                  <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 600 }}>Tools</th>
-                  <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 600 }}>Duration</th>
-                  <th style={{ textAlign: 'left', padding: '6px 8px', fontWeight: 600 }}>Error</th>
+                  <th style={{ textAlign: 'left', padding: '6px 8px', fontWeight: 600 }}>{L.colNum}</th>
+                  <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 600 }}>{L.colReward}</th>
+                  <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 600 }}>{L.colTools}</th>
+                  <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 600 }}>{L.colDuration}</th>
+                  <th style={{ textAlign: 'left', padding: '6px 8px', fontWeight: 600 }}>{L.colError}</th>
                 </tr>
               </thead>
               <tbody>

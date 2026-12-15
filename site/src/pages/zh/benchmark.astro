@@ -5,182 +5,268 @@ import Footer from '../../components/landing/Footer.astro';
 import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
 ---
 
-<LandingLayout title="基准测试结果 — OntoSkills" description="两项研究：SkillsBench 对技能传递的对比，以及文档层在同等准确率下对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 的成本。" lang="zh">
+<LandingLayout title="基准测试结果 — OntoSkills" description="两项研究：文档层在 279 个文档、192 个问题上的试点，对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor；以及 SkillsBench 上技能知识传递方式的对比。" lang="zh">
   <Header lang="zh" />
 
   <main class="benchmark-page">
     <!-- Hero -->
     <section class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="section-shell">
-        <div class="hero-content">
-          <span class="section-kicker">基准测试</span>
-          <h1>基准测试结果</h1>
-          <p class="hero-subtitle">两项研究：技能知识如何到达智能体（SkillsBench），以及文档层在同等准确率下对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 的成本。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- What is SkillsBench -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>什么是 SkillsBench？</h2>
-        <p><a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> 是一个开源基准测试，用于衡量 AI 编程代理在给定技能文档时执行真实任务的能力。每个任务要求代理生成一个可工作的 Python 脚本，无需人工判断。</p>
-        <p>SkillsBench 是 <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a> 评估套件的一部分。它使用<strong>确定性 Docker 评估</strong>：代理的输出在容器中执行，由 pytest 评分。测试通过或失败，没有歧义。</p>
-      </div>
-    </section>
-
-    <!-- The Question -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>核心问题</h2>
-        <p>像 Claude Code 这样的 AI 编程代理依赖技能文档来完成专业任务，例如生成 DOCX 文件、处理 PDF、分析金融数据。如今，这些技能以纯 Markdown 文件（<code>SKILL.md</code>）的形式提供。代理必须阅读原始文本并自行提取指令、启发式规则和反模式。</p>
-        <p><strong>OntoSkills</strong> 采用了不同的方法：技能知识被编译成结构化的 OWL 2 本体，通过 OntoMCP 提供（Claude Code 中为 <code>mcp__onto__skill</code>）。代理查询技能知识，接收带有严重性评级、带解释的反模式和精选代码示例的类型化知识节点。</p>
-        <p>哪种方法效果更好？</p>
-      </div>
-    </section>
-
-    <!-- Methodology -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>评估方法</h2>
-
-        <div class="method-grid">
-          <div class="method-card glass-panel">
-            <h3>评估方式</h3>
-            <p>我们使用 <a href="https://github.com/benchflow-ai/skillsbench" target="_blank">SkillsBench</a> 进行评估，该基准测试衡量代理为真实任务生成可用代码的能力。</p>
-            <ol>
-              <li>代理接收任务描述和相关的技能文档</li>
-              <li>生成一个 Python 解决方案脚本</li>
-              <li>脚本在任务的 <strong>Docker 容器</strong>中运行</li>
-              <li><strong>pytest</strong> 验证输出：完全确定性，无需人工判断</li>
-            </ol>
-          </div>
-
-          <div class="method-card glass-panel">
-            <h3>实验设置</h3>
-            <table class="setup-table">
-              <tr><td>引擎</td><td><code>--engine claude</code> 或 <code>--engine opencode</code></td></tr>
-              <tr><td>Claude 模型</td><td>glm-5.1（通过 API 代理）</td></tr>
-              <tr><td>Opencode 模型</td><td>opencode-go/deepseek-v4-flash</td></tr>
-              <tr><td>任务数</td><td>10，来自 70+ 个可用任务池</td></tr>
-              <tr><td>评分</td><td>Docker + pytest CTRF 报告</td></tr>
-            </table>
-          </div>
+        <div class="hero-inner">
+          <h1>我们测了什么，<span class="accent">代价是多少</span></h1>
+          <p class="hero-subtitle">
+            两项关于 AI 智能体编译知识的研究。第一项在同一批 279 个文档和 192 个问题上，把文档层与
+            GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 对比。第二项在 SkillsBench 上比较技能知识如何到达智能体。
+          </p>
         </div>
 
-          <div class="mode-grid">
-            <div class="mode-card">
-              <span class="mode-label" style="color: var(--accent-cyan);">基线</span>
-              <p>仅代理，无技能文档。测量代理在每项任务上的原始性能。</p>
+        <div class="study-grid">
+          <a href="#document-layer" class="study-card">
+            <div class="study-top">
+              <span class="study-name">文档层试点</span>
+              <span class="study-meta">279 个文档 · 192 个问题</span>
             </div>
-            <div class="mode-vs">vs</div>
-            <div class="mode-card">
-              <span class="mode-label" style="color: var(--accent-purple);">传统模式</span>
-              <p>SKILL.md 文件部署到引擎的技能目录（<code>$HOME/.claude/skills/</code> 或 <code>$HOME/.opencode/skills/</code>）。代理读取原始 Markdown。</p>
-            </div>
-            <div class="mode-vs">vs</div>
-            <div class="mode-card">
-              <span class="mode-label" style="color: var(--accent-cyan);">OntoSkills MCP</span>
-              <p>技能编译为 OWL 2 本体，通过 MCP 工具查询结构化知识：Claude 使用 <code>mcp__onto__skill</code>，opencode 使用 <code>onto_skill</code>。</p>
-            </div>
-          </div>
-        <p class="note">相同的基础指令、相同的模型、相同的 BenchFlow 容器管理、相同的 Harbor Verifier。所有提示都以 <em>"Implement the complete solution by writing the required output files"</em> 结尾。唯一的区别是<strong>技能知识的传递方式</strong>（或基线模式中没有技能）。</p>
-      </div>
-    </section>
+            <p class="study-result">
+              以<strong>约 1/7 的上下文</strong>达到 Nano-GraphRAG 的 81 % 准确率，且<strong>每问题 $0</strong>
+            </p>
+            <p class="study-desc">
+              在同等准确率下，本层返回索引中的带引用声明，索引只需构建一次。它在四个地方输给对手，都列在试点里。
+            </p>
+            <span class="study-more">阅读试点 <span aria-hidden="true">→</span></span>
+          </a>
 
-    <!-- Results -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>SkillsBench 结果</h2>
-        <p class="note" style="text-align:left; margin-top:0; margin-bottom:16px;">23 个任务的一次运行，2026 年 4 月 30 日，<code>glm-5.1</code>。请把这些数字当作试点：样本很小，比较的是同一批技能的两种传递格式。</p>
-        <BenchmarkReact client:only="react" />
+          <a href="#skillsbench" class="study-card">
+            <div class="study-top">
+              <span class="study-name">SkillsBench</span>
+              <span class="study-meta">23 个任务 · glm-5.1</span>
+            </div>
+            <p class="study-result">
+              23 个任务中通过 <strong>11 个</strong>，原始 SKILL.md 文件为 9 个
+            </p>
+            <p class="study-desc">
+              2026 年 4 月 30 日的一次运行：平均得分 56 % 对 50 %，令牌少 26 %，成本低 34 %。样本较小，请当作试点阅读。
+            </p>
+            <span class="study-more">阅读研究 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- Document-layer pilot -->
-    <section class="content-section" id="document-layer">
+    <section id="document-layer" class="study-section">
       <div class="section-shell">
         <h2>文档层试点</h2>
-        <p>第二项规模更大的测量提出另一个问题：在相同的 <strong>279 个文档</strong> 和相同的 <strong>192 个问题</strong> 下，谁能用更少的令牌和更少的钱返回答案中的事实：<code>documents_ask</code> 背后的声明层，还是 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor？</p>
-        <p>语料是 <a href="https://github.com/onyx-dot-app/EnterpriseRAG-Bench" target="_blank" rel="noopener">EnterpriseRAG-Bench</a>（MIT）的一个确定性切片。所有系统读取相同的文档和问题，使用相同的模型（<code>deepseek-v4.1-flash</code>，temperature 0）和相同的编码器（e5-large-v2，fp32）。指标是返回文本中出现的标准答案事实的比例；预算按上下文字符数计算。</p>
+        <p class="lede">
+          五个系统，同一批 279 个文档，同样的 192 个问题。问题是：谁能用更少的上下文和更少的钱返回答案中的事实？
+        </p>
 
-        <div class="method-card glass-panel" style="margin: 20px 0 8px;">
-          <h3>同等准确率下的结论</h3>
-          <div class="table-scroll">
-            <table class="pilot-table">
-              <thead>
-                <tr>
-                  <th>参照系统</th>
-                  <th>其准确率</th>
-                  <th>其成本</th>
-                  <th>本层在同等准确率下的成本</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>GraphRAG 3.3.0</strong></td>
-                  <td>162 个回答上 77.3 %</td>
-                  <td>12 227 个提示令牌（11 807 个计费）· 每问题 $0.06025 · 构建 $11.09</td>
-                  <td><strong>7 250 字符</strong>：1 800 个上下文令牌，<strong>0 计费令牌</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Nano-GraphRAG 0.0.8.2</strong>，local</td>
-                  <td>170 个回答上 80.94 %</td>
-                  <td>16 970 个提示令牌 · 每问题 $0.00268 · 构建 $0.8929</td>
-                  <td><strong>10 000 字符</strong>：2 500 个上下文令牌，<strong>0 计费令牌</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note" style="text-align:left; margin-top:8px;">本层返回的是文本，调用方在每个问题上不产生模型调用费用。两个参照系统的上下文都大约是本层达到其准确率所需上下文的七倍。</p>
+        <div class="meta-chips">
+          <span>279 个文档 · EnterpriseRAG-Bench 切片（MIT）</span>
+          <span>192 个问题 · 96 开发 / 96 测试</span>
+          <span>deepseek-v4.1-flash · temperature 0</span>
+          <span>e5-large-v2 · fp32</span>
+          <span>以字符数计算的上下文预算</span>
         </div>
 
-        <h3>本层没有赢的地方</h3>
-        <ul>
-          <li><strong>GraphRAG，按返回的令牌数。</strong>它生成的答案更紧凑：420 个令牌，对比 5 000 字符时本层的 1 250 个。</li>
-          <li><strong>Nano-GraphRAG，构建成本。</strong>$0.8929 对比 $4.1115，差值在 1 201 个问题时打平。</li>
-          <li><strong>RAPTOR，2 000 字符以上。</strong>5 000 字符时打平（−0.91 [−2.6; +0.8]），10 000 和 14 830 时领先；它在检索路径上的构建成本也低 30 倍。</li>
-          <li><strong>句子级 BM25 floor，10 000 字符以上。</strong>预算放宽后，原始句子覆盖的标准答案事实多于声明层。</li>
-        </ul>
-        <p>完整协议是公开的，包括失败的预测和发布后的修正：仓库中的 <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a>。文档工具见<a href="/zh/docs/documents/">文档知识库</a>。</p>
+        <p class="body-copy">
+          每个系统读取相同的文档和问题，使用相同的模型和编码器。指标是返回文本中出现的标准答案事实的比例。
+          本层返回文本；调用方在每个问题上不产生模型调用费用。
+        </p>
 
-        <h3>试点的局限</h3>
-        <ul>
-          <li><strong>192 个问题</strong>（96 开发 / 96 测试）：配对差值大约需要 3 个百分点才能排除零假设。</li>
-          <li><strong>语料是问题的标准文档</strong>，因此不报告检索指标；每个系统拿到的语料都与某个问题相关。</li>
-          <li><strong>指标是词法的</strong>：标准事实的内容令牌出现在返回文本中即得分，这奖励逐字文本而非抽象表述。</li>
-          <li><strong>我方在开发集上调过参；对手使用默认配置。</strong></li>
-          <li><strong>单一模型、单一语言、每个系统一次运行。</strong></li>
-        </ul>
-      </div>
-    </section>
+        <div class="subsection">
+          <h3>同等准确率下的结论</h3>
+          <div class="claim-grid">
+            <article class="claim-card">
+              <div class="claim-head">
+                <span class="claim-name">GraphRAG 3.3.0</span>
+                <span class="claim-acc">77.3 %<small>162 个回答上</small></span>
+              </div>
+              <dl class="claim-rows">
+                <div class="claim-row">
+                  <dt>他们的成本</dt>
+                  <dd>12 227 个提示令牌（11 807 个计费）· 每问题 $0.06025 · 构建 $11.09</dd>
+                </div>
+                <div class="claim-row claim-ours">
+                  <dt>本层在同等准确率下</dt>
+                  <dd><strong>7 250 字符</strong> · 1 800 个上下文令牌 · <strong>0 个计费令牌</strong></dd>
+                </div>
+              </dl>
+            </article>
 
-    <!-- Why -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>结构化知识改变了什么</h2>
-        <p>传统 SKILL.md 文件将指令、示例、注意事项和反模式混合在非结构化文本中。代理必须一次性解析所有内容，无法区分关键信息和可选信息。</p>
-        <p>OntoSkills 以<strong>带有严重性评级的类型化节点</strong>传递知识：</p>
-        <ul>
-          <li><code>CRITICAL</code>（关键）规则优先突出显示</li>
-          <li>反模式附带明确的 <code>rationale</code>（原因），解释<em>为什么</em>要避免</li>
-          <li>经过筛选、优先排序的知识视图，而非文本墙</li>
-          <li>服务端紧凑格式最多减少 88 % 的响应令牌</li>
-        </ul>
-        <p>在上面这个 SkillsBench 试点中，结构化一侧通过了 23 个任务中的 11 个，传统一侧为 9 个，且令牌和费用更低。这是方向，而非该样本量下的证明。</p>
-      </div>
-    </section>
+            <article class="claim-card">
+              <div class="claim-head">
+                <span class="claim-name">Nano-GraphRAG 0.0.8.2，local</span>
+                <span class="claim-acc">80.94 %<small>170 个回答上</small></span>
+              </div>
+              <dl class="claim-rows">
+                <div class="claim-row">
+                  <dt>他们的成本</dt>
+                  <dd>16 970 个提示令牌 · 每问题 $0.00268 · 构建 $0.8929</dd>
+                </div>
+                <div class="claim-row claim-ours">
+                  <dt>本层在同等准确率下</dt>
+                  <dd><strong>10 000 字符</strong> · 2 500 个上下文令牌 · <strong>0 个计费令牌</strong></dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <p class="fine-print">
+            在两个参照系统上，它们的上下文大约都是本层达到同等准确率所需上下文的七倍。
+          </p>
+        </div>
 
-    <!-- Limitations -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>局限性</h2>
-        <ul>
-            <li><strong>SkillsBench 样本</strong>：23 个任务的一次运行（2026 年 4 月 30 日，<code>glm-5.1</code>），每个任务按部分得分。结果因引擎和任务池而异。</li>
-            <li><strong>引擎支持</strong>：两个引擎可用：<code>--engine claude</code>（glm-5.1 通过 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。</li>
-            <li><strong>MCP 命名差异</strong>：Claude 的 MCP 工具名为 <code>mcp__onto__skill</code>；opencode 的为 <code>onto_skill</code>。两者查询相同的本体。</li>
-            <li><strong>文档试点的局限</strong>：见上文：192 个问题、标准文档切片、词法指标、单一模型、调参一方对比默认一方。</li>
+        <div class="subsection">
+          <h3>本层没有赢的地方</h3>
+          <div class="lose-grid">
+            <div class="lose">
+              <h4>GraphRAG，按返回的令牌数</h4>
+              <p>它生成的答案更紧凑：420 个令牌，对比 5 000 字符时本层的 1 250 个。</p>
+            </div>
+            <div class="lose">
+              <h4>Nano-GraphRAG，构建成本</h4>
+              <p>$0.8929 对比 $4.1115；差值在 1 201 个问题时打平。</p>
+            </div>
+            <div class="lose">
+              <h4>RAPTOR，2 000 字符以上</h4>
+              <p>
+                5 000 字符时打平（−0.91 [−2.6; +0.8]）；10 000 和 14 830 时领先。它在检索路径上的构建成本也低 30 倍。
+              </p>
+            </div>
+            <div class="lose">
+              <h4>句子级 BM25 floor，10 000 字符以上</h4>
+              <p>预算放宽后，原始句子覆盖的标准答案事实多于声明层。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>试点的局限</h3>
+          <ul class="limits-list">
+            <li><strong>192 个问题</strong>（96 开发 / 96 测试）：配对差值大约需要 3 个百分点才能排除零假设。</li>
+            <li><strong>语料是问题的标准文档</strong>，因此不报告检索指标；每个系统拿到的语料都与某个问题相关。</li>
+            <li><strong>指标是词法的</strong>：标准事实的内容令牌出现在返回文本中即得分，这奖励逐字文本而非抽象表述。</li>
+            <li><strong>我方在开发集上调过参；对手使用默认配置。</strong></li>
+            <li><strong>单一模型、单一语言、每个系统一次运行。</strong></li>
           </ul>
+          <p class="source-links">
+            完整协议、表格和未成立的预测：
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a>。
+            工具见<a href="/zh/docs/documents/">文档知识库</a>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SkillsBench -->
+    <section id="skillsbench" class="study-section">
+      <div class="section-shell">
+        <h2>SkillsBench：知识如何传递</h2>
+        <p class="lede">
+          当技能知识被编译并通过 MCP 查询时，智能体完成任务是否比直接粘贴原始 markdown 更好？我们进行了一次对照试点。
+        </p>
+
+        <p class="body-copy">
+          <a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> 是一个开源基准测试：
+          每个任务要求智能体生成一个可工作的 Python 脚本，脚本在
+          <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a>
+          的 Docker 容器中运行并由 pytest 评分。无需人工判断。
+        </p>
+        <p class="body-copy">
+          原始 <code>SKILL.md</code> 文件把指令、示例、注意事项和反模式混在非结构化文本中，智能体必须全部解析。
+          OntoSkills 将技能编译为结构化的 OWL 2 本体，通过 OntoMCP 提供（<code>skill</code> 工具，在 Claude Code 中为
+          <code>mcp__onto__skill</code>），让智能体得到带有严重性评级的类型化知识节点、带解释的反模式和精选代码示例。
+        </p>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>任务如何评分</h3>
+            <ol>
+              <li>智能体收到任务描述和其模式对应的技能文档。</li>
+              <li>它编写一个 Python 解决方案脚本。</li>
+              <li>脚本在任务的 Docker 容器中运行（BenchFlow Trial + Harbor）。</li>
+              <li>pytest 评分：确定性，无需人工判断。</li>
+            </ol>
+          </div>
+
+          <div class="method-card">
+            <h3>实验设置</h3>
+            <table class="setup-table">
+              <tr><th>引擎</th><td><code>--engine claude</code> 或 <code>--engine opencode</code></td></tr>
+              <tr><th>Claude 模型</th><td>glm-5.1，经 API 代理</td></tr>
+              <tr><th>Opencode 模型</th><td>opencode-go/deepseek-v4-flash</td></tr>
+              <tr><th>基础设施</th><td>Docker（BenchFlow Trial）+ Harbor Verifier</td></tr>
+              <tr><th>评分</th><td>Docker + pytest CTRF</td></tr>
+              <tr><th>重试</th><td>每任务 5 次</td></tr>
+              <tr><th>此处报告的一次运行</th><td>23 个任务，2026 年 4 月 30 日，glm-5.1</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <span class="mode-label mode-baseline">基线</span>
+            <p>仅智能体，无技能文档。测量每项任务的原始表现。</p>
+          </div>
+          <div class="mode-card">
+            <span class="mode-label mode-traditional">传统</span>
+            <p>将 <code>SKILL.md</code> 文件部署到引擎的技能目录。智能体读取原始 markdown。</p>
+          </div>
+          <div class="mode-card">
+            <span class="mode-label mode-onto">OntoSkills MCP</span>
+            <p>技能编译为 OWL 2，通过 <strong>OntoMCP</strong> 提供；Claude Code 中的工具名为 <code>mcp__onto__skill</code>，opencode 中为 <code>onto_skill</code>。</p>
+          </div>
+        </div>
+
+        <p class="fine-print">
+          相同的基础指令、相同的模型、相同的容器管理和相同的验证器。每个提示都以
+          <em>“Implement the complete solution by writing the required output files”</em> 结尾。
+          唯一的区别是技能知识的传递方式。
+        </p>
+
+        <div class="subsection">
+          <h3>结果</h3>
+          <p class="fine-print results-note">
+            23 个任务的一次运行，2026 年 4 月 30 日，<code>glm-5.1</code>。请把这些数字当作试点：样本很小，比较的是同一批技能的两种传递格式。
+          </p>
+          <BenchmarkReact client:only="react" lang="zh" />
+        </div>
+
+        <div class="subsection">
+          <h3>结构化知识改变了什么</h3>
+          <div class="change-grid">
+            <div class="change">
+              <h4><code>CRITICAL</code> 规则优先</h4>
+              <p>智能体先看到重要的规则，而不是长篇的尾部指引。</p>
+            </div>
+            <div class="change">
+              <h4>带原因的反模式</h4>
+              <p>每个反模式都附有明确的 <code>rationale</code>，解释为什么避免。</p>
+            </div>
+            <div class="change">
+              <h4>精选视图</h4>
+              <p>经过优先级排序的知识节点取代一大片非结构化文本。</p>
+            </div>
+            <div class="change">
+              <h4>响应令牌最多减少 88 %</h4>
+              <p>通过服务端紧凑格式。</p>
+            </div>
+          </div>
+          <p class="fine-print">
+            在上面的 SkillsBench 试点中，结构化一侧通过了 23 个任务中的 11 个，传统一侧为 9 个，且令牌和费用更低。
+            这是方向，而非该样本量下的证明。
+          </p>
+        </div>
+
+        <div class="subsection">
+          <h3>本研究的局限</h3>
+          <ul class="limits-list">
+            <li><strong>样本小</strong>：23 个任务的一次运行（2026 年 4 月 30 日，glm-5.1），每个任务按部分得分。结果因引擎和任务池而异。</li>
+            <li><strong>两个引擎</strong>：<code>--engine claude</code>（glm-5.1 经 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。</li>
+            <li><strong>MCP 命名差异</strong>：Claude 的工具名为 <code>mcp__onto__skill</code>；opencode 的为 <code>onto_skill</code>。两者查询相同的本体。</li>
+            <li><strong>不是检索器对比</strong>：任务是同一批技能知识的两种传递方式；23 个任务无法区分微小差异。</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -188,12 +274,14 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <section class="cta-section">
       <div class="section-shell">
         <div class="cta-box">
-          <p style="margin-bottom: 12px;">所有基准测试代码均为开源。您可以自行运行：</p>
-          <div class="command-shell" style="margin-bottom: 8px;">
-            <code>python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
+          <p class="cta-lede">所有基准测试代码均为开源。您可以自行运行：</p>
+          <div class="command-row">
+            <code class="command-pill">python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
+            <code class="command-pill">python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
           </div>
-          <div class="command-shell">
-            <code>python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
+          <div class="cta-links">
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark" target="_blank" rel="noopener">GitHub 上的 benchmark/ →</a>
+            <a href="/zh/docs/documents/">文档知识库 →</a>
           </div>
         </div>
       </div>
@@ -204,192 +292,544 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
 </LandingLayout>
 
 <style>
-  .benchmark-page { padding-top: 64px; }
-
-  @media (max-width: 768px) {
-    .benchmark-page { padding-top: 48px; }
-  }
-
-  .section-shell {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .section-shell { padding: 0 1.5rem; }
-  }
-  @media (min-width: 1024px) {
-    .section-shell { padding: 0 2rem; }
+  .benchmark-page {
+    color: var(--text-secondary);
+    overflow-x: clip;
   }
 
   /* Hero */
   .hero-section {
-    padding: 3rem 0 2rem;
-    text-align: center;
+    position: relative;
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
   }
-  @media (max-width: 768px) {
-    .hero-section { padding: 2rem 0 1.5rem; }
+  .hero-glow {
+    position: absolute;
+    top: -260px;
+    right: -160px;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(82, 199, 232, 0.12) 0%, transparent 70%);
+    pointer-events: none;
   }
-  .hero-content h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    background: var(--gradient-brand);
+  .hero-inner {
+    max-width: 760px;
+  }
+  .hero-inner h1 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+  .accent {
+    background: linear-gradient(135deg, #52c7e8 0%, #85f496 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin: 12px 0 16px;
   }
   .hero-subtitle {
-    font-size: 1.15rem;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
     color: var(--text-secondary);
-    max-width: 640px;
-    margin: 0 auto;
-    line-height: 1.75;
+    max-width: 62ch;
   }
 
-  /* Sections */
-  .content-section {
-    padding: 3rem 0;
+  .study-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
   }
-  @media (max-width: 768px) {
-    .content-section { padding: 2rem 0; }
+  @media (min-width: 860px) {
+    .study-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
-  .content-section h2 {
-    font-size: 1.65rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: var(--text-primary);
+  .study-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
   }
-  .content-section h3 {
-    font-size: 1.15rem;
+  .study-card:hover {
+    border-color: rgba(82, 199, 232, 0.45);
+    transform: translateY(-2px);
+  }
+  .study-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+  .study-name {
+    color: var(--accent-cyan);
+  }
+  .study-result {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.4;
     font-weight: 600;
-    margin: 0 0 12px;
+    letter-spacing: -0.015em;
     color: var(--text-primary);
   }
-  .content-section p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 14px;
-    color: var(--text-secondary);
+  .study-result strong {
+    color: var(--accent-mint);
+    font-weight: 600;
   }
-  .content-section a {
+  .study-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    flex: 1;
+  }
+  .study-more {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.76rem;
+    color: var(--accent-cyan);
+  }
+
+  /* Study sections */
+  .study-section {
+    padding: 4.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .study-section h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+  .lede {
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+  .body-copy {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+  .body-copy a,
+  .fine-print a,
+  .source-links a {
     color: var(--accent-cyan);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
-  .content-section a:hover {
+  .body-copy a:hover,
+  .fine-print a:hover,
+  .source-links a:hover {
     color: var(--text-primary);
   }
-  .content-section ol, .content-section ul {
-    margin: 12px 0 12px 24px;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-  }
-  .content-section li { margin-bottom: 8px; line-height: 1.7; }
-  .content-section code {
+  .body-copy code,
+  .fine-print code,
+  .mode-card code,
+  .change code,
+  .limits-list code,
+  .setup-table code {
     font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.85em;
-    background: rgba(255,255,255,0.06);
+    font-size: 0.84em;
+    background: rgba(255, 255, 255, 0.06);
     padding: 2px 6px;
     border-radius: 4px;
   }
 
-  /* Method grid */
+  .meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .meta-chips span {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .subsection {
+    margin-top: 2.75rem;
+  }
+  .subsection h3 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  /* Claim cards */
+  .claim-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 860px) {
+    .claim-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .claim-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 1.5rem;
+  }
+  .claim-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .claim-name {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+  .claim-acc {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-primary);
+    text-align: right;
+  }
+  .claim-acc small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .claim-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 0;
+  }
+  .claim-row dt {
+    margin-bottom: 0.25rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .claim-row dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .claim-ours {
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+  .claim-ours dd {
+    color: var(--text-primary);
+  }
+  .claim-ours strong {
+    color: var(--accent-mint);
+    font-weight: 600;
+  }
+  .fine-print {
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 75ch;
+  }
+
+  /* What does not win */
+  .lose-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 760px) {
+    .lose-grid {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+    }
+  }
+  .lose {
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lose h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .lose p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* Limits */
+  .limits-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    max-width: 76ch;
+  }
+  .limits-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .limits-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    opacity: 0.7;
+  }
+  .limits-list strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .source-links {
+    margin: 1.25rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 75ch;
+  }
+
+  /* SkillsBench method */
   .method-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 16px 0 24px;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.75rem 0 0;
   }
-  @media (max-width: 768px) {
-    .method-grid { grid-template-columns: 1fr; }
+  @media (min-width: 820px) {
+    .method-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
-  .method-card { padding: 20px; }
-  .method-card ol { padding-left: 20px; }
-  .method-card p { font-size: 1rem; margin-bottom: 8px; }
-
-  .setup-table { width: 100%; border-collapse: collapse; }
-  .setup-table td {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 1rem;
+  .method-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    padding: 1.35rem 1.5rem;
   }
-  .setup-table td:first-child {
+  .method-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    white-space: nowrap;
+    color: var(--text-primary);
+  }
+  .method-card ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .setup-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .setup-table th {
+    width: 36%;
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 500;
+    font-size: 0.76rem;
     color: var(--text-muted);
-    padding-right: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .setup-table td {
+    padding: 0.45rem 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  /* Mode comparison */
   .mode-grid {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 24px 0 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 860px) {
+    .mode-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
   .mode-card {
-    flex: 1;
-    padding: 20px;
-    border-radius: 10px;
     border: 1px solid var(--border);
-    background: var(--bg-elevated);
-  }
-  .mode-card p {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    margin: 8px 0 0;
-    line-height: 1.7;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.015);
+    padding: 1.2rem 1.25rem;
   }
   .mode-label {
-    font-weight: 700;
-    font-size: 1rem;
+    display: inline-block;
+    margin-bottom: 0.55rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
-  .mode-vs {
+  .mode-baseline {
     color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
   }
-  @media (max-width: 768px) {
-    .mode-grid { flex-direction: column; }
-    .mode-vs { display: none; }
+  .mode-traditional {
+    color: var(--accent-purple);
+  }
+  .mode-onto {
+    color: var(--accent-cyan);
+  }
+  .mode-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
   }
 
-  .note {
-    font-size: 0.9rem !important;
-    color: var(--text-muted) !important;
-    text-align: center;
-    margin-top: 16px !important;
+  .results-note {
+    margin: 0 0 1.25rem;
+  }
+
+  /* What changes */
+  .change-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 0.25rem;
+  }
+  @media (min-width: 760px) {
+    .change-grid {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+    }
+  }
+  .change {
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .change h4 {
+    margin: 0 0 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .change p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
   }
 
   /* CTA */
-  .cta-section { padding: 3rem 0 4rem; }
+  .cta-section {
+    padding: 4rem 0 5rem;
+  }
   .cta-box {
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-  }
-  .command-shell {
-    display: inline-block;
-    padding: 12px 24px;
-    border-radius: 8px;
-    background: var(--bg-elevated);
+    position: relative;
+    overflow: hidden;
     border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.45;
+  }
+  .cta-lede {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+  .command-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .command-pill {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-primary);
     font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     color: var(--accent-cyan);
+    white-space: nowrap;
   }
-
-  /* Document pilot table */
-  .table-scroll { overflow-x: auto; }
-  .pilot-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 8px 0; }
-  .pilot-table th {
-    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
-    color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase;
-    letter-spacing: 0.08em; font-weight: 600;
+  .cta-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.84rem;
   }
-  .pilot-table td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; line-height: 1.6; }
-  .pilot-table td strong { color: var(--text-primary); }
-  @media (max-width: 768px) { .pilot-table { min-width: 640px; } }
+  .cta-links a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cta-links a:hover {
+    color: var(--text-primary);
+  }
 </style>
