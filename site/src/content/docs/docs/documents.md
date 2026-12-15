@@ -7,14 +7,71 @@ sidebar:
 
 OntoCore compiles a **folder of documents** (PDF, DOCX/ODT, HTML, Markdown and plain text) into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator. Queries are answered from those claims, with citations — **no model is called at query time**.
 
-## Quick start
+## Try it without an API key
+
+The repository includes a prebuilt six-document knowledge base, `examples/demo-kb`
+(528 verified claims, BM25 ranking, no vectors). From a clone:
 
 ```bash
-ontocore ingest ./documents -o kb --estimate   # cost estimate, no API calls
+git clone --depth 1 https://github.com/mareasw/ontoskills
+cd ontoskills
+
+npx ontoskills install core
+export PATH="$HOME/.ontoskills/bin:$PATH"
+
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
+```
+
+`ask` is deterministic and calls no model. Output includes the claim, its
+document, page, section and verbatim quote:
+
+```text
+== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
+  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+```
+
+`view` writes `examples/demo-kb/view.html`, a self-contained read-only page with
+every claim and its verifier badge. See `examples/demo-kb/README.md` for the
+provenance of the subset.
+
+## Example: policy and compliance documents
+
+The prebuilt demo is a policy-and-compliance subset: UK Mid-Tier Contract core
+terms, NIST Cybersecurity Framework 2.0, NCSC Cloud Security Principles, the UK
+Cyber Security Standard, and two National Archives retention schedules. Try
+questions such as:
+
+- *How long should contractual records be kept after the end of the contract?*
+- *What should happen when a cybersecurity incident is detected?*
+- *How many years of records must a supplier keep?* (see the contract terms)
+- *What counts as a voucher in accounting records?*
+
+`examples/demo-kb/questions.txt` contains the set used by `view`. The same
+pipeline on the full 14-document corpus produced 5,680 claims from 556 pages,
+with 99.8 % `ok` at the deterministic verifier, for **$1.27**
+(`deepseek-v4.1-flash`, one run; see `benchmark/docbench/RESULTS.md`). Before
+spending on a new corpus, check the lower-bound estimate first — it makes no API
+calls:
+
+```bash
+ontocore ingest ./documents -o kb --estimate
+```
+
+## Compile your own folder
+
+```bash
 ontocore ingest ./documents -o kb              # compile (paid, one model call per chunk)
+ontocore ingest ./documents -o kb --semantic   # optional local vectors, still no network
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore view --kb kb                          # self-contained read-only HTML view
 ```
+
+Compilation requires an OpenAI-compatible model: set `OPENAI_API_KEY` (and
+optionally `OPENAI_BASE_URL` and `OPENAI_MODEL`). Querying the resulting
+knowledge base does not.
 
 ## What `ingest` produces
 

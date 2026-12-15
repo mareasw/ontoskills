@@ -1,0 +1,13 @@
+{
+ "name": "demo-kb",
+ "description": "Six-document subset of the demo corpus, precompiled for a zero-cost try-it path.",
+ "subset_of": "examples/demo-corpus",
+ "source_run": "2026-11-12",
+ "documents": 6,
+ "claims": 528,
+ "verifier": {
+  "ok": 528
+ },
+ "note": "Text, quotes, locators and claims are from the 14-document demo-corpus build. Verdicts were recomputed with the deterministic verifier; no model call was made to build this subset.",
+ "prompt_hash": "b4a1d4af70e4604939f201b276db24bedfc1975f8ef03e1e2104b055a77e6bbb"
+}
