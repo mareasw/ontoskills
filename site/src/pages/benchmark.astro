@@ -2,10 +2,9 @@
 import LandingLayout from '../layouts/LandingLayout.astro';
 import Header from '../components/landing/Header.astro';
 import Footer from '../components/landing/Footer.astro';
-import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
 ---
 
-<LandingLayout title="Benchmark results — OntoSkills" description="Two studies: a 279-document, 192-question pilot of the document layer against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor, and a SkillsBench run on how skill knowledge is delivered.">
+<LandingLayout title="Benchmark results — OntoSkills" description="A 279-document, 192-question pilot of the document layer against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor, and the status of the experimental SkillsBench harness.">
   <Header />
 
   <main class="benchmark-page">
@@ -16,9 +15,9 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
         <div class="hero-inner">
           <h1>What we measured, and <span class="accent">what it costs</span></h1>
           <p class="hero-subtitle">
-            Two studies of compiled knowledge for AI agents. One puts the document layer against
-            GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor on the same 279 documents and 192
-            questions. The other compares how skill knowledge reaches an agent on SkillsBench.
+            A measured pilot of the document layer on 279 documents and 192 questions, compared at
+            equal accuracy with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor; and the status of
+            our SkillsBench harness, which is experimental and publishes no number.
           </p>
         </div>
 
@@ -41,17 +40,18 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
 
           <a href="#skillsbench" class="study-card">
             <div class="study-top">
-              <span class="study-name">SkillsBench</span>
-              <span class="study-meta">23 tasks · glm-5.1</span>
+              <span class="study-name">SkillsBench · experimental</span>
+              <span class="study-meta">harness, no published result</span>
             </div>
             <p class="study-result">
-              <strong>11 of 23 tasks</strong> passed against 9 of 23 for raw SKILL.md files
+              An early 23-task pilot is <strong>withdrawn</strong>; the harness is not validated
             </p>
             <p class="study-desc">
-              One run on 30 April 2026: average score 56 % against 50 %, 26 % fewer tokens and
-              34 % lower cost. A small sample; read it as a pilot.
+              The number that used to sit here predates the current harness and the unified skill
+              tool, and later runs did not reproduce it. No SkillsBench number is cited until a
+              clean, committed run exists.
             </p>
-            <span class="study-more">Read the study <span aria-hidden="true">→</span></span>
+            <span class="study-more">Read the status <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -135,15 +135,19 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
               <p>$0.8929 against $4.1115; the difference breaks even at 1 201 questions.</p>
             </div>
             <div class="lose">
-              <h4>RAPTOR, above 2 000 characters</h4>
+              <h4>RAPTOR, on wide budgets and build cost</h4>
               <p>
-                A tie at 5 000 (−0.91 [−2.6; +0.8]); ahead at 10 000 and 14 830. It also builds
-                for 30 times less on the retrieval path.
+                Tied at 5 000 characters (−0.91 [−2.6; +0.8]); ahead on the point estimate at
+                10 000 and 14 830. Its retrieval-path build costs about 30× less: $0.1047 against
+                $3.1292.
               </p>
             </div>
             <div class="lose">
-              <h4>A sentence BM25 floor, above 10 000 characters</h4>
-              <p>Raw sentences cover more gold facts than the claim layer once the budget is wide.</p>
+              <h4>A sentence BM25 floor, at wide budgets</h4>
+              <p>
+                It wins by 1.2 points at 10 000 characters and 2.1 at 14 830; at 5 000 the two are
+                level.
+              </p>
             </div>
           </div>
         </div>
@@ -169,10 +173,11 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <!-- SkillsBench -->
     <section id="skillsbench" class="study-section">
       <div class="section-shell">
-        <h2>SkillsBench: how the knowledge is delivered</h2>
+        <h2>SkillsBench: a harness, not yet a result</h2>
         <p class="lede">
           Do agents complete tasks better when skill knowledge is compiled and queried through
-          MCP than when it is pasted as raw markdown? We ran one controlled pilot to find out.
+          MCP than when it is pasted as raw markdown? We built a harness to find out. It is
+          experimental, and we are not publishing a number from it.
         </p>
 
         <p class="body-copy">
@@ -182,11 +187,10 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
           Docker container and is scored by pytest. There is no human judgment.
         </p>
         <p class="body-copy">
-          Raw <code>SKILL.md</code> files mix instructions, examples, caveats and anti-patterns in
-          unstructured text, and the agent has to parse all of it. OntoSkills compiles skills
-          into structured OWL 2 ontologies and serves them through OntoMCP (the <code>skill</code>
-          tool, <code>mcp__onto__skill</code> in Claude Code), giving the agent typed knowledge
-          nodes with severity ratings, anti-patterns with rationale, and curated code examples.
+          Our harness in <code>benchmark/</code> compares three modes on the same tasks and
+          engines: a baseline with no skills, Traditional with raw <code>SKILL.md</code> files,
+          and OntoSkills MCP with skills compiled to OWL 2 and served by OntoMCP through the
+          <code>skill</code> tool. It runs on two agent engines, Claude Code CLI and opencode.
         </p>
 
         <div class="method-grid">
@@ -201,15 +205,14 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
           </div>
 
           <div class="method-card">
-            <h3>Setup</h3>
+            <h3>Harness setup</h3>
             <table class="setup-table">
-              <tr><th>Engine</th><td><code>--engine claude</code> or <code>--engine opencode</code></td></tr>
-              <tr><th>Claude model</th><td>glm-5.1, via API proxy</td></tr>
-              <tr><th>Opencode model</th><td>opencode-go/deepseek-v4-flash</td></tr>
+              <tr><th>Engines</th><td><code>--engine claude</code> (Claude Code CLI) or <code>--engine opencode</code></td></tr>
+              <tr><th>Modes</th><td><code>baseline</code>, <code>acp</code> (Traditional), <code>acp-mcp</code> (OntoSkills MCP), <code>both</code>, <code>all5</code>, <code>taskwise</code></td></tr>
               <tr><th>Infrastructure</th><td>Docker (BenchFlow Trial) + Harbor Verifier</td></tr>
               <tr><th>Scoring</th><td>Docker + pytest CTRF</td></tr>
-              <tr><th>Retries</th><td>5 per task</td></tr>
-              <tr><th>Run reported here</th><td>23 tasks, 30 April 2026, glm-5.1</td></tr>
+              <tr><th>Attempts</th><td><code>--attempts</code> (default 5)</td></tr>
+              <tr><th>Status</th><td><strong>Experimental</strong>: numbers are preliminary and not to be cited as final</td></tr>
             </table>
           </div>
         </div>
@@ -221,66 +224,30 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
           </div>
           <div class="mode-card">
             <span class="mode-label mode-traditional">Traditional</span>
-            <p><code>SKILL.md</code> files deployed to the engine's skills directory. The agent reads raw markdown.</p>
+            <p><code>SKILL.md</code> files available to the agent as plain markdown.</p>
           </div>
           <div class="mode-card">
             <span class="mode-label mode-onto">OntoSkills MCP</span>
-            <p>Skills compiled to OWL 2, served through <strong>OntoMCP</strong>; the tool is <code>mcp__onto__skill</code> in Claude Code or <code>onto_skill</code> in opencode.</p>
+            <p>Skills compiled to OWL 2 and served through <strong>OntoMCP</strong>; the tool is <code>mcp__onto__skill</code> in Claude Code or <code>onto_skill</code> in opencode.</p>
           </div>
         </div>
 
-        <p class="fine-print">
-          Same base instruction, same model, same container management, same verifier. Every
-          prompt ends with <em>"Implement the complete solution by writing the required output
-          files"</em>. The only difference is how skill knowledge is delivered.
-        </p>
-
-        <div class="subsection">
-          <h3>Results</h3>
-          <p class="fine-print results-note">
-            One run of 23 tasks, 30 April 2026, <code>glm-5.1</code>. Treat the numbers as a pilot:
-            the sample is small and the comparison is between two delivery formats of the same
-            skills.
+        <div class="status-block">
+          <h3>Why this section has no number</h3>
+          <p>
+            An earlier version of this page showed a 23-task SkillsBench pilot from 30 April 2026
+            (glm-5.1: 9/23 Traditional against 11/23 OntoSkills MCP). That pilot predates the
+            current harness and the unified <code>skill</code> tool, has no reproducible artifact
+            tracked in the repository, and is <strong>withdrawn</strong>. Later harness runs were
+            mixed and did not reproduce its direction. The harness is still experimental; we
+            publish no SkillsBench number until a clean, committed run exists.
           </p>
-          <BenchmarkReact client:only="react" lang="en" />
-        </div>
-
-        <div class="subsection">
-          <h3>What structured knowledge changes</h3>
-          <div class="change-grid">
-            <div class="change">
-              <h4><code>CRITICAL</code> rules first</h4>
-              <p>The agent sees the rules that matter before the long tail of guidance.</p>
-            </div>
-            <div class="change">
-              <h4>Anti-patterns with a rationale</h4>
-              <p>Each anti-pattern carries an explicit <code>rationale</code> explaining why to avoid it.</p>
-            </div>
-            <div class="change">
-              <h4>A curated view</h4>
-              <p>Prioritized knowledge nodes replace a wall of unstructured text.</p>
-            </div>
-            <div class="change">
-              <h4>Up to 88 % fewer response tokens</h4>
-              <p>Through the compact server-side format.</p>
-            </div>
-          </div>
-          <p class="fine-print">
-            On the SkillsBench pilot above the structured side passed 11 of 23 tasks against
-            9 of 23, at lower token and dollar cost. That is a direction, not a proof at this
-            sample size.
+          <p>
+            The harness and its status live in
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark" target="_blank" rel="noopener">benchmark/ on GitHub</a>.
           </p>
         </div>
 
-        <div class="subsection">
-          <h3>Limits of this study</h3>
-          <ul class="limits-list">
-            <li><strong>Small sample</strong>: one run of 23 tasks (30 April 2026, glm-5.1), partial credit per task. Results vary by engine and task pool.</li>
-            <li><strong>Two engines</strong>: <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash).</li>
-            <li><strong>MCP naming</strong>: Claude exposes MCP tools as <code>mcp__onto__skill</code>; opencode exposes them as <code>onto_skill</code>. Both query the same ontology.</li>
-            <li><strong>Not a retriever comparison</strong>: the task is the same skill knowledge delivered two ways; 23 tasks cannot separate small differences.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -288,7 +255,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <section class="cta-section">
       <div class="section-shell">
         <div class="cta-box">
-          <p class="cta-lede">All benchmark code is open source. Run it yourself:</p>
+          <p class="cta-lede">All benchmark code is open source. Run the SkillsBench harness yourself:</p>
           <div class="command-row">
             <code class="command-pill">python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
             <code class="command-pill">python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
@@ -459,7 +426,6 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
   .body-copy code,
   .fine-print code,
   .mode-card code,
-  .change code,
   .limits-list code,
   .setup-table code {
     font-family: 'JetBrains Mono Variable', monospace;
@@ -749,38 +715,40 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     color: var(--text-muted);
   }
 
-  .results-note {
-    margin: 0 0 1.25rem;
+  .status-block {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 16px;
+    background: rgba(251, 191, 36, 0.04);
   }
-
-  /* What changes */
-  .change-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: 0.25rem;
-  }
-  @media (min-width: 760px) {
-    .change-grid {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 2.5rem;
-    }
-  }
-  .change {
-    padding: 0.95rem 0;
-    border-top: 1px solid var(--border);
-  }
-  .change h4 {
-    margin: 0 0 0.25rem;
-    font-size: 0.88rem;
+  .status-block h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--text-primary);
   }
-  .change p {
-    margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.65;
-    color: var(--text-muted);
+  .status-block p {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 75ch;
+  }
+  .status-block p:last-child {
+    margin-bottom: 0;
+  }
+  .status-block a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .status-block code {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.84em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
   }
 
   /* CTA */
