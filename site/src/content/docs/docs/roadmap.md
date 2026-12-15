@@ -28,9 +28,10 @@ started and not finished.
 
 ## In progress
 
-- **Document retrieval**: the pre-registered gate on the 20-question demo gold set
-  is not met — BM25 13/20 and the hybrid 16/20 against a gate of 18/20. The
-  diagnosis is in `benchmark/docbench/RESULTS.md`.
+- **Document retrieval**: on the 20-question demo gold set the current ranker
+  gives 16/20 hits and recall 0.658 (bar: 18/20 and 0.60), re-measured on
+  2026-12-15; the hit-rate bar is still missed. The diagnosis is in
+  `benchmark/docbench/RESULTS.md`.
 - **OntoStore**: version management, team collaboration, community contributions.
 
 ## Planned

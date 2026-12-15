@@ -95,7 +95,7 @@ export default {
         tone: 'progress',
         label: 'In progress',
         items: [
-          'Document retrieval gate: 16/20 against a pre-registered 18/20',
+          'Document retrieval on the 20-question demo set: 16/20 hits, recall 0.658; the hit bar is 18/20',
           'OntoStore: versioning, team collaboration, community contributions',
         ],
       },

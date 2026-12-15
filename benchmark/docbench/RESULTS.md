@@ -1045,6 +1045,50 @@ badges it. `check_questions.py` therefore counts answers a reader can trust:
 | Sub-processor obligations | 12 | 3 |
 
 
+### Re-measured on the current ranker (2026-12-15): same gold set, same gate, still not met
+
+The gate above was measured on 2026-11-12. Between that measurement and this
+one the ranker changed (`d032a92`: a seven-letter stem key on index and
+question, stopwords out of the index, the section field in the field weights,
+claims read as the model produced them; `0b7dfce`: the `cover` chooser over a
+pool ten times the limit). The gold questions, the 41 expectations and the gate
+were not touched. Re-running `examples/demo-corpus/eval_retrieval.py` on the
+current code, with the MiniLM vectors rebuilt locally for the same 5,680 claims
+(110 s, CPU), gives:
+
+| configuration (current code) | hit@12 | recall@12 | MRR@12 | gate |
+|---|---:|---:|---:|---|
+| BM25 | 14/20 (0.700) | 0.517 | 0.472 | **FAIL** |
+| BM25 + local MiniLM, RRF k=60 | 16/20 (0.800) | 0.658 | 0.595 | **FAIL** |
+
+The 2026-11-12 result remains the pre-registered one; this is a re-measurement
+of what the repo now ships. Recall clears its bar (0.658 >= 0.60); the hit rate
+misses by two questions (0.80 < 0.90). The four misses are **q04, q06, q18,
+q20**:
+
+- **q06** expects two fragments; one is quoted only by a `weak` claim, which
+  `ask` does not answer from, and the other by two UK playbook claims whose best
+  fused rank is 24.
+- **q18** expects two fragments quoted by claims whose best fused ranks are 22
+  and 54, behind a dozen sibling security clauses from the same framework
+  contract.
+- **q04 and q20** expect a clause inside a long multi-clause quote whose
+  statement is about a different clause: the best hybrid rank of an expected
+  claim is 108 for q04 and 199 for q20, and none of them is in the dense top
+  200.
+
+The normalisation and fusion variants the first measurement pointed to were
+tried on a scratch copy against the same set: plural folding in the key and
+Snowball keys both gave 16/20 (recall 0.642 and 0.592), RRF with k=20/10 or
+dense weight 1.5/2 gave 15-16/20, linear BM25+cosine fusion 14-16/20, a grid of
+statement/quote/title weights no variant above 16/20, a local MiniLM
+cross-encoder rerank over the top 20 or 50 gave 15/14, and reranking the top
+120 with E5-large left q06's target at rank 27 and q18's at 20. None was
+adopted: a change that does not move the number on the set it was tried on is
+tuning, not a repair. The gate stays **FAIL**; closing the four misses needs a
+retrieval unit or model that handles multi-clause quotes and near-duplicate
+sibling clauses, measured on a fresh gold set.
+
 ## Limitations
 
 - **n = 39 scored questions, one run, one model.** No confidence interval is
