@@ -18,7 +18,7 @@ export default defineConfig({
     }),
     starlight({
       title: 'OntoSkills',
-      description: 'OntoStore-backed skills, MCP runtime, and compiler for the Agentic Web',
+      description: 'Compile skills and documents into validated ontologies and cited claims, and query them deterministically through a local Rust MCP runtime.',
       logo: {
         src: './src/assets/ontoskills-logo.png',
         replacesTitle: false,

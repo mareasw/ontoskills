@@ -7,14 +7,15 @@ import Button from '../../components/ui/Button.astro';
 const steps = [
   {
     number: 1,
-    title: 'SKILL.md',
-    subtitle: '人工编写',
-    description: '技能使用带有 YAML 前置元数据的 Markdown 编写。开发者编写清晰的说明，定义意图，并构建 AI 代理可以理解和执行的内容结构。',
+    title: '来源',
+    subtitle: 'SKILL.md 与文档',
+    filename: 'SKILL.md',
+    description: '技能使用带有 YAML 前置元数据的 Markdown 编写。文档可以是任意一个目录中的 PDF、Word、HTML、Markdown 或纯文本。两者都是团队已经在写的自然语言知识。',
     bullets: [
-      'YAML 前置元数据',
-      'Markdown 正文说明',
+      '用于智能体技能的 SKILL.md',
+      'PDF、Word、HTML、Markdown、纯文本',
       '与代码一起版本控制',
-      '人类可读，AI 友好'
+      '人类可读，机器可编译'
     ],
     code: `---
 name: tdd-workflow
@@ -34,62 +35,73 @@ intents:
     number: 2,
     title: 'OntoCore',
     subtitle: '编译器',
-    description: 'OntoCore 将 SKILL.md 文件编译为 OWL 2 DL 本体。编译器验证结构，提取语义关系，并生成机器可读的 RDF 三元组。',
+    filename: 'terminal',
+    description: 'OntoCore 把 SKILL.md 文件编译为 OWL 2 本体，并把一个文档目录摄取为声明图：每条陈述都是原子声明，带逐字引文和定位信息，由确定性校验器把关。',
     bullets: [
-      '解析和验证 SKILL.md',
-      '提取语义关系',
-      '生成 OWL 2 DL 本体',
-      'SHACL 验证内置'
+      'SKILL.md → OWL 2 本体',
+      '文档 → 带引用的声明',
+      '确定性校验器，结论可见',
+      '缓存与可恢复的构建'
     ],
-    code: `$ npx ontoskills compile
+    code: `$ ontocore compile
 
   解析 tdd-workflow/SKILL.md...
   验证结构...
   生成本体...
   写入三元组...
 
-  ✓ 编译到 ontoskills/tdd-workflow.ttl`
+  ✓ 编译到 ontoskills/tdd-workflow.ttl
+
+$ ontocore ingest ./documents -o kb
+
+  14 个文档 · 556 页
+  5,680 条声明 · 99.8% ok · $1.27`
   },
   {
     number: 3,
-    title: '.ttl 文件',
-    subtitle: '本体',
-    description: '编译后的 Turtle (.ttl) 文件包含本体 — 使用 RDF 三元组和 OWL 语义对技能、意图及其关系的形式化表示。',
+    title: '产物',
+    subtitle: '本体与声明',
+    filename: 'output.ttl',
+    description: '.ttl 文件是技能本体。文档目录会生成 claims.jsonl、graph.ttl（doc: 词汇表）、evidence.csv、规范化文本和只读的 view.html。每个单元都可查询、可追溯。',
     bullets: [
-      '标准 RDF Turtle 格式',
-      'OWL 2 DL 定义',
-      'SPARQL 可查询图',
-      '语义技能关系'
+      'RDF Turtle、OWL 2、可用 SPARQL 查询',
+      '原子声明带逐字引文',
+      '定位信息：文档、页码、章节、URL',
+      '冲突的声明会被显式呈现'
     ],
-    code: `@prefix oc: <https://ontoskills.dev/ns#> .
+    code: `@prefix oc: <https://ontoskills.sh/ontology#> .
 
 oc:tdd-workflow a oc:Skill ;
   oc:name "tdd-workflow" ;
-  oc:description "测试驱动开发" ;
   oc:resolvesIntent "write_tests_first" ;
   oc:hasStep oc:write-test,
-             oc:run-test,
-             oc:implement .`
+             oc:implement .
+
+# 文档生成 graph.ttl（doc: 词汇表）、
+# claims.jsonl、evidence.csv 与 view.html`
   },
   {
     number: 4,
     title: 'OntoMCP',
     subtitle: '运行时',
-    description: 'OntoMCP 是基于 Rust 的 MCP 运行时，它加载本体并通过模型上下文协议以亚毫秒级响应时间为 AI 代理提供技能查询服务。',
+    filename: 'mcp-query',
+    description: 'OntoMCP 是基于 Rust 的本地 MCP 运行时。它加载已编译的本体与文档知识库，通过四个工具作答：skill、documents_ask、documents_claim 和 documents_query。不调用模型，数据不离开本机。',
     bullets: [
-      '原生 Rust 性能',
-      'MCP 协议实现',
-      '亚毫秒级 SPARQL',
-      '基于意图的发现'
+      'skill + 三个文档工具',
+      '内存图上的 SPARQL 查询',
+      '不调用模型，不联网',
+      '每次得到相同的答案'
     ],
-    code: `# 按意图搜索技能
-search({ query: "create_pdf" })
-  → pdf-generator
-  → report-exporter
+    code: `# 查找或加载技能
+skill({ q: "create a pdf" })
 
-# 获取技能上下文
-get_skill_context({ skill_id: "pdf-generator" })
-  → { name, description, sections }`
+# 询问编译后的知识库
+documents_ask({
+  q: "breach notification deadline",
+  budget: 5000
+})
+  → 声明 + 引文 + 定位信息
+  → 0 API 令牌`
   }
 ];
 ---
@@ -111,7 +123,7 @@ get_skill_context({ skill_id: "pdf-generator" })
             <span class="gradient-text">工作原理</span>
           </h1>
           <p class="text-xl text-text-secondary max-w-2xl mx-auto">
-            从 SKILL.md 到确定性执行的 4 个简单步骤
+            从来源到确定性答案的四个步骤
           </p>
         </div>
       </div>
@@ -203,7 +215,7 @@ get_skill_context({ skill_id: "pdf-generator" })
                           <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
                           <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
                         </div>
-                        <span class="text-xs text-text-muted font-mono">{step.number === 1 ? 'SKILL.md' : step.number === 2 ? 'terminal' : step.number === 3 ? 'output.ttl' : 'mcp-query'}</span>
+                        <span class="text-xs text-text-muted font-mono">{step.filename}</span>
                       </div>
                       <div class="p-4 sm:p-6 overflow-x-auto">
                         <pre class="text-sm font-mono text-text-secondary whitespace-pre-wrap"><code>{step.code}</code></pre>
@@ -227,10 +239,10 @@ get_skill_context({ skill_id: "pdf-generator" })
 
           <div class="relative text-center">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-4 tracking-tight">
-              准备好编译你的第一个技能了吗？
+              准备好编译你的知识了吗？
             </h2>
             <p class="text-text-secondary mb-8 max-w-xl mx-auto text-lg">
-              几分钟内开始使用 OntoSkills。编写你的第一个 SKILL.md，将其编译为本体，并通过 MCP 查询。
+              从一个 SKILL.md 或一个文档目录开始。编译它，然后通过 MCP 查询。查询时不调用模型。
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/zh/docs/getting-started/" size="lg">开始使用</Button>

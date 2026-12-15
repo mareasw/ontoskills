@@ -7,14 +7,15 @@ import Button from '../components/ui/Button.astro';
 const steps = [
   {
     number: 1,
-    title: 'SKILL.md',
-    subtitle: 'Human-authored',
-    description: 'Skills are authored in Markdown with YAML frontmatter. Developers write clear instructions, define intents, and structure content that AI agents can understand and execute.',
+    title: 'Sources',
+    subtitle: 'SKILL.md and documents',
+    filename: 'SKILL.md',
+    description: 'Skills are authored in Markdown with YAML frontmatter. Documents are any folder of PDF, Word, HTML, Markdown or plain text. Both are plain-language knowledge a team already writes.',
     bullets: [
-      'YAML frontmatter for metadata',
-      'Markdown body for instructions',
+      'SKILL.md for agent skills',
+      'PDF, Word, HTML, Markdown, text',
       'Version-controlled with your code',
-      'Human-readable, AI-friendly'
+      'Human-readable, machine-compilable'
     ],
     code: `---
 name: tdd-workflow
@@ -34,62 +35,73 @@ intents:
     number: 2,
     title: 'OntoCore',
     subtitle: 'The Compiler',
-    description: 'OntoCore compiles SKILL.md files into OWL 2 DL ontologies. The compiler validates structure, extracts semantic relationships, and generates machine-readable RDF triples.',
+    filename: 'terminal',
+    description: 'OntoCore compiles SKILL.md files into OWL 2 ontologies and ingests a folder of documents into a claim graph: every statement is an atomic claim with a verbatim quote and a locator, gated by a deterministic verifier.',
     bullets: [
-      'Parses and validates SKILL.md',
-      'Extracts semantic relationships',
-      'Generates OWL 2 DL ontology',
-      'SHACL validation built-in'
+      'SKILL.md → OWL 2 ontology',
+      'Documents → cited claims',
+      'Deterministic verifier, verdicts shown',
+      'Cached and resumable builds'
     ],
-    code: `$ npx ontoskills compile
+    code: `$ ontocore compile
 
   Parsing tdd-workflow/SKILL.md...
   Validating structure...
   Generating ontology...
   Writing triples...
 
-  ✓ Compiled to ontoskills/tdd-workflow.ttl`
+  ✓ Compiled to ontoskills/tdd-workflow.ttl
+
+$ ontocore ingest ./documents -o kb
+
+  14 documents · 556 pages
+  5,680 claims · 99.8% ok · $1.27`
   },
   {
     number: 3,
-    title: '.ttl Files',
-    subtitle: 'The Ontology',
-    description: 'The compiled Turtle (.ttl) files contain the ontology — a formal representation of skills, intents, and their relationships using RDF triples and OWL semantics.',
+    title: 'Artifacts',
+    subtitle: 'Ontology and claims',
+    filename: 'output.ttl',
+    description: 'The .ttl file is the skill ontology. The document folder becomes claims.jsonl, graph.ttl (the doc: vocabulary), evidence.csv, the normalised text and a read-only view.html. Every unit is queryable and traceable.',
     bullets: [
-      'Standard RDF Turtle format',
-      'OWL 2 DL definitions',
-      'SPARQL-queryable graph',
-      'Semantic skill relationships'
+      'RDF Turtle, OWL 2, SPARQL-queryable',
+      'Atomic claims with verbatim quotes',
+      'Locator: document, page, section, URL',
+      'Conflicting claims are surfaced, not hidden'
     ],
-    code: `@prefix oc: <https://ontoskills.dev/ns#> .
+    code: `@prefix oc: <https://ontoskills.sh/ontology#> .
 
 oc:tdd-workflow a oc:Skill ;
   oc:name "tdd-workflow" ;
-  oc:description "Test-driven dev" ;
   oc:resolvesIntent "write_tests_first" ;
   oc:hasStep oc:write-test,
-             oc:run-test,
-             oc:implement .`
+             oc:implement .
+
+# documents produce graph.ttl (doc: vocabulary),
+# claims.jsonl, evidence.csv and view.html`
   },
   {
     number: 4,
     title: 'OntoMCP',
     subtitle: 'The Runtime',
-    description: 'OntoMCP is the Rust-based MCP runtime that loads ontologies and serves skill queries to AI agents through the Model Context Protocol with sub-millisecond response times.',
+    filename: 'mcp-query',
+    description: 'OntoMCP is the local Rust MCP runtime. It loads compiled ontologies and document knowledge bases and answers through four tools: skill, documents_ask, documents_claim and documents_query. No model is called and nothing leaves the machine.',
     bullets: [
-      'Native Rust performance',
-      'MCP protocol implementation',
-      'Sub-millisecond SPARQL',
-      'Intent-based discovery'
+      'skill + three document tools',
+      'SPARQL over an in-memory graph',
+      'No model call, no network',
+      'Same answer every time'
     ],
-    code: `# Search by intent
-search({ query: "create_pdf" })
-  → pdf-generator
-  → report-exporter
+    code: `# Find or load a skill
+skill({ q: "create a pdf" })
 
-# Get skill context
-get_skill_context({ skill_id: "pdf-generator" })
-  → { name, description, sections }`
+# Ask a compiled knowledge base
+documents_ask({
+  q: "breach notification deadline",
+  budget: 5000
+})
+  → claim + quote + locator
+  → 0 API tokens`
   }
 ];
 ---
@@ -111,7 +123,7 @@ get_skill_context({ skill_id: "pdf-generator" })
             How it <span class="text-[#52c7e8]">Works</span>
           </h1>
           <p class="text-xl text-text-secondary max-w-2xl mx-auto">
-            From SKILL.md to deterministic execution in 4 simple steps
+            From sources to deterministic answers in four steps
           </p>
         </div>
       </div>
@@ -205,7 +217,7 @@ get_skill_context({ skill_id: "pdf-generator" })
                           <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
                           <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
                         </div>
-                        <span class="text-xs text-text-muted font-mono">{step.number === 1 ? 'SKILL.md' : step.number === 2 ? 'terminal' : step.number === 3 ? 'output.ttl' : 'mcp-query'}</span>
+                        <span class="text-xs text-text-muted font-mono">{step.filename}</span>
                       </div>
                       <!-- Code Content -->
                       <div class="p-4 sm:p-6 overflow-x-auto">
@@ -231,10 +243,10 @@ get_skill_context({ skill_id: "pdf-generator" })
 
           <div class="relative text-center">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-4 tracking-tight">
-              Ready to compile your first skill?
+              Ready to compile your knowledge?
             </h2>
             <p class="text-text-secondary mb-8 max-w-xl mx-auto text-lg">
-              Get started with OntoSkills in minutes. Write your first SKILL.md, compile it to an ontology, and query it through MCP.
+              Start from a SKILL.md or a folder of documents. Compile it, then query it through MCP. No model call at query time.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/docs/getting-started/" size="lg">Get Started</Button>

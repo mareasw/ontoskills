@@ -59,6 +59,9 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
           </>
         ))}
       </div>
+      <p class="hero-stats-note">
+        {t.statsNote} · <a href={`${pageHref('benchmark')}#document-layer`}>{t.statsNoteLink}</a>
+      </p>
     </div>
 
     <div class="hero-visual">
@@ -67,14 +70,15 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
           <span class="code-dot code-dot-red"></span>
           <span class="code-dot code-dot-yellow"></span>
           <span class="code-dot code-dot-green"></span>
-          <span class="code-title">SPARQL Query</span>
+          <span class="code-title">documents_ask → SPARQL</span>
         </div>
-        <pre class="code-content" set:html={`SELECT ?skill WHERE {
-  ?skill oc:resolvesIntent "create_pdf" .
-  ?skill oc:hasPayload ?payload .
+        <pre class="code-content" set:html={`SELECT ?claim ?quote WHERE {
+  ?claim a doc:Claim ;
+         doc:hasEvidence ?e .
+  ?e doc:hasQuote ?quote .
 }
-<span class="code-comment">→ Returns in 0.3ms</span>
-<span class="code-comment">→ Always the same result</span>`}></pre>
+<span class="code-comment">→ 18.8 ms p50 · 0 API tokens</span>
+<span class="code-comment">→ Same answer every time</span>`}></pre>
       </div>
     </div>
   </div>
@@ -284,6 +288,20 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
 
   .stat-item:nth-child(5) .stat-value {
     background-position: 100% 50%;
+  }
+
+
+  .hero-stats-note {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    animation: fadeInUp 0.6s ease-out 0.55s both;
+  }
+
+  .hero-stats-note a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .stat-label {
