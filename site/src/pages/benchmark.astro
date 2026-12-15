@@ -5,183 +5,282 @@ import Footer from '../components/landing/Footer.astro';
 import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
 ---
 
-<LandingLayout title="Benchmark results — OntoSkills" description="Two studies: SkillsBench for skill delivery, and a document-layer pilot measured against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor.">
+<LandingLayout title="Benchmark results — OntoSkills" description="Two studies: a 279-document, 192-question pilot of the document layer against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor, and a SkillsBench run on how skill knowledge is delivered.">
   <Header />
 
   <main class="benchmark-page">
     <!-- Hero -->
     <section class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="section-shell">
-        <div class="hero-content">
-          <span class="section-kicker">Benchmarks</span>
-          <h1>Benchmark results</h1>
-          <p class="hero-subtitle">Two studies: how skill knowledge reaches an agent (SkillsBench), and what the document layer costs at equal accuracy against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- What is SkillsBench -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>What is SkillsBench?</h2>
-        <p><a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> is an open-source benchmark that measures how well AI coding agents perform on real-world tasks when given skill documentation. Each task requires the agent to generate a working Python script; no human judgment is involved.</p>
-        <p>SkillsBench is part of the <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a> evaluation suite. It uses <strong>deterministic Docker evaluation</strong>: the agent's output is executed inside a container and scored by pytest. Either the tests pass or they don't. There is no ambiguity.</p>
-      </div>
-    </section>
-
-    <!-- The Question -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>The Question</h2>
-        <p>AI coding agents like Claude Code rely on skill documentation to solve specialized tasks such as generating DOCX files, processing PDFs, or analyzing financial data. Today, these skills are delivered as plain markdown files (<code>SKILL.md</code>). The agent reads the raw text and must extract instructions, heuristics, and anti-patterns on its own.</p>
-        <p><strong>OntoSkills</strong> takes a different approach: skill knowledge is compiled into structured OWL 2 ontologies and served through OntoMCP (<code>mcp__onto__skill</code> in Claude Code). The agent queries for skill knowledge and receives typed knowledge nodes with severity ratings, anti-patterns with rationale, and curated code examples.</p>
-        <p>Which approach produces better results?</p>
-      </div>
-    </section>
-
-    <!-- Methodology -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>Methodology</h2>
-
-        <div class="method-grid">
-          <div class="method-card glass-panel">
-            <h3>Evaluation</h3>
-            <p>We use <a href="https://github.com/benchflow-ai/skillsbench" target="_blank">SkillsBench</a> (part of <a href="https://github.com/benchflow-ai/benchflow" target="_blank">BenchFlow</a>), which measures an agent's ability to generate working code for real-world tasks.</p>
-            <ol>
-              <li>Agent receives task description + skill docs</li>
-              <li>Generates a Python solution script</li>
-              <li>Script runs inside the task's <strong>Docker container</strong> (via BenchFlow Trial + Harbor)</li>
-              <li><strong>Harbor Verifier</strong> runs pytest: deterministic, with no human judgment</li>
-            </ol>
-          </div>
-
-          <div class="method-card glass-panel">
-            <h3>Setup</h3>
-            <table class="setup-table">
-              <tr><td>Engine</td><td><code>--engine claude</code> or <code>--engine opencode</code></td></tr>
-              <tr><td>Claude model</td><td>glm-5.1 (via API proxy)</td></tr>
-              <tr><td>Opencode model</td><td>opencode-go/deepseek-v4-flash</td></tr>
-              <tr><td>Infrastructure</td><td>Docker (BenchFlow Trial) + Harbor Verifier</td></tr>
-              <tr><td>Scoring</td><td>Docker + pytest CTRF</td></tr>
-              <tr><td>Retries</td><td>5 per task</td></tr>
-            </table>
-          </div>
+        <div class="hero-inner">
+          <h1>What we measured, and <span class="accent">what it costs</span></h1>
+          <p class="hero-subtitle">
+            Two studies of compiled knowledge for AI agents. One puts the document layer against
+            GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor on the same 279 documents and 192
+            questions. The other compares how skill knowledge reaches an agent on SkillsBench.
+          </p>
         </div>
 
-          <div class="mode-grid">
-            <div class="mode-card">
-              <span class="mode-label" style="color: var(--accent-cyan);">Baseline</span>
-              <p>The agent alone, with no skill documentation. Measures raw performance on each task.</p>
+        <div class="study-grid">
+          <a href="#document-layer" class="study-card">
+            <div class="study-top">
+              <span class="study-name">Document-layer pilot</span>
+              <span class="study-meta">279 documents · 192 questions</span>
             </div>
-            <div class="mode-vs">vs</div>
-            <div class="mode-card">
-              <span class="mode-label" style="color: var(--accent-purple);">Traditional</span>
-              <p>SKILL.md files deployed to the engine's skills directory (<code>$HOME/.claude/skills/</code> or <code>$HOME/.opencode/skills/</code>). Agent reads raw markdown.</p>
-            </div>
-            <div class="mode-vs">vs</div>
-            <div class="mode-card">
-              <span class="mode-label" style="color: var(--accent-cyan);">OntoSkills MCP</span>
-              <p>Skills compiled to OWL 2, served via <strong>OntoMCP</strong>. The agent queries structured knowledge via MCP; the tool is <code>mcp__onto__skill</code> (Claude) or <code>onto_skill</code> (opencode).</p>
-            </div>
-          </div>
-        <p class="note">Same base instruction, same model, same BenchFlow container management, same Harbor Verifier. All prompts end with <em>"Implement the complete solution by writing the required output files"</em>. The only difference is <strong>how skill knowledge is delivered</strong> (or absent for baseline).</p>
-      </div>
-    </section>
+            <p class="study-result">
+              Matches Nano-GraphRAG's 81 % accuracy with <strong>~7× less context</strong> and
+              <strong>$0 per question</strong>
+            </p>
+            <p class="study-desc">
+              At equal accuracy the layer returns cited claims from an index it compiled once.
+              The four places where it loses to a rival are listed in the pilot.
+            </p>
+            <span class="study-more">Read the pilot <span aria-hidden="true">→</span></span>
+          </a>
 
-    <!-- Results -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>SkillsBench results</h2>
-        <p class="note" style="text-align:left; margin-top:0; margin-bottom:16px;">One run of 23 tasks, 30 April 2026, <code>glm-5.1</code>. Treat the numbers as a pilot: the sample is small and the comparison is between two delivery formats of the same skills.</p>
-        <BenchmarkReact client:only="react" />
+          <a href="#skillsbench" class="study-card">
+            <div class="study-top">
+              <span class="study-name">SkillsBench</span>
+              <span class="study-meta">23 tasks · glm-5.1</span>
+            </div>
+            <p class="study-result">
+              <strong>11 of 23 tasks</strong> passed against 9 of 23 for raw SKILL.md files
+            </p>
+            <p class="study-desc">
+              One run on 30 April 2026: average score 56 % against 50 %, 26 % fewer tokens and
+              34 % lower cost. A small sample; read it as a pilot.
+            </p>
+            <span class="study-more">Read the study <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- Document-layer pilot -->
-    <section class="content-section" id="document-layer">
+    <section id="document-layer" class="study-section">
       <div class="section-shell">
         <h2>Document-layer pilot</h2>
-        <p>A second, larger measurement asks a different question: given the same <strong>279 documents</strong> and the same <strong>192 questions</strong>, who returns the answer facts with fewer tokens and less money: the claim layer behind <code>documents_ask</code>, or GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor?</p>
-        <p>The corpus is a deterministic slice of <a href="https://github.com/onyx-dot-app/EnterpriseRAG-Bench" target="_blank" rel="noopener">EnterpriseRAG-Bench</a> (MIT). Every system read the same documents and questions, with the same model (<code>deepseek-v4.1-flash</code>, temperature 0) and the same encoder (e5-large-v2, fp32). The metric is the share of the gold answer facts present in the returned text; the budget is counted in characters of context.</p>
+        <p class="lede">
+          Five systems, the same 279 documents, the same 192 questions. The question: who returns
+          the answer facts with less context and less money?
+        </p>
 
-        <div class="method-card glass-panel" style="margin: 20px 0 8px;">
-          <h3>The claim at equal accuracy</h3>
-          <div class="table-scroll">
-            <table class="pilot-table">
-              <thead>
-                <tr>
-                  <th>Reference</th>
-                  <th>Its accuracy</th>
-                  <th>Its cost</th>
-                  <th>This layer at that accuracy</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>GraphRAG 3.3.0</strong></td>
-                  <td>77.3 % on 162 answers</td>
-                  <td>12 227 prompt tokens (11 807 paid) · $0.06025 / question · $11.09 build</td>
-                  <td><strong>7 250 characters</strong>: 1 800 context tokens, <strong>0 paid</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Nano-GraphRAG 0.0.8.2</strong>, local</td>
-                  <td>80.94 % on 170 answers</td>
-                  <td>16 970 prompt tokens · $0.00268 / question · $0.8929 build</td>
-                  <td><strong>10 000 characters</strong>: 2 500 context tokens, <strong>0 paid</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note" style="text-align:left; margin-top:8px;">The layer returns text; the caller pays no model call per question. In both references the context is about seven times larger than what this layer needs to match their accuracy.</p>
+        <div class="meta-chips">
+          <span>279 documents · slice of EnterpriseRAG-Bench (MIT)</span>
+          <span>192 questions · 96 dev / 96 test</span>
+          <span>deepseek-v4.1-flash · temperature 0</span>
+          <span>e5-large-v2 · fp32</span>
+          <span>budget in characters of context</span>
         </div>
 
-        <h3>What the layer does not win</h3>
-        <ul>
-          <li><strong>GraphRAG, per token returned.</strong> Its generated answers are denser: 420 tokens against 1 250 at 5 000 characters.</li>
-          <li><strong>Nano-GraphRAG, on the build.</strong> $0.8929 against $4.1115; the difference breaks even at 1 201 questions.</li>
-          <li><strong>RAPTOR, above 2 000 characters.</strong> A tie at 5 000 (−0.91 [−2.6; +0.8]), ahead at 10 000 and 14 830; it also builds for 30 times less on the retrieval path.</li>
-          <li><strong>A sentence BM25 floor, above 10 000 characters.</strong> Raw sentences cover more gold facts than the claim layer once the budget is wide.</li>
-        </ul>
-        <p>The full protocol is public, including the predictions that failed and the corrections made after publication: <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a> in the repository. The document tools are described in the <a href="/docs/documents/">document knowledge base</a>.</p>
+        <p class="body-copy">
+          Every system read the same documents and the same questions, with the same model and
+          the same encoder. The metric is the share of the gold answer facts present in the
+          returned text. The layer returns text; the caller pays no model call per question.
+        </p>
 
-        <h3>Limits of the pilot</h3>
-        <ul>
-          <li><strong>192 questions</strong> (96 dev / 96 test): a paired difference needs roughly 3 points to clear zero.</li>
-          <li><strong>The corpus is the gold documents</strong> of the questions, so no retrieval metric is reported; every system gets a corpus that is relevant to something.</li>
-          <li><strong>The metric is lexical</strong>: a gold fact scores when its content tokens appear in the returned text, which rewards verbatim text over abstraction.</li>
-          <li><strong>Our side was tuned on dev; the rivals ran their defaults.</strong></li>
-          <li><strong>One model, one language, one run</strong> per system.</li>
-        </ul>
-      </div>
-    </section>
+        <div class="subsection">
+          <h3>The claim at equal accuracy</h3>
+          <div class="claim-grid">
+            <article class="claim-card">
+              <div class="claim-head">
+                <span class="claim-name">GraphRAG 3.3.0</span>
+                <span class="claim-acc">77.3 %<small>on 162 answers</small></span>
+              </div>
+              <dl class="claim-rows">
+                <div class="claim-row">
+                  <dt>Their cost</dt>
+                  <dd>12 227 prompt tokens (11 807 paid) · $0.06025 per question · $11.09 build</dd>
+                </div>
+                <div class="claim-row claim-ours">
+                  <dt>This layer at that accuracy</dt>
+                  <dd><strong>7 250 characters</strong> · 1 800 context tokens · <strong>0 paid tokens</strong></dd>
+                </div>
+              </dl>
+            </article>
 
-    <!-- Why -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>What structured knowledge changes</h2>
-        <p>Traditional SKILL.md files mix instructions, examples, caveats and anti-patterns in unstructured text. The agent must parse everything at once with no indication of what is critical.</p>
-        <p>OntoSkills delivers knowledge as <strong>typed nodes with severity ratings</strong>:</p>
-        <ul>
-          <li><code>CRITICAL</code> rules highlighted first</li>
-          <li>Anti-patterns with explicit <code>rationale</code> explaining <em>why</em></li>
-          <li>Curated, prioritized view instead of a wall of text</li>
-          <li>Up to 88 % fewer response tokens through the compact server-side format</li>
-        </ul>
-        <p>On the SkillsBench pilot above the structured side passed 11 of 23 tasks against 9 of 23, at lower token and dollar cost. That is a direction, not a proof at this sample size.</p>
-      </div>
-    </section>
+            <article class="claim-card">
+              <div class="claim-head">
+                <span class="claim-name">Nano-GraphRAG 0.0.8.2, local</span>
+                <span class="claim-acc">80.94 %<small>on 170 answers</small></span>
+              </div>
+              <dl class="claim-rows">
+                <div class="claim-row">
+                  <dt>Their cost</dt>
+                  <dd>16 970 prompt tokens · $0.00268 per question · $0.8929 build</dd>
+                </div>
+                <div class="claim-row claim-ours">
+                  <dt>This layer at that accuracy</dt>
+                  <dd><strong>10 000 characters</strong> · 2 500 context tokens · <strong>0 paid tokens</strong></dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <p class="fine-print">
+            At both references the context is about seven times larger than what this layer needs
+            to match their accuracy.
+          </p>
+        </div>
 
-    <!-- Limitations -->
-    <section class="content-section">
-      <div class="section-shell">
-        <h2>Limitations</h2>
-        <ul>
-            <li><strong>SkillsBench sample</strong>: one run of 23 tasks (30 April 2026, <code>glm-5.1</code>), partial credit per task. Results vary by engine and task pool.</li>
-            <li><strong>Engine support</strong>: two engines: <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash).</li>
-            <li><strong>MCP naming</strong>: Claude exposes MCP tools as <code>mcp__onto__skill</code>; opencode exposes them as <code>onto_skill</code>. Both query the same ontology.</li>
-            <li><strong>Document pilot limits</strong>: see the list above: 192 questions, gold-document slice, lexical metric, one model, tuned side versus default rivals.</li>
+        <div class="subsection">
+          <h3>What the layer does not win</h3>
+          <div class="lose-grid">
+            <div class="lose">
+              <h4>GraphRAG, per token returned</h4>
+              <p>Its generated answers are denser: 420 tokens against 1 250 at 5 000 characters.</p>
+            </div>
+            <div class="lose">
+              <h4>Nano-GraphRAG, on the build</h4>
+              <p>$0.8929 against $4.1115; the difference breaks even at 1 201 questions.</p>
+            </div>
+            <div class="lose">
+              <h4>RAPTOR, above 2 000 characters</h4>
+              <p>
+                A tie at 5 000 (−0.91 [−2.6; +0.8]); ahead at 10 000 and 14 830. It also builds
+                for 30 times less on the retrieval path.
+              </p>
+            </div>
+            <div class="lose">
+              <h4>A sentence BM25 floor, above 10 000 characters</h4>
+              <p>Raw sentences cover more gold facts than the claim layer once the budget is wide.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>Limits of the pilot</h3>
+          <ul class="limits-list">
+            <li><strong>192 questions</strong> (96 dev / 96 test): a paired difference needs roughly 3 points to clear zero.</li>
+            <li><strong>The corpus is the gold documents</strong> of the questions, so no retrieval metric is reported; every system gets a corpus relevant to something.</li>
+            <li><strong>The metric is lexical</strong>: a gold fact scores when its content tokens appear in the returned text, which rewards verbatim text over abstraction.</li>
+            <li><strong>Our side was tuned on dev; the rivals ran their defaults.</strong></li>
+            <li><strong>One model, one language, one run</strong> per system.</li>
           </ul>
+          <p class="source-links">
+            Full protocol, tables and failed predictions:
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a>.
+            The tools are described in the <a href="/docs/documents/">document knowledge base</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SkillsBench -->
+    <section id="skillsbench" class="study-section">
+      <div class="section-shell">
+        <h2>SkillsBench: how the knowledge is delivered</h2>
+        <p class="lede">
+          Do agents complete tasks better when skill knowledge is compiled and queried through
+          MCP than when it is pasted as raw markdown? We ran one controlled pilot to find out.
+        </p>
+
+        <p class="body-copy">
+          <a href="https://skillsbench.ai" target="_blank" rel="noopener">SkillsBench</a> is an
+          open-source benchmark: each task asks the agent to generate a working Python script,
+          which runs inside <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">BenchFlow</a>'s
+          Docker container and is scored by pytest. There is no human judgment.
+        </p>
+        <p class="body-copy">
+          Raw <code>SKILL.md</code> files mix instructions, examples, caveats and anti-patterns in
+          unstructured text, and the agent has to parse all of it. OntoSkills compiles skills
+          into structured OWL 2 ontologies and serves them through OntoMCP (the <code>skill</code>
+          tool, <code>mcp__onto__skill</code> in Claude Code), giving the agent typed knowledge
+          nodes with severity ratings, anti-patterns with rationale, and curated code examples.
+        </p>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>How a task is scored</h3>
+            <ol>
+              <li>The agent receives the task description and the skill docs of its mode.</li>
+              <li>It writes a Python solution script.</li>
+              <li>The script runs in the task's Docker container (BenchFlow Trial + Harbor).</li>
+              <li>pytest scores it: deterministic, no human judgment.</li>
+            </ol>
+          </div>
+
+          <div class="method-card">
+            <h3>Setup</h3>
+            <table class="setup-table">
+              <tr><th>Engine</th><td><code>--engine claude</code> or <code>--engine opencode</code></td></tr>
+              <tr><th>Claude model</th><td>glm-5.1, via API proxy</td></tr>
+              <tr><th>Opencode model</th><td>opencode-go/deepseek-v4-flash</td></tr>
+              <tr><th>Infrastructure</th><td>Docker (BenchFlow Trial) + Harbor Verifier</td></tr>
+              <tr><th>Scoring</th><td>Docker + pytest CTRF</td></tr>
+              <tr><th>Retries</th><td>5 per task</td></tr>
+              <tr><th>Run reported here</th><td>23 tasks, 30 April 2026, glm-5.1</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <span class="mode-label mode-baseline">Baseline</span>
+            <p>The agent alone, with no skill documentation. Measures raw performance on each task.</p>
+          </div>
+          <div class="mode-card">
+            <span class="mode-label mode-traditional">Traditional</span>
+            <p><code>SKILL.md</code> files deployed to the engine's skills directory. The agent reads raw markdown.</p>
+          </div>
+          <div class="mode-card">
+            <span class="mode-label mode-onto">OntoSkills MCP</span>
+            <p>Skills compiled to OWL 2, served through <strong>OntoMCP</strong>; the tool is <code>mcp__onto__skill</code> in Claude Code or <code>onto_skill</code> in opencode.</p>
+          </div>
+        </div>
+
+        <p class="fine-print">
+          Same base instruction, same model, same container management, same verifier. Every
+          prompt ends with <em>"Implement the complete solution by writing the required output
+          files"</em>. The only difference is how skill knowledge is delivered.
+        </p>
+
+        <div class="subsection">
+          <h3>Results</h3>
+          <p class="fine-print results-note">
+            One run of 23 tasks, 30 April 2026, <code>glm-5.1</code>. Treat the numbers as a pilot:
+            the sample is small and the comparison is between two delivery formats of the same
+            skills.
+          </p>
+          <BenchmarkReact client:only="react" lang="en" />
+        </div>
+
+        <div class="subsection">
+          <h3>What structured knowledge changes</h3>
+          <div class="change-grid">
+            <div class="change">
+              <h4><code>CRITICAL</code> rules first</h4>
+              <p>The agent sees the rules that matter before the long tail of guidance.</p>
+            </div>
+            <div class="change">
+              <h4>Anti-patterns with a rationale</h4>
+              <p>Each anti-pattern carries an explicit <code>rationale</code> explaining why to avoid it.</p>
+            </div>
+            <div class="change">
+              <h4>A curated view</h4>
+              <p>Prioritized knowledge nodes replace a wall of unstructured text.</p>
+            </div>
+            <div class="change">
+              <h4>Up to 88 % fewer response tokens</h4>
+              <p>Through the compact server-side format.</p>
+            </div>
+          </div>
+          <p class="fine-print">
+            On the SkillsBench pilot above the structured side passed 11 of 23 tasks against
+            9 of 23, at lower token and dollar cost. That is a direction, not a proof at this
+            sample size.
+          </p>
+        </div>
+
+        <div class="subsection">
+          <h3>Limits of this study</h3>
+          <ul class="limits-list">
+            <li><strong>Small sample</strong>: one run of 23 tasks (30 April 2026, glm-5.1), partial credit per task. Results vary by engine and task pool.</li>
+            <li><strong>Two engines</strong>: <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash).</li>
+            <li><strong>MCP naming</strong>: Claude exposes MCP tools as <code>mcp__onto__skill</code>; opencode exposes them as <code>onto_skill</code>. Both query the same ontology.</li>
+            <li><strong>Not a retriever comparison</strong>: the task is the same skill knowledge delivered two ways; 23 tasks cannot separate small differences.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -189,12 +288,14 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <section class="cta-section">
       <div class="section-shell">
         <div class="cta-box">
-          <p style="margin-bottom: 12px;">All benchmark code is open source. Run it yourself:</p>
-          <div class="command-shell" style="margin-bottom: 8px;">
-              <code>python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
+          <p class="cta-lede">All benchmark code is open source. Run it yourself:</p>
+          <div class="command-row">
+            <code class="command-pill">python benchmark/run.py --mode taskwise --engine claude --max-tasks 25 --attempts 5 --workers 2</code>
+            <code class="command-pill">python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
           </div>
-          <div class="command-shell">
-              <code>python benchmark/run.py --mode taskwise --engine opencode --max-tasks 25 --attempts 5 --workers 2</code>
+          <div class="cta-links">
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark" target="_blank" rel="noopener">benchmark/ on GitHub →</a>
+            <a href="/docs/documents/">Document knowledge base →</a>
           </div>
         </div>
       </div>
@@ -205,192 +306,544 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
 </LandingLayout>
 
 <style>
-  .benchmark-page { padding-top: 64px; }
-
-  @media (max-width: 768px) {
-    .benchmark-page { padding-top: 48px; }
-  }
-
-  .section-shell {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .section-shell { padding: 0 1.5rem; }
-  }
-  @media (min-width: 1024px) {
-    .section-shell { padding: 0 2rem; }
+  .benchmark-page {
+    color: var(--text-secondary);
+    overflow-x: clip;
   }
 
   /* Hero */
   .hero-section {
-    padding: 3rem 0 2rem;
-    text-align: center;
+    position: relative;
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
   }
-  @media (max-width: 768px) {
-    .hero-section { padding: 2rem 0 1.5rem; }
+  .hero-glow {
+    position: absolute;
+    top: -260px;
+    right: -160px;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(82, 199, 232, 0.12) 0%, transparent 70%);
+    pointer-events: none;
   }
-  .hero-content h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    background: var(--gradient-brand);
+  .hero-inner {
+    max-width: 760px;
+  }
+  .hero-inner h1 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+  .accent {
+    background: linear-gradient(135deg, #52c7e8 0%, #85f496 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin: 12px 0 16px;
   }
   .hero-subtitle {
-    font-size: 1.15rem;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
     color: var(--text-secondary);
-    max-width: 640px;
-    margin: 0 auto;
-    line-height: 1.75;
+    max-width: 62ch;
   }
 
-  /* Sections */
-  .content-section {
-    padding: 3rem 0;
+  .study-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
   }
-  @media (max-width: 768px) {
-    .content-section { padding: 2rem 0; }
+  @media (min-width: 860px) {
+    .study-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
-  .content-section h2 {
-    font-size: 1.65rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: var(--text-primary);
+  .study-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
   }
-  .content-section h3 {
-    font-size: 1.15rem;
+  .study-card:hover {
+    border-color: rgba(82, 199, 232, 0.45);
+    transform: translateY(-2px);
+  }
+  .study-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+  .study-name {
+    color: var(--accent-cyan);
+  }
+  .study-result {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.4;
     font-weight: 600;
-    margin: 0 0 12px;
+    letter-spacing: -0.015em;
     color: var(--text-primary);
   }
-  .content-section p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 14px;
-    color: var(--text-secondary);
+  .study-result strong {
+    color: var(--accent-mint);
+    font-weight: 600;
   }
-  .content-section a {
+  .study-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    flex: 1;
+  }
+  .study-more {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.76rem;
+    color: var(--accent-cyan);
+  }
+
+  /* Study sections */
+  .study-section {
+    padding: 4.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .study-section h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+  .lede {
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+  .body-copy {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+  .body-copy a,
+  .fine-print a,
+  .source-links a {
     color: var(--accent-cyan);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
-  .content-section a:hover {
+  .body-copy a:hover,
+  .fine-print a:hover,
+  .source-links a:hover {
     color: var(--text-primary);
   }
-  .content-section ol, .content-section ul {
-    margin: 12px 0 12px 24px;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-  }
-  .content-section li { margin-bottom: 8px; line-height: 1.7; }
-  .content-section code {
+  .body-copy code,
+  .fine-print code,
+  .mode-card code,
+  .change code,
+  .limits-list code,
+  .setup-table code {
     font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.85em;
-    background: rgba(255,255,255,0.06);
+    font-size: 0.84em;
+    background: rgba(255, 255, 255, 0.06);
     padding: 2px 6px;
     border-radius: 4px;
   }
 
-  /* Method grid */
+  .meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .meta-chips span {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .subsection {
+    margin-top: 2.75rem;
+  }
+  .subsection h3 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  /* Claim cards */
+  .claim-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 860px) {
+    .claim-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .claim-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 1.5rem;
+  }
+  .claim-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .claim-name {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+  .claim-acc {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-primary);
+    text-align: right;
+  }
+  .claim-acc small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .claim-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 0;
+  }
+  .claim-row dt {
+    margin-bottom: 0.25rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .claim-row dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .claim-ours {
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+  .claim-ours dd {
+    color: var(--text-primary);
+  }
+  .claim-ours strong {
+    color: var(--accent-mint);
+    font-weight: 600;
+  }
+  .fine-print {
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 75ch;
+  }
+
+  /* What does not win */
+  .lose-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 760px) {
+    .lose-grid {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+    }
+  }
+  .lose {
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lose h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .lose p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* Limits */
+  .limits-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    max-width: 76ch;
+  }
+  .limits-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .limits-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    opacity: 0.7;
+  }
+  .limits-list strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .source-links {
+    margin: 1.25rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 75ch;
+  }
+
+  /* SkillsBench method */
   .method-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 16px 0 24px;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.75rem 0 0;
   }
-  @media (max-width: 768px) {
-    .method-grid { grid-template-columns: 1fr; }
+  @media (min-width: 820px) {
+    .method-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
-  .method-card { padding: 20px; }
-  .method-card ol { padding-left: 20px; }
-  .method-card p { font-size: 1rem; margin-bottom: 8px; }
-
-  .setup-table { width: 100%; border-collapse: collapse; }
-  .setup-table td {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 1rem;
+  .method-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    padding: 1.35rem 1.5rem;
   }
-  .setup-table td:first-child {
+  .method-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    white-space: nowrap;
+    color: var(--text-primary);
+  }
+  .method-card ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .setup-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .setup-table th {
+    width: 36%;
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 500;
+    font-size: 0.76rem;
     color: var(--text-muted);
-    padding-right: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .setup-table td {
+    padding: 0.45rem 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  /* Mode comparison */
   .mode-grid {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 24px 0 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 860px) {
+    .mode-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
   .mode-card {
-    flex: 1;
-    padding: 20px;
-    border-radius: 10px;
     border: 1px solid var(--border);
-    background: var(--bg-elevated);
-  }
-  .mode-card p {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    margin: 8px 0 0;
-    line-height: 1.7;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.015);
+    padding: 1.2rem 1.25rem;
   }
   .mode-label {
-    font-weight: 700;
-    font-size: 1rem;
+    display: inline-block;
+    margin-bottom: 0.55rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
-  .mode-vs {
+  .mode-baseline {
     color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
   }
-  @media (max-width: 768px) {
-    .mode-grid { flex-direction: column; }
-    .mode-vs { display: none; }
+  .mode-traditional {
+    color: var(--accent-purple);
+  }
+  .mode-onto {
+    color: var(--accent-cyan);
+  }
+  .mode-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
   }
 
-  .note {
-    font-size: 0.9rem !important;
-    color: var(--text-muted) !important;
-    text-align: center;
-    margin-top: 16px !important;
+  .results-note {
+    margin: 0 0 1.25rem;
+  }
+
+  /* What changes */
+  .change-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 0.25rem;
+  }
+  @media (min-width: 760px) {
+    .change-grid {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+    }
+  }
+  .change {
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .change h4 {
+    margin: 0 0 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .change p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
   }
 
   /* CTA */
-  .cta-section { padding: 3rem 0 4rem; }
+  .cta-section {
+    padding: 4rem 0 5rem;
+  }
   .cta-box {
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-  }
-  .command-shell {
-    display: inline-block;
-    padding: 12px 24px;
-    border-radius: 8px;
-    background: var(--bg-elevated);
+    position: relative;
+    overflow: hidden;
     border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.45;
+  }
+  .cta-lede {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+  .command-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .command-pill {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-primary);
     font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     color: var(--accent-cyan);
+    white-space: nowrap;
   }
-
-  /* Document pilot table */
-  .table-scroll { overflow-x: auto; }
-  .pilot-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 8px 0; }
-  .pilot-table th {
-    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
-    color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase;
-    letter-spacing: 0.08em; font-weight: 600;
+  .cta-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.84rem;
   }
-  .pilot-table td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; line-height: 1.6; }
-  .pilot-table td strong { color: var(--text-primary); }
-  @media (max-width: 768px) { .pilot-table { min-width: 640px; } }
+  .cta-links a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cta-links a:hover {
+    color: var(--text-primary);
+  }
 </style>
