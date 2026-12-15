@@ -5,7 +5,7 @@ import Footer from '../../components/landing/Footer.astro';
 import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
 ---
 
-<LandingLayout title="基准测试结果 — OntoSkills" description="OntoSkills MCP 与传统技能的对比 — 确定性评估结果" lang="zh">
+<LandingLayout title="基准测试结果 — OntoSkills" description="两项研究：SkillsBench 对技能传递的对比，以及文档层在同等准确率下对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 的成本。" lang="zh">
   <Header lang="zh" />
 
   <main class="benchmark-page">
@@ -13,9 +13,9 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <section class="hero-section">
       <div class="section-shell">
         <div class="hero-content">
-          <span class="section-kicker">SkillsBench</span>
+          <span class="section-kicker">基准测试</span>
           <h1>基准测试结果</h1>
-          <p class="hero-subtitle">通过 MCP 工具传递的结构化知识是否真的能帮助 AI 代理比原始 Markdown 文件更好地完成任务？我们进行了一项对照实验来验证。</p>
+          <p class="hero-subtitle">两项研究：技能知识如何到达智能体（SkillsBench），以及文档层在同等准确率下对比 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 的成本。</p>
         </div>
       </div>
     </section>
@@ -34,7 +34,7 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
       <div class="section-shell">
         <h2>核心问题</h2>
         <p>像 Claude Code 这样的 AI 编程代理依赖技能文档来完成专业任务——生成 DOCX 文件、处理 PDF、分析金融数据。如今，这些技能以纯 Markdown 文件（<code>SKILL.md</code>）的形式提供。代理必须阅读原始文本并自行提取指令、启发式规则和反模式。</p>
-        <p><strong>OntoSkills</strong> 采用了不同的方法：技能知识被编译成结构化的 OWL 2 本体，通过单一 MCP 工具（<code>mcp__onto__skill</code>）传递。代理查询技能知识——接收带有严重性评级、带解释的反模式和精选代码示例的类型化知识节点。</p>
+        <p><strong>OntoSkills</strong> 采用了不同的方法：技能知识被编译成结构化的 OWL 2 本体，通过 OntoMCP 提供（Claude Code 中为 <code>mcp__onto__skill</code>）。代理查询技能知识——接收带有严重性评级、带解释的反模式和精选代码示例的类型化知识节点。</p>
         <p>哪种方法效果更好？</p>
       </div>
     </section>
@@ -91,24 +91,83 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     <!-- Results -->
     <section class="content-section">
       <div class="section-shell">
-        <h2>结果</h2>
+        <h2>SkillsBench 结果</h2>
+        <p class="note" style="text-align:left; margin-top:0; margin-bottom:16px;">23 个任务的一次运行，2026 年 4 月 30 日，<code>glm-5.1</code>。请把这些数字当作试点：样本很小，比较的是同一批技能的两种传递格式。</p>
         <BenchmarkReact client:only="react" />
+      </div>
+    </section>
+
+    <!-- Document-layer pilot -->
+    <section class="content-section" id="document-layer">
+      <div class="section-shell">
+        <h2>文档层试点</h2>
+        <p>第二项规模更大的测量提出另一个问题：在相同的 <strong>279 个文档</strong> 和相同的 <strong>192 个问题</strong> 下，谁能用更少的令牌和更少的钱返回答案中的事实——<code>documents_ask</code> 背后的声明层，还是 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor？</p>
+        <p>语料是 <a href="https://github.com/onyx-dot-app/EnterpriseRAG-Bench" target="_blank" rel="noopener">EnterpriseRAG-Bench</a>（MIT）的一个确定性切片。所有系统读取相同的文档和问题，使用相同的模型（<code>deepseek-v4.1-flash</code>，temperature 0）和相同的编码器（e5-large-v2，fp32）。指标是返回文本中出现的标准答案事实的比例；预算按上下文字符数计算。</p>
+
+        <div class="method-card glass-panel" style="margin: 20px 0 8px;">
+          <h3>它支持的结论 — 同等准确率下的成本</h3>
+          <div class="table-scroll">
+            <table class="pilot-table">
+              <thead>
+                <tr>
+                  <th>参照系统</th>
+                  <th>其准确率</th>
+                  <th>其成本</th>
+                  <th>本层在同等准确率下的成本</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>GraphRAG 3.3.0</strong></td>
+                  <td>162 个回答上 77.3 %</td>
+                  <td>12 227 个提示令牌（11 807 个计费）· 每问题 $0.06025 · 构建 $11.09</td>
+                  <td><strong>7 250 字符</strong> — 1 800 个上下文令牌，<strong>0 计费令牌</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Nano-GraphRAG 0.0.8.2</strong>，local</td>
+                  <td>170 个回答上 80.94 %</td>
+                  <td>16 970 个提示令牌 · 每问题 $0.00268 · 构建 $0.8929</td>
+                  <td><strong>10 000 字符</strong> — 2 500 个上下文令牌，<strong>0 计费令牌</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="text-align:left; margin-top:8px;">本层返回的是文本，调用方在每个问题上不产生模型调用费用。两个参照系统的上下文都大约是本层达到其准确率所需上下文的七倍。</p>
+        </div>
+
+        <h3>本层没有赢的地方</h3>
+        <ul>
+          <li><strong>GraphRAG，按返回的令牌数。</strong>它生成的答案更紧凑：420 个令牌，对比 5 000 字符时本层的 1 250 个。</li>
+          <li><strong>Nano-GraphRAG，构建成本。</strong>$0.8929 对比 $4.1115 —— 差值在 1 201 个问题时打平。</li>
+          <li><strong>RAPTOR，2 000 字符以上。</strong>5 000 字符时打平（−0.91 [−2.6; +0.8]），10 000 和 14 830 时领先；它在检索路径上的构建成本也低 30 倍。</li>
+          <li><strong>句子级 BM25 floor，10 000 字符以上。</strong>预算放宽后，原始句子覆盖的标准答案事实多于声明层。</li>
+        </ul>
+        <p>完整协议是公开的，包括失败的预测和发布后的修正：仓库中的 <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a>。文档工具见<a href="/zh/docs/documents/">文档知识库</a>。</p>
+
+        <h3>试点的局限</h3>
+        <ul>
+          <li><strong>192 个问题</strong>（96 开发 / 96 测试）：配对差值大约需要 3 个百分点才能排除零假设。</li>
+          <li><strong>语料是问题的标准文档</strong>，因此不报告检索指标；每个系统拿到的语料都与某个问题相关。</li>
+          <li><strong>指标是词法的</strong>：标准事实的内容令牌出现在返回文本中即得分，这奖励逐字文本而非抽象表述。</li>
+          <li><strong>我方在开发集上调过参；对手使用默认配置。</strong></li>
+          <li><strong>单一模型、单一语言、每个系统一次运行。</strong></li>
+        </ul>
       </div>
     </section>
 
     <!-- Why -->
     <section class="content-section">
       <div class="section-shell">
-        <h2>为什么结构化知识胜出</h2>
+        <h2>结构化知识改变了什么</h2>
         <p>传统 SKILL.md 文件将指令、示例、注意事项和反模式混合在非结构化文本中。代理必须一次性解析所有内容，无法区分关键信息和可选信息。</p>
         <p>OntoSkills 以<strong>带有严重性评级的类型化节点</strong>传递知识：</p>
         <ul>
           <li><code>CRITICAL</code>（关键）规则优先突出显示</li>
           <li>反模式附带明确的 <code>rationale</code>（原因），解释<em>为什么</em>要避免</li>
-          <li>执行计划评估在编码前捕获常见错误</li>
           <li>经过筛选、优先排序的知识视图，而非文本墙</li>
+          <li>服务端紧凑格式最多减少 88 % 的响应令牌</li>
         </ul>
-        <p>这对于 PDF 处理（paper-anonymizer）等复杂领域尤其有价值，正确与错误输出之间的差异取决于细微的配置细节。</p>
+        <p>在上面这个 SkillsBench 试点中，结构化一侧通过了 23 个任务中的 11 个，传统一侧为 9 个，且令牌和费用更低——这是方向，而非该样本量下的证明。</p>
       </div>
     </section>
 
@@ -117,10 +176,10 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
       <div class="section-shell">
         <h2>局限性</h2>
         <ul>
-            <li><strong>样本量</strong>：10 个任务来自 70+ 个任务池。结果应通过更大规模的运行来确认。</li>
-            <li><strong>引擎支持</strong>：两个引擎可用 — <code>--engine claude</code>（glm-5.1 通过 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。结果因引擎而异。</li>
+            <li><strong>SkillsBench 样本</strong>：23 个任务的一次运行（2026 年 4 月 30 日，<code>glm-5.1</code>），每个任务按部分得分。结果因引擎和任务池而异。</li>
+            <li><strong>引擎支持</strong>：两个引擎可用 — <code>--engine claude</code>（glm-5.1 通过 Anthropic 代理）和 <code>--engine opencode</code>（opencode-go/deepseek-v4-flash）。</li>
             <li><strong>MCP 命名差异</strong>：Claude 的 MCP 工具名为 <code>mcp__onto__skill</code>；opencode 的为 <code>onto_skill</code>。两者查询相同的本体。</li>
-            <li><strong>单一基准</strong>：SkillsBench 测试代码生成。其他基准已计划中。</li>
+            <li><strong>文档试点的局限</strong>：见上文 — 192 个问题、标准文档切片、词法指标、单一模型、调参一方对比默认一方。</li>
           </ul>
       </div>
     </section>
@@ -321,4 +380,16 @@ import BenchmarkReact from '../../components/benchmark/BenchmarkApp.tsx';
     font-size: 0.82rem;
     color: var(--accent-cyan);
   }
+
+  /* Document pilot table */
+  .table-scroll { overflow-x: auto; }
+  .pilot-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 8px 0; }
+  .pilot-table th {
+    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.08em; font-weight: 600;
+  }
+  .pilot-table td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; line-height: 1.6; }
+  .pilot-table td strong { color: var(--text-primary); }
+  @media (max-width: 768px) { .pilot-table { min-width: 640px; } }
 </style>

@@ -15,8 +15,8 @@ interface Props {
 }
 
 const {
-  title = 'OntoSkills — Deterministic AI Skills via Rust MCP & OWL Ontologies',
-  description = 'Stop burning tokens on probabilistic skill reading. OntoSkills delivers sub-millisecond SPARQL queries through a Rust MCP runtime. Ontological, deterministic, precise.',
+  title = 'OntoSkills — deterministic knowledge for AI agents, from skills and documents',
+  description = 'Compile skills and documents into validated OWL 2 ontologies and cited claims, and query them deterministically through a local Rust MCP runtime. No model call at query time.',
   lang = 'en',
   noTransitions = false
 } = Astro.props;
@@ -25,12 +25,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "OntoSkills",
-  "description": "Deterministic AI skills through OWL 2 ontologies and a Rust MCP runtime. Query skills with SPARQL in sub-millisecond time.",
+  "description": "Deterministic knowledge for AI agents: skills compile to OWL 2 ontologies, document folders to cited claims, served through a local Rust MCP runtime with no model call at query time.",
   "url": "https://ontoskills.sh",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "programmingLanguage": ["Rust", "Python", "TypeScript"],
-  "keywords": ["AI skills", "MCP", "ontology", "SPARQL", "Rust", "deterministic", "OWL 2", "Model Context Protocol", "agent skills"],
+  "keywords": ["AI agents", "MCP", "ontology", "SPARQL", "Rust", "deterministic", "OWL 2", "Model Context Protocol", "agent skills", "document knowledge base", "cited claims"],
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -42,12 +42,12 @@ const jsonLd = {
     "url": "https://marea.software"
   },
   "featureList": [
-    "Sub-millisecond SPARQL queries",
-    "Rust MCP runtime",
-    "OWL 2 DL ontology compilation",
-    "SHACL validation",
-    "Official skill store",
-    "Semantic intent discovery"
+    "OWL 2 ontology compilation for skills",
+    "Document folders compiled to cited claims",
+    "Verbatim quote and locator on every claim",
+    "Local Rust MCP runtime",
+    "No model call at query time",
+    "Official skill store"
   ]
 };
 ---
@@ -57,7 +57,7 @@ const jsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="keywords" content="AI skills, MCP, Model Context Protocol, ontology, SPARQL, Rust, deterministic skills, OWL 2, agent skills, Claude Code" />
+    <meta name="keywords" content="AI agents, MCP, Model Context Protocol, ontology, SPARQL, Rust, deterministic, OWL 2, agent skills, document knowledge base, cited claims, Claude Code" />
     <meta name="author" content="Marea Software" />
     <link rel="canonical" href={Astro.url.origin + Astro.url.pathname} />
     <link rel="icon" type="image/png" href="/ontoskills-logo.png" />

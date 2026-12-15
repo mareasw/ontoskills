@@ -67,14 +67,15 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
           <span class="code-dot code-dot-red"></span>
           <span class="code-dot code-dot-yellow"></span>
           <span class="code-dot code-dot-green"></span>
-          <span class="code-title">SPARQL Query</span>
+          <span class="code-title">documents_ask → SPARQL</span>
         </div>
-        <pre class="code-content" set:html={`SELECT ?skill WHERE {
-  ?skill oc:resolvesIntent "create_pdf" .
-  ?skill oc:hasPayload ?payload .
+        <pre class="code-content" set:html={`SELECT ?claim ?quote WHERE {
+  ?claim a doc:Claim ;
+         doc:hasEvidence ?e .
+  ?e doc:hasQuote ?quote .
 }
-<span class="code-comment">→ Returns in 0.3ms</span>
-<span class="code-comment">→ Always the same result</span>`}></pre>
+<span class="code-comment">→ 18.8 ms p50 · 0 API tokens</span>
+<span class="code-comment">→ Same answer every time</span>`}></pre>
       </div>
     </div>
   </div>

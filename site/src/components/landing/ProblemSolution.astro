@@ -8,8 +8,6 @@ interface Props {
 const { lang = defaultLang } = Astro.props;
 const t = translations.problemSolution[lang];
 
-// Code examples as variables to avoid template parsing issues
-const sparqlQuery = 'SELECT ?skill WHERE { ?skill resolvesIntent "create_pdf" }';
 ---
 
 <section class="py-24 relative overflow-hidden">
@@ -112,7 +110,7 @@ const sparqlQuery = 'SELECT ?skill WHERE { ?skill resolvesIntent "create_pdf" }'
             <span>{t.solution.headline}</span>
           ) : (
             <>
-              Skip the guesswork. <span class="text-[#52c7e8]">Query.</span> Execute.
+              Compile once. <span class="text-[#52c7e8]">Query.</span> Answer.
             </>
           )}
         </h2>
@@ -172,12 +170,12 @@ const sparqlQuery = 'SELECT ?skill WHERE { ?skill resolvesIntent "create_pdf" }'
               <svg class="w-8 h-8 text-[#52c7e8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
               </svg>
-              <span class="text-sm font-semibold text-[#52c7e8]">{t.problem.steps[2].name}</span>
-              <span class="text-[10px] text-[#52c7e8]/80 font-medium">OWL 2</span>
+              <span class="text-sm font-semibold text-[#52c7e8]">{lang === 'zh' ? '查询' : 'Query'}</span>
+              <span class="text-[10px] text-[#52c7e8]/80 font-medium">{lang === 'zh' ? '已编译' : 'compiled'}</span>
             </div>
             <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#52c7e8] text-xs flex items-center justify-center text-black font-bold">~</span>
           </div>
-          <span class="text-xs text-[#52c7e8] mt-2 font-medium">{lang === 'zh' ? '推理器' : 'Reasoner'}</span>
+          <span class="text-xs text-[#52c7e8] mt-2 font-medium">{lang === 'zh' ? '查找' : 'Lookup'}</span>
         </div>
 
         <!-- Arrow (bright) -->
@@ -192,7 +190,7 @@ const sparqlQuery = 'SELECT ?skill WHERE { ?skill resolvesIntent "create_pdf" }'
               <svg class="w-8 h-8 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
               </svg>
-              <span class="text-sm font-semibold text-green-400">{t.problem.steps[3].name}</span>
+              <span class="text-sm font-semibold text-green-400">{lang === 'zh' ? '回答' : 'Answer'}</span>
             </div>
             <svg class="absolute -top-1 -right-1 w-6 h-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -211,13 +209,13 @@ const sparqlQuery = 'SELECT ?skill WHERE { ?skill resolvesIntent "create_pdf" }'
               <span class="text-text-secondary">{t.solution.codeExample.agent}</span>
             </div>
             <div class="flex items-center gap-3">
-              <span class="text-[#52c7e8] w-16 flex-shrink-0">SPARQL</span>
-              <code class="text-[#85f496] bg-[#52c7e8]/10 px-2 py-0.5 rounded">{sparqlQuery}</code>
+              <span class="text-[#52c7e8] w-16 flex-shrink-0">{lang === 'zh' ? '查询' : 'Query'}</span>
+              <code class="text-[#85f496] bg-[#52c7e8]/10 px-2 py-0.5 rounded">{t.solution.codeExample.sparql}</code>
             </div>
             <div class="flex items-center gap-3">
               <span class="text-green-400 w-16 flex-shrink-0">{lang === 'zh' ? '结果' : 'Result'}</span>
               <span class="text-green-300 bg-green-950/30 px-2 py-0.5 rounded">{t.solution.codeExample.result}</span>
-              <span class="text-text-muted text-xs">// {lang === 'zh' ? '确定性匹配' : 'deterministic match'}</span>
+              <span class="text-text-muted text-xs">// {lang === 'zh' ? '带引用' : 'cited claim'}</span>
             </div>
             <div class="flex items-center gap-3">
               <span class="text-text-muted w-16 flex-shrink-0">{lang === 'zh' ? '动作' : 'Action'}</span>
@@ -229,11 +227,11 @@ const sparqlQuery = 'SELECT ?skill WHERE { ?skill resolvesIntent "create_pdf" }'
         <p class="text-center text-lg text-text-secondary mt-8">
           {lang === 'zh' ? (
             <>
-              无需阅读。无需猜测。只需 <span class="text-[#52c7e8] font-semibold">查询 → 执行</span>。
+              无需阅读。无需猜测。只需 <span class="text-[#52c7e8] font-semibold">查询 → 回答</span>。
             </>
           ) : (
             <>
-              No reading. No guessing. Just <span class="text-[#52c7e8] font-semibold">query → execute</span>.
+              No reading. No guessing. Just <span class="text-[#52c7e8] font-semibold">query → answer</span>.
             </>
           )}
         </p>

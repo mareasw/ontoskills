@@ -5,7 +5,7 @@ import Footer from '../components/landing/Footer.astro';
 import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
 ---
 
-<LandingLayout title="Benchmark Results — OntoSkills" description="OntoSkills MCP vs traditional skills — deterministic evaluation results">
+<LandingLayout title="Benchmark results — OntoSkills" description="Two studies: SkillsBench for skill delivery, and a document-layer pilot measured against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor.">
   <Header />
 
   <main class="benchmark-page">
@@ -13,9 +13,9 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <section class="hero-section">
       <div class="section-shell">
         <div class="hero-content">
-          <span class="section-kicker">SkillsBench</span>
-          <h1>Benchmark Results</h1>
-          <p class="hero-subtitle">Does structured knowledge delivered via MCP tools help agents complete tasks better than raw markdown files? We ran a controlled experiment to find out.</p>
+          <span class="section-kicker">Benchmarks</span>
+          <h1>Benchmark results</h1>
+          <p class="hero-subtitle">Two studies: how skill knowledge reaches an agent (SkillsBench), and what the document layer costs at equal accuracy against GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor.</p>
         </div>
       </div>
     </section>
@@ -34,7 +34,7 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
       <div class="section-shell">
         <h2>The Question</h2>
         <p>AI coding agents like Claude Code rely on skill documentation to solve specialized tasks — generating DOCX files, processing PDFs, analyzing financial data. Today, these skills are delivered as plain markdown files (<code>SKILL.md</code>). The agent reads the raw text and must extract instructions, heuristics, and anti-patterns on its own.</p>
-        <p><strong>OntoSkills</strong> takes a different approach: skill knowledge is compiled into structured OWL 2 ontologies and delivered via a single MCP tool (<code>mcp__onto__skill</code>). The agent queries for skill knowledge — receiving typed knowledge nodes with severity ratings, anti-patterns with rationale, and curated code examples.</p>
+        <p><strong>OntoSkills</strong> takes a different approach: skill knowledge is compiled into structured OWL 2 ontologies and served through OntoMCP (<code>mcp__onto__skill</code> in Claude Code). The agent queries for skill knowledge — receiving typed knowledge nodes with severity ratings, anti-patterns with rationale, and curated code examples.</p>
         <p>Which approach produces better results?</p>
       </div>
     </section>
@@ -92,24 +92,83 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     <!-- Results -->
     <section class="content-section">
       <div class="section-shell">
-        <h2>Results</h2>
+        <h2>SkillsBench results</h2>
+        <p class="note" style="text-align:left; margin-top:0; margin-bottom:16px;">One run of 23 tasks, 30 April 2026, <code>glm-5.1</code>. Treat the numbers as a pilot: the sample is small and the comparison is between two delivery formats of the same skills.</p>
         <BenchmarkReact client:only="react" />
+      </div>
+    </section>
+
+    <!-- Document-layer pilot -->
+    <section class="content-section" id="document-layer">
+      <div class="section-shell">
+        <h2>Document-layer pilot</h2>
+        <p>A second, larger measurement asks a different question: given the same <strong>279 documents</strong> and the same <strong>192 questions</strong>, who returns the answer facts with fewer tokens and less money — the claim layer behind <code>documents_ask</code>, or GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor?</p>
+        <p>The corpus is a deterministic slice of <a href="https://github.com/onyx-dot-app/EnterpriseRAG-Bench" target="_blank" rel="noopener">EnterpriseRAG-Bench</a> (MIT). Every system read the same documents and questions, with the same model (<code>deepseek-v4.1-flash</code>, temperature 0) and the same encoder (e5-large-v2, fp32). The metric is the share of the gold answer facts present in the returned text; the budget is counted in characters of context.</p>
+
+        <div class="method-card glass-panel" style="margin: 20px 0 8px;">
+          <h3>The claim it licenses — cost at equal accuracy</h3>
+          <div class="table-scroll">
+            <table class="pilot-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Its accuracy</th>
+                  <th>Its cost</th>
+                  <th>This layer at that accuracy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>GraphRAG 3.3.0</strong></td>
+                  <td>77.3 % on 162 answers</td>
+                  <td>12 227 prompt tokens (11 807 paid) · $0.06025 / question · $11.09 build</td>
+                  <td><strong>7 250 characters</strong> — 1 800 context tokens, <strong>0 paid</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Nano-GraphRAG 0.0.8.2</strong>, local</td>
+                  <td>80.94 % on 170 answers</td>
+                  <td>16 970 prompt tokens · $0.00268 / question · $0.8929 build</td>
+                  <td><strong>10 000 characters</strong> — 2 500 context tokens, <strong>0 paid</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="text-align:left; margin-top:8px;">The layer returns text; the caller pays no model call per question. In both references the context is about seven times larger than what this layer needs to match their accuracy.</p>
+        </div>
+
+        <h3>What the layer does not win</h3>
+        <ul>
+          <li><strong>GraphRAG, per token returned.</strong> Its generated answers are denser: 420 tokens against 1 250 at 5 000 characters.</li>
+          <li><strong>Nano-GraphRAG, on the build.</strong> $0.8929 against $4.1115 — the difference breaks even at 1 201 questions.</li>
+          <li><strong>RAPTOR, above 2 000 characters.</strong> A tie at 5 000 (−0.91 [−2.6; +0.8]), ahead at 10 000 and 14 830; it also builds for 30 times less on the retrieval path.</li>
+          <li><strong>A sentence BM25 floor, above 10 000 characters.</strong> Raw sentences cover more gold facts than the claim layer once the budget is wide.</li>
+        </ul>
+        <p>The full protocol is public, including the predictions that failed and the corrections made after publication: <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a> in the repository. The document tools are described in the <a href="/docs/documents/">document knowledge base</a>.</p>
+
+        <h3>Limits of the pilot</h3>
+        <ul>
+          <li><strong>192 questions</strong> (96 dev / 96 test): a paired difference needs roughly 3 points to clear zero.</li>
+          <li><strong>The corpus is the gold documents</strong> of the questions, so no retrieval metric is reported; every system gets a corpus that is relevant to something.</li>
+          <li><strong>The metric is lexical</strong>: a gold fact scores when its content tokens appear in the returned text, which rewards verbatim text over abstraction.</li>
+          <li><strong>Our side was tuned on dev; the rivals ran their defaults.</strong></li>
+          <li><strong>One model, one language, one run</strong> per system.</li>
+        </ul>
       </div>
     </section>
 
     <!-- Why -->
     <section class="content-section">
       <div class="section-shell">
-        <h2>Why Structured Knowledge Wins</h2>
-        <p>Traditional SKILL.md files mix instructions, examples, caveats, and anti-patterns in unstructured text. The agent must parse everything at once with no indication of what's critical.</p>
+        <h2>What structured knowledge changes</h2>
+        <p>Traditional SKILL.md files mix instructions, examples, caveats and anti-patterns in unstructured text. The agent must parse everything at once with no indication of what is critical.</p>
         <p>OntoSkills delivers knowledge as <strong>typed nodes with severity ratings</strong>:</p>
         <ul>
           <li><code>CRITICAL</code> rules highlighted first</li>
           <li>Anti-patterns with explicit <code>rationale</code> explaining <em>why</em></li>
           <li>Curated, prioritized view instead of a wall of text</li>
-          <li>88% token reduction through compact structured format</li>
+          <li>Up to 88 % fewer response tokens through the compact server-side format</li>
         </ul>
-        <p>The result: structured knowledge helps agents solve more tasks correctly with fewer tokens.</p>
+        <p>On the SkillsBench pilot above the structured side passed 11 of 23 tasks against 9 of 23, at lower token and dollar cost — a direction, not a proof at that sample size.</p>
       </div>
     </section>
 
@@ -118,10 +177,10 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
       <div class="section-shell">
         <h2>Limitations</h2>
         <ul>
-            <li><strong>Sample size</strong>: Results from a pool of 70+ eligible tasks.</li>
-            <li><strong>Engine support</strong>: Two engines are available — <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash). Results vary by engine.</li>
+            <li><strong>SkillsBench sample</strong>: one run of 23 tasks (30 April 2026, <code>glm-5.1</code>), partial credit per task. Results vary by engine and task pool.</li>
+            <li><strong>Engine support</strong>: two engines — <code>--engine claude</code> (glm-5.1 via Anthropic proxy) and <code>--engine opencode</code> (opencode-go/deepseek-v4-flash).</li>
             <li><strong>MCP naming</strong>: Claude exposes MCP tools as <code>mcp__onto__skill</code>; opencode exposes them as <code>onto_skill</code>. Both query the same ontology.</li>
-            <li><strong>Single benchmark</strong>: SkillsBench tests code generation. Other benchmarks planned.</li>
+            <li><strong>Document pilot limits</strong>: see the list above — 192 questions, gold-document slice, lexical metric, one model, tuned side versus default rivals.</li>
           </ul>
       </div>
     </section>
@@ -322,4 +381,16 @@ import BenchmarkReact from '../components/benchmark/BenchmarkApp.tsx';
     font-size: 0.82rem;
     color: var(--accent-cyan);
   }
+
+  /* Document pilot table */
+  .table-scroll { overflow-x: auto; }
+  .pilot-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 8px 0; }
+  .pilot-table th {
+    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.08em; font-weight: 600;
+  }
+  .pilot-table td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; line-height: 1.6; }
+  .pilot-table td strong { color: var(--text-primary); }
+  @media (max-width: 768px) { .pilot-table { min-width: 640px; } }
 </style>

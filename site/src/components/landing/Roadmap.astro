@@ -7,41 +7,56 @@ interface Props {
 
 const { lang = defaultLang } = Astro.props;
 const t = translations.roadmap[lang];
+
+const toneClasses: Record<string, string> = {
+  shipped: 'text-green-400 bg-green-950/30 border-green-500/30',
+  measured: 'text-[#52c7e8] bg-[#52c7e8]/10 border-[#52c7e8]/30',
+  progress: 'text-orange-400 bg-orange-500/10 border-orange-500/30',
+  planned: 'text-text-muted bg-white/5 border-white/10',
+};
+
+const dotClasses: Record<string, string> = {
+  shipped: 'bg-green-400',
+  measured: 'bg-[#52c7e8]',
+  progress: 'bg-orange-400',
+  planned: 'bg-text-muted',
+};
 ---
 
 <section class="roadmap-section py-20 border-b border-white/10 relative overflow-hidden">
   <!-- Background gradient -->
   <div class="absolute inset-0 pointer-events-none">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-r from-[#52c7e8]/5 via-[#85f496]/5 to-[#92eff4]/5 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[320px] bg-gradient-to-r from-[#52c7e8]/5 via-[#85f496]/5 to-[#92eff4]/5 rounded-full blur-3xl"></div>
   </div>
 
   <div class="section-shell relative">
-    <div class="max-w-2xl mx-auto">
-      <div class="border border-white/10 bg-bg-elevated rounded-xl p-8 hover:border-[#52c7e8]/30 transition-all duration-300 relative overflow-hidden group">
-        <!-- Gradient border top -->
-        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#52c7e8]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-text-primary mb-2 tracking-tight">{t.title}</h2>
+        <p class="text-text-secondary">{t.subtitle}</p>
+      </div>
 
-        <div class="flex items-center gap-4 mb-4">
-          <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-[#52c7e8]/10 to-[#85f496]/10 border border-[#52c7e8]/30 flex items-center justify-center">
-            <svg class="w-6 h-6 text-[#52c7e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {t.groups.map((group) => (
+          <div class="border border-white/10 bg-bg-elevated rounded-xl p-6 hover:border-[#52c7e8]/30 transition-colors">
+            <div class="flex items-center gap-3 mb-4">
+              <span class={`w-2 h-2 rounded-full flex-shrink-0 ${dotClasses[group.tone] ?? dotClasses.planned}`}></span>
+              <span class={`inline-block px-3 py-1 text-xs font-medium border rounded-full ${toneClasses[group.tone] ?? toneClasses.planned}`}>
+                {group.label}
+              </span>
+            </div>
+            <ul class="space-y-3">
+              {group.items.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-text-secondary leading-relaxed">
+                  <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <h3 class="text-xl font-semibold">{t.title}</h3>
-            <p class="text-sm text-[#52c7e8]">{t.subtitle}</p>
-          </div>
-        </div>
-
-        <p class="text-text-secondary mb-4">
-          {t.description}
-        </p>
-
-        <div class="inline-block px-3 py-1 bg-orange-500/10 border border-orange-500/30 rounded-full text-sm text-orange-400">
-          {t.badge}
-        </div>
+        ))}
       </div>
     </div>
   </div>
