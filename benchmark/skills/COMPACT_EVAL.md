@@ -13,11 +13,13 @@ is frozen.
 
 The first copied binary hash in this file was from an ephemeral worktree that
 was removed during branch cleanup. The candidate binary was rebuilt from the
-same committed source (OntoMCP 1.3.0) into `/tmp/opencode/ontomcp-1.3.0` and
+same committed source (OntoMCP 1.3.0) into `/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/ontomcp-1.3.0` and
 its recorded SHA-256 was corrected to
 `16333da67f045f11eb14bb7e07b84f918a9412120fdcb69123fc36e303e24c05` before the
-first candidate attempt. No candidate data existed at this point; nothing else
-in this protocol changed.
+first candidate attempt. The binary was later moved to the persistent workspace
+path `/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/ontomcp-1.3.0`
+because `/tmp` may be cleared; the SHA-256 is unchanged. No candidate data
+existed at either point; nothing else in this protocol changed.
 
 ## Question
 
@@ -50,7 +52,7 @@ verifier and three arms are unchanged from `TASK_EVAL.md`.
   endpoint, external API spend $0); cost is reported 0/`cost_missing=true` as
   in Amendment 1–3 of `TASK_EVAL.md`.
 - Candidate OntoMCP: local release build from the commit containing this file
-  and the 1.3.0 version bump (stable copy at `/tmp/opencode/ontomcp-1.3.0`),
+  and the 1.3.0 version bump (stable copy at `/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/ontomcp-1.3.0`),
   SHA-256
   `16333da67f045f11eb14bb7e07b84f918a9412120fdcb69123fc36e303e24c05`,
   injected via `ONTOMCP_BIN_PATH`.
@@ -67,7 +69,7 @@ export CASCADE_API_KEY=...             # env only; never commit or log
 export CASCADE_BASE_URL=http://100.64.236.108:8090/v1
 export OPENCODE_MODEL=cascade/default
 export ENGINE_SHA256=68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b
-export ONTOMCP_BIN_PATH=/tmp/opencode/ontomcp-1.3.0
+export ONTOMCP_BIN_PATH=/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/ontomcp-1.3.0
 TASKS=$(python3 -c 'import json; print(",".join(json.load(open("benchmark/skills/task_eval_tasks.json"))["task_ids"]))')
 
 # Preflight (fresh output directory)
