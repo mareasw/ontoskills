@@ -1,0 +1,199 @@
+{
+ "protocol": "benchmark/skills/TASK_EVAL.md",
+ "frozen_on": "2026-12-16",
+ "status": "not_run",
+ "skillsbench_repo_commit": "973e872b42eac605fd41adf0032b4bbc04a46633",
+ "skillsbench_repo_commit_date": "2026-05-03T19:22:42-04:00",
+ "engine": "opencode",
+ "engine_cli_version": "2.5.1",
+ "model": "opencode-go/deepseek-v4-flash",
+ "task_count": 30,
+ "task_ids": [
+  "3d-scan-calc",
+  "adaptive-cruise-control",
+  "earthquake-plate-calculation",
+  "econ-detrending-correlation",
+  "edit-pdf",
+  "exceltable-in-ppt",
+  "exoplanet-detection-period",
+  "flink-query",
+  "flood-risk-analysis",
+  "glm-lake-mendota",
+  "invoice-fraud-detection",
+  "jax-computing-basics",
+  "jpg-ocr-stat",
+  "multilingual-video-dubbing",
+  "paper-anonymizer",
+  "pddl-tpp-planning",
+  "protein-expression-analysis",
+  "quantum-numerical-simulation",
+  "r2r-mpc-control",
+  "sales-pivot-analysis",
+  "simpo-code-reproduction",
+  "spring-boot-jakarta-migration",
+  "syzkaller-ppdev-syzlang",
+  "taxonomy-tree-merge",
+  "travel-planning",
+  "video-filler-word-remover",
+  "video-silence-remover",
+  "video-tutorial-indexer",
+  "virtualhome-agent-planning",
+  "weighted-gdp-calc"
+ ],
+ "sha256_of_sorted_task_ids_newline_joined": "06c686162e4440bb1da689395b2f99193a8e0fb991eb193999b6229a7ea7f04b",
+ "tasks": [
+  {
+   "task_id": "3d-scan-calc",
+   "difficulty": "hard",
+   "category": "engineering"
+  },
+  {
+   "task_id": "adaptive-cruise-control",
+   "difficulty": "medium",
+   "category": "control-systems"
+  },
+  {
+   "task_id": "earthquake-plate-calculation",
+   "difficulty": "medium",
+   "category": "geophysics"
+  },
+  {
+   "task_id": "econ-detrending-correlation",
+   "difficulty": "medium",
+   "category": "economics"
+  },
+  {
+   "task_id": "edit-pdf",
+   "difficulty": "medium",
+   "category": null
+  },
+  {
+   "task_id": "exceltable-in-ppt",
+   "difficulty": "medium",
+   "category": "Office Operation"
+  },
+  {
+   "task_id": "exoplanet-detection-period",
+   "difficulty": "medium",
+   "category": "astronomy"
+  },
+  {
+   "task_id": "flink-query",
+   "difficulty": "hard",
+   "category": "flink"
+  },
+  {
+   "task_id": "flood-risk-analysis",
+   "difficulty": "medium",
+   "category": "data-processing"
+  },
+  {
+   "task_id": "glm-lake-mendota",
+   "difficulty": "hard",
+   "category": "environmental-modeling"
+  },
+  {
+   "task_id": "invoice-fraud-detection",
+   "difficulty": "hard",
+   "category": "data-validation"
+  },
+  {
+   "task_id": "jax-computing-basics",
+   "difficulty": "medium",
+   "category": "research"
+  },
+  {
+   "task_id": "jpg-ocr-stat",
+   "difficulty": "hard",
+   "category": "data statistics"
+  },
+  {
+   "task_id": "multilingual-video-dubbing",
+   "difficulty": "medium",
+   "category": "multimodal-video-dubbing"
+  },
+  {
+   "task_id": "paper-anonymizer",
+   "difficulty": "medium",
+   "category": "document-editing"
+  },
+  {
+   "task_id": "pddl-tpp-planning",
+   "difficulty": "medium",
+   "category": "research"
+  },
+  {
+   "task_id": "protein-expression-analysis",
+   "difficulty": "middle",
+   "category": "data-analysis"
+  },
+  {
+   "task_id": "quantum-numerical-simulation",
+   "difficulty": "medium",
+   "category": "quantum-simulation"
+  },
+  {
+   "task_id": "r2r-mpc-control",
+   "difficulty": "medium",
+   "category": "control-systems"
+  },
+  {
+   "task_id": "sales-pivot-analysis",
+   "difficulty": "medium",
+   "category": "data-analysis"
+  },
+  {
+   "task_id": "simpo-code-reproduction",
+   "difficulty": "hard",
+   "category": "code reproduction"
+  },
+  {
+   "task_id": "spring-boot-jakarta-migration",
+   "difficulty": "hard",
+   "category": "Legacy Systems"
+  },
+  {
+   "task_id": "syzkaller-ppdev-syzlang",
+   "difficulty": "medium",
+   "category": "security"
+  },
+  {
+   "task_id": "taxonomy-tree-merge",
+   "difficulty": "hard",
+   "category": "ML/NLP"
+  },
+  {
+   "task_id": "travel-planning",
+   "difficulty": "medium",
+   "category": "travel-planning"
+  },
+  {
+   "task_id": "video-filler-word-remover",
+   "difficulty": "medium",
+   "category": "media-processing"
+  },
+  {
+   "task_id": "video-silence-remover",
+   "difficulty": "hard",
+   "category": "media-processing"
+  },
+  {
+   "task_id": "video-tutorial-indexer",
+   "difficulty": "hard",
+   "category": "multimodal-processing"
+  },
+  {
+   "task_id": "virtualhome-agent-planning",
+   "difficulty": "medium",
+   "category": "research"
+  },
+  {
+   "task_id": "weighted-gdp-calc",
+   "difficulty": "medium",
+   "category": "financial-analysis"
+  }
+ ],
+ "engine_cli_binary_sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
+ "observed_engine_cli_version": "2.5.1",
+ "opencode_download_hint_version": "1.14.48"
+}

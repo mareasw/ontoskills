@@ -25,6 +25,30 @@ _OPENCODE_DOWNLOAD_URL = (
 _DEFAULT_OPENCODE_MODEL = os.environ.get("OPENCODE_MODEL") or "opencode-go/deepseek-v4-flash"
 
 
+def _merge_token_usage(total: dict[str, int], tokens: object) -> None:
+    """Accumulate one opencode token block into a run total."""
+    if not isinstance(tokens, dict):
+        return
+    for key, aliases in (
+        ("input", ("input", "input_tokens", "prompt_tokens")),
+        ("output", ("output", "output_tokens", "completion_tokens")),
+        ("reasoning", ("reasoning", "reasoning_tokens")),
+    ):
+        for alias in aliases:
+            value = tokens.get(alias)
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                total[key] = total.get(key, 0) + int(value)
+                break
+    cache = tokens.get("cache")
+    if isinstance(cache, dict):
+        for key, aliases in (("cache_read", ("read", "read_tokens")), ("cache_write", ("write", "write_tokens"))):
+            for alias in aliases:
+                value = cache.get(alias)
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    total[key] = total.get(key, 0) + int(value)
+                    break
+
+
 class OpencodeEngine(AgentEngine):
     def __init__(self) -> None:
         super().__init__()
@@ -41,7 +65,10 @@ class OpencodeEngine(AgentEngine):
         return {
             "OPENCODE_API_KEY": os.environ.get("OPENCODE_API_KEY", ""),
             "HOME": "/root",
+            "XDG_CACHE_HOME": "/tmp/opencode-cache",
+            "XDG_CONFIG_HOME": "/tmp/opencode-config",
             "XDG_DATA_HOME": "/tmp/opencode-data",
+            "XDG_STATE_HOME": "/tmp/opencode-state",
         }
 
     def build_run_cmd(self, instruction: str) -> str:
@@ -58,7 +85,9 @@ class OpencodeEngine(AgentEngine):
             return output
 
         tool_counts: dict[str, int] = {}
-        total_tokens: dict = {}
+        total_tokens: dict[str, int] = {}
+        total_cost = 0.0
+        steps = 0
 
         for line in stdout.strip().split("\n"):
             line = line.strip()
@@ -80,16 +109,16 @@ class OpencodeEngine(AgentEngine):
 
             if ev_type == "step_finish" and isinstance(part, dict):
                 if part.get("type") == "step-finish":
-                    tokens = part.get("tokens", {})
-                    if isinstance(tokens, dict):
-                        total_tokens = tokens
+                    steps += 1
+                    _merge_token_usage(total_tokens, part.get("tokens"))
                     cost = part.get("cost", 0.0)
-                    if isinstance(cost, (int, float)):
-                        output.cost = cost
+                    if isinstance(cost, (int, float)) and not isinstance(cost, bool):
+                        total_cost += float(cost)
 
         output.tool_calls = tool_counts
         output.tokens = total_tokens
-        output.num_turns = sum(tool_counts.values())
+        output.cost = total_cost
+        output.num_turns = steps
         return output
 
     def mcp_config(self, ontomcp_path: str, ontology_root: str) -> tuple[str, str] | None:

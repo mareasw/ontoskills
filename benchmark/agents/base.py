@@ -11,8 +11,10 @@ import os
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
-import anthropic
+if TYPE_CHECKING:
+    import anthropic
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +51,7 @@ class BaseAgent(ABC):
                 "An Anthropic API key is required. "
                 "Pass api_key= or set ANTHROPIC_API_KEY."
             )
+        import anthropic
         import httpx
         self.client = anthropic.Anthropic(
             api_key=self.api_key,
@@ -99,6 +102,8 @@ class BaseAgent(ABC):
         Retries on ``RateLimitError`` and server errors (5xx) with
         exponential back-off (up to 5 attempts).
         """
+        import anthropic
+
         kwargs: dict = {
             "model": self.model,
             "max_tokens": self._RESERVED_OUTPUT_TOKENS,

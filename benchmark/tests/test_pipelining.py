@@ -4,7 +4,9 @@
 import asyncio
 import sys
 import types
+
 from benchmark.state import BenchmarkState
+import benchmark.wrappers.skillsbench as sb
 
 # Mock benchflow.job.RetryConfig if benchflow is not installed.
 if "benchflow" not in sys.modules:
@@ -119,3 +121,100 @@ class TestWorkerPool:
 
         assert "t1" not in call_log
         assert "t2" in call_log
+
+
+def _no_docker(monkeypatch):
+    async def _fail(*args, **kwargs):
+        raise OSError("docker unavailable in test")
+    monkeypatch.setattr(sb.asyncio, "create_subprocess_exec", _fail)
+
+
+def test_pooled_retries_rate_limit_with_attempts_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(sb, "RATE_LIMIT_BACKOFF", [0.0])
+    state = BenchmarkState.create(
+        path=tmp_path / "state.json", run_id="r", mode="acp", skill_hints=True,
+    )
+    calls = {"n": 0}
+
+    async def runner(task):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return {"task_id": task["task_id"], "reward": 0.0, "error": "429 rate limit",
+                    "metrics": {"cost_usd": 0.01}}
+        return {"task_id": task["task_id"], "reward": 1.0, "metrics": {"cost_usd": 0.02}}
+
+    wrapper = SkillsBenchWrapper.__new__(SkillsBenchWrapper)
+    results = asyncio.run(wrapper._run_pooled(
+        tasks=[{"task_id": "t1"}], state=state, trial_runner=runner,
+        max_attempts=1, workers=1,
+    ))
+    assert calls["n"] == 2
+    assert results[0]["reward"] == 1.0
+    assert results[0]["attempt"] == 1
+    assert abs(state.total_cost_usd() - 0.03) < 1e-9
+
+
+def test_taskwise_retries_rate_limit_with_attempts_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(sb, "RATE_LIMIT_BACKOFF", [0.0])
+    _no_docker(monkeypatch)
+    state = BenchmarkState.create(
+        path=tmp_path / "state.json", run_id="r", mode="acp", skill_hints=True,
+    )
+    calls = {"n": 0}
+
+    async def runner(task):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return {"task_id": task["task_id"], "reward": 0.0, "error": "429 rate limit"}
+        return {"task_id": task["task_id"], "reward": 1.0}
+
+    wrapper = SkillsBenchWrapper.__new__(SkillsBenchWrapper)
+    asyncio.run(wrapper._run_pooled_task_first(
+        [{"task_id": "t1"}], [state], [runner], [("acp", True)],
+        max_attempts=1, workers=1,
+    ))
+    assert calls["n"] == 2
+    results = state.get_results()
+    assert len(results) == 1
+    assert results[0]["reward"] == 1.0
+    assert state.is_fully_done(["t1"]) is True
+
+
+def test_pooled_stops_at_cost_cap(tmp_path):
+    state = BenchmarkState.create(
+        path=tmp_path / "state.json", run_id="r", mode="acp", skill_hints=True,
+    )
+    task_ids = ["t1", "t2", "t3"]
+    calls = []
+
+    async def runner(task):
+        calls.append(task["task_id"])
+        return {"task_id": task["task_id"], "reward": 1.0, "metrics": {"cost_usd": 0.6}}
+
+    wrapper = SkillsBenchWrapper.__new__(SkillsBenchWrapper)
+    results = asyncio.run(wrapper._run_pooled(
+        tasks=[{"task_id": tid} for tid in task_ids],
+        state=state, trial_runner=runner, max_attempts=1, workers=1,
+        max_cost_usd=1.0,
+    ))
+    assert calls == ["t1", "t2"]
+    assert len(results) == 2
+
+
+def test_pooled_survives_runner_exception(tmp_path):
+    state = BenchmarkState.create(
+        path=tmp_path / "state.json", run_id="r", mode="acp", skill_hints=True,
+    )
+
+    async def runner(task):
+        raise RuntimeError("Trial.create failed")
+
+    wrapper = SkillsBenchWrapper.__new__(SkillsBenchWrapper)
+    results = asyncio.run(wrapper._run_pooled(
+        tasks=[{"task_id": "t1"}], state=state, trial_runner=runner,
+        max_attempts=1, workers=1,
+    ))
+    assert len(results) == 1
+    assert results[0]["build_ok"] is False
+    assert "Trial.create failed" in results[0]["error"]
+    assert state.is_fully_done(["t1"]) is True
