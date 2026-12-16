@@ -109,13 +109,17 @@ python3 benchmark/run.py --mode taskwise --engine opencode \
 python3 benchmark/run.py --mode taskwise --engine opencode \
   --only-tasks "$TASKS" --no-shuffle --workers 2 --attempts 1 \
   --engine-sha256 "$ENGINE_SHA256" --max-cost-usd "$CAP" \
+  --expected-tasks-file benchmark/skills/task_eval_tasks.json \
   --output-dir benchmark/results/task-eval-2026
 ```
 
 Preflight acceptance before step 2: `benchmark/results/task-eval-2026/skillsbench/<arm>/benchmark_state.json`
-contains a counted attempt per arm with `metrics.usage_missing == false` and a
-non-zero `cost_usd`, and `results.json` / `chart_data.json` contain the same
-values. If not, stop and fix instrumentation before spending on more tasks.
+contains a counted attempt per arm with `metrics.usage_missing == false` and
+`metrics.cost_missing == false`, and `results.json` / `chart_data.json` contain
+the same values. The preflight has one task, so its score denominator is 1; the
+full run passes `--expected-tasks-file` and uses the frozen 30-task denominator,
+failing before any run if a frozen task is not loaded. If preflight values are
+missing, stop and fix instrumentation before spending on more tasks.
 
 Dry check with no API calls and no cost:
 
@@ -130,8 +134,8 @@ python3 benchmark/run.py --mode taskwise --engine opencode \
 Primary outcome: **pass rate** per arm on the 30 frozen tasks. A task passes
 when the BenchFlow/Harbor verifier returns `reward >= 1.0`. Fractional rewards
 are reported separately as mean reward. `score()` uses the frozen 30-task
-denominator so missing tasks are counted as not passed and listed in
-`missing_tasks`.
+denominator from `--expected-tasks-file` so missing tasks are counted as not
+passed, marked `missing` in `per_task` and counted in `missing_tasks`.
 
 Secondary outcomes:
 
@@ -146,20 +150,27 @@ Secondary outcomes:
   written into `benchmark_state.json` / `results.json` / `chart_data.json`:
   `input_tokens` (non-cached input as reported by the CLI), `output_tokens`,
   `reasoning_tokens`, `cache_read_tokens`, `cache_write_tokens`,
-  `total_tokens` (sum of those five), `usage_missing`, `cost_usd`,
-  `tool_calls`, `turns`, `latency_ms`, `total_latency_ms`. Opencode usage is
-  summed from `step_finish` events (its `tokens.total` equals the sum of the
-  four token categories plus reasoning on observed logs) and `cost_usd` is the
-  provider-reported `step_finish.cost` in USD. Claude output is supported with
-  the same fields and `total_cost_usd`.
+  `total_tokens` (sum of those five), `usage_missing`, `cost_missing`,
+  `cost_usd`, `tool_calls`, `turns`, `latency_ms`, `total_latency_ms`.
+  Opencode usage is summed from `step_finish` events (its `tokens.total` equals
+  the sum of the four token categories plus reasoning on observed logs) and
+  `cost_usd` is the provider-reported `step_finish.cost` in USD. Claude output
+  is supported with the same fields and `total_cost_usd`. `latency_ms` is agent
+  execution time; `total_latency_ms` is the full trial wall time from setup
+  start through cleanup.
 - `results.json` / `chart_data.json` retain one (the counted) attempt per task;
-  arm totals also include uncounted rate-limit attempt rows from
-  `benchmark_state.json` (`total_cost_usd()` sums every attempt).
-- missing usage is counted (`usage_missing` per task, `missing_usage_tasks` in
-  the chart summary) and reported; if any arm has missing/zero cost or tokens
-  on more than 10 % of counted attempts, token/cost comparisons are withheld and
-  only pass/reward results are reported; missing usage is never silently
-  replaced with zero.
+  `score.json` and `chart_data.json` also carry the state-file attempt summary:
+  all attempts including uncounted rate-limit retries (`attempts_total`,
+  `uncounted_attempts`, `total_cost_usd_all_attempts`, `counted_cost_usd`,
+  `total_tokens_all_attempts`, `missing_usage_attempts`,
+  `missing_cost_attempts`). `benchmark_state.json` is published with the other
+  artifacts.
+- missing usage or zero/missing cost is counted (`usage_missing` /
+  `cost_missing` per task, `missing_usage_tasks` / `missing_cost_tasks` in the
+  chart summary) and reported; if any arm has missing usage or missing/zero
+  cost on more than 10 % of counted attempts, token/cost comparisons are
+  withheld and only pass/reward results are reported; missing values are never
+  silently replaced with zero.
 
 The primary claim is two-sided: report a difference in pass rate only if the
 paired difference favours one arm and McNemar `p < 0.05`; otherwise report a tie
@@ -181,8 +192,8 @@ from the deterministic study.
   both runs. Do not edit or delete the original state files.
 - Do not drop tasks because they are hard, noisy or failed. Any deviation is a
   dated amendment.
-- Publish raw per-task `results.json`, `score.json` and `chart_data.json` for
-  each arm with the report.
+- Publish raw per-task `results.json`, `score.json`, `chart_data.json` and
+  `benchmark_state.json` for each arm with the report.
 
 ## Budget and stopping rule
 

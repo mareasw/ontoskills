@@ -157,3 +157,29 @@ def test_get_results_ignores_uncounted_attempts_but_cost_includes_them(tmp_path)
     assert results[0]["attempts_completed"] == 1
     assert results[0]["attempts_total"] == 2
     assert abs(state.total_cost_usd() - 0.03) < 1e-9
+
+
+def test_attempt_usage_summary_includes_uncounted_attempts(tmp_path):
+    state = BenchmarkState.create(
+        path=tmp_path / "state.json", run_id="r", mode="acp", skill_hints=True,
+    )
+    state.record_attempt(
+        "task-1",
+        {"attempt": 1, "reward": 0.0, "metrics": {"cost_usd": 0.01, "total_tokens": 10}},
+        counted=False,
+    )
+    state.record_attempt(
+        "task-1",
+        {"attempt": 1, "reward": 1.0,
+         "metrics": {"cost_usd": 0.02, "total_tokens": 50, "cost_missing": False}},
+        counted=True,
+    )
+    summary = state.attempt_usage_summary()
+    assert summary["attempts_total"] == 2
+    assert summary["attempts_counted"] == 1
+    assert summary["uncounted_attempts"] == 1
+    assert abs(summary["total_cost_usd"] - 0.03) < 1e-9
+    assert abs(summary["counted_cost_usd"] - 0.02) < 1e-9
+    assert summary["total_tokens"] == 60
+    assert summary["missing_usage_attempts"] == 0
+    assert summary["missing_cost_attempts"] == 0

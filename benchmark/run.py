@@ -109,6 +109,8 @@ def _save_case_results(
     for i, label in enumerate(labels):
         results = states[i].get_results()
         score = SkillsBenchWrapper.score(results, expected_task_ids=expected_task_ids)
+        attempt_usage = states[i].attempt_usage_summary()
+        score["attempt_usage"] = attempt_usage
         pass_rate = score["pass_rate"]
 
         case_dir = output_dir / "skillsbench" / label
@@ -120,6 +122,17 @@ def _save_case_results(
         )
 
         chart = generate_chart_data("skillsbench", cases[i][0], results, score, model=model)
+        chart["summary"].update({
+            "attempts_total": attempt_usage["attempts_total"],
+            "attempts_counted": attempt_usage["attempts_counted"],
+            "uncounted_attempts": attempt_usage["uncounted_attempts"],
+            "total_cost_usd_all_attempts": attempt_usage["total_cost_usd"],
+            "counted_cost_usd": attempt_usage["counted_cost_usd"],
+            "total_tokens_all_attempts": attempt_usage["total_tokens"],
+            "missing_usage_attempts": attempt_usage["missing_usage_attempts"],
+            "missing_cost_attempts": attempt_usage["missing_cost_attempts"],
+            "expected_tasks": len(expected_task_ids) if expected_task_ids is not None else None,
+        })
         save_chart_data(chart, str(case_dir / "chart_data.json"))
 
         logger.info(
@@ -165,6 +178,7 @@ def _run_skillsbench(
     force_restart: bool = False,
     dry_run: bool = False,
     max_cost_usd: float | None = None,
+    expected_task_ids: list[str] | None = None,
 ) -> dict[str, tuple[list[dict], float | None]] | None:
     """Run SkillsBench with the given cases.
     
@@ -185,6 +199,17 @@ def _run_skillsbench(
     if not tasks:
         logger.error("No tasks to run.")
         return {}
+
+    if expected_task_ids is not None:
+        loaded_ids = {t["task_id"] for t in tasks}
+        missing_frozen = [tid for tid in expected_task_ids if tid not in loaded_ids]
+        if missing_frozen:
+            logger.error(
+                "Expected task IDs not loaded (%d): %s",
+                len(missing_frozen), ", ".join(missing_frozen),
+            )
+            if not dry_run:
+                raise SystemExit(2)
 
     # Dry run.
     if dry_run:
@@ -218,7 +243,10 @@ def _run_skillsbench(
 
     case_results = _save_case_results(
         states, labels, cases, output_dir, model,
-        expected_task_ids=[t["task_id"] for t in tasks],
+        expected_task_ids=(
+            list(expected_task_ids) if expected_task_ids is not None
+            else [t["task_id"] for t in tasks]
+        ),
     )
 
     if len(cases) > 3:
@@ -252,6 +280,7 @@ def _run_skillsbench_acp(
     skip_tasks: set[str] | None = None,
     dry_run: bool = False,
     max_cost_usd: float | None = None,
+    expected_task_ids: list[str] | None = None,
 ) -> tuple[list[dict], float | None]:
     """Single-case runner (backward-compatible)."""
     _ = label, resume, state_file  # unused by unified runner
@@ -264,7 +293,7 @@ def _run_skillsbench_acp(
         skip_first=skip_first, max_attempts=max_attempts,
         skip_tasks=skip_tasks, only_tasks=only_tasks,
         workers=workers, force_restart=force_restart, dry_run=dry_run,
-        max_cost_usd=max_cost_usd,
+        max_cost_usd=max_cost_usd, expected_task_ids=expected_task_ids,
     )
     if result is None:
         return [], None
@@ -290,6 +319,7 @@ def _run_skillsbench_taskwise(
     skip_tasks: set[str] | None = None,
     dry_run: bool = False,
     max_cost_usd: float | None = None,
+    expected_task_ids: list[str] | None = None,
 ) -> dict[str, tuple[list[dict], float | None]]:
     """3-case taskwise runner (backward-compatible)."""
     return _run_skillsbench(
@@ -301,7 +331,7 @@ def _run_skillsbench_taskwise(
         skip_first=skip_first, max_attempts=max_attempts,
         skip_tasks=skip_tasks, only_tasks=only_tasks,
         workers=workers, force_restart=force_restart, dry_run=dry_run,
-        max_cost_usd=max_cost_usd,
+        max_cost_usd=max_cost_usd, expected_task_ids=expected_task_ids,
     )
 
 
@@ -322,6 +352,7 @@ def _run_skillsbench_task_first(
     skip_tasks: set[str] | None = None,
     dry_run: bool = False,
     max_cost_usd: float | None = None,
+    expected_task_ids: list[str] | None = None,
 ) -> dict[str, tuple[list[dict], float | None]]:
     """5-case all5 runner (backward-compatible)."""
     return _run_skillsbench(
@@ -336,7 +367,7 @@ def _run_skillsbench_task_first(
         skip_first=skip_first, max_attempts=max_attempts,
         skip_tasks=skip_tasks, only_tasks=only_tasks,
         workers=workers, force_restart=force_restart, dry_run=dry_run,
-        max_cost_usd=max_cost_usd,
+        max_cost_usd=max_cost_usd, expected_task_ids=expected_task_ids,
     )
 
 # ---------------------------------------------------------------------------
@@ -492,6 +523,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--engine-sha256", default=None,
         help="Require the agent binary to match this SHA-256 before running",
     )
+    parser.add_argument(
+        "--expected-tasks-file", default=None,
+        help="JSON file with a task_ids list; fixes the score denominator and fails if any are unloaded",
+    )
 
     return parser
 
@@ -508,17 +543,34 @@ def main() -> None:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.engine_sha256 and not args.dry_run:
-        import hashlib
-        engine = create_engine(args.engine)
-        binary = Path(os.path.expanduser(engine.bin_path))
-        if not binary.is_file():
-            parser.error(f"Engine binary not found: {binary}")
-        actual = hashlib.sha256(binary.read_bytes()).hexdigest()
-        if actual != args.engine_sha256:
-            parser.error(
-                f"Engine binary SHA-256 mismatch: expected {args.engine_sha256}, got {actual}"
-            )
+    if args.engine_sha256 is not None:
+        expected_hash = args.engine_sha256.strip().lower()
+        if len(expected_hash) != 64 or any(c not in "0123456789abcdef" for c in expected_hash):
+            parser.error("--engine-sha256 must be a 64-character hex digest")
+        if not args.dry_run:
+            import hashlib
+            engine = create_engine(args.engine)
+            binary = Path(os.path.expanduser(engine.bin_path))
+            if not binary.is_file():
+                parser.error(f"Engine binary not found: {binary}")
+            actual = hashlib.sha256(binary.read_bytes()).hexdigest()
+            if actual != expected_hash:
+                parser.error(
+                    f"Engine binary SHA-256 mismatch: expected {expected_hash}, got {actual}"
+                )
+
+    expected_task_ids: list[str] | None = None
+    if args.expected_tasks_file:
+        import json as _json
+        task_file = Path(args.expected_tasks_file)
+        try:
+            data = _json.loads(task_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            parser.error(f"Cannot read --expected-tasks-file {task_file}: {exc}")
+        raw_ids = data.get("task_ids") if isinstance(data, dict) else data
+        if not isinstance(raw_ids, list) or not raw_ids or not all(isinstance(x, str) for x in raw_ids):
+            parser.error("--expected-tasks-file must contain a non-empty list of task IDs")
+        expected_task_ids = list(raw_ids)
 
     if args.engine == "opencode":
         if not os.environ.get("OPENCODE_API_KEY"):
@@ -546,6 +598,7 @@ def main() -> None:
         skip_tasks=set(args.skip_tasks.split(",")) if args.skip_tasks else None,
         workers=args.workers, force_restart=args.force_restart,
         dry_run=args.dry_run, max_cost_usd=args.max_cost_usd,
+        expected_task_ids=expected_task_ids,
     )
 
     if args.mode == "all5":
@@ -589,14 +642,25 @@ def main() -> None:
         }
         cases = cases_map[args.mode]
 
+        remaining_cap = args.max_cost_usd
         for run_mode, hints in cases:
             label = f"{run_mode}+{'hints' if hints else 'nohints'}"
+            if remaining_cap is not None and remaining_cap <= 0:
+                logger.warning("Cost cap reached before %s; skipping.", label)
+                break
             logger.info("Running SkillsBench %s (model=%s)...", label, args.model)
             t0 = time.perf_counter()
+            run_common = dict(common)
+            if remaining_cap is not None:
+                run_common["max_cost_usd"] = remaining_cap
             results, accuracy = _run_skillsbench_acp(
                 output_dir, mode=run_mode, label=label, skill_hints=hints,
-                **common,
+                **run_common,
             )
+            if remaining_cap is not None:
+                state_path = output_dir / "skillsbench" / label / "benchmark_state.json"
+                if state_path.is_file():
+                    remaining_cap = max(0.0, remaining_cap - BenchmarkState.load(state_path).total_cost_usd())
             elapsed = time.perf_counter() - t0
             logger.info("SkillsBench %s completed in %.1fs", label, elapsed)
             if run_mode == "acp-mcp":

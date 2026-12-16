@@ -60,6 +60,7 @@ class TestBuildTrialResultMetrics:
             "cache_write_tokens": 10,
             "total_tokens": 1290,
             "usage_missing": False,
+            "cost_missing": False,
             "cost_usd": 0.012346,
             "tool_calls": 3,
             "turns": 3,
@@ -151,9 +152,28 @@ class TestBuildTrialResultMetrics:
         ]
         chart = generate_chart_data("skillsbench", "acp", results, None, model="test")
         assert chart["per_task"][0]["usage_missing"] is True
+        assert chart["per_task"][0]["cost_missing"] is True
         assert chart["per_task"][1]["usage_missing"] is False
+        assert chart["per_task"][1]["cost_missing"] is False
         assert chart["summary"]["missing_usage_tasks"] == 1
+        assert chart["summary"]["missing_cost_tasks"] == 1
         assert chart["summary"]["avg_input_tokens"] == 100
+
+    def test_tokens_present_but_zero_cost_is_flagged(self):
+        results = [
+            _build_trial_result(
+                _Trial(Path("/tmp/trial")),
+                "task-1",
+                None,
+                tokens={"input": 100, "output": 20},
+                cost=0.0,
+                duration_sec=1.0,
+            ),
+        ]
+        chart = generate_chart_data("skillsbench", "acp", results, None, model="test")
+        assert chart["per_task"][0]["usage_missing"] is False
+        assert chart["per_task"][0]["cost_missing"] is True
+        assert chart["summary"]["missing_cost_tasks"] == 1
 
 
 class TestStartupFailureAndDenominator:
@@ -171,13 +191,19 @@ class TestStartupFailureAndDenominator:
 
     def test_score_keeps_the_frozen_denominator(self):
         score = SkillsBenchWrapper.score(
-            [{"task_id": "task-1", "reward": 1.0}],
+            [
+                {"task_id": "task-1", "reward": 1.0},
+                {"task_id": "extra-task", "reward": 1.0},
+            ],
             expected_task_ids=["task-1", "task-2"],
         )
         assert score["total_tasks"] == 2
         assert score["tasks_passed"] == 1
         assert score["tasks_failed"] == 1
         assert score["missing_tasks"] == 1
+        missing = {row["task_id"]: row for row in score["per_task"]}
+        assert missing["task-1"]["missing"] is False
+        assert missing["task-2"]["missing"] is True
 
 
 class TestAgentRunStartup:

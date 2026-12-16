@@ -246,6 +246,7 @@ def _result_metrics(
         1,
     )
     total_latency_ms = round((duration_sec or 0.0) * 1000, 1)
+    cost_usd = round(float(cost or 0.0), 6)
     return {
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
@@ -254,7 +255,8 @@ def _result_metrics(
         "cache_write_tokens": cache_write_tokens,
         "total_tokens": total_tokens,
         "usage_missing": usage_missing,
-        "cost_usd": round(float(cost or 0.0), 6),
+        "cost_missing": cost_usd <= 0.0,
+        "cost_usd": cost_usd,
         "tool_calls": sum((tool_calls or {}).values()),
         "turns": num_turns,
         "latency_ms": latency_ms,
@@ -637,13 +639,13 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             logger.exception("Trial failed for %s: %s", task_id, exc)
         finally:
-            duration_sec = time.perf_counter() - t0
             if trial is not None:
                 trial._error = error
                 try:
                     await trial.cleanup()
                 except Exception as cleanup_exc:
                     logger.warning("Cleanup failed for %s: %s", task_id, cleanup_exc)
+            duration_sec = time.perf_counter() - t0
 
         return _build_trial_result(
             trial, task_id, error,
@@ -770,13 +772,13 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             logger.exception("MCP Trial failed for %s: %s", task_id, exc)
         finally:
-            duration_sec = time.perf_counter() - t0
             if trial is not None:
                 trial._error = error
                 try:
                     await trial.cleanup()
                 except Exception as cleanup_exc:
                     logger.warning("MCP cleanup failed for %s: %s", task_id, cleanup_exc)
+            duration_sec = time.perf_counter() - t0
 
         return _build_trial_result(
             trial, task_id, error,
@@ -1417,18 +1419,21 @@ class SkillsBenchWrapper:
             r["task_id"] for r in results if r.get("task_id")
         ]
         total = len(task_ids)
-        rows = [by_task.get(tid, {"task_id": tid, "reward": 0.0}) for tid in task_ids]
+        rows = [by_task.get(tid) for tid in task_ids]
+        missing_tasks = sum(1 for r in rows if r is None)
+        rows = [r if r is not None else {"task_id": tid, "reward": 0.0} for tid, r in zip(task_ids, rows)]
         passed = sum(1 for r in rows if r.get("reward", 0) >= 1.0)
         partial = sum(1 for r in rows if 0 < r.get("reward", 0) < 1.0)
         avg_reward = sum(r.get("reward", 0.0) for r in rows) / total if total > 0 else 0.0
 
         per_task = []
-        for r in rows:
+        for tid, r in zip(task_ids, rows):
             reward = r.get("reward", 0.0)
             entry = {
                 "task_id": r["task_id"],
                 "reward": reward,
                 "passed": reward >= 1.0,
+                "missing": tid not in by_task,
             }
             verification = r.get("verification", {})
             test_details = verification.get("test_details", [])
@@ -1448,7 +1453,7 @@ class SkillsBenchWrapper:
             "tasks_partial": partial,
             "tasks_failed": total - passed - partial,
             "total_tasks": total,
-            "missing_tasks": max(0, total - len(by_task)),
+            "missing_tasks": missing_tasks,
             "per_task": per_task,
         }
 
