@@ -1,0 +1,64 @@
+---
+import CommandSnippet from '../ui/CommandSnippet.astro';
+import { type Lang, translations, defaultLang } from '../../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = translations.demo[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const docPrefix = lang === 'en' ? '/docs' : `/${lang}/docs`;
+const pageHref = (subpath: string) => `${prefix}/${subpath}/`;
+const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
+---
+
+<section class="py-20 border-b border-white/10 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[360px] bg-gradient-to-r from-[#52c7e8]/5 via-[#85f496]/5 to-[#92eff4]/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="section-shell relative">
+    <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#52c7e8] bg-[#52c7e8]/10 border border-[#52c7e8]/20 rounded-full mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#52c7e8] to-[#85f496]"></span>
+          {t.label}
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-text-primary tracking-[-0.04em] mb-4">
+          {t.title}
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-6 max-w-xl">
+          {t.subtitle}
+        </p>
+
+        <div class="mb-6">
+          <CommandSnippet command={t.command} label={t.commandLabel} compact />
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href={docHref('documents')} class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#52c7e8] text-[#0d0d14] font-semibold text-sm transition hover:bg-[#85f496]">
+            {t.guide}
+          </a>
+          <a href={pageHref('use-cases/policy-compliance')} class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-white/15 text-text-primary font-medium text-sm transition hover:border-[#52c7e8]/40 hover:bg-white/5">
+            {t.useCase}
+          </a>
+        </div>
+      </div>
+
+      <div class="border border-white/10 bg-bg-elevated rounded-2xl overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-white/10">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-muted">examples/demo-kb</span>
+          <span class="font-mono text-[11px] text-[#85f496]">verifier: 528 / 528 ok</span>
+        </div>
+        <div class="p-5 font-mono text-[12px] leading-relaxed text-text-secondary">
+          <div class="text-[#52c7e8] mb-3">{t.outputTitle}</div>
+          <p class="text-text-primary whitespace-pre-wrap mb-3">{t.outputStatement}</p>
+          <p class="text-text-muted whitespace-pre-wrap mb-2">quote: {t.outputQuote}</p>
+          <p class="text-[11px] text-text-muted/80">{t.outputNote}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

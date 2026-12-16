@@ -42,7 +42,8 @@ ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.
 - *How many years of records must a supplier keep?*（见合同条款）
 - *What counts as a voucher in accounting records?*
 
-`examples/demo-kb/questions.txt` 是 `view` 使用的问题集合。同一流水线在完整的 14 文档语料上得到 556 页的 5,680 条声明，
+`examples/demo-kb/questions.txt` 是 `view` 使用的问题集合。端到端走查见[政策与合规用例](/zh/use-cases/policy-compliance/)。
+同一流水线在完整的 14 文档语料上得到 556 页的 5,680 条声明，
 确定性校验器 99.8 % `ok`，花费 **$1.27**（`deepseek-v4.1-flash`，一次运行；见 `benchmark/docbench/RESULTS.md`）。
 在为新语料付费之前，先运行下界估算——它不调用任何 API：
 
@@ -80,9 +81,42 @@ ontocore view --kb kb                          # 自包含的只读 HTML 视图
 - **指向条款的编号**（`Clause 8.2`、`Directive (EU) 2019/790`）是注释，不是失败；没有任何引文承载的数值在构建时被拒绝并记录；
 - **跨文档冲突**——当两份文档对同一主题给出不同数值时，答案同时报告两条引用，而不是选一个。
 
-## MCP 工具
+## 在你的智能体中通过 MCP 使用
 
-OntoMCP 通过三个只读工具提供编译后的知识库（传入 `kb` 目录或设置 `ONTOSKILLS_KB_ROOT`）：`documents_ask`、`documents_claim`、`documents_query`。参数与返回结构见 [MCP 参考](/zh/docs/mcp/)。
+OntoMCP 通过三个只读文档工具提供知识库：`documents_ask`、`documents_claim` 和 `documents_query`。用 `ONTOSKILLS_KB_ROOT` 指向知识库，或在每次调用时传入 `kb`。对于预构建的演示知识库，MCP 客户端配置（Claude Code 的 `.mcp.json`、Cursor 或 Codex JSON）如下：
+
+```json
+{
+  "mcpServers": {
+    "onto": {
+      "command": "/home/you/.ontoskills/bin/ontomcp",
+      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "env": {
+        "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
+      }
+    }
+  }
+}
+```
+
+把 `/home/you` 和克隆路径换成你自己的。然后可以直接问智能体，或直接调用工具：
+
+```json
+{
+  "q": "What counts as a voucher in accounting records?",
+  "k": 2
+}
+```
+
+工具会返回每条声明及其文档、页码、章节和逐字引文：
+
+```text
+TNA_ACCOUNTING-0017 · p. 8 · Vouchers
+Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+```
+
+`documents_claim` 按 id 打开单条声明及其全部证据和校验结论；`documents_query` 在 `doc:` 图上运行只读 SPARQL。参数与返回结构见 [MCP 参考](/zh/docs/mcp/)。[政策与合规用例](/zh/use-cases/policy-compliance/) 完整走了一遍同一个演示。
 
 ## 已测量的适用范围
 

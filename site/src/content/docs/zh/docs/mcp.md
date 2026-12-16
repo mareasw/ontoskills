@@ -116,6 +116,8 @@ OntoMCP 暴露四个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 
 ### `documents_ask`
 
+关于预构建演示知识库的 MCP 走查，见[文档知识库](/zh/docs/documents/)。
+
 从编译后的文档语料回答问题（由 `ontocore ingest` 构建，见 [文档知识库](/zh/docs/documents/)）。
 
 | 参数 | 类型 | 说明 |

@@ -1,0 +1,660 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import Header from '../landing/Header.astro';
+import Footer from '../landing/Footer.astro';
+
+interface Props {
+  lang?: 'en' | 'zh';
+}
+
+const { lang = 'en' } = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const docs = (path: string) => `${prefix}/docs/${path}`;
+const page = (path: string) => `${prefix}/${path}`;
+
+const copy = zh ? {
+  title: '政策与合规用例 — OntoSkills',
+  description: '将政策与合规文档编译为带引用、可核对的声明：义务、期限、例外，以及每条答案背后的逐字引文和定位信息。',
+  kicker: '用例 · 政策与合规',
+  h1a: '每条答案，',
+  h1b: '都能对照原文核对。',
+  subtitle: '政策、合同和框架文件里充满义务、期限和例外。把它们编译为带逐字引文与定位信息的原子声明，再用引用回答问题——查询时不调用模型。',
+  ctaDemo: '查看演示',
+  ctaDocs: '文档知识库',
+  chips: ['6 个文档 · 528 条已校验声明', '演示无需 API key', '条款 / 页码 / 章节定位', '查询时 0 次模型调用'],
+  tryTitle: '五分钟内试用演示',
+  tryLede: '仓库自带一个预构建的六文档知识库 examples/demo-kb。不需要 API key，也不需要下载文档或运行付费编译。',
+  tryCode: `git clone --depth 1 https://github.com/mareasw/ontoskills
+cd ontoskills
+
+npx ontoskills install core
+export PATH="$HOME/.ontoskills/bin:$PATH"
+
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt`,
+  tryNote: 'ask 是确定性的，不调用模型；view 会写出一个自包含的只读 HTML 页面，展示每条声明及其校验标记。',
+  demoTitle: '演示里有什么',
+  demoDocs: [
+    'The Mid-Tier Contract — Core Terms（英国）',
+    'NIST Cybersecurity Framework (CSF) 2.0',
+    'NCSC Cloud Security Principles',
+    'UK Cyber Security Standard',
+    'The National Archives：会计记录保留期限表',
+    'The National Archives：合同记录保留期限表',
+  ],
+  stats: [
+    { value: '6', label: '公开文档' },
+    { value: '528', label: '已校验声明' },
+    { value: '100 %', label: '校验器 ok' },
+    { value: '0', label: '每次查询的 API key' },
+  ],
+  outputTitle: '一条真实答案的样子',
+  outputCode: `== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]
+  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"`,
+  pipelineTitle: '流程如何工作',
+  pipeline: [
+    { title: '来源', text: '一个包含 PDF、DOCX、HTML 或纯文本的目录。演示包含合同条款、框架和保留期限表。' },
+    { title: 'OntoCore', text: '把每个陈述编译为原子声明：陈述、情态、主体、条件和证据。编译器从不写引文：引文和定位信息从分段后的文本中复制。' },
+    { title: '校验器', text: '确定性检查：逐字引文、定位信息、页码、章节和数字。未通过的声明以 weak / no 标记显示在 view 中，ask 只引用通过的声明。' },
+    { title: 'OntoMCP', text: '本地 Rust 运行时，通过 documents_ask、documents_claim、documents_query 三个只读工具提供知识库。查询时不调用模型，也不联网。' },
+  ],
+  mcpTitle: '在你的智能体中通过 MCP 使用',
+  mcpLede: 'OntoMCP 暴露三个只读文档工具。把 ONTOSKILLS_KB_ROOT 指向演示知识库（或在每次调用时传入 kb）。',
+  mcpConfigTitle: 'MCP 配置示例（Claude Code .mcp.json）',
+  mcpConfig: `{
+  "mcpServers": {
+    "onto": {
+      "command": "/home/you/.ontoskills/bin/ontomcp",
+      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "env": {
+        "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
+      }
+    }
+  }
+}`,
+  mcpCallTitle: '调用示例',
+  mcpCall: `documents_ask({
+  q: "What counts as a voucher in accounting records?",
+  k: 2
+})`,
+  mcpResult: '→ TNA_ACCOUNTING-0017 · p. 8 · Vouchers\n   quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"',
+  mcpNote: '完整配置与工具参数见',
+  mcpDocsText: 'MCP 运行时',
+  compileTitle: '编译你自己的文档目录',
+  compileLede: '同样的流水线可以处理你自己的文档。先看下界估算——它不调用 API——再决定是否付费编译。',
+  compileCode: `ontocore ingest ./documents -o kb --estimate   # 成本估算，不调用 API
+ontocore ingest ./documents -o kb              # 编译（付费，每个分块一次模型调用）
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore view --kb kb`,
+  compileNote: '编译需要 OpenAI 兼容模型（OPENAI_API_KEY，可选 OPENAI_BASE_URL、OPENAI_MODEL）。在完整的 14 文档演示语料上，一次运行得到 556 页、5,680 条声明，校验器 99.8 % ok，花费 $1.27。',
+  limitsTitle: '局限与诚实边界',
+  limits: [
+    '<strong>演示是子集</strong>：六份公开文档是从 14 文档演示语料中选出的，不是开放语料检索的声明。',
+    '<strong>检索仍需改进</strong>：在 20 个问题的金集上，当前排序器命中 16/20、召回 0.658；预注册门槛是 18/20 和 0.60 recall，命中率仍未达标（2026-12-15 复测）。',
+    '<strong>单一模型、单一语言、一次运行</strong>：完整语料使用 deepseek-v4.1-flash、temperature 0；度量是词法的，偏向逐字文本。',
+    '<strong>查询时零模型</strong>：ask 只返回排序后的声明与引用；没有模型在查询时生成答案。',
+  ],
+  linksTitle: '继续阅读',
+  links: [
+    { label: '文档知识库指南', href: docs('documents'), external: false },
+    { label: 'MCP 运行时与工具参考', href: docs('mcp'), external: false },
+    { label: '基准测试页：文档层试点', href: page('benchmark'), external: false },
+    { label: '示例知识库来源说明', href: 'https://github.com/mareasw/ontoskills/tree/main/examples/demo-kb', external: true },
+  ],
+} : {
+  title: 'Policy and compliance use case — OntoSkills',
+  description: 'Compile policy and compliance documents into cited claims you can check against the page: obligations, deadlines, exceptions, and the verbatim quote behind every answer.',
+  kicker: 'Use case · policy and compliance',
+  h1a: 'Answers you can',
+  h1b: 'check against the page.',
+  subtitle: 'Policy, contract and framework documents are full of obligations, deadlines and exceptions. Compile them into atomic claims with a verbatim quote and a locator, then answer questions with citations — no model is called at query time.',
+  ctaDemo: 'See the demo',
+  ctaDocs: 'Document knowledge base',
+  chips: ['6 documents · 528 verified claims', 'no API key for the demo', 'clause / page / section locators', '0 model calls at query time'],
+  tryTitle: 'Try the demo in five minutes',
+  tryLede: 'The repository includes a prebuilt six-document knowledge base, examples/demo-kb. It needs no API key, no document fetch and no paid compile.',
+  tryCode: `git clone --depth 1 https://github.com/mareasw/ontoskills
+cd ontoskills
+
+npx ontoskills install core
+export PATH="$HOME/.ontoskills/bin:$PATH"
+
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt`,
+  tryNote: 'ask is deterministic and calls no model; view writes a self-contained read-only HTML page showing every claim and its verifier badge.',
+  demoTitle: 'What is in the demo',
+  demoDocs: [
+    'The Mid-Tier Contract — Core Terms (UK)',
+    'NIST Cybersecurity Framework (CSF) 2.0',
+    'NCSC Cloud Security Principles',
+    'UK Cyber Security Standard',
+    'The National Archives — accounting records retention schedule',
+    'The National Archives — contractual records retention schedule',
+  ],
+  stats: [
+    { value: '6', label: 'public documents' },
+    { value: '528', label: 'verified claims' },
+    { value: '100 %', label: 'verifier ok' },
+    { value: '0', label: 'API keys per query' },
+  ],
+  outputTitle: 'What a real answer looks like',
+  outputCode: `== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]
+  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"`,
+  pipelineTitle: 'How the pipeline works',
+  pipeline: [
+    { title: 'Sources', text: 'A folder of PDF, DOCX, HTML or plain text. The demo contains contract terms, frameworks and retention schedules.' },
+    { title: 'OntoCore', text: 'Compiles each statement into an atomic claim: statement, modality, actor, conditions and evidence. The compiler never writes a quote: quotes and locators are copied from the segmented text.' },
+    { title: 'Verifier', text: 'Deterministic checks: verbatim quote, locator, page, section and numbers. Claims that do not pass stay visible as weak / no in view; ask cites only claims that passed.' },
+    { title: 'OntoMCP', text: 'Local Rust runtime serving the knowledge base through three read-only tools: documents_ask, documents_claim and documents_query. No model call and no network at query time.' },
+  ],
+  mcpTitle: 'Use it from your agent (MCP)',
+  mcpLede: 'OntoMCP exposes three read-only document tools. Point ONTOSKILLS_KB_ROOT at the demo knowledge base (or pass kb on each call).',
+  mcpConfigTitle: 'Example MCP config (Claude Code .mcp.json)',
+  mcpConfig: `{
+  "mcpServers": {
+    "onto": {
+      "command": "/home/you/.ontoskills/bin/ontomcp",
+      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "env": {
+        "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
+      }
+    }
+  }
+}`,
+  mcpCallTitle: 'Example call',
+  mcpCall: `documents_ask({
+  q: "What counts as a voucher in accounting records?",
+  k: 2
+})`,
+  mcpResult: '→ TNA_ACCOUNTING-0017 · p. 8 · Vouchers\n   quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"',
+  mcpNote: 'Full client setup and tool parameters:',
+  mcpDocsText: 'MCP runtime',
+  compileTitle: 'Compile your own folder',
+  compileLede: 'The same pipeline works on your documents. Start with the lower-bound estimate — it calls no API — before paying for a compile.',
+  compileCode: `ontocore ingest ./documents -o kb --estimate   # cost estimate, no API calls
+ontocore ingest ./documents -o kb              # compile (paid, one model call per chunk)
+ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
+ontocore view --kb kb`,
+  compileNote: 'Compiling needs an OpenAI-compatible model (OPENAI_API_KEY, optional OPENAI_BASE_URL and OPENAI_MODEL). On the full 14-document demo corpus, one run produced 5,680 claims from 556 pages with 99.8 % ok at the verifier, for $1.27.',
+  limitsTitle: 'Limits and honesty',
+  limits: [
+    '<strong>The demo is a subset</strong>: the six public documents are selected from the 14-document demo corpus; this is not an open-corpus retrieval claim.',
+    '<strong>Retrieval still needs work</strong>: on the 20-question gold set the current ranker hits 16/20 with recall 0.658; the pre-registered gate is 18/20 and 0.60 recall, so the hit rate still misses (re-measured 2026-12-15).',
+    '<strong>One model, one language, one run</strong>: the full corpus used deepseek-v4.1-flash at temperature 0; the metric is lexical and rewards verbatim text.',
+    '<strong>No model at query time</strong>: ask returns ranked claims and citations; no model generates an answer at query time.',
+  ],
+  linksTitle: 'Continue reading',
+  links: [
+    { label: 'Document knowledge base guide', href: docs('documents'), external: false },
+    { label: 'MCP runtime and tool reference', href: docs('mcp'), external: false },
+    { label: 'Benchmark page: document-layer pilot', href: page('benchmark'), external: false },
+    { label: 'Demo knowledge base provenance', href: 'https://github.com/mareasw/ontoskills/tree/main/examples/demo-kb', external: true },
+  ],
+};
+---
+
+<LandingLayout title={copy.title} description={copy.description} lang={lang}>
+  <Header lang={lang} />
+  <main class="usecase-page">
+    <section class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="hero-inner">
+          <p class="kicker">{copy.kicker}</p>
+          <h1>{copy.h1a} <span class="accent">{copy.h1b}</span></h1>
+          <p class="hero-subtitle">{copy.subtitle}</p>
+          <div class="hero-actions">
+            <a href="#try" class="btn-primary">{copy.ctaDemo}</a>
+            <a href={docs('documents')} class="btn-secondary">{copy.ctaDocs}</a>
+          </div>
+          <div class="meta-chips">
+            {copy.chips.map(chip => <span>{chip}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="try" class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.tryTitle}</h2>
+        <p class="lede">{copy.tryLede}</p>
+        <pre class="code-block"><code>{copy.tryCode}</code></pre>
+        <p class="fine-print">{copy.tryNote}</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.demoTitle}</h2>
+        <div class="stat-grid">
+          {copy.stats.map(stat => (
+            <div class="stat-card">
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <ul class="doc-list">
+          {copy.demoDocs.map(doc => <li>{doc}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.outputTitle}</h2>
+        <pre class="code-block wrap"><code>{copy.outputCode}</code></pre>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.pipelineTitle}</h2>
+        <div class="step-grid">
+          {copy.pipeline.map((step, index) => (
+            <div class="step-card">
+              <span class="step-number">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.mcpTitle}</h2>
+        <p class="lede">{copy.mcpLede}</p>
+        <div class="mcp-grid">
+          <div class="mcp-card">
+            <h3>{copy.mcpConfigTitle}</h3>
+            <pre class="code-block"><code>{copy.mcpConfig}</code></pre>
+          </div>
+          <div class="mcp-card">
+            <h3>{copy.mcpCallTitle}</h3>
+            <pre class="code-block"><code>{copy.mcpCall}</code></pre>
+            <pre class="result-block"><code>{copy.mcpResult}</code></pre>
+          </div>
+        </div>
+        <p class="fine-print">
+          {copy.mcpNote}
+          <a href={docs('mcp')}>{copy.mcpDocsText}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.compileTitle}</h2>
+        <p class="lede">{copy.compileLede}</p>
+        <pre class="code-block"><code>{copy.compileCode}</code></pre>
+        <p class="fine-print">{copy.compileNote}</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-shell narrow-shell">
+        <h2>{copy.limitsTitle}</h2>
+        <ul class="limits-list">
+          {copy.limits.map(item => <li set:html={item} />)}
+        </ul>
+        <h3 class="links-title">{copy.linksTitle}</h3>
+        <ul class="link-list">
+          {copy.links.map(link => (
+            <li>
+              <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+                {link.label} →
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="section-shell narrow-shell">
+        <div class="cta-box">
+          <p class="cta-text">
+            {zh ? '仓库中的全部内容都可复现：协议、表格和演示知识库。' : 'Everything is in the repository: protocol, tables and the demo knowledge base.'}
+          </p>
+          <div class="cta-links">
+            <a href={page('benchmark')}>{zh ? '基准测试页' : 'Benchmark page'} →</a>
+            <a href={docs('documents')}>{zh ? '文档知识库' : 'Document knowledge base'} →</a>
+            <a href="https://github.com/mareasw/ontoskills/tree/main/examples/demo-kb" target="_blank" rel="noopener">{zh ? 'demo-kb（GitHub）' : 'demo-kb on GitHub'} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</LandingLayout>
+
+<style>
+  .usecase-page {
+    color: var(--text-secondary);
+    overflow-x: clip;
+  }
+  .hero-section {
+    position: relative;
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -260px;
+    right: -160px;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(82, 199, 232, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 800px;
+  }
+  .kicker {
+    margin: 0 0 1rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-cyan);
+  }
+  .hero-inner h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+  }
+  .accent {
+    background: linear-gradient(135deg, #52c7e8 0%, #85f496 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent-cyan);
+    color: #0d0d14;
+  }
+  .btn-primary:hover {
+    background: var(--accent-mint);
+  }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(82, 199, 232, 0.45);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .meta-chips span {
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .content-section {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .narrow-shell {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .content-section h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+  .lede {
+    margin: 0 0 1.25rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+  .code-block,
+  .result-block {
+    margin: 0 0 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code-block.wrap {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .result-block {
+    margin-top: 0.75rem;
+    border-color: rgba(133, 244, 150, 0.18);
+    background: rgba(133, 244, 150, 0.03);
+    color: var(--text-primary);
+    white-space: pre-wrap;
+  }
+  .fine-print {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 78ch;
+  }
+  .fine-print a,
+  .link-list a,
+  .cta-links a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .stat-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    padding: 1rem 1.1rem;
+  }
+  .stat-value {
+    display: block;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent-mint);
+  }
+  .stat-label {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .doc-list,
+  .limits-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    max-width: 78ch;
+  }
+  .doc-list li,
+  .limits-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .doc-list li::before,
+  .limits-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    opacity: 0.7;
+  }
+  .limits-list strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 760px) {
+    .step-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .step-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    padding: 1.25rem 1.35rem;
+  }
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0.6rem;
+    border: 1px solid rgba(82, 199, 232, 0.35);
+    border-radius: 50%;
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 0.68rem;
+    color: var(--accent-cyan);
+  }
+  .step-card h3,
+  .mcp-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .step-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .mcp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  @media (min-width: 820px) {
+    .mcp-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .mcp-card {
+    min-width: 0;
+  }
+  .links-title {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .link-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+  }
+  .cta-section {
+    padding: 3.5rem 0 4.5rem;
+  }
+  .cta-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+  .cta-text {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+  .cta-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.84rem;
+  }
+  @media (max-width: 640px) {
+    .hero-section {
+      padding: 2.75rem 0 2.25rem;
+    }
+    .content-section {
+      padding: 2.5rem 0;
+    }
+    .code-block {
+      font-size: 0.7rem;
+    }
+  }
+</style>

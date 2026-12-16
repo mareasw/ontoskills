@@ -49,8 +49,9 @@ questions such as:
 - *How many years of records must a supplier keep?* (see the contract terms)
 - *What counts as a voucher in accounting records?*
 
-`examples/demo-kb/questions.txt` contains the set used by `view`. The same
-pipeline on the full 14-document corpus produced 5,680 claims from 556 pages,
+`examples/demo-kb/questions.txt` contains the set used by `view`. For the
+end-to-end walkthrough, see the [policy and compliance use case](/use-cases/policy-compliance/).
+The same pipeline on the full 14-document corpus produced 5,680 claims from 556 pages,
 with 99.8 % `ok` at the deterministic verifier, for **$1.27**
 (`deepseek-v4.1-flash`, one run; see `benchmark/docbench/RESULTS.md`). Before
 spending on a new corpus, check the lower-bound estimate first — it makes no API
@@ -92,9 +93,42 @@ knowledge base does not.
 - **a number that names a clause** (`Clause 8.2`, `Directive (EU) 2019/790`) is a note, not a failure; a quantity that no quote carries is refused and recorded;
 - **cross-document tensions** — when two documents give the same topic different values, the answer reports both citations instead of picking a winner.
 
-## The MCP tools
+## Use it from your agent (MCP)
 
-OntoMCP serves a compiled knowledge base through three read-only tools (pass a `kb` directory or set `ONTOSKILLS_KB_ROOT`): `documents_ask`, `documents_claim`, `documents_query`. Parameters and response shapes are in the [MCP reference](/docs/mcp/).
+OntoMCP exposes three read-only document tools: `documents_ask`, `documents_claim` and `documents_query`. Point the runtime at a knowledge base with `ONTOSKILLS_KB_ROOT`, or pass `kb` on each call. For the prebuilt demo KB, an MCP client config (Claude Code `.mcp.json`, Cursor or Codex JSON) is:
+
+```json
+{
+  "mcpServers": {
+    "onto": {
+      "command": "/home/you/.ontoskills/bin/ontomcp",
+      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "env": {
+        "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
+      }
+    }
+  }
+}
+```
+
+Replace `/home/you` and the path to the clone with your own. Then ask your agent, or call the tool directly:
+
+```json
+{
+  "q": "What counts as a voucher in accounting records?",
+  "k": 2
+}
+```
+
+The tool returns each claim with its document, page, section and verbatim quote:
+
+```text
+TNA_ACCOUNTING-0017 · p. 8 · Vouchers
+Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+```
+
+`documents_claim` opens one claim by id with every evidence item and verifier verdict; `documents_query` runs read-only SPARQL over the `doc:` graph. Parameters and response shapes are in the [MCP reference](/docs/mcp/). The [policy and compliance use case](/use-cases/policy-compliance/) walks through the same demo end to end.
 
 ## Measured envelope
 
