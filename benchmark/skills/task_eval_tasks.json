@@ -199,5 +199,5 @@
  "cascade_upstream_model": "opencode-go/deepseek-v4.1-flash",
  "cascade_base_url": "http://100.64.236.108:8090/v1",
  "ontomcp_binary": "mcp/target/release/ontomcp",
- "ontomcp_binary_sha256": "f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f"
+ "ontomcp_binary_sha256": "58c19e63a3f38a0572c7b6de1efebce15dd6891c06ae22292b7ae4b558ab29d0"
 }

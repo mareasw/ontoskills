@@ -1,12 +1,12 @@
 # Pre-registered task-level skill evaluation
 
 **Status: protocol frozen on 2026-12-16; amended 2026-12-16 for the Cascade
-provider, the opencode MCP tool path, and the OntoMCP tool-surface update
+provider, the opencode MCP tool path, and two OntoMCP tool-surface updates
 before the final full 30-task run (see Amendments below).** The evaluation is
 run through the internal Cascade tailnet endpoint with no external API spend. No
-paid external API or GPU spend is authorised by this protocol. The earlier
-preflight and partial full-run outputs were discarded (see Amendments 2 and 3)
-and are not part of the analysis; the full 30-task run starts fresh under the
+paid external API or GPU spend is authorised by this protocol. Earlier
+preflight and partial full-run outputs were discarded (see Amendments 2, 3 and
+4) and are not part of the analysis; the full 30-task run starts fresh under the
 final harness and binary recorded here.
 
 The deterministic [skill compilation study](README.md) measures what OntoCore
@@ -88,7 +88,7 @@ read-only behaviour and `structuredContent` are unchanged.
 
 - Runtime binary for this run: local release build `mcp/target/release/ontomcp`
   from the commit containing this amendment, SHA-256
-  `f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f`
+  `58c19e63a3f38a0572c7b6de1efebce15dd6891c06ae22292b7ae4b558ab29d0`
   (selected via `ONTOMCP_BIN_PATH`; not the older release v1.2.0 asset).
 - A full 30-task run on the pre-update binary had started after the corrected
   tool-path preflight; it was stopped intentionally by the operator after
@@ -103,6 +103,32 @@ read-only behaviour and `structuredContent` are unchanged.
   frozen task) followed by the full 30-task run, using the Cascade endpoint,
   `cascade/default`, `opencode` v2.5.1, the frozen task list and the analysis
   below unchanged.
+
+## Amendment 2026-12-16 (4) — extended `skill_query`, Code Mode façade; second partial run discarded
+
+The full 30-task run started after Amendment 3 was stopped by the operator
+after 2/2/1 completed task attempts per arm so the OntoMCP Code Mode work could
+be finished before any analysis. Its output was moved to
+`benchmark/results/task-eval-2026-aborted-pre-sota2/` and is **not** analyzed.
+
+The OntoMCP surface changed before this final run:
+
+- `skill_query` now also selects `sections` (code examples and tables) and
+  supports `scope` (`nodes` / `sections` / `all`), an optional BM25 `query`,
+  `budget` in characters for sections, and returns
+  `{count, nodes, scope, section_count, sections, chars}`.
+- `mcp/code-mode/server.mjs` adds a zero-dependency Node MCP Code Mode façade
+  exposing `search` + `execute`, with `tools.onto.<name>(args)` proxied to the
+  Rust server inside a worker-thread sandbox (`cli/tests/ontomcp-code-mode.test.js`
+  covers it). The task arms still use the direct OntoMCP MCP server through
+  opencode's own code-mode `execute` tool; the façade is a product capability,
+  not an arm treatment, so the three arms and prompts are unchanged.
+- The local release binary built from the commit containing this amendment has
+  SHA-256
+  `58c19e63a3f38a0572c7b6de1efebce15dd6891c06ae22292b7ae4b558ab29d0`
+  and is injected via `ONTOMCP_BIN_PATH`; it replaces the hash from Amendment 3
+  everywhere below. The frozen task set, endpoint/model, outcomes, analysis,
+  denominator and zero-external-spend budget are unchanged.
 
 ## Question and arms
 
@@ -163,7 +189,7 @@ run is handled by the infrastructure rule below; it is not silently replaced.
 - Skill nudge and MCP tool naming are the harness defaults from
   `benchmark/wrappers/skillsbench.py` and `benchmark/engines/opencode.py`.
 - Runtime binary: local release build `mcp/target/release/ontomcp` from this
-  commit, SHA-256 `f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f`,
+  commit, SHA-256 `58c19e63a3f38a0572c7b6de1efebce15dd6891c06ae22292b7ae4b558ab29d0`,
   injected into containers via `ONTOMCP_BIN_PATH` (Amendment 3).
 - Opencode's writable XDG directories point under `/tmp/opencode-*`; an output
   with no step events (for example `EACCES` at startup) is recorded as
@@ -182,7 +208,7 @@ export CASCADE_BASE_URL=http://100.64.236.108:8090/v1
 export OPENCODE_MODEL=cascade/default
 export ENGINE_SHA256=68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b
 export ONTOMCP_BIN_PATH="$PWD/mcp/target/release/ontomcp"
-export ONTOMCP_BIN_SHA256=f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f
+export ONTOMCP_BIN_SHA256=58c19e63a3f38a0572c7b6de1efebce15dd6891c06ae22292b7ae4b558ab29d0
 TASKS=$(python3 -c 'import json; print(",".join(json.load(open("benchmark/skills/task_eval_tasks.json"))["task_ids"]))')
 
 # 1) Preflight one task; inspect benchmark_state.json / results.json / chart_data.json

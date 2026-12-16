@@ -74,12 +74,14 @@ Advertised by `tools/list` (all read-only, deterministic, with `outputSchema` an
 | Tool | Purpose |
 |------|---------|
 | `skill` | Find or load a skill by id or natural-language query: an exact skill id returns that skill's structured context, otherwise BM25 keyword search (with optional semantic fallback) over the catalog |
-| `skill_query` | Filter a skill's epistemic knowledge nodes by kind, dimension, severity, applicable context and limit without loading the full skill context; returns `{count, nodes}` |
+| `skill_query` | Filter a skill's knowledge nodes and/or sections by scope, optional BM25 query, kind, dimension, severity, applicable context, limit and section budget without loading the full skill context; returns `{count, nodes, scope, section_count, sections, chars}` |
 | `documents_ask` | Answer a question from a compiled corpus of documents: cited claims in rank order, each with its verbatim quote, locator, score and verifier verdict, plus the documents cited and any cross-document tensions. `budget` caps the returned claim text in characters |
 | `documents_claim` | Open one claim by id: every evidence item with role, quote and locator — re-checked against the source at query time — the verifier's verdict and reasons, its conflicts, the source document |
 | `documents_query` | Read-only SPARQL `SELECT`/`ASK` over the knowledge base's `graph.ttl`; mutations are refused with the keyword named, answers capped at 2 000 rows and 2 s |
 
 The older granular skill tools (`search`, `get_skill_context`, `evaluate_execution_plan`, `query_epistemic_rules`, `prefetch_knowledge`) are still dispatched for existing clients but are not advertised in `tools/list`. All advertised tools return `structuredContent` for programmatic/code-mode callers plus a compact text rendering; `format: "compact" | "raw"` controls the text format on `skill` and `skill_query`.
+
+The optional **Code Mode façade** (`mcp/code-mode/server.mjs`) exposes only `search` and `execute`: the agent writes JavaScript that calls `tools.onto.<name>(args)` in a worker thread, keeping intermediate results out of model context. See [`code-mode/README.md`](code-mode/README.md).
 
 ---
 
