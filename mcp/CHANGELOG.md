@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
 ### Added
 
 - **Compact, task-aware default `skill` view** — an exact skill lookup now returns a compact `structuredContent` (`view: "compact"`, `schema_version: 2`) with skill metadata, package root + file manifest (scripts/config/data), a bounded `context` (default 8000 chars, `budget` 512–50000), optional `task` BM25 ranking, `chars`, `truncated` and inclusion counts; `view: "full"` preserves the legacy full object. Code-mode clients no longer receive the entire skill graph by default.

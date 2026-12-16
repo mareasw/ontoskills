@@ -8,6 +8,7 @@ data/
 skills/*.md
 !skills/README.md
 !skills/TASK_EVAL.md
+!skills/COMPACT_EVAL.md
 
 # Rust build artifacts
 ontomcp-bench/target/
