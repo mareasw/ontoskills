@@ -24,6 +24,17 @@ from pathlib import Path
 ARMS = ["baseline+nohints", "acp+hints", "acp-mcp+hints"]
 
 
+def filter_expected(expected: list[str], only_tasks: list[str] | None) -> list[str]:
+    """Restrict the analysis to an explicit pre-registered task subset."""
+    if not only_tasks:
+        return list(expected)
+    wanted = set(only_tasks)
+    unknown = sorted(wanted - set(expected))
+    if unknown:
+        raise ValueError(f"Unknown task IDs in --only-tasks: {', '.join(unknown)}")
+    return [tid for tid in expected if tid in wanted]
+
+
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float, float]:
     if n <= 0:
         return 0.0, 0.0, 0.0
@@ -247,8 +258,11 @@ def render(
     reference: str,
     overlay_dir: Path | None = None,
     baseline_overlay: Path | None = None,
+    only_tasks: list[str] | None = None,
 ) -> str:
-    expected = json.loads(tasks_file.read_text(encoding="utf-8"))["task_ids"]
+    expected = filter_expected(
+        json.loads(tasks_file.read_text(encoding="utf-8"))["task_ids"], only_tasks,
+    )
     loaded = {
         arm: load_arm(results_dir, arm, expected, overlay_root=overlay_dir)
         for arm in ARMS
@@ -317,16 +331,21 @@ def main() -> None:
                         help="fresh infrastructure re-run dir overlaying missing arm-task pairs")
     parser.add_argument("--baseline-overlay", type=Path, default=None,
                         help="overlay dir applied to --baseline-dir")
+    parser.add_argument("--only-tasks", default=None,
+                        help="comma-separated task IDs for a pre-registered sensitivity subset")
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args()
+    only_tasks = [x.strip() for x in args.only_tasks.split(",") if x.strip()] if args.only_tasks else None
     report = render(
         args.results_dir, args.baseline_dir, args.tasks_file, args.compare,
         args.reference, overlay_dir=args.overlay_dir,
-        baseline_overlay=args.baseline_overlay,
+        baseline_overlay=args.baseline_overlay, only_tasks=only_tasks,
     )
     print(report, end="")
     if args.json_out:
-        expected = json.loads(args.tasks_file.read_text(encoding="utf-8"))["task_ids"]
+        expected = filter_expected(
+            json.loads(args.tasks_file.read_text(encoding="utf-8"))["task_ids"], only_tasks,
+        )
         payload = {
             arm: load_arm(args.results_dir, arm, expected, overlay_root=args.overlay_dir)
             for arm in ARMS

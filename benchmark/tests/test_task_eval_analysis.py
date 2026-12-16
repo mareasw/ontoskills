@@ -7,6 +7,7 @@ from pathlib import Path
 from benchmark.skills.analyze_eval import (
     arm_summary,
     bootstrap_paired,
+    filter_expected,
     load_arm,
     mcnemar_exact,
     paired_compare,
@@ -91,3 +92,15 @@ def test_overlay_replaces_only_rerun_tasks(tmp_path):
     assert summary["passed"] == 2
     assert summary["build_failures"] == 0
     assert summary["total_tokens"] == 140
+
+
+def test_filter_expected_subset():
+    expected = ["t1", "t2", "t3"]
+    assert filter_expected(expected, None) == expected
+    assert filter_expected(expected, ["t3", "t1"]) == ["t1", "t3"]
+    try:
+        filter_expected(expected, ["nope"])
+    except ValueError as exc:
+        assert "nope" in str(exc)
+    else:
+        raise AssertionError("unknown task id was accepted")
