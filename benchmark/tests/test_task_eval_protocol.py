@@ -20,5 +20,6 @@ def test_frozen_task_list_matches_hash_and_protocol():
     assert digest == data["sha256_of_sorted_task_ids_newline_joined"]
     assert data["model"] == "opencode-go/deepseek-v4-flash"
     assert data["engine"] == "opencode"
+    assert data["engine_cli_version"] == "2.5.1"
     assert data["protocol"] == "benchmark/skills/TASK_EVAL.md"
     assert (ROOT / data["protocol"]).is_file()

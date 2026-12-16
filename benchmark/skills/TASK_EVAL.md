@@ -35,8 +35,8 @@ verifier; the prompt nudge differs by arm as tabled:
 | arm | skill delivery | prompt |
 |---|---|---|
 | `baseline+nohints` | none | no skill nudge |
-| `acp+hints` | `SKILL.md` files deployed into the agent skills directory | skill names nudge |
-| `acp-mcp+hints` | `ontomcp` binary, compiled TTLs and MCP config injected | skill names nudge |
+| `acp+hints` | `SKILL.md` files deployed into the agent skills directory | skill names + Read-tool nudge |
+| `acp-mcp+hints` | `ontomcp` binary, compiled TTLs and MCP config injected | skill names + `onto_skill` nudge |
 
 The taskwise runner runs all three cases for one task before moving to the next
 task (`--mode taskwise`), with two workers. With two workers the cost cap can
@@ -175,8 +175,10 @@ from the deterministic study.
   and is listed separately.
 - If more than 10 % of task-arm pairs in any arm fail before the agent runs
   (`build_ok=false` / setup or install / startup failure), the run is **not
-  publishable as a pass-rate comparison**. Fix the infrastructure and re-run all
-  missing arm-task pairs, keeping both original and re-run costs in cost totals.
+  publishable as a pass-rate comparison**. Fix the infrastructure and re-run the
+  missing arm-task pairs in a fresh output directory with the same frozen
+  settings; keep and sum both the original and re-run attempt costs, and report
+  both runs. Do not edit or delete the original state files.
 - Do not drop tasks because they are hard, noisy or failed. Any deviation is a
   dated amendment.
 - Publish raw per-task `results.json`, `score.json` and `chart_data.json` for

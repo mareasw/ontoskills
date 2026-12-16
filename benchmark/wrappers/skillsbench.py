@@ -637,6 +637,7 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             logger.exception("Trial failed for %s: %s", task_id, exc)
         finally:
+            duration_sec = time.perf_counter() - t0
             if trial is not None:
                 trial._error = error
                 try:
@@ -769,6 +770,7 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             logger.exception("MCP Trial failed for %s: %s", task_id, exc)
         finally:
+            duration_sec = time.perf_counter() - t0
             if trial is not None:
                 trial._error = error
                 try:
