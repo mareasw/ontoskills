@@ -9,6 +9,16 @@ candidate run must not start until the baseline run has finished and its raw
 artifacts are preserved. No candidate outcome has been inspected when this file
 is frozen.
 
+## Pre-run correction (2026-12-16, before any candidate attempt)
+
+The first copied binary hash in this file was from an ephemeral worktree that
+was removed during branch cleanup. The candidate binary was rebuilt from the
+same committed source (OntoMCP 1.3.0) into `/tmp/opencode/ontomcp-1.3.0` and
+its recorded SHA-256 was corrected to
+`16333da67f045f11eb14bb7e07b84f918a9412120fdcb69123fc36e303e24c05` before the
+first candidate attempt. No candidate data existed at this point; nothing else
+in this protocol changed.
+
 ## Question
 
 Does OntoMCP with the **compact, task-aware default skill view** and package
@@ -40,8 +50,9 @@ verifier and three arms are unchanged from `TASK_EVAL.md`.
   endpoint, external API spend $0); cost is reported 0/`cost_missing=true` as
   in Amendment 1–3 of `TASK_EVAL.md`.
 - Candidate OntoMCP: local release build from the commit containing this file
-  and the 1.3.0 version bump, SHA-256
-  `e10bc92e39ea407c66955f688e74f4ab5b88a5c7f350cb6b6a30d5e714e9da92`,
+  and the 1.3.0 version bump (stable copy at `/tmp/opencode/ontomcp-1.3.0`),
+  SHA-256
+  `16333da67f045f11eb14bb7e07b84f918a9412120fdcb69123fc36e303e24c05`,
   injected via `ONTOMCP_BIN_PATH`.
 - Output: fresh `benchmark/results/task-eval-2026-compact/` (do not reuse
   baseline state). Preflight `3d-scan-calc` is kept as the first frozen task,
@@ -56,7 +67,7 @@ export CASCADE_API_KEY=...             # env only; never commit or log
 export CASCADE_BASE_URL=http://100.64.236.108:8090/v1
 export OPENCODE_MODEL=cascade/default
 export ENGINE_SHA256=68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b
-export ONTOMCP_BIN_PATH=/tmp/opencode/onto-v3/mcp/target/release/ontomcp
+export ONTOMCP_BIN_PATH=/tmp/opencode/ontomcp-1.3.0
 TASKS=$(python3 -c 'import json; print(",".join(json.load(open("benchmark/skills/task_eval_tasks.json"))["task_ids"]))')
 
 # Preflight (fresh output directory)
