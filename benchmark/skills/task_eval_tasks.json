@@ -192,5 +192,7 @@
    "difficulty": "medium",
    "category": "financial-analysis"
   }
- ]
+ ],
+ "engine_cli_binary_sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
+ "observed_engine_cli_version": "2.5.1"
 }

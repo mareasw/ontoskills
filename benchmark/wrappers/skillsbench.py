@@ -212,14 +212,26 @@ def _result_metrics(
     usage = tokens if isinstance(tokens, dict) else {}
     input_tokens = int(usage.get("input", usage.get("input_tokens", 0)) or 0)
     output_tokens = int(usage.get("output", usage.get("output_tokens", 0)) or 0)
+    reasoning_tokens = int(usage.get("reasoning", usage.get("reasoning_tokens", 0)) or 0)
+    cache_read_tokens = int(usage.get("cache_read", usage.get("cache_read_tokens", 0)) or 0)
+    cache_write_tokens = int(usage.get("cache_write", usage.get("cache_write_tokens", 0)) or 0)
+    total_tokens = (
+        input_tokens + output_tokens + reasoning_tokens
+        + cache_read_tokens + cache_write_tokens
+    )
+    latency_ms = round((duration_sec or 0.0) * 1000, 1)
     return {
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
+        "reasoning_tokens": reasoning_tokens,
+        "cache_read_tokens": cache_read_tokens,
+        "cache_write_tokens": cache_write_tokens,
+        "total_tokens": total_tokens,
         "cost_usd": round(float(cost or 0.0), 6),
         "tool_calls": sum((tool_calls or {}).values()),
         "turns": num_turns,
-        "latency_ms": round((duration_sec or 0.0) * 1000, 1),
-        "total_latency_ms": round((duration_sec or 0.0) * 1000, 1),
+        "latency_ms": latency_ms,
+        "total_latency_ms": latency_ms,
     }
 
 
@@ -575,6 +587,7 @@ class SkillsBenchWrapper:
             logger.error("Trial error for %s: %s", task_id, error)
         except Exception as exc:
             error = str(exc)
+            duration_sec = time.perf_counter() - t0
             logger.exception("Trial failed for %s: %s", task_id, exc)
         finally:
             trial._error = error
@@ -700,6 +713,7 @@ class SkillsBenchWrapper:
             logger.error("MCP Trial error for %s: %s", task_id, error)
         except Exception as exc:
             error = str(exc)
+            duration_sec = time.perf_counter() - t0
             logger.exception("MCP Trial failed for %s: %s", task_id, exc)
         finally:
             trial._error = error

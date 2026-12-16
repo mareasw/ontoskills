@@ -83,12 +83,25 @@ def generate_chart_data(
         m = r.get("metrics", {}) or {}
         tid = r.get("task_id", "")
         sc = score_by_task.get(tid, {})
+        input_tokens = m.get("input_tokens", 0)
+        output_tokens = m.get("output_tokens", 0)
+        reasoning_tokens = m.get("reasoning_tokens", 0)
+        cache_read_tokens = m.get("cache_read_tokens", 0)
+        cache_write_tokens = m.get("cache_write_tokens", 0)
+        total_tokens = m.get("total_tokens", 0) or (
+            input_tokens + output_tokens + reasoning_tokens
+            + cache_read_tokens + cache_write_tokens
+        )
         per_task.append({
             "task_id": tid,
             "reward": sc.get("reward", r.get("reward", 0)),
             "passed": sc.get("passed", r.get("passed", False)),
-            "input_tokens": m.get("input_tokens", 0),
-            "output_tokens": m.get("output_tokens", 0),
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "reasoning_tokens": reasoning_tokens,
+            "cache_read_tokens": cache_read_tokens,
+            "cache_write_tokens": cache_write_tokens,
+            "total_tokens": total_tokens,
             "latency_ms": m.get("latency_ms") if m.get("latency_ms") is not None else m.get("total_latency_ms", 0),
             "tool_calls": m.get("tool_calls", 0),
             "cost_usd": m.get("cost_usd", 0),
@@ -106,6 +119,12 @@ def generate_chart_data(
         "total_tasks": score.get("total_tasks", len(results)) if score else len(results),
         "avg_input_tokens": sum(t[0] for t in valid_tokens) / len(valid_tokens) if valid_tokens else 0,
         "avg_output_tokens": sum(t[1] for t in valid_tokens) / len(valid_tokens) if valid_tokens else 0,
+        "total_input_tokens": sum(r["input_tokens"] for r in per_task),
+        "total_output_tokens": sum(r["output_tokens"] for r in per_task),
+        "total_reasoning_tokens": sum(r["reasoning_tokens"] for r in per_task),
+        "total_cache_read_tokens": sum(r["cache_read_tokens"] for r in per_task),
+        "total_cache_write_tokens": sum(r["cache_write_tokens"] for r in per_task),
+        "total_tokens": sum(r["total_tokens"] for r in per_task),
         "total_cost_usd": sum(r["cost_usd"] for r in per_task),
     }
 

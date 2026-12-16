@@ -84,6 +84,7 @@ class OpencodeEngine(AgentEngine):
         tool_counts: dict[str, int] = {}
         total_tokens: dict[str, int] = {}
         total_cost = 0.0
+        steps = 0
 
         for line in stdout.strip().split("\n"):
             line = line.strip()
@@ -105,6 +106,7 @@ class OpencodeEngine(AgentEngine):
 
             if ev_type == "step_finish" and isinstance(part, dict):
                 if part.get("type") == "step-finish":
+                    steps += 1
                     _merge_token_usage(total_tokens, part.get("tokens"))
                     cost = part.get("cost", 0.0)
                     if isinstance(cost, (int, float)) and not isinstance(cost, bool):
@@ -113,7 +115,7 @@ class OpencodeEngine(AgentEngine):
         output.tool_calls = tool_counts
         output.tokens = total_tokens
         output.cost = total_cost
-        output.num_turns = sum(tool_counts.values())
+        output.num_turns = steps
         return output
 
     def mcp_config(self, ontomcp_path: str, ontology_root: str) -> tuple[str, str] | None:

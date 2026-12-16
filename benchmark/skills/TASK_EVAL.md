@@ -50,7 +50,12 @@ run is handled by the infrastructure rule below; it is not silently replaced.
 
 ## Engine, model and settings
 
-- Engine: `opencode` CLI, harness-pinned version `1.14.48`.
+- Engine: `opencode` CLI. The harness uploads the local binary at
+  `~/.opencode/bin/opencode`; observed on 2026-12-16 as `opencode v2.5.1`,
+  SHA-256 `68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b`
+  (also recorded in `task_eval_tasks.json`). Verify the version and hash before
+  running; if they differ, stop and amend the protocol. The `_OPENCODE_VERSION`
+  constant in `benchmark/engines/opencode.py` is only the download hint.
 - Model: `opencode-go/deepseek-v4-flash` (`OPENCODE_MODEL`), no temperature
   overrides, same for all arms. If the provider no longer serves this ID, stop
   before running and amend the protocol with the replacement ID.
@@ -58,7 +63,9 @@ run is handled by the infrastructure rule below; it is not silently replaced.
   --workers 2 --attempts 1 --only-tasks <frozen list>`.
 - `--attempts 1`: one counted attempt per task per arm. Failed solutions are not
   retried. Rate-limit retries use the existing harness backoff and are not
-  counted as attempts, but their usage and cost are included in totals.
+  counted as attempts; their attempt rows are kept in `benchmark_state.json`
+  (counted=false) and any reported usage/cost there is included in cost totals
+  during analysis.
 - Skill nudge and MCP tool naming are the harness defaults from
   `benchmark/wrappers/skillsbench.py` and `benchmark/engines/opencode.py`.
 - Runtime binary: `~/.ontoskills/bin/ontomcp` from release v1.2.0.
@@ -94,16 +101,22 @@ Secondary outcomes:
 - pass count and pass rate with 95 % Wilson intervals per arm;
 - paired pass difference (MCP minus traditional), exact two-sided McNemar test
   and a paired bootstrap 95 % confidence interval (10,000 resamples, seed 42);
-- per-task reward, tool calls, turns and wall latency;
+- per-task reward, tool calls, turns and wall latency (`turns` = number of
+  agent steps: `step_finish` events for opencode, `num_turns` for claude);
 - token usage and cost per attempt and per arm, from the `metrics` object now
   written into `state.json` / `results.json` / `chart_data.json`:
-  `input_tokens`, `output_tokens`, `cost_usd`, `tool_calls`, `turns`,
-  `latency_ms`. Opencode usage is summed from `step_finish` events and
-  `cost_usd` is the provider-reported `step_finish.cost` in USD.
+  `input_tokens`, `output_tokens`, `reasoning_tokens`, `cache_read_tokens`,
+  `cache_write_tokens`, `total_tokens`, `cost_usd`, `tool_calls`, `turns`,
+  `latency_ms`. Opencode usage is summed from `step_finish` events (its
+  `tokens.total` equals the sum of the four token categories plus reasoning on
+  observed logs) and `cost_usd` is the provider-reported `step_finish.cost` in
+  USD. `results.json`/`chart_data.json` retain one (the counted) attempt per
+  task; arm totals also include uncounted rate-limit attempt rows from
+  `benchmark_state.json`.
 - missing usage is counted and reported; if any arm has missing/zero cost or
-  tokens on more than 10 % of attempts, token/cost comparisons are withheld and
-  only pass/reward results are reported; missing usage is never silently
-  replaced with zero.
+  tokens on more than 10 % of counted attempts, token/cost comparisons are
+  withheld and only pass/reward results are reported; missing usage is never
+  silently replaced with zero.
 
 The primary claim is two-sided: report a difference in pass rate only if the
 paired difference favours one arm and McNemar `p < 0.05`; otherwise report a tie
@@ -128,9 +141,10 @@ from the deterministic study.
 ## Budget and stopping rule
 
 **Blocked on explicit authorisation.** No dollar cap has been approved and no
-live call may be made. The earlier planning estimate for a full run was
-$50–$250 in API cost and several days of wall time; that is an estimate, not a
-quote. Before any live call, write the approved USD cap and date here:
+live call may be made. For context, the surviving 48 stdout logs of the May
+2026 pilot contain **$0.54** in provider-reported `step_finish.cost` across the
+two skill arms; some attempts/logs are missing and that is not a quote for a
+new run. Before any live call, write the approved USD cap and date here:
 
 - Approved cap: ______________________ (not set)
 - Authorised by/date: ______________________ (not set)

@@ -10,8 +10,10 @@ from benchmark.engines.opencode import OpencodeEngine
 class TestOpencodeParsing:
     def test_accumulates_tokens_and_cost_across_steps(self):
         events = [
+            "Performing one time database migration, may take a few minutes...",
             {"type": "tool_use", "part": {"type": "tool", "tool": "onto_skill"}},
             {"type": "tool_use", "part": {"type": "tool", "tool": "bash"}},
+            {"type": "tool_use", "part": {"type": "tool", "tool": "read"}},
             {
                 "type": "step_finish",
                 "part": {
@@ -45,7 +47,7 @@ class TestOpencodeParsing:
 
         parsed = OpencodeEngine().parse_output(stdout)
 
-        assert parsed.tool_calls == {"onto_skill": 1, "bash": 1}
+        assert parsed.tool_calls == {"onto_skill": 1, "bash": 1, "read": 1}
         assert parsed.num_turns == 2
         assert parsed.tokens == {
             "input": 1600,

@@ -29,7 +29,13 @@ class TestBuildTrialResultMetrics:
             None,
             tool_calls={"onto_skill": 1, "bash": 2},
             duration_sec=2.5,
-            tokens={"input": 1000, "output": 200, "cache_read": 50},
+            tokens={
+                "input": 1000,
+                "output": 200,
+                "reasoning": 30,
+                "cache_read": 50,
+                "cache_write": 10,
+            },
             cost=0.0123456,
             num_turns=3,
         )
@@ -40,6 +46,10 @@ class TestBuildTrialResultMetrics:
         assert result["metrics"] == {
             "input_tokens": 1000,
             "output_tokens": 200,
+            "reasoning_tokens": 30,
+            "cache_read_tokens": 50,
+            "cache_write_tokens": 10,
+            "total_tokens": 1290,
             "cost_usd": 0.012346,
             "tool_calls": 3,
             "turns": 3,
@@ -62,6 +72,7 @@ class TestBuildTrialResultMetrics:
         assert result["build_ok"] is False
         assert result["metrics"]["input_tokens"] == 10
         assert result["metrics"]["output_tokens"] == 2
+        assert result["metrics"]["total_tokens"] == 12
         assert result["metrics"]["cost_usd"] == 0.0005
         assert result["metrics"]["tool_calls"] == 0
         assert result["metrics"]["turns"] == 0
@@ -96,10 +107,14 @@ class TestBuildTrialResultMetrics:
         first = chart["per_task"][0]
         assert first["input_tokens"] == 100
         assert first["output_tokens"] == 20
+        assert first["total_tokens"] == 120
         assert first["cost_usd"] == 0.002
         assert first["latency_ms"] == 1500.0
         assert first["tool_calls"] == 1
         assert first["num_turns"] == 2
         assert chart["summary"]["avg_input_tokens"] == 200
         assert chart["summary"]["avg_output_tokens"] == 30
+        assert chart["summary"]["total_input_tokens"] == 400
+        assert chart["summary"]["total_output_tokens"] == 60
+        assert chart["summary"]["total_tokens"] == 460
         assert chart["summary"]["total_cost_usd"] == 0.006
