@@ -19,18 +19,23 @@ cd ontoskills
 npx ontoskills install core
 export PATH="$HOME/.ontoskills/bin:$PATH"
 
-ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb -n 1
 ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
 ```
 
-`ask` is deterministic and calls no model. Output includes the claim, its
-document, page, section and verbatim quote:
+`ask` is deterministic and calls no model. The `-n 1` flag limits the answer
+to one citation; the full output is:
 
 ```text
+Question: What counts as a voucher in accounting records?
+
 == Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
   TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
       source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
       quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+
+Documents answering: 1 (TNA_ACCOUNTING)
+note: this answer cites one document; the demo's exit criterion is at least two per question.
 ```
 
 `view` writes `examples/demo-kb/view.html`, a self-contained read-only page with
@@ -95,14 +100,24 @@ knowledge base does not.
 
 ## Use it from your agent (MCP)
 
-OntoMCP exposes three read-only document tools: `documents_ask`, `documents_claim` and `documents_query`. Point the runtime at a knowledge base with `ONTOSKILLS_KB_ROOT`, or pass `kb` on each call. For the prebuilt demo KB, an MCP client config (Claude Code `.mcp.json`, Cursor or Codex JSON) is:
+Install the runtime once (this also installs the core ontology at
+`~/.ontoskills/ontologies/core.ttl`):
+
+```bash
+npx ontoskills install mcp
+```
+
+OntoMCP exposes three read-only document tools: `documents_ask`,
+`documents_claim` and `documents_query`. Point the runtime at a knowledge base
+with `ONTOSKILLS_KB_ROOT`, or pass `kb` on each call. For the prebuilt demo KB,
+a manual config for Claude Code (`.mcp.json`) or Cursor (`.cursor/mcp.json`) is:
 
 ```json
 {
   "mcpServers": {
     "onto": {
       "command": "/home/you/.ontoskills/bin/ontomcp",
-      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "args": [],
       "env": {
         "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
       }
@@ -111,24 +126,37 @@ OntoMCP exposes three read-only document tools: `documents_ask`, `documents_clai
 }
 ```
 
-Replace `/home/you` and the path to the clone with your own. Then ask your agent, or call the tool directly:
+Replace `/home/you` and the path to the clone with your own. `ontomcp` reads the
+installed ontology from `~/.ontoskills/ontologies` by default; `--ontology-root
+<dir>` overrides it and must point to an installed ontology tree. For Codex,
+configure it with `npx ontoskills install mcp --codex` and set
+`ONTOSKILLS_KB_ROOT` in the environment (or pass `kb` on each call).
+
+Then ask your agent, or call the tool directly:
 
 ```json
 {
   "q": "What counts as a voucher in accounting records?",
-  "k": 2
+  "k": 1
 }
 ```
 
-The tool returns each claim with its document, page, section and verbatim quote:
+The tool returns:
 
 ```text
-TNA_ACCOUNTING-0017 · p. 8 · Vouchers
-Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
-quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
+  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+
+Documents answering: 1 (TNA_ACCOUNTING)
 ```
 
-`documents_claim` opens one claim by id with every evidence item and verifier verdict; `documents_query` runs read-only SPARQL over the `doc:` graph. Parameters and response shapes are in the [MCP reference](/docs/mcp/). The [policy and compliance use case](/use-cases/policy-compliance/) walks through the same demo end to end.
+`documents_claim` opens one claim by id with every evidence item and verifier
+verdict; `documents_query` runs read-only SPARQL over the `doc:` graph.
+Parameters and response shapes are in the [MCP reference](/docs/mcp/). The
+[policy and compliance use case](/use-cases/policy-compliance/) walks through
+the same demo end to end.
 
 ## Measured envelope
 

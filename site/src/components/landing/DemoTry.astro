@@ -34,7 +34,7 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
         </p>
 
         <div class="mb-6">
-          <CommandSnippet command={t.command} label={t.commandLabel} compact />
+          <CommandSnippet command={t.command} label={t.commandLabel} compact copyLabel={t.copy} copiedLabel={t.copied} failedLabel={t.copyFailed} />
         </div>
 
         <div class="flex flex-wrap gap-3">
@@ -50,12 +50,13 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
       <div class="border border-white/10 bg-bg-elevated rounded-2xl overflow-hidden shadow-2xl">
         <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-white/10">
           <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-muted">examples/demo-kb</span>
-          <span class="font-mono text-[11px] text-[#85f496]">verifier: 528 / 528 ok</span>
+          <span class="font-mono text-[11px] text-[#85f496]">{t.verifier}</span>
         </div>
-        <div class="p-5 font-mono text-[12px] leading-relaxed text-text-secondary">
-          <div class="text-[#52c7e8] mb-3">{t.outputTitle}</div>
-          <p class="text-text-primary whitespace-pre-wrap mb-3">{t.outputStatement}</p>
-          <p class="text-text-muted whitespace-pre-wrap mb-2">quote: {t.outputQuote}</p>
+        <div class="p-5 font-mono text-[12px] leading-relaxed text-text-secondary overflow-x-auto">
+          <p class="text-[#52c7e8] whitespace-pre mb-2">{t.outputHeading}</p>
+          <p class="text-text-primary whitespace-pre mb-2">{t.outputStatement}</p>
+          <p class="text-text-muted whitespace-pre mb-1">{t.outputSource}</p>
+          <p class="text-text-muted whitespace-pre mb-3">{t.outputQuote}</p>
           <p class="text-[11px] text-text-muted/80">{t.outputNote}</p>
         </div>
       </div>

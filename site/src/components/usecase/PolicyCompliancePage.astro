@@ -10,8 +10,8 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const zh = lang === 'zh';
 const prefix = zh ? '/zh' : '';
-const docs = (path: string) => `${prefix}/docs/${path}`;
-const page = (path: string) => `${prefix}/${path}`;
+const docs = (path: string) => `${prefix}/docs/${path}/`;
+const page = (path: string) => `${prefix}/${path}/`;
 
 const copy = zh ? {
   title: '政策与合规用例 — OntoSkills',
@@ -31,9 +31,9 @@ cd ontoskills
 npx ontoskills install core
 export PATH="$HOME/.ontoskills/bin:$PATH"
 
-ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb -n 1
 ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt`,
-  tryNote: 'ask 是确定性的，不调用模型；view 会写出一个自包含的只读 HTML 页面，展示每条声明及其校验标记。',
+  tryNote: 'ask 是确定性的，不调用模型；-n 1 只显示一条引用，便于阅读。view 会写出一个自包含的只读 HTML 页面，展示每条声明及其校验标记。',
   demoTitle: '演示里有什么',
   demoDocs: [
     'The Mid-Tier Contract — Core Terms（英国）',
@@ -47,28 +47,34 @@ ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.
     { value: '6', label: '公开文档' },
     { value: '528', label: '已校验声明' },
     { value: '100 %', label: '校验器 ok' },
-    { value: '0', label: '每次查询的 API key' },
+    { value: '0', label: '查询所需 API key' },
   ],
-  outputTitle: '一条真实答案的样子',
-  outputCode: `== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]
+  outputTitle: '一条真实答案的样子（-n 1）',
+  outputCode: `Question: What counts as a voucher in accounting records?
+
+== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
   TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
       source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
-      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"`,
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+
+Documents answering: 1 (TNA_ACCOUNTING)
+note: this answer cites one document; the demo's exit criterion is at least two per question.`,
+  outputNote: '以上是 ontocore ask ... -n 1 的真实输出；只有一份文档回答时，CLI 会附加最后一行提示。',
   pipelineTitle: '流程如何工作',
   pipeline: [
-    { title: '来源', text: '一个包含 PDF、DOCX、HTML 或纯文本的目录。演示包含合同条款、框架和保留期限表。' },
+    { title: '来源', text: '一个包含 PDF、DOCX/ODT、HTML、Markdown 或纯文本的目录。演示包含合同条款、框架和保留期限表。' },
     { title: 'OntoCore', text: '把每个陈述编译为原子声明：陈述、情态、主体、条件和证据。编译器从不写引文：引文和定位信息从分段后的文本中复制。' },
     { title: '校验器', text: '确定性检查：逐字引文、定位信息、页码、章节和数字。未通过的声明以 weak / no 标记显示在 view 中，ask 只引用通过的声明。' },
     { title: 'OntoMCP', text: '本地 Rust 运行时，通过 documents_ask、documents_claim、documents_query 三个只读工具提供知识库。查询时不调用模型，也不联网。' },
   ],
   mcpTitle: '在你的智能体中通过 MCP 使用',
-  mcpLede: 'OntoMCP 暴露三个只读文档工具。把 ONTOSKILLS_KB_ROOT 指向演示知识库（或在每次调用时传入 kb）。',
-  mcpConfigTitle: 'MCP 配置示例（Claude Code .mcp.json）',
+  mcpLede: '先运行 npx ontoskills install mcp 安装运行时（它会安装 ontomcp 和核心本体 ~/.ontoskills/ontologies/core.ttl）。OntoMCP 暴露三个只读文档工具：把 ONTOSKILLS_KB_ROOT 指向演示知识库，或在每次调用时传入 kb。',
+  mcpConfigTitle: '手动 MCP 配置示例（Claude Code .mcp.json 或 Cursor .cursor/mcp.json）',
   mcpConfig: `{
   "mcpServers": {
     "onto": {
       "command": "/home/you/.ontoskills/bin/ontomcp",
-      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "args": [],
       "env": {
         "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
       }
@@ -78,10 +84,10 @@ ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.
   mcpCallTitle: '调用示例',
   mcpCall: `documents_ask({
   q: "What counts as a voucher in accounting records?",
-  k: 2
+  k: 1
 })`,
-  mcpResult: '→ TNA_ACCOUNTING-0017 · p. 8 · Vouchers\n   quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"',
-  mcpNote: '完整配置与工具参数见',
+  mcpResult: '== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))\n  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.\n      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers\n      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"\n\nDocuments answering: 1 (TNA_ACCOUNTING)',
+  mcpNote: '把 /home/you 和克隆路径换成你自己的；ontomcp 默认读取 ~/.ontoskills/ontologies。Codex 用 npx ontoskills install mcp --codex 配置。完整配置与工具参数见',
   mcpDocsText: 'MCP 运行时',
   compileTitle: '编译你自己的文档目录',
   compileLede: '同样的流水线可以处理你自己的文档。先看下界估算——它不调用 API——再决定是否付费编译。',
@@ -92,8 +98,8 @@ ontocore view --kb kb`,
   compileNote: '编译需要 OpenAI 兼容模型（OPENAI_API_KEY，可选 OPENAI_BASE_URL、OPENAI_MODEL）。在完整的 14 文档演示语料上，一次运行得到 556 页、5,680 条声明，校验器 99.8 % ok，花费 $1.27。',
   limitsTitle: '局限与诚实边界',
   limits: [
-    '<strong>演示是子集</strong>：六份公开文档是从 14 文档演示语料中选出的，不是开放语料检索的声明。',
-    '<strong>检索仍需改进</strong>：在 20 个问题的金集上，当前排序器命中 16/20、召回 0.658；预注册门槛是 18/20 和 0.60 recall，命中率仍未达标（2026-12-15 复测）。',
+    '<strong>演示是子集</strong>：六份公开文档选自 14 份文档的演示语料；这并不是对开放语料检索能力的断言。',
+    '<strong>检索仍需改进</strong>：在 20 个问题的标准问题集上，当前排序器命中 16/20、召回率 0.658；预注册门槛是 18/20 和召回率 0.60，命中率仍未达标（2026-12-15 复测）。',
     '<strong>单一模型、单一语言、一次运行</strong>：完整语料使用 deepseek-v4.1-flash、temperature 0；度量是词法的，偏向逐字文本。',
     '<strong>查询时零模型</strong>：ask 只返回排序后的声明与引用；没有模型在查询时生成答案。',
   ],
@@ -122,9 +128,9 @@ cd ontoskills
 npx ontoskills install core
 export PATH="$HOME/.ontoskills/bin:$PATH"
 
-ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb -n 1
 ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt`,
-  tryNote: 'ask is deterministic and calls no model; view writes a self-contained read-only HTML page showing every claim and its verifier badge.',
+  tryNote: 'ask is deterministic and calls no model; -n 1 limits the answer to one citation for readability. view writes a self-contained read-only HTML page showing every claim and its verifier badge.',
   demoTitle: 'What is in the demo',
   demoDocs: [
     'The Mid-Tier Contract — Core Terms (UK)',
@@ -138,28 +144,34 @@ ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.
     { value: '6', label: 'public documents' },
     { value: '528', label: 'verified claims' },
     { value: '100 %', label: 'verifier ok' },
-    { value: '0', label: 'API keys per query' },
+    { value: '0', label: 'API keys needed for queries' },
   ],
-  outputTitle: 'What a real answer looks like',
-  outputCode: `== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]
+  outputTitle: 'What a real answer looks like (-n 1)',
+  outputCode: `Question: What counts as a voucher in accounting records?
+
+== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
   TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
       source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
-      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"`,
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+
+Documents answering: 1 (TNA_ACCOUNTING)
+note: this answer cites one document; the demo's exit criterion is at least two per question.`,
+  outputNote: 'This is the real output of ontocore ask ... -n 1; the CLI adds the final note when only one document answers.',
   pipelineTitle: 'How the pipeline works',
   pipeline: [
-    { title: 'Sources', text: 'A folder of PDF, DOCX, HTML or plain text. The demo contains contract terms, frameworks and retention schedules.' },
+    { title: 'Sources', text: 'A folder of PDF, DOCX/ODT, HTML, Markdown or plain text. The demo contains contract terms, frameworks and retention schedules.' },
     { title: 'OntoCore', text: 'Compiles each statement into an atomic claim: statement, modality, actor, conditions and evidence. The compiler never writes a quote: quotes and locators are copied from the segmented text.' },
     { title: 'Verifier', text: 'Deterministic checks: verbatim quote, locator, page, section and numbers. Claims that do not pass stay visible as weak / no in view; ask cites only claims that passed.' },
     { title: 'OntoMCP', text: 'Local Rust runtime serving the knowledge base through three read-only tools: documents_ask, documents_claim and documents_query. No model call and no network at query time.' },
   ],
   mcpTitle: 'Use it from your agent (MCP)',
-  mcpLede: 'OntoMCP exposes three read-only document tools. Point ONTOSKILLS_KB_ROOT at the demo knowledge base (or pass kb on each call).',
-  mcpConfigTitle: 'Example MCP config (Claude Code .mcp.json)',
+  mcpLede: 'Install the runtime first: npx ontoskills install mcp (installs ontomcp and the core ontology at ~/.ontoskills/ontologies/core.ttl). OntoMCP exposes three read-only document tools: point ONTOSKILLS_KB_ROOT at the demo knowledge base, or pass kb on each call.',
+  mcpConfigTitle: 'Manual MCP config (Claude Code .mcp.json or Cursor .cursor/mcp.json)',
   mcpConfig: `{
   "mcpServers": {
     "onto": {
       "command": "/home/you/.ontoskills/bin/ontomcp",
-      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "args": [],
       "env": {
         "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
       }
@@ -169,10 +181,10 @@ ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.
   mcpCallTitle: 'Example call',
   mcpCall: `documents_ask({
   q: "What counts as a voucher in accounting records?",
-  k: 2
+  k: 1
 })`,
-  mcpResult: '→ TNA_ACCOUNTING-0017 · p. 8 · Vouchers\n   quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"',
-  mcpNote: 'Full client setup and tool parameters:',
+  mcpResult: '== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))\n  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.\n      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers\n      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"\n\nDocuments answering: 1 (TNA_ACCOUNTING)',
+  mcpNote: 'Replace /home/you and the clone path with your own; ontomcp reads ~/.ontoskills/ontologies by default. For Codex use npx ontoskills install mcp --codex. Full client setup and tool parameters:',
   mcpDocsText: 'MCP runtime',
   compileTitle: 'Compile your own folder',
   compileLede: 'The same pipeline works on your documents. Start with the lower-bound estimate — it calls no API — before paying for a compile.',
@@ -183,7 +195,7 @@ ontocore view --kb kb`,
   compileNote: 'Compiling needs an OpenAI-compatible model (OPENAI_API_KEY, optional OPENAI_BASE_URL and OPENAI_MODEL). On the full 14-document demo corpus, one run produced 5,680 claims from 556 pages with 99.8 % ok at the verifier, for $1.27.',
   limitsTitle: 'Limits and honesty',
   limits: [
-    '<strong>The demo is a subset</strong>: the six public documents are selected from the 14-document demo corpus; this is not an open-corpus retrieval claim.',
+    '<strong>The demo is a subset</strong>: the six public documents are selected from the 14-document demo corpus; this is not a claim about open-corpus retrieval.',
     '<strong>Retrieval still needs work</strong>: on the 20-question gold set the current ranker hits 16/20 with recall 0.658; the pre-registered gate is 18/20 and 0.60 recall, so the hit rate still misses (re-measured 2026-12-15).',
     '<strong>One model, one language, one run</strong>: the full corpus used deepseek-v4.1-flash at temperature 0; the metric is lexical and rewards verbatim text.',
     '<strong>No model at query time</strong>: ask returns ranked claims and citations; no model generates an answer at query time.',
@@ -249,6 +261,7 @@ ontocore view --kb kb`,
       <div class="section-shell narrow-shell">
         <h2>{copy.outputTitle}</h2>
         <pre class="code-block wrap"><code>{copy.outputCode}</code></pre>
+        <p class="fine-print">{copy.outputNote}</p>
       </div>
     </section>
 
@@ -308,7 +321,12 @@ ontocore view --kb kb`,
         <ul class="link-list">
           {copy.links.map(link => (
             <li>
-              <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener' : undefined}
+                aria-label={link.external ? (zh ? `${link.label}（在新标签页打开）` : `${link.label} (opens in a new tab)`) : undefined}
+              >
                 {link.label} →
               </a>
             </li>
@@ -321,12 +339,12 @@ ontocore view --kb kb`,
       <div class="section-shell narrow-shell">
         <div class="cta-box">
           <p class="cta-text">
-            {zh ? '仓库中的全部内容都可复现：协议、表格和演示知识库。' : 'Everything is in the repository: protocol, tables and the demo knowledge base.'}
+            {zh ? '演示知识库、协议和表格都在仓库中；用于度量的语料和完整运行输出保留在本地。' : 'The demo knowledge base, protocols and tables are in the repository; measured corpora and full run outputs stay local.'}
           </p>
           <div class="cta-links">
             <a href={page('benchmark')}>{zh ? '基准测试页' : 'Benchmark page'} →</a>
             <a href={docs('documents')}>{zh ? '文档知识库' : 'Document knowledge base'} →</a>
-            <a href="https://github.com/mareasw/ontoskills/tree/main/examples/demo-kb" target="_blank" rel="noopener">{zh ? 'demo-kb（GitHub）' : 'demo-kb on GitHub'} →</a>
+            <a href="https://github.com/mareasw/ontoskills/tree/main/examples/demo-kb" target="_blank" rel="noopener" aria-label={zh ? 'demo-kb（GitHub）（在新标签页打开）' : 'demo-kb on GitHub (opens in a new tab)'}>{zh ? 'demo-kb（GitHub）' : 'demo-kb on GitHub'} →</a>
           </div>
         </div>
       </div>

@@ -18,17 +18,22 @@ cd ontoskills
 npx ontoskills install core
 export PATH="$HOME/.ontoskills/bin:$PATH"
 
-ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb
+ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb -n 1
 ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
 ```
 
-`ask` 是确定性的，不调用模型。输出包含声明、文档、页码、章节和逐字引文：
+`ask` 是确定性的，不调用模型。`-n 1` 把答案限制为一条引用；完整输出如下：
 
 ```text
+Question: What counts as a voucher in accounting records?
+
 == Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
   TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
       source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
       quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+
+Documents answering: 1 (TNA_ACCOUNTING)
+note: this answer cites one document; the demo's exit criterion is at least two per question.
 ```
 
 `view` 会写入 `examples/demo-kb/view.html`，这是一个自包含的只读页面，展示每条声明及其校验标记。子集的来源说明见 `examples/demo-kb/README.md`。
@@ -83,14 +88,20 @@ ontocore view --kb kb                          # 自包含的只读 HTML 视图
 
 ## 在你的智能体中通过 MCP 使用
 
-OntoMCP 通过三个只读文档工具提供知识库：`documents_ask`、`documents_claim` 和 `documents_query`。用 `ONTOSKILLS_KB_ROOT` 指向知识库，或在每次调用时传入 `kb`。对于预构建的演示知识库，MCP 客户端配置（Claude Code 的 `.mcp.json`、Cursor 或 Codex JSON）如下：
+先安装一次运行时（同时会安装核心本体到 `~/.ontoskills/ontologies/core.ttl`）：
+
+```bash
+npx ontoskills install mcp
+```
+
+OntoMCP 通过三个只读文档工具提供知识库：`documents_ask`、`documents_claim` 和 `documents_query`。用 `ONTOSKILLS_KB_ROOT` 指向知识库，或在每次调用时传入 `kb`。对于预构建的演示知识库，Claude Code（`.mcp.json`）或 Cursor（`.cursor/mcp.json`）的手动配置如下：
 
 ```json
 {
   "mcpServers": {
     "onto": {
       "command": "/home/you/.ontoskills/bin/ontomcp",
-      "args": ["--ontology-root", "/home/you/.ontoskills/ontologies"],
+      "args": [],
       "env": {
         "ONTOSKILLS_KB_ROOT": "/absolute/path/to/ontoskills/examples/demo-kb"
       }
@@ -99,21 +110,26 @@ OntoMCP 通过三个只读文档工具提供知识库：`documents_ask`、`docum
 }
 ```
 
-把 `/home/you` 和克隆路径换成你自己的。然后可以直接问智能体，或直接调用工具：
+把 `/home/you` 和克隆路径换成你自己的。`ontomcp` 默认读取 `~/.ontoskills/ontologies` 中已安装的本体；`--ontology-root <dir>` 可以覆盖它，该目录必须是已安装的本体树。Codex 可用 `npx ontoskills install mcp --codex` 配置，并在环境中设置 `ONTOSKILLS_KB_ROOT`（或在每次调用时传入 `kb`）。
+
+然后可以直接问智能体，或直接调用工具：
 
 ```json
 {
   "q": "What counts as a voucher in accounting records?",
-  "k": 2
+  "k": 1
 }
 ```
 
-工具会返回每条声明及其文档、页码、章节和逐字引文：
+工具会返回：
 
 ```text
-TNA_ACCOUNTING-0017 · p. 8 · Vouchers
-Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
-quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))
+  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.
+      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers
+      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"
+
+Documents answering: 1 (TNA_ACCOUNTING)
 ```
 
 `documents_claim` 按 id 打开单条声明及其全部证据和校验结论；`documents_query` 在 `doc:` 图上运行只读 SPARQL。参数与返回结构见 [MCP 参考](/zh/docs/mcp/)。[政策与合规用例](/zh/use-cases/policy-compliance/) 完整走了一遍同一个演示。
