@@ -62,7 +62,7 @@ class OpencodeEngine(AgentEngine):
 
     @property
     def env_vars(self) -> dict[str, str]:
-        return {
+        env = {
             "OPENCODE_API_KEY": os.environ.get("OPENCODE_API_KEY", ""),
             "HOME": "/root",
             "XDG_CACHE_HOME": "/tmp/opencode-cache",
@@ -70,6 +70,10 @@ class OpencodeEngine(AgentEngine):
             "XDG_DATA_HOME": "/tmp/opencode-data",
             "XDG_STATE_HOME": "/tmp/opencode-state",
         }
+        for key in ("CASCADE_API_KEY", "CASCADE_BASE_URL"):
+            if os.environ.get(key):
+                env[key] = os.environ[key]
+        return env
 
     def build_run_cmd(self, instruction: str) -> str:
         return (
@@ -121,15 +125,49 @@ class OpencodeEngine(AgentEngine):
         output.num_turns = steps
         return output
 
-    def mcp_config(self, ontomcp_path: str, ontology_root: str) -> tuple[str, str] | None:
-        content = json.dumps({
-            "mcp": {
-                "onto": {
-                    "type": "local",
-                    "command": [ontomcp_path, "--ontology-root", ontology_root],
-                    "enabled": True,
-                    "timeout": 120000,
+    def _provider_config(self) -> dict:
+        """Cascade provider block when a cascade/* model is selected.
+
+        The API key is referenced as an env placeholder, never written into
+        the config file itself.
+        """
+        api_key = os.environ.get("CASCADE_API_KEY", "")
+        base_url = os.environ.get("CASCADE_BASE_URL", "")
+        if not (api_key and base_url and self.model.startswith("cascade/")):
+            return {}
+        model_id = self.model.split("/", 1)[1]
+        return {
+            "$schema": "https://opencode.ai/config.json",
+            "provider": {
+                "cascade": {
+                    "npm": "@ai-sdk/openai-compatible",
+                    "name": "Cascade",
+                    "options": {
+                        "baseURL": base_url,
+                        "apiKey": "{env:CASCADE_API_KEY}",
+                        "headers": {"User-Agent": "ontoskills/1.0"},
+                    },
+                    "models": {
+                        model_id: {"name": model_id},
+                    },
                 }
+            },
+        }
+
+    def agent_config(self) -> tuple[str, str] | None:
+        config = self._provider_config()
+        if not config:
+            return None
+        return ("opencode.json", json.dumps(config, indent=2))
+
+    def mcp_config(self, ontomcp_path: str, ontology_root: str) -> tuple[str, str] | None:
+        config = self._provider_config()
+        config["mcp"] = {
+            "onto": {
+                "type": "local",
+                "command": [ontomcp_path, "--ontology-root", ontology_root],
+                "enabled": True,
+                "timeout": 120000,
             }
-        })
-        return ("opencode.json", content)
+        }
+        return ("opencode.json", json.dumps(config, indent=2))

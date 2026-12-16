@@ -1,7 +1,10 @@
 # Pre-registered task-level skill evaluation
 
-**Status: not run.** Protocol frozen on 2026-12-16. No API or GPU spend has
-been authorised for it; drafting this protocol made no model calls.
+**Status: protocol frozen on 2026-12-16; amended 2026-12-16 before the first
+counted attempt for the Cascade provider (see Amendment below).** The
+evaluation is run through the internal Cascade tailnet endpoint with no
+external API spend. No paid external API or GPU spend is authorised by this
+protocol.
 
 The deterministic [skill compilation study](README.md) measures what OntoCore
 preserves from `SKILL.md` and how much context OntoMCP returns. It does not
@@ -22,6 +25,34 @@ protocol defines a clean re-run, written before collecting any new data.
 If anything below changes after the first counted attempt, record it as a dated
 amendment with the reason; do not change endpoints, exclusions or tests
 retroactively.
+
+## Amendment 2026-12-16 — Cascade provider (before the first counted attempt)
+
+The maintainer authorised running this evaluation through the internal Cascade
+tailnet OpenAI-compatible endpoint instead of a paid external API. This
+amendment was written before any counted attempt; the frozen task set, arms,
+nudges, outcomes, analysis, infrastructure rules and denominator are unchanged.
+
+- Endpoint: `http://100.64.236.108:8090/v1` (tailnet only; passed as
+  `CASCADE_BASE_URL`).
+- Auth: `CASCADE_API_KEY` is read from the environment only and is never written
+  into the repository, config files or logs. The uploaded `opencode.json`
+  references `{env:CASCADE_API_KEY}` and the key is passed only in the
+  container environment.
+- Model: `OPENCODE_MODEL=cascade/default` through the `opencode` custom
+  provider named `cascade`; the stable `default` alias resolves to
+  `opencode-go/deepseek-v4.1-flash` at the endpoint (`GET /v1/aliases`).
+- Runtime/config: the same `opencode` v2.5.1 binary and SHA-256 as below. A
+  minimal `opencode.json` provider block is uploaded for every arm (merged with
+  the MCP block in `acp-mcp+hints`) with `User-Agent: ontoskills/1.0`; the API
+  key itself is not embedded in that file.
+- Budget: external API spend authorised = **$0** (internal endpoint; no paid
+  provider). The endpoint reports no pricing to `opencode`, so `cost_usd` is
+  `0` and `cost_missing=true`; monetary cost comparisons are withheld by the
+  missing-cost rule and the report gives pass/reward, token usage, tool calls
+  and latency. The preflight accepts `cost_missing=true` and requires
+  `usage_missing=false`. No `--max-cost-usd` cap applies to this internal
+  endpoint.
 
 ## Question and arms
 
@@ -67,12 +98,12 @@ run is handled by the infrastructure rule below; it is not silently replaced.
   with `--engine-sha256`; verify the version and hash before running; if they
   differ, stop and amend the protocol. The `_OPENCODE_VERSION` constant in
   `benchmark/engines/opencode.py` is only the download hint.
-- Model: `opencode-go/deepseek-v4-flash` (`OPENCODE_MODEL`), no temperature
-  overrides, same for all arms. If the provider no longer serves this ID, stop
-  before running and amend the protocol with the replacement ID.
+- Model: `cascade/default` via the Cascade provider amendment above
+  (`OPENCODE_MODEL=cascade/default`), no temperature overrides, same for all
+  arms. The endpoint alias maps to `opencode-go/deepseek-v4.1-flash`; if the
+  endpoint or alias mapping changes, stop before running and amend the protocol.
 - Harness: `benchmark/run.py --mode taskwise --engine opencode --no-shuffle
-  --workers 2 --attempts 1 --only-tasks <frozen list> --engine-sha256 <hash>
-  --max-cost-usd <approved cap>`.
+  --workers 2 --attempts 1 --only-tasks <frozen list> --engine-sha256 <hash>`.
 - `--attempts 1`: one counted attempt per task per arm. Failed solutions are not
   retried. Rate-limit retries use the existing harness backoff and do not
   advance the counted attempt counter; their attempt rows are kept in
@@ -88,38 +119,40 @@ run is handled by the infrastructure rule below; it is not silently replaced.
 
 ## Commands
 
-Not authorised until the budget section is filled. Define the frozen list and
-run the first task as a preflight, then run all 30 into the same output
-directory (the state files resume and skip the completed first task):
+The Cascade amendment authorises the internal endpoint with external API spend
+$0. Define the frozen list and run the first task as a preflight, then run all
+30 into the same output directory (the state files resume and skip the completed
+first task):
 
 ```bash
-export OPENCODE_API_KEY=...            # required for the live run
-export OPENCODE_MODEL=opencode-go/deepseek-v4-flash
+export CASCADE_API_KEY=...             # env only; never commit or log
+export CASCADE_BASE_URL=http://100.64.236.108:8090/v1
+export OPENCODE_MODEL=cascade/default
 export ENGINE_SHA256=68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b
 TASKS=$(python3 -c 'import json; print(",".join(json.load(open("benchmark/skills/task_eval_tasks.json"))["task_ids"]))')
-CAP=...                                # approved USD cap, filled after authorisation
 
 # 1) Preflight one task; inspect benchmark_state.json / results.json / chart_data.json
 python3 benchmark/run.py --mode taskwise --engine opencode \
   --only-tasks 3d-scan-calc --no-shuffle --workers 2 --attempts 1 \
-  --engine-sha256 "$ENGINE_SHA256" --max-cost-usd "$CAP" \
+  --engine-sha256 "$ENGINE_SHA256" \
   --output-dir benchmark/results/task-eval-2026
 
 # 2) Full run (same output directory, resumes the preflight task)
 python3 benchmark/run.py --mode taskwise --engine opencode \
   --only-tasks "$TASKS" --no-shuffle --workers 2 --attempts 1 \
-  --engine-sha256 "$ENGINE_SHA256" --max-cost-usd "$CAP" \
+  --engine-sha256 "$ENGINE_SHA256" \
   --expected-tasks-file benchmark/skills/task_eval_tasks.json \
   --output-dir benchmark/results/task-eval-2026
 ```
 
 Preflight acceptance before step 2: `benchmark/results/task-eval-2026/skillsbench/<arm>/benchmark_state.json`
-contains a counted attempt per arm with `metrics.usage_missing == false` and
-`metrics.cost_missing == false`, and `results.json` / `chart_data.json` contain
-the same values. The preflight has one task, so its score denominator is 1; the
-full run passes `--expected-tasks-file` and uses the frozen 30-task denominator,
-failing before any run if a frozen task is not loaded. If preflight values are
-missing, stop and fix instrumentation before spending on more tasks.
+contains a counted attempt per arm with `metrics.usage_missing == false` (for
+Cascade, `metrics.cost_missing == true` and `cost_usd == 0` are expected), and
+`results.json` / `chart_data.json` contain the same values. The preflight has
+one task, so its score denominator is 1; the full run passes
+`--expected-tasks-file` and uses the frozen 30-task denominator, failing before
+any run if a frozen task is not loaded. If preflight values are missing, stop
+and fix instrumentation before running more tasks.
 
 Dry check with no API calls and no cost:
 
@@ -197,20 +230,21 @@ from the deterministic study.
 
 ## Budget and stopping rule
 
-**Blocked on explicit authorisation.** No dollar cap has been approved and no
-live call may be made. The **14 May 2026 run's surviving logs** show **$0.54**
-provider-reported cost across 48 logs, with 15 of those logs being startup
-failures with no step events; some attempts/logs are missing. That is context,
-not a quote. Before any live call, write the approved USD cap and date here:
+Amended 2026-12-16 before the first counted attempt: the evaluation uses the
+internal Cascade tailnet endpoint authorised by the maintainer, with external
+API spend **$0**. No paid external provider is called. The endpoint has no
+artificial quota for this app (`max_concurrent: 100`,
+`max_concurrent_per_user: 100`).
 
-- Approved cap: ______________________ (not set)
-- Authorised by/date: ______________________ (not set)
+- Approved external API spend: **$0** (Cascade tailnet endpoint only)
+- Authorised by/date: maintainer instruction, 2026-12-16
 
-The run enforces `--max-cost-usd` from the sum of `metrics.cost_usd` over all
-attempts (counted and uncounted) in the three `benchmark_state.json` files. Once
-the cap is reached, workers stop accepting new attempts and the harness saves
-partial results (`results.json` / `score.json` / `chart_data.json`). With two
-workers, already in-flight attempts can overshoot the cap by at most one attempt
-per worker. A rate-limit shutdown or a cost-cap stop counts as a partial run: it
-is reported with completed counts and no pass-rate superiority claim. The
-preflight in Commands checks that usage/cost is populated before the full run.
+`opencode` reports `cost_usd = 0` and `cost_missing = true` for the custom
+Cascade provider; cost comparisons are withheld under the missing-cost rule and
+only pass/reward, tokens, tool calls and latency are compared. The
+`--max-cost-usd` cap is therefore not used for this internal-endpoint run; the
+harness still records every attempt and can stop on rate-limit shutdown. A
+partial run is reported with completed counts and no pass-rate superiority
+claim. The preflight in Commands verifies usage is populated before the full
+run. For historical context only, the 14 May 2026 run's surviving logs show
+$0.54 provider-reported cost across 48 logs, with 15 logs having no step events.
