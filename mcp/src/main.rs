@@ -145,7 +145,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             "listChanged": false
                         }
                     },
-                    "instructions": "Read-only, deterministic tools for compiled skills and document knowledge bases. `skill` loads a skill context or searches skills; `skill_query` filters a skill's knowledge nodes without loading the full context; `documents_ask` returns cited claims with verbatim quotes and locators, `documents_claim` opens one claim and its evidence, and `documents_query` runs read-only SPARQL over a document graph (pass `kb` or set ONTOSKILLS_KB_ROOT). All tools return structuredContent for programmatic/code-mode use and a compact text rendering."
+                    "instructions": "Read-only, deterministic tools for compiled skills and document knowledge bases. `skill` returns a compact, execution-oriented context by default (pass `task` to rank it, `view=\"full\"` for the legacy full object); `skill_query` filters knowledge nodes and sections without loading the full context; `documents_ask` returns cited claims with verbatim quotes and locators, `documents_claim` opens one claim and its evidence, and `documents_query` runs read-only SPARQL over a document graph (pass `kb` or set ONTOSKILLS_KB_ROOT). All tools return small structuredContent for programmatic/code-mode use plus a compact text rendering."
                 });
                 respond_ok(&mut writer, wire_mode, request.id, result)?;
             }
@@ -486,14 +486,75 @@ fn handle_tool_call(
                 .get("top_k")
                 .and_then(Value::as_u64)
                 .unwrap_or(5) as usize;
+            let view = optional_string(&arguments, "view").unwrap_or_else(|| "compact".to_string());
+            if !matches!(view.as_str(), "compact" | "full") {
+                return Err(format!("Invalid view '{view}'. Expected 'compact' or 'full'"));
+            }
 
             // Try exact skill_id lookup first.
             let ctx_result = catalog.get_skill_context(q, true);
             match ctx_result {
-                Ok(ctx) => {
+                Ok(ctx) if view == "full" => {
                     let structured = json!(ctx);
                     let text = if use_compact {
                         compact::compact_context(q, &ctx)
+                    } else {
+                        serde_json::to_string_pretty(&structured).unwrap_or_default()
+                    };
+                    (structured, text)
+                }
+                Ok(ctx) => {
+                    let task = optional_string(&arguments, "task")
+                        .or_else(|| optional_string(&arguments, "query"));
+                    let budget = optional_usize(&arguments, "budget")
+                        .unwrap_or(8000)
+                        .clamp(512, 50_000);
+                    let package = catalog.skill_package_info(q).map_err(public_error)?;
+                    let script_paths: Vec<String> = package
+                        .files
+                        .iter()
+                        .filter(|file| file.kind == "script")
+                        .map(|file| file.path.clone())
+                        .collect();
+                    let query_filter = task.as_deref().filter(|value| !value.trim().is_empty());
+                    let node_engine = query_filter
+                        .map(|_| crate::bm25_engine::NodeBm25Engine::from_nodes(q, &ctx.knowledge_nodes));
+                    let section_engine = query_filter.map(|_| {
+                        crate::bm25_engine::SectionBm25Engine::from_sections(&ctx.sections)
+                    });
+                    let rendered = compact::compact_context_budgeted(
+                        q,
+                        &ctx,
+                        query_filter,
+                        node_engine.as_ref(),
+                        section_engine.as_ref(),
+                        budget,
+                        Some(&package.root),
+                        &script_paths,
+                    );
+                    let skill_value = serde_json::to_value(&ctx.skill).unwrap_or(Value::Null);
+                    let package_value = serde_json::to_value(&package).unwrap_or(Value::Null);
+                    let mut structured = json!({
+                        "view": "compact",
+                        "schema_version": 2,
+                        "skill": skill_value,
+                        "package": package_value,
+                        "context": rendered.text,
+                        "chars": rendered.chars,
+                        "budget": budget,
+                        "truncated": rendered.truncated,
+                        "counts": {
+                            "nodes_total": rendered.nodes_total,
+                            "nodes_included": rendered.nodes_included,
+                            "sections_total": rendered.sections_total,
+                            "sections_included": rendered.sections_included
+                        }
+                    });
+                    if let Some(task_value) = task {
+                        structured["task"] = json!(task_value);
+                    }
+                    let text = if use_compact {
+                        rendered.text.clone()
                     } else {
                         serde_json::to_string_pretty(&structured).unwrap_or_default()
                     };
@@ -1039,19 +1100,38 @@ fn tool_definitions() -> Vec<Value> {
     vec![
         tool(
             "skill",
-            "Load or search a compiled skill",
-            "Load a skill's structured context by exact id, or search skills by natural-language query. Exact matches return payload, knowledge nodes and sections; otherwise BM25/semantic search results. Read-only and deterministic.",
+            "Load a compact skill context or search skills",
+            "Load a skill by exact id (default compact, execution-oriented context with package/script paths and task-relevant rules/examples) or search by natural-language query. Use task to rank content, budget in characters; view=\"full\" returns the legacy full object. Read-only and deterministic.",
             json!({
                 "type": "object",
                 "properties": {
                     "q": { "type": "string", "description": "Skill id (e.g. 'geospatial-analysis') or natural language query (e.g. 'how to parse PDF files')" },
+                    "task": { "type": "string", "description": "Optional task description used to rank nodes/sections in the compact context" },
+                    "view": { "type": "string", "enum": ["compact", "full"], "default": "compact", "description": "compact returns a bounded execution-oriented context; full returns the legacy full skill object" },
+                    "budget": { "type": "integer", "description": "Maximum characters of the compact context (default 8000, range 512-50000)", "default": 8000 },
                     "top_k": { "type": "integer", "description": "Max results for search mode", "default": 5 },
                     "format": format_property()
                 },
                 "required": ["q"]
             }),
             output_object(json!({
+                "view": { "type": "string", "enum": ["compact", "full"] },
+                "schema_version": { "type": "integer" },
                 "skill": { "type": "object" },
+                "package": {
+                    "type": "object",
+                    "properties": {
+                        "root": { "type": "string" },
+                        "files": { "type": "array", "items": { "type": "object" } },
+                        "truncated": { "type": "boolean" }
+                    },
+                    "additionalProperties": true
+                },
+                "context": { "type": "string" },
+                "chars": { "type": "integer" },
+                "budget": { "type": "integer" },
+                "truncated": { "type": "boolean" },
+                "counts": { "type": "object" },
                 "payload": { "type": "object" },
                 "knowledge_nodes": { "type": "array", "items": node_schema },
                 "sections": { "type": "array", "items": { "type": "object" } },
@@ -1272,5 +1352,87 @@ _:p1 a oc:CodeExample ;
                 .unwrap_or_default()
                 .contains("analyzer")
         );
+    }
+
+    #[test]
+    fn skill_default_view_is_compact_and_budgeted() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
+        let skill_dir = root.join("author/test/skill");
+        std::fs::create_dir_all(skill_dir.join("scripts")).expect("dirs");
+        std::fs::write(skill_dir.join("scripts/run.py"), "print('ok')\n").expect("script");
+        std::fs::write(
+            skill_dir.join("ontoskill.ttl"),
+            r#"
+@prefix oc: <https://ontoskills.sh/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+oc:KnowledgeNode a rdfs:Class .
+oc:NormativeRule a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+oc:StrategicInsight a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+oc:skill_calc a oc:Skill, oc:DeclarativeSkill ;
+  dcterms:identifier "calc-skill" ;
+  oc:nature "Calculates things" ;
+  oc:resolvesIntent "calculate" ;
+  oc:impartsKnowledge oc:kn_units, oc:kn_other .
+oc:kn_units a oc:NormativeRule ;
+  oc:directiveContent "Always use SI units" ;
+  oc:severityLevel "HIGH" .
+oc:kn_other a oc:StrategicInsight ;
+  oc:directiveContent "Prefer deterministic calculations and write down intermediate values with their units" .
+"#,
+        )
+        .expect("ttl");
+        let catalog = Catalog::load(root).expect("catalog");
+        let bm25 = Bm25Engine::from_catalog(&catalog).expect("bm25");
+
+        let compact = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill",
+                "arguments": { "q": "calc-skill", "view": "compact", "budget": 900 }
+            }),
+        )
+        .expect("compact skill");
+        let content = &compact["structuredContent"];
+        assert_eq!(content["view"], "compact");
+        assert_eq!(content["schema_version"], 2);
+        assert!(content["package"]["root"].as_str().unwrap().contains("author/test/skill"));
+        assert_eq!(content["package"]["files"][0]["path"], "ontoskill.ttl");
+        assert_eq!(content["package"]["files"][1]["path"], "scripts/run.py");
+        assert!(content["context"].as_str().unwrap().contains("Scripts: scripts/run.py"));
+        assert!(content["context"].as_str().unwrap().contains("Always use SI units"));
+        assert!(content["chars"].as_u64().unwrap() <= 900);
+        assert_eq!(content["truncated"], false);
+
+        let tight = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill",
+                "arguments": { "q": "calc-skill", "task": "units", "budget": 512 }
+            }),
+        )
+        .expect("budgeted skill");
+        let tight_content = &tight["structuredContent"];
+        assert!(tight_content["chars"].as_u64().unwrap() <= 512);
+        assert!(tight_content["context"].as_str().unwrap().chars().count() <= 512);
+
+        let full = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill",
+                "arguments": { "q": "calc-skill", "view": "full" }
+            }),
+        )
+        .expect("full skill");
+        assert!(full["structuredContent"].get("knowledge_nodes").is_some());
+        assert!(full["structuredContent"].get("context").is_none());
     }
 }

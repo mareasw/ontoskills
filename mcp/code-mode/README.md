@@ -67,12 +67,21 @@ bound to the underlying read-only tools. Use `return` to send a value back;
 `console.log` output is collected in `logs`. Example:
 
 ```js
-const result = await tools.onto.documents_ask({
+// Compact skill context, ranked for the task (default view, bounded budget)
+const skill = await tools.onto.skill({
+  q: "pdf",
+  task: "extract tables from multi-page PDFs",
+  budget: 4000,
+});
+return skill.context; // ~4 KB instead of the full legacy object
+
+// Or compose several read-only tools and return only the projection you need
+const answer = await tools.onto.documents_ask({
   q: "breach notification deadline",
   k: 3,
   budget: 1500,
 });
-return result.citations.map((c) => ({
+return answer.citations.map((c) => ({
   id: c.claim_id,
   page: c.locator.page,
   quote: c.quote,

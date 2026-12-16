@@ -73,13 +73,17 @@ flowchart LR
 
 | 工具 | 用途 |
 |------|------|
-| `skill` | 按 id 或自然语言查询查找或加载技能：id 精确匹配时返回该技能的结构化上下文，否则在目录上执行 BM25 关键词搜索（可选语义回退） |
+| `skill` | 按 id 或自然语言查询查找或加载技能：精确匹配 id 时默认返回紧凑的执行型上下文（包路径/文件/脚本、按 task 排序的规则与示例、受 budget 限制），`view: "full"` 返回旧版完整对象；否则在目录上执行 BM25 关键词搜索（可选语义回退） |
 | `skill_query` | 按 scope、可选 BM25 查询、kind、dimension、severity、适用上下文、limit 和 section 预算过滤技能的知识节点和/或 section，无需加载完整技能上下文；返回 `{count, nodes, scope, section_count, sections, chars}` |
 | `documents_ask` | 从编译后的文档语料回答一个问题：按排序返回带引用的声明，每条含逐字引文、定位信息、得分和校验结论，并列出所引文档和跨文档的数值冲突。`budget` 按字符数限制返回的声明文本 |
 | `documents_claim` | 按 id 打开一条声明：全部证据项（角色、引文、定位信息，查询时对源文重新核对）、校验结论与原因、冲突项、来源文档 |
 | `documents_query` | 对知识库的 `graph.ttl` 执行只读 SPARQL `SELECT`/`ASK`；写操作按关键字拒绝，答案上限 2 000 行、2 秒 |
 
 旧版细粒度技能工具（`search`、`get_skill_context`、`evaluate_execution_plan`、`query_epistemic_rules`、`prefetch_knowledge`）仍为既有客户端分派，但不在 `tools/list` 中公布。所有公布的工具都返回 `structuredContent` 供程序化/code-mode 调用，并提供紧凑文本；`skill` 和 `skill_query` 支持 `format: "compact" | "raw"` 控制文本格式。
+
+### 紧凑技能视图
+
+默认的 `skill` 结果面向智能体与 code-mode：`view: "compact"`（`schema_version: 2`）包含 `skill` 元数据、`package`（根目录与文件清单，含脚本）、受 `budget` 限制的 `context`、`chars`、`truncated` 和节点/章节计数。传入 `task` 会用 BM25 对节点和章节按任务排序，`budget` 控制上下文字符上限（默认 8000，范围 512–50000），`view: "full"` 保留旧行为。被省略的内容可通过 `skill_query` 的 `scope`、`query`、`kind`、`dimension`、`severity_level`、`limit`、`budget` 取回。
 
 可选的 **Code Mode 门面**（`mcp/code-mode/server.mjs`）只向模型暴露 `search` 和 `execute`：智能体编写 JavaScript，在工作线程中调用 `tools.onto.<name>(args)`，中间结果不进入模型上下文。见 [`code-mode/README.md`](code-mode/README.md)。
 
