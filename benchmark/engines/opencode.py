@@ -58,7 +58,7 @@ class OpencodeEngine(AgentEngine):
         self.model = _DEFAULT_OPENCODE_MODEL
         self.skills_path = "$HOME/.opencode/skills"
         self.download_url = _OPENCODE_DOWNLOAD_URL
-        self.mcp_tool_name = "onto_skill"
+        self.mcp_tool_name = "tools.onto.skill"
 
     @property
     def env_vars(self) -> dict[str, str]:
