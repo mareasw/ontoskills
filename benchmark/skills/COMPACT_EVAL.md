@@ -21,6 +21,88 @@ path `/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/ontomcp-1
 because `/tmp` may be cleared; the SHA-256 is unchanged. No candidate data
 existed at either point; nothing else in this protocol changed.
 
+## Pre-run amendment (2026-12-16, before any candidate attempt)
+
+Written after the baseline run finished and after its pre-registered
+infrastructure re-run, but before any candidate attempt; no candidate outcome
+has been inspected.
+
+**Baseline state used for the comparison.** The original 30-task baseline run
+(`benchmark/results/task-eval-2026/`) triggered the `TASK_EVAL.md`
+infrastructure rule because `baseline+nohints` had 4/30 pre-agent build
+failures (13.3 % > 10 %: `flink-query`, `syzkaller-ppdev-syzlang`,
+`video-tutorial-indexer`, `virtualhome-agent-planning`). Per Amendment 5 of
+`TASK_EVAL.md`, the dead `flink-query` download URL was fixed locally
+(`dlcdn` 404 → `archive.apache.org` 200 for the same Flink 1.20.3 tarball; no
+task data/instruction/skill/verifier changed) and the seven missing arm-task
+pairs were re-run in `benchmark/results/task-eval-2026-rerun/` with the same
+frozen settings. Both run directories are preserved untouched (copies in
+`bench-artifacts/task-eval-2026/` and `bench-artifacts/task-eval-2026-rerun/`)
+and the combined baseline overlays each re-run pair on the original rows while
+reporting both runs; total cost is the sum of both runs ($0 internal Cascade
+endpoint). The combined baseline is:
+
+| arm | passed / 30 | pass rate (Wilson 95 %) | mean reward | build / timeout failures | valid usage tasks | total tokens |
+|---|---:|---|---:|---:|---:|---:|
+| `baseline+nohints` | 12 | 0.400 [0.246, 0.577] | 0.429 | 2 | 28 | 12 867 962 |
+| `acp+hints` | 16 | 0.533 [0.361, 0.698] | 0.533 | 1 | 29 | 16 177 861 |
+| `acp-mcp+hints` | 17 | 0.567 [0.392, 0.726] | 0.597 | 1 | 29 | 16 039 777 |
+
+The remaining failures after overlay: `flink-query` built successfully with
+the fixed URL but the agent hit the task's 600 s `agent.timeout_sec` in all
+three arms (0 step events returned before the harness timeout, counted as
+`build_ok=false`); `video-tutorial-indexer` still failed its baseline Docker
+`apt-get` with an Ubuntu mirror 404 in both the original and re-run attempt
+(acp passed; acp-mcp had a provider 422 error); `syzkaller-ppdev-syzlang`
+baseline passed on re-run; `sales-pivot-analysis` acp-mcp completed on re-run
+(`build_ok=true`) but failed the verifier with the same `Other Territories`
+invalid-state assertion as baseline/acp. All three arms are now at ≤ 2/30
+build/timeout failures (≤ 6.7 %), below the 10 % rule.
+
+**Logging-only instrumentation fix.** PR #130 changed the baseline arm to pass
+`mode="baseline"` so its stdout debug log is saved separately
+(`agent_<task>_baseline_stdout.json`) instead of overwriting the `acp+hints`
+log. No prompt, nudge, model, engine, tool, verifier, retry or scoring
+behavior changed between the baseline and candidate protocols.
+
+**Pre-registered exploratory clean-subset sensitivity analysis.** The primary
+outcome and decision rule below remain over all 30 frozen tasks; the clean
+subset is exploratory only and cannot replace the primary result. Because
+baseline failure analysis identified benchmark/verifier/provider defects
+common to arms, a secondary subset of **17 tasks** is fixed now (before any
+candidate attempt) by excluding 13 tasks with known defects:
+
+- excluded: `3d-scan-calc` (verifier unit-convention defect: expects 34 648.04
+  vs valid 34.65 g from all arms), `pddl-tpp-planning` (verifier opens an
+  unrequested `task01.pkl`), `simpo-code-reproduction` (verifier `uv` cannot
+  resolve `torch==2.1.2+cpu`), `invoice-fraud-detection` (all arms emit
+  `PO-INVALID` while verifier expects `None` on page 4),
+  `sales-pivot-analysis` (verifier rejects source state `Other Territories` in
+  every completed arm), `quantum-numerical-simulation` (all arms fail the same
+  Wigner reference mismatch; unresolved benchmark noise), `flink-query`
+  (agent 600 s timeout in all re-run arms), `edit-pdf` (provider 422
+  interruptions, no `output.pdf` in any arm), `jpg-ocr-stat` (provider 422 cut
+  both acp arms after image reads), `paper-anonymizer` (provider 422 cut
+  baseline and acp-mcp before redacted PDFs), `video-filler-word-remover`
+  (verifier `anyio` plugin import failure in baseline and acp; mcp passed),
+  `video-silence-remover` (all arms fail; acp-mcp provider 422),
+  `video-tutorial-indexer` (baseline apt-404 build failure in both runs;
+  acp-mcp provider 422).
+- included clean subset (17): `adaptive-cruise-control`,
+  `earthquake-plate-calculation`, `econ-detrending-correlation`,
+  `exceltable-in-ppt`, `exoplanet-detection-period`, `flood-risk-analysis`,
+  `glm-lake-mendota`, `jax-computing-basics`, `multilingual-video-dubbing`,
+  `protein-expression-analysis`, `r2r-mpc-control`,
+  `spring-boot-jakarta-migration`, `syzkaller-ppdev-syzlang`,
+  `taxonomy-tree-merge`, `travel-planning`, `virtualhome-agent-planning`,
+  `weighted-gdp-calc`.
+
+The clean-subset report gives pass counts, paired pass-difference bootstrap CI
+and token/turn ratios with the same statistics and seed; it is labelled
+exploratory beside the 30-task primary. Provider `provider.invalid-request`
+(HTTP 422) events are recorded from the per-arm stdout logs for disclosure;
+no retry behavior or scoring changes are introduced for the candidate run.
+
 ## Question
 
 Does OntoMCP with the **compact, task-aware default skill view** and package
