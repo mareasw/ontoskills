@@ -55,7 +55,9 @@ ONTOMCP_ONTOLOGY_ROOT=~/.ontoskills/ontologies
 
 ## Tool reference
 
-OntoMCP exposes four tools: the unified `skill` tool (`mcp__onto__skill` in Claude Code), which combines skill discovery with context retrieval, and three read-only tools over a compiled document knowledge base — `documents_ask`, `documents_claim`, `documents_query`. The names below are the protocol names; an MCP client prefixes them with its server key (`mcp__onto__skill`).
+OntoMCP exposes five tools: the unified `skill` tool (`mcp__onto__skill` in Claude Code), which combines skill discovery with context retrieval; `skill_query`, which filters a skill's knowledge nodes without loading the full context; and three read-only tools over a compiled document knowledge base — `documents_ask`, `documents_claim`, `documents_query`. The names below are the protocol names; an MCP client prefixes them with its server key (`mcp__onto__skill`).
+
+All five tools are read-only and deterministic, declare `outputSchema` and read-only `annotations`, and return `structuredContent` for code-mode/programmatic use plus a compact text rendering. `skill` and `skill_query` accept `format: "compact" | "raw"` (default `compact`) for the text content; `structuredContent` is always the full JSON.
 
 > **Sparse serialization**: null values and empty arrays are omitted from responses. Only fields with actual values are included. This keeps responses compact and avoids cluttering the context window with empty data.
 
@@ -112,7 +114,30 @@ After (1 tool):
 2. Calls `mcp__onto__skill(q: user request)` — if the query is a skill ID, returns full context immediately; otherwise returns BM20-ranked search results
 3. Agent now has everything needed — payload, dependencies, knowledge nodes, code examples — in a single response
 
-No round-trips between search and context retrieval. No separate tools for plan validation or epistemic queries — all knowledge is embedded in the skill context.
+No round-trips between search and context retrieval. When you only need a subset of a skill's knowledge (for example security guardrails or rules applicable to a context), use `skill_query` instead of loading the full skill context.
+
+### `skill_query`
+
+Filter a skill's epistemic knowledge nodes without loading the whole skill. Read-only, deterministic, structured output `{count, nodes}`.
+
+```json
+{
+  "skill_id": "geospatial-analysis",
+  "dimension": "SecurityGuardrail",
+  "limit": 10
+}
+```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `skill_id` | string | **Required.** Skill id whose knowledge nodes to query |
+| `kind` | string | Node kind (e.g. `NormativeRule`, `StrategicInsight`, `CodePattern`); case-insensitive |
+| `dimension` | string | Knowledge dimension (e.g. `SecurityGuardrail`, `Observability`); case-insensitive |
+| `severity_level` | string | Severity filter (e.g. `HIGH`, `MEDIUM`); case-insensitive |
+| `applies_to_context` | string | Substring match on `applies_to_context`; case-insensitive |
+| `include_inherited` | boolean | Include inherited nodes from parent skills (default true) |
+| `limit` | integer | Maximum nodes to return, 1–100 (default 25) |
+| `format` | string | Text format: `compact` (default) or `raw`; `structuredContent` is always full JSON |
 
 ### `documents_ask`
 

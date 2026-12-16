@@ -96,5 +96,7 @@ BENCHMARK_CONFIG = {
     },
 }
 
-ONTOMCP_BIN_PATH = os.path.expanduser("~/.ontoskills/bin/ontomcp")
+ONTOMCP_BIN_PATH = os.environ.get(
+    "ONTOMCP_BIN_PATH", os.path.expanduser("~/.ontoskills/bin/ontomcp")
+)
 TTL_ROOT = os.path.expanduser("~/.ontoskills/packages")
