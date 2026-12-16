@@ -3,9 +3,19 @@ interface Props {
   command: string;
   label?: string;
   compact?: boolean;
+  copyLabel?: string;
+  copiedLabel?: string;
+  failedLabel?: string;
 }
 
-const { command, label, compact = false } = Astro.props;
+const {
+  command,
+  label,
+  compact = false,
+  copyLabel = 'Copy',
+  copiedLabel = 'Copied',
+  failedLabel = 'Copy failed',
+} = Astro.props;
 const rootId = `cmd-${crypto.randomUUID()}`;
 ---
 
@@ -24,29 +34,33 @@ const rootId = `cmd-${crypto.randomUUID()}`;
       type="button"
       class="copy-trigger inline-flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-transparent px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-gradient-to-r hover:from-[#52c7e8]/10 hover:to-[#85f496]/10 hover:border-[#52c7e8]/30"
       data-command={command}
+      data-copied-label={copiedLabel}
+      data-failed-label={failedLabel}
     >
-      Copy
+      {copyLabel}
     </button>
   </div>
 </div>
 
-<script define:vars={{ rootId }} is:inline>
+<script define:vars={{ rootId, copyLabel }} is:inline>
   const root = document.getElementById(rootId);
   const button = root?.querySelector('.copy-trigger');
 
   button?.addEventListener('click', async () => {
     const command = button.getAttribute('data-command') ?? '';
+    const copiedLabel = button.getAttribute('data-copied-label') || copyLabel;
+    const failedLabel = button.getAttribute('data-failed-label') || copyLabel;
+    const original = button.textContent;
     try {
       await navigator.clipboard.writeText(command);
-      const original = button.textContent;
-      button.textContent = 'Copied';
+      button.textContent = copiedLabel;
       setTimeout(() => {
         button.textContent = original;
       }, 1500);
     } catch {
-      button.textContent = 'Copy failed';
+      button.textContent = failedLabel;
       setTimeout(() => {
-        button.textContent = 'Copy';
+        button.textContent = original;
       }, 1500);
     }
   });

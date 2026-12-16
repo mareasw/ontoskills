@@ -116,7 +116,7 @@ No round-trips between search and context retrieval. No separate tools for plan 
 
 ### `documents_ask`
 
-Answer a question from a compiled corpus of documents (built with `ontocore ingest`; see the [document knowledge base](/docs/documents/)).
+Answer a question from a compiled corpus of documents (built with `ontocore ingest`; see the [document knowledge base](/docs/documents/), including the [MCP walkthrough with the prebuilt demo KB](/docs/documents/#use-it-from-your-agent-mcp)).
 
 | Parameter | Type | Description |
 |-----------|------|-------------|

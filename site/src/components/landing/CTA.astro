@@ -34,7 +34,7 @@ const docHref = (subpath: string) => `${docPrefix}/${subpath}/`;
         </span>
       </h2>
       <div class="mx-auto mb-8 max-w-3xl">
-        <CommandSnippet command={t.command} label={t.installMCP} />
+        <CommandSnippet command={t.command} label={t.installMCP} copyLabel={t.copy} copiedLabel={t.copied} failedLabel={t.copyFailed} />
       </div>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <Button href={docHref('getting-started')} size="lg">
