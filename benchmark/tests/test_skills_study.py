@@ -33,8 +33,13 @@ from benchmark.tests.test_task_eval_metrics import (  # noqa: E402,F401
     TestStartupFailureAndDenominator,
 )
 from benchmark.tests.test_task_eval_analysis import (  # noqa: E402,F401
+    test_overlay_replaces_only_rerun_tasks,
     test_paired_metrics_and_state_fallback,
     test_statistics_helpers,
+)
+from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
+    test_acp_trial_accepts_mode_parameter,
+    test_baseline_runner_uses_distinct_log_mode,
 )
 from benchmark.tests.test_task_eval_protocol import (  # noqa: E402,F401
     test_frozen_task_list_matches_hash_and_protocol,

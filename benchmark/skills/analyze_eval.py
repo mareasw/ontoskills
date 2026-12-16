@@ -6,7 +6,9 @@ score.json, benchmark_state.json, chart_data.json) and reports the
 pre-registered summaries: pass rate + Wilson CI, mean reward, build failures,
 usage totals, exact McNemar test, paired bootstrap CI for the pass difference,
 and paired token/turn ratios. With --baseline-dir it also prints the
-candidate-vs-baseline drift check.
+candidate-vs-baseline drift check. Optional --overlay-dir / --baseline-overlay
+apply a fresh infrastructure re-run over the original per-task rows without
+modifying either run directory.
 
 No network or model call is made; standard library only.
 """
@@ -66,7 +68,9 @@ def bootstrap_paired(
     return point, lo, hi
 
 
-def load_arm(root: Path, arm: str, expected: list[str]) -> dict:
+def _rows_from_arm_dir(
+    root: Path, arm: str, expected: list[str],
+) -> tuple[list[dict], dict, dict]:
     if (root / "skillsbench").is_dir():
         root = root / "skillsbench"
     folder = root / arm
@@ -114,6 +118,23 @@ def load_arm(root: Path, arm: str, expected: list[str]) -> dict:
             "metrics": metrics,
             "error": row.get("error"),
         })
+    return rows, score, state
+
+
+def load_arm(
+    root: Path,
+    arm: str,
+    expected: list[str],
+    overlay_root: Path | None = None,
+) -> dict:
+    rows, score, state = _rows_from_arm_dir(root, arm, expected)
+    if overlay_root is not None:
+        overlay_rows, _, _ = _rows_from_arm_dir(overlay_root, arm, expected)
+        by_id = {row["task_id"]: row for row in rows}
+        for row in overlay_rows:
+            if row["present"]:
+                by_id[row["task_id"]] = row
+        rows = [by_id[tid] for tid in expected]
     attempts = [
         attempt
         for task in state.get("tasks", {}).values()
@@ -218,10 +239,22 @@ def paired_compare(ref: dict, cand: dict) -> dict:
     }
 
 
-def render(results_dir: Path, baseline_dir: Path | None, tasks_file: Path, compare: str, reference: str) -> str:
+def render(
+    results_dir: Path,
+    baseline_dir: Path | None,
+    tasks_file: Path,
+    compare: str,
+    reference: str,
+    overlay_dir: Path | None = None,
+    baseline_overlay: Path | None = None,
+) -> str:
     expected = json.loads(tasks_file.read_text(encoding="utf-8"))["task_ids"]
-    loaded = {arm: load_arm(results_dir, arm, expected) for arm in ARMS}
-    lines = [f"Results: {results_dir}   tasks: {len(expected)}"]
+    loaded = {
+        arm: load_arm(results_dir, arm, expected, overlay_root=overlay_dir)
+        for arm in ARMS
+    }
+    results_label = f"{results_dir} + overlay {overlay_dir}" if overlay_dir else str(results_dir)
+    lines = [f"Results: {results_label}   tasks: {len(expected)}"]
     lines.append("")
     lines.append("| arm | present | passed | pass rate (Wilson 95%) | mean reward | build fail | usage miss | mean tokens | median tokens | mean turns |")
     lines.append("|---|---:|---:|---|---:|---:|---:|---:|---:|---:|")
@@ -252,9 +285,16 @@ def render(results_dir: Path, baseline_dir: Path | None, tasks_file: Path, compa
             f"- turns: {pair['cand_turns']} vs {pair['ref_turns']} (ratio {pair['turns_ratio']:.3f})"
         )
     if baseline_dir is not None:
-        base = {arm: load_arm(baseline_dir, arm, expected) for arm in ARMS}
+        base = {
+            arm: load_arm(baseline_dir, arm, expected, overlay_root=baseline_overlay)
+            for arm in ARMS
+        }
+        base_label = (
+            f"{baseline_dir} + overlay {baseline_overlay}"
+            if baseline_overlay else str(baseline_dir)
+        )
         lines.append("")
-        lines.append(f"Drift vs baseline {baseline_dir}:")
+        lines.append(f"Drift vs baseline {base_label}:")
         for arm in ARMS:
             pair = paired_compare(base[arm], loaded[arm])
             lines.append(
@@ -273,13 +313,24 @@ def main() -> None:
     parser.add_argument("--tasks-file", type=Path, default=Path("benchmark/skills/task_eval_tasks.json"))
     parser.add_argument("--compare", default="acp-mcp+hints")
     parser.add_argument("--reference", default="acp+hints")
+    parser.add_argument("--overlay-dir", type=Path, default=None,
+                        help="fresh infrastructure re-run dir overlaying missing arm-task pairs")
+    parser.add_argument("--baseline-overlay", type=Path, default=None,
+                        help="overlay dir applied to --baseline-dir")
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args()
-    report = render(args.results_dir, args.baseline_dir, args.tasks_file, args.compare, args.reference)
+    report = render(
+        args.results_dir, args.baseline_dir, args.tasks_file, args.compare,
+        args.reference, overlay_dir=args.overlay_dir,
+        baseline_overlay=args.baseline_overlay,
+    )
     print(report, end="")
     if args.json_out:
         expected = json.loads(args.tasks_file.read_text(encoding="utf-8"))["task_ids"]
-        payload = {arm: load_arm(args.results_dir, arm, expected) for arm in ARMS}
+        payload = {
+            arm: load_arm(args.results_dir, arm, expected, overlay_root=args.overlay_dir)
+            for arm in ARMS
+        }
         summary = {arm: arm_summary(payload[arm], expected) for arm in ARMS}
         summary["paired"] = paired_compare(payload[args.reference], payload[args.compare])
         args.json_out.write_text(json.dumps(summary, indent=2), encoding="utf-8")

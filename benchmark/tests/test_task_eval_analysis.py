@@ -67,3 +67,27 @@ def test_paired_metrics_and_state_fallback(tmp_path):
     assert pair["cand_only"] == 0
     assert pair["token_sum_ratio"] == 200 / 300
     assert pair["cand_fewer_token_tasks"] == 2
+
+
+def test_overlay_replaces_only_rerun_tasks(tmp_path):
+    expected = ["t1", "t2"]
+    original = tmp_path / "orig"
+    rerun = tmp_path / "rerun"
+    _write_arm(original, "baseline+nohints", [
+        {"task_id": "t1", "reward": 0.0, "build_ok": False,
+         "metrics": {"total_tokens": 0, "turns": 0, "usage_missing": True}},
+        {"task_id": "t2", "reward": 1.0, "build_ok": True,
+         "metrics": {"total_tokens": 100, "turns": 2, "usage_missing": False}},
+    ])
+    _write_arm(rerun, "baseline+nohints", [
+        {"task_id": "t1", "reward": 1.0, "build_ok": True,
+         "metrics": {"total_tokens": 40, "turns": 1, "usage_missing": False}},
+    ])
+    original_data = load_arm(original, "baseline+nohints", expected)
+    assert arm_summary(original_data, expected)["passed"] == 1
+    assert arm_summary(original_data, expected)["build_failures"] == 1
+    merged = load_arm(original, "baseline+nohints", expected, overlay_root=rerun)
+    summary = arm_summary(merged, expected)
+    assert summary["passed"] == 2
+    assert summary["build_failures"] == 0
+    assert summary["total_tokens"] == 140

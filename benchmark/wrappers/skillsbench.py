@@ -586,6 +586,7 @@ class SkillsBenchWrapper:
         *,
         skills_dir: str | None = None,
         skill_nudge: str = "name",
+        mode: str = "acp",
     ) -> dict:
         """Run claude CLI with traditional SKILL.md delivery.
 
@@ -623,7 +624,7 @@ class SkillsBenchWrapper:
             await trial.install_agent()
             instruction = _build_agent_instruction(task, skill_nudge, self._engine)
             usage = await _run_agent_and_parse(
-                trial, task, instruction, mode="acp", engine=self._engine,
+                trial, task, instruction, mode=mode, engine=self._engine,
             )
             tool_calls = usage["tool_calls"]
             duration_sec = time.perf_counter() - t0

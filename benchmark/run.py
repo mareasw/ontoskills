@@ -55,7 +55,9 @@ _DEFAULT_REPO = os.path.expanduser("~/.ontoskills/skillsbench")
 
 def _baseline_runner(w: SkillsBenchWrapper, nudge: str):
     async def _run(task: dict) -> dict:
-        return await w._run_acp_trial(task, skills_dir=None, skill_nudge=nudge)
+        return await w._run_acp_trial(
+            task, skills_dir=None, skill_nudge=nudge, mode="baseline",
+        )
     return _run
 
 def _acp_runner(w: SkillsBenchWrapper, nudge: str):

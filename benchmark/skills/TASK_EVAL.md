@@ -130,6 +130,57 @@ The OntoMCP surface changed before this final run:
   everywhere below. The frozen task set, endpoint/model, outcomes, analysis,
   denominator and zero-external-spend budget are unchanged.
 
+## Amendment 2026-12-16 (5) — baseline infrastructure re-run (after the first run, before analysis)
+
+The final 30-task baseline run finished on 2026-12-16 at 19:36 with all 30
+tasks present in every arm (`baseline+nohints` 11 passed, `acp+hints` 16,
+`acp-mcp+hints` 17) and raw artifacts in
+`benchmark/results/task-eval-2026/` (copied to
+`bench-artifacts/task-eval-2026/`). It triggered the infrastructure rule in
+`baseline+nohints`: **4/30 = 13.3 %** attempts ended with `build_ok=false`
+before the agent ran — `flink-query` (all three arms, Docker download 404),
+`syzkaller-ppdev-syzlang` (baseline; transient `git clone` connection reset),
+`video-tutorial-indexer` (baseline; transient Ubuntu mirror 404 during
+`apt-get`), and `virtualhome-agent-planning` (baseline; same transient apt
+404). `acp+hints` had 1/30 build failure (`flink-query`); `acp-mcp+hints` had
+2/30 (`flink-query` and a 900 s Docker build timeout on `sales-pivot-analysis`).
+
+The original state files are kept untouched and both runs will be reported.
+Per the infrastructure rule, the missing arm-task pairs are re-run in a fresh
+directory `benchmark/results/task-eval-2026-rerun/` with the same frozen task
+list, model, engine, prompts, arms, verifiers and settings:
+
+- `baseline+nohints`: `flink-query`, `syzkaller-ppdev-syzlang`,
+  `video-tutorial-indexer`, `virtualhome-agent-planning`
+- `acp+hints`: `flink-query`
+- `acp-mcp+hints`: `flink-query`, `sales-pivot-analysis`
+
+Infrastructure fix before the re-run: in the local SkillsBench mirror
+(`~/.ontoskills/skillsbench`, commit `973e872b42eac605fd41adf0032b4bbc04a46633`),
+the `flink-query` Dockerfile's `wget` URL was changed from the removed
+`https://dlcdn.apache.org/flink/flink-1.20.3/flink-1.20.3-bin-scala_2.12.tgz`
+(HTTP 404) to
+`https://archive.apache.org/dist/flink/flink-1.20.3/flink-1.20.3-bin-scala_2.12.tgz`
+(HTTP 200, same Flink 1.20.3 tarball); Dockerfile SHA-256 changed from
+`38da2d8970dd90b8cc14a8b133e6f2bf733209399bf8025298dfca0c0ecc0d7d` to
+`d4d1584a2b0e7731a066054af159641aaf55363f82533dd20adb4592ecf15568`. No task
+instruction, data, skill or verifier was changed; the other four failures were
+transient network/build failures and are retried unchanged. The original and
+fixed Dockerfiles and their diff are preserved in
+`bench-artifacts/flink-query-fix/`.
+
+Instrumentation-only change for the re-run and subsequent runs: the baseline
+arm now passes `mode="baseline"` to `_run_acp_trial` so its stdout debug log is
+saved as `agent_<task>_baseline_stdout.json` instead of overwriting the
+`acp+hints` `agent_<task>_acp_stdout.json` (which caused baseline logs to be
+lost during the first run). This changes no prompt, model, tool, verifier or
+scoring; per-arm usage and outcomes were already stored separately in
+`benchmark_state.json`.
+
+Combined baseline analysis overlays each re-run arm-task row on the original
+rows for the same task while preserving and reporting both raw runs; total
+cost is the sum of both runs ($0 internal Cascade endpoint).
+
 ## Question and arms
 
 Does delivering compiled skills through OntoMCP (`skill` / `onto_skill`)
