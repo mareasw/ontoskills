@@ -1,10 +1,19 @@
 # benchmark/tests/test_task_eval_metrics.py
 """Tests for per-attempt token, cost and latency accounting in task results."""
 
+import asyncio
 from pathlib import Path
+from types import SimpleNamespace
 
+from benchmark.engines.base import EngineOutput
+from benchmark.engines.opencode import OpencodeEngine
 from benchmark.reporting.chart_data import generate_chart_data
-from benchmark.wrappers.skillsbench import SkillsBenchWrapper, _build_trial_result
+from benchmark.wrappers.skillsbench import (
+    SkillsBenchWrapper,
+    _agent_startup_error,
+    _build_trial_result,
+    _run_agent_and_parse,
+)
 
 
 class _Result:
@@ -50,6 +59,7 @@ class TestBuildTrialResultMetrics:
             "cache_read_tokens": 50,
             "cache_write_tokens": 10,
             "total_tokens": 1290,
+            "usage_missing": False,
             "cost_usd": 0.012346,
             "tool_calls": 3,
             "turns": 3,
@@ -117,4 +127,78 @@ class TestBuildTrialResultMetrics:
         assert chart["summary"]["total_input_tokens"] == 400
         assert chart["summary"]["total_output_tokens"] == 60
         assert chart["summary"]["total_tokens"] == 460
+        assert chart["summary"]["missing_usage_tasks"] == 0
         assert chart["summary"]["total_cost_usd"] == 0.006
+
+    def test_missing_usage_is_counted_not_hidden(self):
+        results = [
+            _build_trial_result(
+                _Trial(Path("/tmp/trial")),
+                "task-1",
+                None,
+                tokens={},
+                cost=0.0,
+                duration_sec=1.0,
+            ),
+            _build_trial_result(
+                _Trial(Path("/tmp/trial")),
+                "task-2",
+                None,
+                tokens={"input": 100, "output": 20},
+                cost=0.002,
+                duration_sec=1.0,
+            ),
+        ]
+        chart = generate_chart_data("skillsbench", "acp", results, None, model="test")
+        assert chart["per_task"][0]["usage_missing"] is True
+        assert chart["per_task"][1]["usage_missing"] is False
+        assert chart["summary"]["missing_usage_tasks"] == 1
+        assert chart["summary"]["avg_input_tokens"] == 100
+
+
+class TestStartupFailureAndDenominator:
+    def test_eacces_output_is_a_startup_error(self):
+        stdout = "EACCES: permission denied, mkdir '/root/.cache/opencode/bin'"
+        assert _agent_startup_error(stdout, "", EngineOutput()) is not None
+        valid = EngineOutput(num_turns=1, tokens={"input": 5, "output": 1})
+        assert _agent_startup_error("{}", "", valid) is None
+
+    def test_failed_trial_is_not_build_ok(self):
+        result = _build_trial_result(None, "task-1", "Trial.create failed")
+        assert result["build_ok"] is False
+        assert result["reward"] == 0.0
+        assert result["metrics"]["usage_missing"] is True
+
+    def test_score_keeps_the_frozen_denominator(self):
+        score = SkillsBenchWrapper.score(
+            [{"task_id": "task-1", "reward": 1.0}],
+            expected_task_ids=["task-1", "task-2"],
+        )
+        assert score["total_tasks"] == 2
+        assert score["tasks_passed"] == 1
+        assert score["tasks_failed"] == 1
+        assert score["missing_tasks"] == 1
+
+
+class TestAgentRunStartup:
+    def test_eacces_stdout_becomes_an_agent_error(self, tmp_path):
+        class _Env:
+            async def exec(self, *args, **kwargs):
+                return SimpleNamespace(
+                    stdout="EACCES: permission denied, mkdir '/root/.cache/opencode/bin'",
+                    stderr="",
+                )
+
+        trial = SimpleNamespace(_env=_Env())
+        task = {
+            "task_id": "t1",
+            "task_dir": str(tmp_path / "a" / "b" / "task"),
+            "agent_timeout_sec": 10,
+        }
+        usage = asyncio.run(_run_agent_and_parse(
+            trial, task, "do the task", "acp", OpencodeEngine(),
+        ))
+        assert usage["error"] is not None
+        assert "no events" in usage["error"]
+        assert usage["tokens"] == {}
+        assert usage["cost"] == 0.0

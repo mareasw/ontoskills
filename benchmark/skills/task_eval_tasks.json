@@ -65,7 +65,7 @@
   {
    "task_id": "edit-pdf",
    "difficulty": "medium",
-   "category": ""
+   "category": null
   },
   {
    "task_id": "exceltable-in-ppt",

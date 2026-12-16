@@ -46,8 +46,10 @@ compiled ontology modules:
   of 0.652 against the full `SKILL.md` (medians 5,083 against 8,201 characters);
   334 of 393 skills are smaller or equal, 59 short skills expand.
 
-It measures compilation fidelity and context size, not task success: the only
-25-task agent run on record (14 May 2026) tied at 14/24 Traditional against 14/24
-MCP. See the [benchmark page](/benchmark/) and `benchmark/skills/`. A clean
-pre-registered 30-task re-run is specified in `benchmark/skills/TASK_EVAL.md`;
-it has not been run and is blocked on an API budget.
+It measures compilation fidelity and context size, not task success. Two
+earlier agent runs on record (8 May and 14 May 2026) had unbalanced denominators
+and infrastructure failures (baseline / Traditional / MCP: 8/19, 11/18, 10/18;
+then 9/25, 14/24, 14/24), so no task-accuracy claim is made. See the
+[benchmark page](/benchmark/) and `benchmark/skills/`. A clean pre-registered
+30-task re-run is specified in `benchmark/skills/TASK_EVAL.md`; it has not been
+run and is blocked on an API budget.

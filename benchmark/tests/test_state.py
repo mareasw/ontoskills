@@ -117,3 +117,43 @@ class TestBenchmarkStateRecord:
         )
         assert state2.should_run("task-1") is False
         assert state2.is_fully_done(["task-1"]) is True
+
+
+def test_model_mismatch_starts_fresh(tmp_path):
+    path = tmp_path / "state.json"
+    state = BenchmarkState.create(
+        path=path, run_id="r1", mode="acp", skill_hints=True,
+        engine="opencode", model="model-a",
+    )
+    state.record_attempt("task-1", {"attempt": 1, "reward": 1.0})
+    state.mark_completed("task-1")
+
+    state2 = BenchmarkState.load_or_create(
+        path=path, run_id="r2", mode="acp", skill_hints=True,
+        engine="opencode", model="model-b",
+    )
+    assert state2.should_run("task-1") is True
+
+
+def test_get_results_ignores_uncounted_attempts_but_cost_includes_them(tmp_path):
+    state = BenchmarkState.create(
+        path=tmp_path / "state.json",
+        run_id="r", mode="acp", skill_hints=True,
+    )
+    state.record_attempt(
+        "task-1",
+        {"attempt": 1, "reward": 0.0, "error": "rate limit", "metrics": {"cost_usd": 0.01}},
+        counted=False,
+    )
+    state.record_attempt(
+        "task-1",
+        {"attempt": 1, "reward": 1.0, "metrics": {"cost_usd": 0.02}},
+        counted=True,
+    )
+
+    results = state.get_results()
+    assert len(results) == 1
+    assert results[0]["reward"] == 1.0
+    assert results[0]["attempts_completed"] == 1
+    assert results[0]["attempts_total"] == 2
+    assert abs(state.total_cost_usd() - 0.03) < 1e-9

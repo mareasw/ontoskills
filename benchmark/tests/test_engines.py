@@ -141,3 +141,50 @@ class TestClaudeParsing:
 
         assert parsed.tool_calls == {"bash": 1}
         assert parsed.tokens == {"input": 500, "output": 60}
+
+
+class TestClaudeCostAndRobustness:
+    def test_result_cost_and_preamble_are_parsed(self):
+        payload = {
+            "type": "result",
+            "num_turns": "not-a-number",
+            "total_cost_usd": 0.1234,
+            "usage": {"input_tokens": 10, "output_tokens": 5},
+        }
+        stdout = "diagnostic preamble line\n" + json.dumps(payload, indent=2)
+
+        parsed = ClaudeEngine().parse_output(stdout)
+
+        assert parsed.num_turns == 0
+        assert parsed.tokens == {"input": 10, "output": 5}
+        assert parsed.cost == 0.1234
+
+    def test_empty_result_usage_falls_back_to_assistant_usage(self):
+        events = [
+            {
+                "type": "assistant",
+                "message": {
+                    "content": [{"type": "tool_use", "name": "bash"}],
+                    "usage": {"input_tokens": 100, "output_tokens": 20},
+                },
+            },
+            {"type": "result", "usage": {}, "total_cost_usd": 0.05},
+        ]
+
+        parsed = ClaudeEngine().parse_output(json.dumps(events))
+
+        assert parsed.tokens == {"input": 100, "output": 20}
+        assert parsed.cost == 0.05
+        assert parsed.tool_calls == {"bash": 1}
+
+
+class TestOpencodeEnvironment:
+    def test_writable_xdg_directories(self):
+        env = OpencodeEngine().env_vars
+        for key in (
+            "XDG_CACHE_HOME",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME",
+        ):
+            assert env[key].startswith("/tmp/opencode-")

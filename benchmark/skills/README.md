@@ -38,9 +38,13 @@ records the per-skill rows and the summary below.
 ## What it does not measure
 
 - **Task success.** This study does not compare agents solving tasks with raw
-  `SKILL.md` against OntoMCP. The only agent-task run on record (14 May 2026,
-  25 tasks, opencode) tied: Traditional 14/24 against MCP 14/24. No claim of
-  higher task accuracy is made.
+  `SKILL.md` against OntoMCP. Two earlier agent runs on record (8 May and 14 May
+  2026, opencode) had unbalanced denominators and infrastructure failures and
+  support no task-accuracy claim: baseline / Traditional / MCP were 8/19,
+  11/18, 10/18 in the archived May 8 run and 9/25, 14/24, 14/24 on May 14.
+  Their result JSONs lack token/cost fields; the surviving May 14 stdout logs
+  retain partial usage/cost ($0.54 across 48 logs) and include 15 logs with no
+  step events (14 permission-denied startup errors, one empty output).
 - **Token counts.** Sizes are characters; tokenizers vary by model.
 - **Quality of individual nodes.** Compilation fidelity is measured as parser
   coverage and typed-node counts, not as human grading of every node.

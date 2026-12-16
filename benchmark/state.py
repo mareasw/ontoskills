@@ -56,6 +56,7 @@ class BenchmarkState:
             self._data["mode"] == mode
             and self._data["skill_hints"] == skill_hints
             and (not engine or self._data.get("engine") == engine)
+            and (not model or self._data.get("model") == model)
         )
 
     def is_empty(self) -> bool:
@@ -117,17 +118,37 @@ class BenchmarkState:
         )
 
     def get_results(self) -> list[dict]:
+        """Return one entry per task that has at least one counted attempt.
+
+        Uncounted attempts (for example rate-limit retries) are never selected
+        as the published result; only their cost remains in the state file.
+        """
         results = []
         for tid, task in self._data["tasks"].items():
             attempts = task.get("attempts", [])
-            best = task.get("best_reward", 0.0)
-            best_attempt = max(attempts, key=lambda a: a.get("reward", 0.0)) if attempts else {}
-            entry = dict(best_attempt)
+            counted = [a for a in attempts if a.get("counted", True)]
+            if not counted:
+                continue
+            entry = dict(max(counted, key=lambda a: a.get("reward", 0.0)))
             entry["task_id"] = tid
-            entry["best_reward"] = best
-            entry["attempts_completed"] = len(attempts)
+            entry["best_reward"] = task.get("best_reward", 0.0)
+            entry["attempts_completed"] = len(counted)
+            entry["attempts_total"] = len(attempts)
             results.append(entry)
         return results
+
+    def total_cost_usd(self) -> float:
+        """Sum provider-reported cost over every attempt, counted or not."""
+        total = 0.0
+        for task in self._data["tasks"].values():
+            for attempt in task.get("attempts", []):
+                metrics = attempt.get("metrics")
+                if isinstance(metrics, dict):
+                    try:
+                        total += float(metrics.get("cost_usd", 0.0) or 0.0)
+                    except (TypeError, ValueError):
+                        continue
+        return total
 
     @classmethod
     def load_or_create(

@@ -50,33 +50,15 @@ class ClaudeEngine(AgentEngine):
         if not stdout:
             return output
 
-        try:
-            data = json.loads(stdout)
-            if isinstance(data, list):
-                for item in reversed(data):
-                    if isinstance(item, dict):
-                        nt = item.get("num_turns")
-                        if nt is not None:
-                            output.num_turns = int(nt)
-                            break
-            elif isinstance(data, dict):
-                nt = data.get("num_turns")
-                if nt is not None:
-                    output.num_turns = int(nt)
-        except json.JSONDecodeError:
-            for line in reversed(stdout.strip().split("\n")):
-                try:
-                    item = json.loads(line)
-                    if isinstance(item, dict):
-                        nt = item.get("num_turns")
-                        if nt is not None:
-                            output.num_turns = int(nt)
-                            break
-                except (json.JSONDecodeError, AttributeError):
-                    continue
+        for item in reversed(_claude_events(stdout)):
+            nt = _as_int(item.get("num_turns"))
+            if nt is not None:
+                output.num_turns = nt
+                break
 
         output.tool_calls = _claude_tool_usage(stdout)
         output.tokens = _claude_usage(stdout)
+        output.cost = _claude_cost(stdout)
         return output
 
     def mcp_config(self, ontomcp_path: str, ontology_root: str) -> tuple[str, str]:
@@ -92,28 +74,66 @@ class ClaudeEngine(AgentEngine):
         return (".mcp.json", content)
 
 
+def _as_int(value: object) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _as_float(value: object) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _claude_events(stdout: str) -> list[dict]:
-    """Parse Claude CLI JSON output (array, object, or NDJSON)."""
+    """Parse Claude CLI JSON output (array, object, or NDJSON).
+
+    Tolerates preamble text before a JSON object/array and bare NDJSON.
+    """
     try:
         data = json.loads(stdout)
-        if isinstance(data, list):
-            return [item for item in data if isinstance(item, dict)]
-        if isinstance(data, dict):
-            return [data]
-        return []
     except json.JSONDecodeError:
-        events: list[dict] = []
-        for line in stdout.splitlines():
-            try:
-                item = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(item, list):
-                events.extend(x for x in item if isinstance(x, dict))
-            elif isinstance(item, dict):
-                events.append(item)
+        data = None
+    if isinstance(data, list):
+        return [item for item in data if isinstance(item, dict)]
+    if isinstance(data, dict):
+        return [data]
+
+    events: list[dict] = []
+    for line in stdout.splitlines():
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(item, list):
+            events.extend(x for x in item if isinstance(x, dict))
+        elif isinstance(item, dict):
+            events.append(item)
+    if events:
         return events
 
+    offset = 0
+    for line in stdout.splitlines(keepends=True):
+        stripped = line.lstrip()
+        if stripped.startswith(("{", "[")):
+            try:
+                data = json.loads(stdout[offset + len(line) - len(stripped):])
+            except json.JSONDecodeError:
+                pass
+            else:
+                if isinstance(data, list):
+                    return [item for item in data if isinstance(item, dict)]
+                if isinstance(data, dict):
+                    return [data]
+        offset += len(line)
+    return []
 
 def _normalise_usage(usage: dict) -> dict[str, int]:
     out: dict[str, int] = {}
@@ -147,11 +167,14 @@ def _claude_usage(stdout: str) -> dict[str, int]:
     for event in _claude_events(stdout):
         usage = event.get("usage")
         if event.get("type") == "result" and isinstance(usage, dict):
-            result_usage = _normalise_usage(usage)
+            normalised = _normalise_usage(usage)
+            if normalised and any(normalised.values()):
+                result_usage = normalised
             continue
         if isinstance(usage, dict) and event.get("type") != "assistant":
-            if result_usage is None:
-                result_usage = _normalise_usage(usage)
+            normalised = _normalise_usage(usage)
+            if result_usage is None and normalised and any(normalised.values()):
+                result_usage = normalised
             continue
         message = event.get("message")
         if isinstance(message, dict) and isinstance(message.get("usage"), dict):
@@ -161,6 +184,33 @@ def _claude_usage(stdout: str) -> dict[str, int]:
     if result_usage is not None:
         return result_usage
     return assistant_usage
+
+
+def _claude_cost(stdout: str) -> float:
+    """Provider-reported cost from the Claude CLI result event, if present."""
+    for event in _claude_events(stdout):
+        if event.get("type") != "result":
+            continue
+        for key in ("total_cost_usd", "cost_usd"):
+            value = _as_float(event.get(key))
+            if value is not None:
+                return value
+        model_usage = event.get("modelUsage")
+        if isinstance(model_usage, dict):
+            total = 0.0
+            found = False
+            for entry in model_usage.values():
+                if not isinstance(entry, dict):
+                    continue
+                for key in ("costUSD", "cost_usd", "cost"):
+                    value = _as_float(entry.get(key))
+                    if value is not None:
+                        total += value
+                        found = True
+                        break
+            if found:
+                return total
+    return 0.0
 
 
 def _claude_tool_usage(stdout: str) -> dict[str, int]:

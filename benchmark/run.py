@@ -102,12 +102,13 @@ def _prepare_states(
 def _save_case_results(
     states: list[BenchmarkState], labels: list[str],
     cases: list[tuple[str, bool]], output_dir: Path, model: str,
+    expected_task_ids: list[str] | None = None,
 ) -> dict[str, tuple[list[dict], float | None]]:
     """Save results.json, score.json, chart_data.json per case."""
     case_results: dict[str, tuple[list[dict], float | None]] = {}
     for i, label in enumerate(labels):
         results = states[i].get_results()
-        score = SkillsBenchWrapper.score(results)
+        score = SkillsBenchWrapper.score(results, expected_task_ids=expected_task_ids)
         pass_rate = score["pass_rate"]
 
         case_dir = output_dir / "skillsbench" / label
@@ -163,6 +164,7 @@ def _run_skillsbench(
     workers: int = 2,
     force_restart: bool = False,
     dry_run: bool = False,
+    max_cost_usd: float | None = None,
 ) -> dict[str, tuple[list[dict], float | None]] | None:
     """Run SkillsBench with the given cases.
     
@@ -203,6 +205,7 @@ def _run_skillsbench(
             asyncio.run(wrapper._run_pooled(
                 tasks, state, runner,
                 max_attempts=max_attempts, workers=workers,
+                max_cost_usd=max_cost_usd,
             ))
     else:
         # Multiple cases: use _run_pooled_task_first.
@@ -210,9 +213,13 @@ def _run_skillsbench(
         asyncio.run(wrapper._run_pooled_task_first(
             tasks, states, runners, cases,
             max_attempts=max_attempts, workers=workers,
+            max_cost_usd=max_cost_usd,
         ))
 
-    case_results = _save_case_results(states, labels, cases, output_dir, model)
+    case_results = _save_case_results(
+        states, labels, cases, output_dir, model,
+        expected_task_ids=[t["task_id"] for t in tasks],
+    )
 
     if len(cases) > 3:
         _generate_all5_summary(case_results, output_dir)
@@ -244,6 +251,7 @@ def _run_skillsbench_acp(
     state_file: str | None = None,
     skip_tasks: set[str] | None = None,
     dry_run: bool = False,
+    max_cost_usd: float | None = None,
 ) -> tuple[list[dict], float | None]:
     """Single-case runner (backward-compatible)."""
     _ = label, resume, state_file  # unused by unified runner
@@ -256,6 +264,7 @@ def _run_skillsbench_acp(
         skip_first=skip_first, max_attempts=max_attempts,
         skip_tasks=skip_tasks, only_tasks=only_tasks,
         workers=workers, force_restart=force_restart, dry_run=dry_run,
+        max_cost_usd=max_cost_usd,
     )
     if result is None:
         return [], None
@@ -280,6 +289,7 @@ def _run_skillsbench_taskwise(
     force_restart: bool = False,
     skip_tasks: set[str] | None = None,
     dry_run: bool = False,
+    max_cost_usd: float | None = None,
 ) -> dict[str, tuple[list[dict], float | None]]:
     """3-case taskwise runner (backward-compatible)."""
     return _run_skillsbench(
@@ -291,6 +301,7 @@ def _run_skillsbench_taskwise(
         skip_first=skip_first, max_attempts=max_attempts,
         skip_tasks=skip_tasks, only_tasks=only_tasks,
         workers=workers, force_restart=force_restart, dry_run=dry_run,
+        max_cost_usd=max_cost_usd,
     )
 
 
@@ -310,6 +321,7 @@ def _run_skillsbench_task_first(
     force_restart: bool = False,
     skip_tasks: set[str] | None = None,
     dry_run: bool = False,
+    max_cost_usd: float | None = None,
 ) -> dict[str, tuple[list[dict], float | None]]:
     """5-case all5 runner (backward-compatible)."""
     return _run_skillsbench(
@@ -324,6 +336,7 @@ def _run_skillsbench_task_first(
         skip_first=skip_first, max_attempts=max_attempts,
         skip_tasks=skip_tasks, only_tasks=only_tasks,
         workers=workers, force_restart=force_restart, dry_run=dry_run,
+        max_cost_usd=max_cost_usd,
     )
 
 # ---------------------------------------------------------------------------
@@ -471,6 +484,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--dry-run", action="store_true",
         help="Print task summary and estimated duration, then exit",
     )
+    parser.add_argument(
+        "--max-cost-usd", type=float, default=None,
+        help="Stop gracefully once summed provider-reported cost reaches this USD cap",
+    )
+    parser.add_argument(
+        "--engine-sha256", default=None,
+        help="Require the agent binary to match this SHA-256 before running",
+    )
 
     return parser
 
@@ -486,6 +507,18 @@ def main() -> None:
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.engine_sha256 and not args.dry_run:
+        import hashlib
+        engine = create_engine(args.engine)
+        binary = Path(os.path.expanduser(engine.bin_path))
+        if not binary.is_file():
+            parser.error(f"Engine binary not found: {binary}")
+        actual = hashlib.sha256(binary.read_bytes()).hexdigest()
+        if actual != args.engine_sha256:
+            parser.error(
+                f"Engine binary SHA-256 mismatch: expected {args.engine_sha256}, got {actual}"
+            )
 
     if args.engine == "opencode":
         if not os.environ.get("OPENCODE_API_KEY"):
@@ -512,7 +545,7 @@ def main() -> None:
         only_tasks=args.only_tasks.split(",") if args.only_tasks else None,
         skip_tasks=set(args.skip_tasks.split(",")) if args.skip_tasks else None,
         workers=args.workers, force_restart=args.force_restart,
-        dry_run=args.dry_run,
+        dry_run=args.dry_run, max_cost_usd=args.max_cost_usd,
     )
 
     if args.mode == "all5":

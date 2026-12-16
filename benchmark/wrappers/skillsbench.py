@@ -134,14 +134,30 @@ async def _install_agent_binary(env, engine: AgentEngine) -> None:
     await env.exec(f"chmod +x /usr/local/bin/{engine.bin_name}", timeout_sec=10)
 
 
+def _agent_startup_error(stdout: str, stderr: str, parsed) -> str | None:
+    """Return a reason when the agent CLI failed before doing any work."""
+    if not stdout:
+        detail = stderr or "empty stdout"
+        return f"agent produced no output: {detail[:300]}"
+    if (
+        parsed.num_turns <= 0
+        and not parsed.tool_calls
+        and not parsed.tokens
+        and not parsed.cost
+    ):
+        detail = stdout[:300]
+        return f"agent produced no events: {detail}"
+    return None
+
+
 async def _run_agent_and_parse(
     trial,
     task: dict,
     instruction: str,
     mode: str,
     engine: AgentEngine,
-) -> tuple:
-    """Run agent CLI, parse output, save logs, return (stdout, stderr).
+) -> dict:
+    """Run agent CLI, parse output, save logs, return usage and startup error.
 
     Warms up the agent with a no-op call before the real task to absorb
     the one-time startup overhead in a fresh container.
@@ -186,11 +202,11 @@ async def _run_agent_and_parse(
         Path(task["task_dir"]).parent.parent / ".benchflow_jobs",
         stdout, stderr, task["task_id"], mode=mode,
     )
-    if not stdout and stderr:
+    startup_error = _agent_startup_error(stdout, stderr, parsed)
+    if startup_error:
         logger.error(
-            "%s %s (mode=%s): stderr present but no stdout — "
-            "startup error. Stderr: %.500s",
-            engine.name, task["task_id"], mode, stderr,
+            "%s %s (mode=%s): startup error: %.500s",
+            engine.name, task["task_id"], mode, startup_error,
         )
     return {
         "tool_calls": parsed.tool_calls,
@@ -198,6 +214,7 @@ async def _run_agent_and_parse(
         "tokens": dict(parsed.tokens or {}),
         "cost": parsed.cost,
         "num_turns": parsed.num_turns,
+        "error": startup_error,
     }
 
 
@@ -207,6 +224,7 @@ def _result_metrics(
     tokens: dict[str, int] | None,
     cost: float | None,
     num_turns: int,
+    agent_duration_sec: float | None = None,
 ) -> dict:
     """Normalize one attempt's token/cost/call usage for results.json and chart_data."""
     usage = tokens if isinstance(tokens, dict) else {}
@@ -219,7 +237,15 @@ def _result_metrics(
         input_tokens + output_tokens + reasoning_tokens
         + cache_read_tokens + cache_write_tokens
     )
-    latency_ms = round((duration_sec or 0.0) * 1000, 1)
+    usage_missing = not any((
+        input_tokens, output_tokens, reasoning_tokens,
+        cache_read_tokens, cache_write_tokens,
+    ))
+    latency_ms = round(
+        (agent_duration_sec if agent_duration_sec is not None else (duration_sec or 0.0)) * 1000,
+        1,
+    )
+    total_latency_ms = round((duration_sec or 0.0) * 1000, 1)
     return {
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
@@ -227,11 +253,12 @@ def _result_metrics(
         "cache_read_tokens": cache_read_tokens,
         "cache_write_tokens": cache_write_tokens,
         "total_tokens": total_tokens,
+        "usage_missing": usage_missing,
         "cost_usd": round(float(cost or 0.0), 6),
         "tool_calls": sum((tool_calls or {}).values()),
         "turns": num_turns,
         "latency_ms": latency_ms,
-        "total_latency_ms": latency_ms,
+        "total_latency_ms": total_latency_ms,
     }
 
 
@@ -245,10 +272,13 @@ def _build_trial_result(
     tokens: dict[str, int] | None = None,
     cost: float | None = None,
     num_turns: int = 0,
+    agent_duration_sec: float | None = None,
 ) -> dict:
     """Build result dict from Trial, handling setup failures."""
-    metrics = _result_metrics(tool_calls, duration_sec, tokens, cost, num_turns)
-    if trial._trial_dir is None:
+    metrics = _result_metrics(
+        tool_calls, duration_sec, tokens, cost, num_turns, agent_duration_sec,
+    )
+    if trial is None or getattr(trial, "_trial_dir", None) is None:
         return {
             "task_id": task_id,
             "reward": 0.0,
@@ -275,6 +305,19 @@ def _build_trial_result(
         "duration_sec": duration_sec or 0.0,
         "metrics": metrics,
     }
+
+
+def _runner_failure(task_id: str, exc: Exception, duration_sec: float | None = None) -> dict:
+    """Result row for an unexpected runner exception, keeping the task in the denominator."""
+    return _build_trial_result(
+        None, task_id, f"{type(exc).__name__}: {exc}", duration_sec=duration_sec,
+    )
+
+
+def _cost_cap_reached(states: list["BenchmarkState"], max_cost_usd: float | None) -> bool:
+    if max_cost_usd is None:
+        return False
+    return sum(s.total_cost_usd() for s in states) >= max_cost_usd
 
 
 def _log_tool_usage(stdout: str) -> dict[str, int]:
@@ -563,13 +606,14 @@ class SkillsBenchWrapper:
             agent_env=self._build_agent_env(skill_nudge),
         )
 
-        trial = await Trial.create(config)
+        trial = None
         error = None
         tool_calls: dict[str, int] = {}
         usage: dict[str, Any] = {}
         duration_sec = 0.0
         t0 = time.perf_counter()
         try:
+            trial = await Trial.create(config)
             await trial.setup()
             await trial.start()
             await _install_agent_binary(trial._env, self._engine)
@@ -580,7 +624,10 @@ class SkillsBenchWrapper:
             )
             tool_calls = usage["tool_calls"]
             duration_sec = time.perf_counter() - t0
-            await trial.verify()
+            if usage.get("error"):
+                error = usage["error"]
+            else:
+                await trial.verify()
         except (TimeoutError, ConnectionError) as e:
             error = str(e)
             duration_sec = time.perf_counter() - t0
@@ -590,11 +637,12 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             logger.exception("Trial failed for %s: %s", task_id, exc)
         finally:
-            trial._error = error
-            try:
-                await trial.cleanup()
-            except Exception as cleanup_exc:
-                logger.warning("Cleanup failed for %s: %s", task_id, cleanup_exc)
+            if trial is not None:
+                trial._error = error
+                try:
+                    await trial.cleanup()
+                except Exception as cleanup_exc:
+                    logger.warning("Cleanup failed for %s: %s", task_id, cleanup_exc)
 
         return _build_trial_result(
             trial, task_id, error,
@@ -602,6 +650,7 @@ class SkillsBenchWrapper:
             tokens=usage.get("tokens"),
             cost=usage.get("cost"),
             num_turns=usage.get("num_turns", 0),
+            agent_duration_sec=usage.get("duration_sec"),
         )
 
     async def _inject_mcp_into_container(self, env, task: dict) -> None:
@@ -689,13 +738,14 @@ class SkillsBenchWrapper:
             agent_env=agent_env,
         )
 
-        trial = await Trial.create(config)
+        trial = None
         error = None
         tool_calls: dict[str, int] = {}
         usage: dict[str, Any] = {}
         duration_sec = 0.0
         t0 = time.perf_counter()
         try:
+            trial = await Trial.create(config)
             await trial.setup()
             await trial.start()
             await _install_agent_binary(trial._env, self._engine)
@@ -706,7 +756,10 @@ class SkillsBenchWrapper:
             )
             tool_calls = usage["tool_calls"]
             duration_sec = time.perf_counter() - t0
-            await trial.verify()
+            if usage.get("error"):
+                error = usage["error"]
+            else:
+                await trial.verify()
         except (TimeoutError, ConnectionError) as e:
             error = str(e)
             duration_sec = time.perf_counter() - t0
@@ -716,11 +769,12 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             logger.exception("MCP Trial failed for %s: %s", task_id, exc)
         finally:
-            trial._error = error
-            try:
-                await trial.cleanup()
-            except Exception as cleanup_exc:
-                logger.warning("MCP cleanup failed for %s: %s", task_id, cleanup_exc)
+            if trial is not None:
+                trial._error = error
+                try:
+                    await trial.cleanup()
+                except Exception as cleanup_exc:
+                    logger.warning("MCP cleanup failed for %s: %s", task_id, cleanup_exc)
 
         return _build_trial_result(
             trial, task_id, error,
@@ -728,6 +782,7 @@ class SkillsBenchWrapper:
             tokens=usage.get("tokens"),
             cost=usage.get("cost"),
             num_turns=usage.get("num_turns", 0),
+            agent_duration_sec=usage.get("duration_sec"),
         )
 
     async def _handle_attempt_result(
@@ -799,6 +854,7 @@ class SkillsBenchWrapper:
         *,
         max_attempts: int = 5,
         workers: int = 2,
+        max_cost_usd: float | None = None,
     ) -> list[dict]:
         """Run tasks with N parallel workers and state-backed resume.
 
@@ -823,6 +879,10 @@ class SkillsBenchWrapper:
 
         async def worker(worker_id: int) -> None:
             while not shutdown_event.is_set():
+                if _cost_cap_reached([state], max_cost_usd):
+                    logger.warning("Cost cap reached before task start; stopping.")
+                    shutdown_event.set()
+                    return
                 try:
                     tid, task, attempt = queue.get_nowait()
                 except asyncio.QueueEmpty:
@@ -833,11 +893,27 @@ class SkillsBenchWrapper:
                     worker_id, tid, attempt, max_attempts,
                 )
 
-                result = await trial_runner(task)
+                attempt_t0 = time.perf_counter()
+                try:
+                    result = await trial_runner(task)
+                except Exception as exc:
+                    logger.exception("Runner failed for %s: %s", tid, exc)
+                    result = _runner_failure(
+                        tid, exc, time.perf_counter() - attempt_t0,
+                    )
                 status = await self._handle_attempt_result(
                     result, state, tid, attempt, max_attempts,
                     label=tid, shutdown_event=shutdown_event,
                 )
+
+                if _cost_cap_reached([state], max_cost_usd):
+                    logger.warning(
+                        "Cost cap reached after %s; stopping (status=%s).",
+                        tid, status,
+                    )
+                    shutdown_event.set()
+                    queue.task_done()
+                    return
 
                 if status == "passed" or status == "failed":
                     queue.task_done()
@@ -846,7 +922,7 @@ class SkillsBenchWrapper:
                     queue.task_done()
                     return
                 elif status == "retry":
-                    queue.put_nowait((tid, task, attempt + 1))
+                    queue.put_nowait((tid, task, state.next_attempt(tid)))
                     queue.task_done()
 
         await asyncio.gather(*[worker(i) for i in range(workers)])
@@ -869,6 +945,7 @@ class SkillsBenchWrapper:
         *,
         max_attempts: int = 5,
         workers: int = 2,
+        max_cost_usd: float | None = None,
     ) -> None:
         """Run all5 benchmark with task-first iteration + Docker pruning.
 
@@ -916,6 +993,10 @@ class SkillsBenchWrapper:
 
         async def worker(worker_id: int) -> None:
             while not shutdown_event.is_set():
+                if _cost_cap_reached(states, max_cost_usd):
+                    logger.warning("Cost cap reached before task start; stopping.")
+                    shutdown_event.set()
+                    return
                 try:
                     task = queue.get_nowait()
                 except asyncio.QueueEmpty:
@@ -925,6 +1006,10 @@ class SkillsBenchWrapper:
 
                 for case_idx, (mode, hints) in enumerate(cases):
                     if shutdown_event.is_set():
+                        break
+                    if _cost_cap_reached(states, max_cost_usd):
+                        logger.warning("Cost cap reached before case start; stopping.")
+                        shutdown_event.set()
                         break
 
                     state = states[case_idx]
@@ -944,18 +1029,35 @@ class SkillsBenchWrapper:
                             worker_id, tid, label, attempt, max_attempts,
                         )
 
-                        result = await runner(task)
+                        attempt_t0 = time.perf_counter()
+                        try:
+                            result = await runner(task)
+                        except Exception as exc:
+                            logger.exception(
+                                "Runner failed for %s [%s]: %s", tid, label, exc,
+                            )
+                            result = _runner_failure(
+                                tid, exc, time.perf_counter() - attempt_t0,
+                            )
                         status = await self._handle_attempt_result(
                             result, state, tid, attempt, max_attempts,
                             label=label, shutdown_event=shutdown_event,
                         )
+
+                        if _cost_cap_reached(states, max_cost_usd):
+                            logger.warning(
+                                "Cost cap reached after %s [%s]; stopping.",
+                                tid, label,
+                            )
+                            shutdown_event.set()
+                            break
 
                         if status == "passed" or status == "failed":
                             break
                         elif status == "rate_limit_shutdown":
                             break
                         elif status == "retry":
-                            attempt += 1
+                            attempt = state.next_attempt(tid)
 
                 if shutdown_event.is_set():
                     break
@@ -1302,15 +1404,24 @@ class SkillsBenchWrapper:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def score(results: list[dict]) -> dict:
-        """Compute scores from Docker verification results."""
-        total = len(results)
-        passed = sum(1 for r in results if r.get("reward", 0) >= 1.0)
-        partial = sum(1 for r in results if 0 < r.get("reward", 0) < 1.0)
-        avg_reward = sum(r.get("reward", 0.0) for r in results) / total if total > 0 else 0.0
+    def score(results: list[dict], expected_task_ids: list[str] | None = None) -> dict:
+        """Compute scores from Docker verification results.
+
+        With ``expected_task_ids`` the denominator is fixed to that frozen list;
+        missing tasks count as not passed instead of disappearing from the total.
+        """
+        by_task = {r.get("task_id"): r for r in results if r.get("task_id")}
+        task_ids = list(expected_task_ids) if expected_task_ids is not None else [
+            r["task_id"] for r in results if r.get("task_id")
+        ]
+        total = len(task_ids)
+        rows = [by_task.get(tid, {"task_id": tid, "reward": 0.0}) for tid in task_ids]
+        passed = sum(1 for r in rows if r.get("reward", 0) >= 1.0)
+        partial = sum(1 for r in rows if 0 < r.get("reward", 0) < 1.0)
+        avg_reward = sum(r.get("reward", 0.0) for r in rows) / total if total > 0 else 0.0
 
         per_task = []
-        for r in results:
+        for r in rows:
             reward = r.get("reward", 0.0)
             entry = {
                 "task_id": r["task_id"],
@@ -1335,6 +1446,7 @@ class SkillsBenchWrapper:
             "tasks_partial": partial,
             "tasks_failed": total - passed - partial,
             "total_tasks": total,
+            "missing_tasks": max(0, total - len(by_task)),
             "per_task": per_task,
         }
 

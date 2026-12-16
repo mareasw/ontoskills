@@ -65,7 +65,10 @@ class OpencodeEngine(AgentEngine):
         return {
             "OPENCODE_API_KEY": os.environ.get("OPENCODE_API_KEY", ""),
             "HOME": "/root",
+            "XDG_CACHE_HOME": "/tmp/opencode-cache",
+            "XDG_CONFIG_HOME": "/tmp/opencode-config",
             "XDG_DATA_HOME": "/tmp/opencode-data",
+            "XDG_STATE_HOME": "/tmp/opencode-state",
         }
 
     def build_run_cmd(self, instruction: str) -> str:
