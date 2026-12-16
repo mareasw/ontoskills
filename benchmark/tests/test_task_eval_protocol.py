@@ -23,5 +23,7 @@ def test_frozen_task_list_matches_hash_and_protocol():
     assert data["cascade_base_url"] == "http://100.64.236.108:8090/v1"
     assert data["engine"] == "opencode"
     assert data["engine_cli_version"] == "2.5.1"
+    assert len(data["ontomcp_binary_sha256"]) == 64
+    assert all(c in "0123456789abcdef" for c in data["ontomcp_binary_sha256"])
     assert data["protocol"] == "benchmark/skills/TASK_EVAL.md"
     assert (ROOT / data["protocol"]).is_file()

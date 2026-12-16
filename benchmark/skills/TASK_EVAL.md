@@ -1,10 +1,13 @@
 # Pre-registered task-level skill evaluation
 
-**Status: protocol frozen on 2026-12-16; amended 2026-12-16 before the first
-counted attempt for the Cascade provider and again before the full 30-task run
-for the opencode MCP tool path (see Amendments below).** The evaluation is run
-through the internal Cascade tailnet endpoint with no external API spend. No
-paid external API or GPU spend is authorised by this protocol.
+**Status: protocol frozen on 2026-12-16; amended 2026-12-16 for the Cascade
+provider, the opencode MCP tool path, and the OntoMCP tool-surface update
+before the final full 30-task run (see Amendments below).** The evaluation is
+run through the internal Cascade tailnet endpoint with no external API spend. No
+paid external API or GPU spend is authorised by this protocol. The earlier
+preflight and partial full-run outputs were discarded (see Amendments 2 and 3)
+and are not part of the analysis; the full 30-task run starts fresh under the
+final harness and binary recorded here.
 
 The deterministic [skill compilation study](README.md) measures what OntoCore
 preserves from `SKILL.md` and how much context OntoMCP returns. It does not
@@ -71,6 +74,36 @@ corrected harness. This amendment changes only the opencode MCP tool path; the
 frozen task set, arms, outcomes, analysis, denominator, Cascade endpoint/model
 and zero-external-spend budget are unchanged.
 
+## Amendment 2026-12-16 (3) — OntoMCP tool-surface update; earlier runs discarded
+
+Before the final analysis run, OntoMCP's advertised tool surface was upgraded to
+the code-mode-friendly contract: every tool now carries `title`, `outputSchema`
+and read-only `annotations`, descriptions are concise, and a new `skill_query`
+tool filters a skill's knowledge nodes by kind/dimension/severity/context/limit
+without loading the full skill context (`format` is declared on `skill` and
+`skill_query`). The MCP arm nudge names `tools.onto.skill` (Amendment 2) and the
+tool set is five tools: `skill`, `skill_query`, `documents_ask`,
+`documents_claim`, `documents_query`. The OAuth/stdio protocol, deterministic
+read-only behaviour and `structuredContent` are unchanged.
+
+- Runtime binary for this run: local release build `mcp/target/release/ontomcp`
+  from the commit containing this amendment, SHA-256
+  `f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f`
+  (selected via `ONTOMCP_BIN_PATH`; not the older release v1.2.0 asset).
+- A full 30-task run on the pre-update binary had started after the corrected
+  tool-path preflight; it was stopped intentionally by the operator after
+  5/5/4 completed task attempts per arm (including `3d-scan-calc`), because
+  evaluating an outdated OntoMCP surface would not answer the product question.
+  Its output was moved to
+  `benchmark/results/task-eval-2026-aborted-pre-ontomcp/` and is **not**
+  analyzed. Amendment 2's earlier preflight remains archived at
+  `benchmark/results/task-eval-2026-preflight-onto_skill/` and is also excluded.
+- The final run starts from a fresh `benchmark/results/task-eval-2026/`
+  directory with a fresh preflight on `3d-scan-calc` (which is kept as the first
+  frozen task) followed by the full 30-task run, using the Cascade endpoint,
+  `cascade/default`, `opencode` v2.5.1, the frozen task list and the analysis
+  below unchanged.
+
 ## Question and arms
 
 Does delivering compiled skills through OntoMCP (`skill` / `onto_skill`)
@@ -84,7 +117,7 @@ verifier; the prompt nudge differs by arm as tabled:
 |---|---|---|
 | `baseline+nohints` | none | no skill nudge |
 | `acp+hints` | `SKILL.md` files deployed into the agent skills directory | skill names + Read-tool nudge |
-| `acp-mcp+hints` | `ontomcp` binary, compiled TTLs and MCP config injected | skill names + `onto_skill` nudge |
+| `acp-mcp+hints` | `ontomcp` binary, compiled TTLs and MCP config injected | skill names + `tools.onto.skill` nudge |
 
 The taskwise runner runs all three cases for one task before moving to the next
 task (`--mode taskwise`), with two workers. With two workers the cost cap can
@@ -129,7 +162,9 @@ run is handled by the infrastructure rule below; it is not silently replaced.
   `results.json` / `chart_data.json`.
 - Skill nudge and MCP tool naming are the harness defaults from
   `benchmark/wrappers/skillsbench.py` and `benchmark/engines/opencode.py`.
-- Runtime binary: `~/.ontoskills/bin/ontomcp` from release v1.2.0.
+- Runtime binary: local release build `mcp/target/release/ontomcp` from this
+  commit, SHA-256 `f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f`,
+  injected into containers via `ONTOMCP_BIN_PATH` (Amendment 3).
 - Opencode's writable XDG directories point under `/tmp/opencode-*`; an output
   with no step events (for example `EACCES` at startup) is recorded as
   `build_ok=false` with a startup error, not as a task failure.
@@ -146,6 +181,8 @@ export CASCADE_API_KEY=...             # env only; never commit or log
 export CASCADE_BASE_URL=http://100.64.236.108:8090/v1
 export OPENCODE_MODEL=cascade/default
 export ENGINE_SHA256=68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b
+export ONTOMCP_BIN_PATH="$PWD/mcp/target/release/ontomcp"
+export ONTOMCP_BIN_SHA256=f547b9c9eff2244b287e799da1cb24efb0d9454236e161ad5b6e4d524b37985f
 TASKS=$(python3 -c 'import json; print(",".join(json.load(open("benchmark/skills/task_eval_tasks.json"))["task_ids"]))')
 
 # 1) Preflight one task; inspect benchmark_state.json / results.json / chart_data.json

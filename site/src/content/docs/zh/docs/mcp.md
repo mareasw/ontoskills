@@ -55,7 +55,9 @@ ONTOMCP_ONTOLOGY_ROOT=~/.ontoskills/ontologies
 
 ## 工具参考
 
-OntoMCP 暴露四个工具：统一的 `skill` 工具（Claude Code 中为 `mcp__onto__skill`），集技能发现与上下文检索于一体；以及面向编译后文档知识库的三个只读工具——`documents_ask`、`documents_claim`、`documents_query`。下方使用协议中的工具名；MCP 客户端会加上自己的服务器前缀（`mcp__onto__skill`）。
+OntoMCP 暴露五个工具：统一的 `skill` 工具（Claude Code 中为 `mcp__onto__skill`），集技能发现与上下文检索于一体；`skill_query`，无需加载完整上下文即可过滤技能的知识节点；以及面向编译后文档知识库的三个只读工具——`documents_ask`、`documents_claim`、`documents_query`。下方使用协议中的工具名；MCP 客户端会加上自己的服务器前缀（`mcp__onto__skill`）。
+
+五个工具全部只读且确定性，声明了 `outputSchema` 和只读 `annotations`，并返回 `structuredContent` 供 code-mode/程序化调用，同时给出紧凑文本。`skill` 和 `skill_query` 支持 `format: "compact" | "raw"`（默认 `compact`）控制文本内容；`structuredContent` 始终是完整 JSON。
 
 > **稀疏序列化**：响应中省略空值和空数组。仅包含有实际值的字段。这使响应保持紧凑，避免用空数据填充上下文窗口。
 
@@ -112,7 +114,30 @@ OntoMCP 暴露四个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 2. 调用 `mcp__onto__skill(q: 用户请求)` — 如果查询是技能 ID，立即返回完整上下文；否则返回 BM25 排序的搜索结果
 3. 代理一次获得所有需要的信息 — 负载、依赖、知识节点、代码示例
 
-不再需要在搜索和上下文检索之间往返。无需单独的工具用于计划验证或知识查询 — 所有知识都嵌入在技能上下文中。
+不再需要在搜索和上下文检索之间往返。如果只需要技能知识的一个子集（例如安全护栏或适用于某上下文的规则），使用 `skill_query`，而不是加载完整技能上下文。
+
+### `skill_query`
+
+无需加载完整技能即可过滤其认知知识节点。只读、确定性，结构化输出为 `{count, nodes}`。
+
+```json
+{
+  "skill_id": "geospatial-analysis",
+  "dimension": "SecurityGuardrail",
+  "limit": 10
+}
+```
+
+| 参数 | 类型 | 描述 |
+|------|------|------|
+| `skill_id` | string | **必需。** 要查询知识节点的技能 id |
+| `kind` | string | 节点类型（如 `NormativeRule`、`StrategicInsight`、`CodePattern`）；不区分大小写 |
+| `dimension` | string | 知识维度（如 `SecurityGuardrail`、`Observability`）；不区分大小写 |
+| `severity_level` | string | 严重级别过滤（如 `HIGH`、`MEDIUM`）；不区分大小写 |
+| `applies_to_context` | string | 对 `applies_to_context` 的子串匹配；不区分大小写 |
+| `include_inherited` | boolean | 是否包含从父技能继承的节点（默认 true） |
+| `limit` | integer | 最多返回节点数，1–100（默认 25） |
+| `format` | string | 文本格式：`compact`（默认）或 `raw`；`structuredContent` 始终为完整 JSON |
 
 ### `documents_ask`
 

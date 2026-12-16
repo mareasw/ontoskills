@@ -145,7 +145,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             "listChanged": false
                         }
                     },
-                    "instructions": "Use the consolidated OntoSkills tools to discover skills, retrieve full skill context, evaluate execution plans, and query epistemic rules. The `documents_*` tools answer questions over a compiled knowledge base of documents: `documents_ask` returns cited claims with verbatim quotes and locators, `documents_claim` opens one claim and its evidence, `documents_query` runs read-only SPARQL over the graph. Pass `kb` with the knowledge-base directory, or set ONTOSKILLS_KB_ROOT."
+                    "instructions": "Read-only, deterministic tools for compiled skills and document knowledge bases. `skill` loads a skill context or searches skills; `skill_query` filters a skill's knowledge nodes without loading the full context; `documents_ask` returns cited claims with verbatim quotes and locators, `documents_claim` opens one claim and its evidence, and `documents_query` runs read-only SPARQL over a document graph (pass `kb` or set ONTOSKILLS_KB_ROOT). All tools return structuredContent for programmatic/code-mode use and a compact text rendering."
                 });
                 respond_ok(&mut writer, wire_mode, request.id, result)?;
             }
@@ -618,7 +618,7 @@ fn handle_tool_call(
             };
             (structured, text)
         }
-        "query_epistemic_rules" => {
+        "skill_query" | "query_epistemic_rules" => {
             let params = EpistemicQueryParams {
                 skill_id: optional_string(&arguments, "skill_id"),
                 kind: optional_string(&arguments, "kind"),
@@ -631,7 +631,7 @@ fn handle_tool_call(
             let nodes = catalog
                 .query_epistemic_rules(params)
                 .map_err(public_error)?;
-            let structured = json!({ "nodes": &nodes });
+            let structured = json!({ "count": nodes.len(), "nodes": &nodes });
             let text = if use_compact {
                 compact::compact_epistemic_rules(&nodes)
             } else {
@@ -898,50 +898,173 @@ fn respond_error(
     )
 }
 
+fn tool_annotations() -> Value {
+    json!({
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+    })
+}
+
+fn output_object(properties: Value, required: &[&str]) -> Value {
+    json!({
+        "type": "object",
+        "properties": properties,
+        "required": required,
+        "additionalProperties": true
+    })
+}
+
+fn tool(
+    name: &str,
+    title: &str,
+    description: &str,
+    input_schema: Value,
+    output_schema: Value,
+) -> Value {
+    json!({
+        "name": name,
+        "title": title,
+        "description": description,
+        "inputSchema": input_schema,
+        "outputSchema": output_schema,
+        "annotations": tool_annotations(),
+    })
+}
+
+fn format_property() -> Value {
+    json!({
+        "type": "string",
+        "enum": ["compact", "raw"],
+        "default": "compact",
+        "description": "Format of the text content. structuredContent is always the full JSON object."
+    })
+}
+
 fn tool_definitions() -> Vec<Value> {
+    let node_schema = json!({
+        "type": "object",
+        "properties": {
+            "label": { "type": ["string", "null"] },
+            "kind": { "type": "string" },
+            "dimension": { "type": ["string", "null"] },
+            "directive_content": { "type": "string" },
+            "rationale": { "type": ["string", "null"] },
+            "applies_to_context": { "type": ["string", "null"] },
+            "severity_level": { "type": ["string", "null"] },
+            "source_skill_id": { "type": "string" },
+            "inherited": { "type": "boolean" },
+            "links": { "type": "array", "items": { "type": "object" } }
+        },
+        "required": ["kind", "directive_content", "source_skill_id", "inherited"],
+        "additionalProperties": true
+    });
+
     vec![
         tool(
             "skill",
-            "Find or load a skill by name or query. If q matches a known skill id, returns that skill's structured context. Otherwise, searches for relevant skills.",
+            "Load or search a compiled skill",
+            "Load a skill's structured context by exact id, or search skills by natural-language query. Exact matches return payload, knowledge nodes and sections; otherwise BM25/semantic search results. Read-only and deterministic.",
             json!({
                 "type": "object",
                 "properties": {
                     "q": { "type": "string", "description": "Skill id (e.g. 'geospatial-analysis') or natural language query (e.g. 'how to parse PDF files')" },
-                    "top_k": { "type": "integer", "description": "Max results for search mode (default 5)", "default": 5 }
+                    "top_k": { "type": "integer", "description": "Max results for search mode", "default": 5 },
+                    "format": format_property()
                 },
                 "required": ["q"]
             }),
+            output_object(json!({
+                "skill": { "type": "object" },
+                "payload": { "type": "object" },
+                "knowledge_nodes": { "type": "array", "items": node_schema },
+                "sections": { "type": "array", "items": { "type": "object" } },
+                "include_inherited_knowledge": { "type": "boolean" },
+                "mode": { "type": "string" },
+                "query": { "type": "string" },
+                "results": { "type": "array", "items": { "type": "object" } },
+                "matches": { "type": "array", "items": { "type": "object" } }
+            }), &[]),
+        ),
+        tool(
+            "skill_query",
+            "Query knowledge nodes of a compiled skill",
+            "Filter a skill's epistemic knowledge nodes (rules, constraints, guards, patterns, anti-patterns) by kind, dimension, severity or applicable context, with a result limit. Returns only matching nodes; does not load the full skill context. Read-only and deterministic.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "skill_id": { "type": "string", "description": "Skill id whose knowledge nodes to query" },
+                    "kind": { "type": "string", "description": "Node kind (e.g. NormativeRule, StrategicInsight, CodePattern); case-insensitive" },
+                    "dimension": { "type": "string", "description": "Knowledge dimension (e.g. SecurityGuardrail, Observability); case-insensitive" },
+                    "severity_level": { "type": "string", "description": "Severity filter (e.g. HIGH, MEDIUM); case-insensitive" },
+                    "applies_to_context": { "type": "string", "description": "Substring match on applies_to_context; case-insensitive" },
+                    "include_inherited": { "type": "boolean", "description": "Include inherited nodes from parent skills", "default": true },
+                    "limit": { "type": "integer", "description": "Maximum nodes to return (1-100)", "default": 25 },
+                    "format": format_property()
+                },
+                "required": ["skill_id"]
+            }),
+            output_object(json!({
+                "count": { "type": "integer" },
+                "nodes": { "type": "array", "items": node_schema }
+            }), &["count", "nodes"]),
         ),
         tool(
             "documents_ask",
-            "Answer a question from a compiled corpus of documents. Returns cited claims in rank order: the claim, its verbatim quote, the locator (section path, character offsets, page, url), the BM25 score and the verifier verdict, plus the documents cited and any durations on the same topic that disagree across documents. Read-only: no model call, no network, no file written. Measured envelope: at 5 000 characters of context this layer is level with a raw-text BM25 floor (70,6 % against 71,1 % of the gold facts) and above 10 000 the floor covers more per character, so a large `budget` buys volume, not accuracy.",
+            "Ask a document knowledge base with citations",
+            "Answer a question over a compiled document corpus with ranked verified claims: statement, verbatim quote, locator (page, section, offsets, url), verifier verdict, cited documents and cross-document tensions. Read-only: no model call and no network at query time.",
             json!({
                 "type": "object",
                 "properties": {
                     "q": { "type": "string", "description": "The question, in the language of the documents" },
                     "kb": { "type": "string", "description": "Knowledge-base directory written by `ontocore ingest`. Defaults to ONTOSKILLS_KB_ROOT." },
-                    "k": { "type": "integer", "description": "Maximum citations to return (default 10)", "default": 10 },
-                    "budget": { "type": "integer", "description": "Maximum characters of claim text (statement + quote) to return. Unset by default, when `k` alone decides. The first citation is always kept whole and the cut lands at the first one that does not fit — the rule the published budget curves were cut with. Use it when the answer must fit a context window." },
-                    "include_unverified": { "type": "boolean", "description": "Also cite claims the verifier rejected (weak/no), each with its verdict. Default false: only claims the verifier passed.", "default": false }
+                    "k": { "type": "integer", "description": "Maximum citations to return", "default": 10 },
+                    "budget": { "type": "integer", "description": "Maximum characters of claim text (statement + quote) to return. Unset by default; the first citation is always kept whole." },
+                    "include_unverified": { "type": "boolean", "description": "Also cite claims the verifier rejected (weak/no), each with its verdict.", "default": false }
                 },
                 "required": ["q"]
             }),
+            output_object(json!({
+                "question": { "type": "string" },
+                "documents": { "type": "array", "items": { "type": "string" } },
+                "claims_searched": { "type": "integer" },
+                "chars": { "type": "integer" },
+                "budget": { "type": "integer" },
+                "citations": { "type": "array", "items": { "type": "object" } },
+                "tensions": { "type": "array", "items": { "type": "object" } }
+            }), &["question", "documents", "chars", "citations", "tensions"]),
         ),
         tool(
             "documents_claim",
-            "Open one claim by id: its statement, every evidence item with role, quote and locator, the verifier verdict with reasons and notes, the claims it conflicts with, and the source document. Use it to check what a citation from `documents_ask` actually rests on.",
+            "Open one document claim and its evidence",
+            "Open one claim by id with every evidence item (role, quote, locator, offset verification), the verifier verdict and reasons, conflicting claims and the source document.",
             json!({
                 "type": "object",
                 "properties": {
-                    "claim_id": { "type": "string", "description": "A claim id as returned by `documents_ask` (e.g. 'dsid_…-0001')" },
+                    "claim_id": { "type": "string", "description": "Claim id as returned by `documents_ask`" },
                     "kb": { "type": "string", "description": "Knowledge-base directory. Defaults to ONTOSKILLS_KB_ROOT." }
                 },
                 "required": ["claim_id"]
             }),
+            output_object(json!({
+                "claim_id": { "type": "string" },
+                "doc_id": { "type": "string" },
+                "statement": { "type": "string" },
+                "modality": { "type": "string" },
+                "actor": { "type": "string" },
+                "deadline": { "type": "string" },
+                "conditions": { "type": "array", "items": { "type": "string" } },
+                "conflicts_with": { "type": "array", "items": { "type": "string" } },
+                "evidence": { "type": "array", "items": { "type": "object" } },
+                "verdict": { "type": "object" },
+                "document": { "type": "object" }
+            }), &["claim_id", "doc_id", "statement", "evidence", "verdict"]),
         ),
         tool(
             "documents_query",
-            "Run a read-only SPARQL SELECT or ASK over the knowledge base's graph.ttl. This is the capability a keyword index does not have: obligations per document, sections without claims, claims that conflict. Writes are refused (INSERT, DELETE, LOAD, CLEAR, DROP, CREATE, SERVICE, DESCRIBE) and the keyword is named in the error; answers are capped at 2000 rows and 2 s and the cap is named when it is hit. The vocabulary is `doc:` (https://ontoskills.sh/ontology/documents#).",
+            "Run read-only SPARQL on a document graph",
+            "Run a read-only SPARQL SELECT or ASK over the `graph.ttl` document vocabulary (`doc:`). Writes, DESCRIBE and SERVICE are refused with the keyword named; results are capped at 2000 rows and 2 s. Use it for obligations per document, sections without claims and conflicting claims.",
             json!({
                 "type": "object",
                 "properties": {
@@ -950,14 +1073,87 @@ fn tool_definitions() -> Vec<Value> {
                 },
                 "required": ["sparql"]
             }),
+            output_object(json!({
+                "form": { "type": "string", "enum": ["select", "ask"] },
+                "variables": { "type": "array", "items": { "type": "string" } },
+                "rows": { "type": "array", "items": { "type": "array", "items": { "type": ["string", "null"] } } },
+                "boolean": { "type": ["boolean", "null"] },
+                "triples": { "type": "integer" }
+            }), &["form", "variables", "rows", "triples"]),
         ),
     ]
 }
 
-fn tool(name: &str, description: &str, input_schema: Value) -> Value {
-    json!({
-        "name": name,
-        "description": description,
-        "inputSchema": input_schema,
-    })
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tool_definitions_have_code_mode_metadata() {
+        let tools = tool_definitions();
+        let names: Vec<&str> = tools
+            .iter()
+            .filter_map(|tool| tool["name"].as_str())
+            .collect();
+        assert_eq!(
+            names,
+            vec!["skill", "skill_query", "documents_ask", "documents_claim", "documents_query"]
+        );
+        for tool in &tools {
+            assert!(tool["title"].as_str().is_some_and(|value| !value.is_empty()));
+            assert!(tool["description"].as_str().is_some_and(|value| value.len() < 500));
+            assert_eq!(tool["inputSchema"]["type"], "object");
+            assert_eq!(tool["outputSchema"]["type"], "object");
+            assert_eq!(tool["annotations"]["readOnlyHint"], true);
+            assert_eq!(tool["annotations"]["destructiveHint"], false);
+            assert_eq!(tool["annotations"]["idempotentHint"], true);
+            assert_eq!(tool["annotations"]["openWorldHint"], false);
+        }
+        let skill = tools.iter().find(|tool| tool["name"] == "skill").expect("skill");
+        assert_eq!(skill["inputSchema"]["properties"]["format"]["enum"][0], "compact");
+        let query = tools.iter().find(|tool| tool["name"] == "skill_query").expect("skill_query");
+        assert_eq!(query["inputSchema"]["required"][0], "skill_id");
+    }
+
+    #[test]
+    fn skill_query_filters_nodes_without_full_context() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("author/test/skill")).expect("dirs");
+        std::fs::write(
+            root.join("author/test/skill/ontoskill.ttl"),
+            r#"
+@prefix oc: <https://ontoskills.sh/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+oc:KnowledgeNode a rdfs:Class .
+oc:NormativeRule a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+oc:skill_calc a oc:Skill, oc:DeclarativeSkill ;
+  dcterms:identifier "calc-skill" ;
+  oc:nature "Calculates things" ;
+  oc:impartsKnowledge oc:kn_units .
+oc:kn_units a oc:NormativeRule ;
+  oc:directiveContent "Always use SI units" ;
+  oc:severityLevel "HIGH" .
+"#,
+        )
+        .expect("ttl");
+        let catalog = Catalog::load(root).expect("catalog");
+        let bm25 = Bm25Engine::from_catalog(&catalog).expect("bm25");
+        let response = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": { "skill_id": "calc-skill", "kind": "NormativeRule", "limit": 5 }
+            }),
+        )
+        .expect("skill_query");
+        assert_eq!(response["isError"], false);
+        assert_eq!(response["structuredContent"]["count"], 1);
+        assert_eq!(response["structuredContent"]["nodes"][0]["kind"], "normative_rule");
+        assert!(!response["structuredContent"].get("skill").is_some());
+    }
 }
