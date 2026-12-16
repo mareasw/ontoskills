@@ -28,6 +28,7 @@ from benchmark.tests.test_state import (  # noqa: E402,F401
     test_model_mismatch_starts_fresh,
 )
 from benchmark.tests.test_task_eval_metrics import (  # noqa: E402,F401
+    TestAgentRunStartup,
     TestBuildTrialResultMetrics,
     TestStartupFailureAndDenominator,
 )

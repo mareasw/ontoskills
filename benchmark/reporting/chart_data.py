@@ -93,6 +93,8 @@ def generate_chart_data(
             + cache_read_tokens + cache_write_tokens
         )
         usage_missing = bool(m.get("usage_missing", total_tokens == 0))
+        cost_usd = m.get("cost_usd", 0)
+        cost_missing = bool(m.get("cost_missing", float(cost_usd or 0) <= 0.0))
         per_task.append({
             "task_id": tid,
             "reward": sc.get("reward", r.get("reward", 0)),
@@ -104,9 +106,10 @@ def generate_chart_data(
             "cache_write_tokens": cache_write_tokens,
             "total_tokens": total_tokens,
             "usage_missing": usage_missing,
+            "cost_missing": cost_missing,
             "latency_ms": m.get("latency_ms") if m.get("latency_ms") is not None else m.get("total_latency_ms", 0),
             "tool_calls": m.get("tool_calls", 0),
-            "cost_usd": m.get("cost_usd", 0),
+            "cost_usd": cost_usd,
             "num_turns": m.get("num_turns", 0) or m.get("turns", 0),
         })
 
@@ -132,6 +135,7 @@ def generate_chart_data(
         "total_cache_write_tokens": sum(r["cache_write_tokens"] for r in per_task),
         "total_tokens": sum(r["total_tokens"] for r in per_task),
         "missing_usage_tasks": sum(1 for r in per_task if r["usage_missing"]),
+        "missing_cost_tasks": sum(1 for r in per_task if r["cost_missing"]),
         "total_cost_usd": sum(r["cost_usd"] for r in per_task),
     }
 

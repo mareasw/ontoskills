@@ -139,16 +139,50 @@ class BenchmarkState:
 
     def total_cost_usd(self) -> float:
         """Sum provider-reported cost over every attempt, counted or not."""
-        total = 0.0
+        return self.attempt_usage_summary()["total_cost_usd"]
+
+    def attempt_usage_summary(self) -> dict:
+        """Aggregate usage over every attempt, including uncounted retries."""
+        attempts_total = 0
+        attempts_counted = 0
+        total_cost = 0.0
+        counted_cost = 0.0
+        total_tokens = 0
+        missing_usage_attempts = 0
+        missing_cost_attempts = 0
         for task in self._data["tasks"].values():
             for attempt in task.get("attempts", []):
+                attempts_total += 1
+                counted = bool(attempt.get("counted", True))
+                if counted:
+                    attempts_counted += 1
                 metrics = attempt.get("metrics")
-                if isinstance(metrics, dict):
-                    try:
-                        total += float(metrics.get("cost_usd", 0.0) or 0.0)
-                    except (TypeError, ValueError):
-                        continue
-        return total
+                if not isinstance(metrics, dict):
+                    missing_usage_attempts += 1
+                    missing_cost_attempts += 1
+                    continue
+                try:
+                    cost = float(metrics.get("cost_usd", 0.0) or 0.0)
+                except (TypeError, ValueError):
+                    cost = 0.0
+                total_cost += cost
+                if counted:
+                    counted_cost += cost
+                total_tokens += int(metrics.get("total_tokens", 0) or 0)
+                if metrics.get("usage_missing", not metrics.get("total_tokens", 0)):
+                    missing_usage_attempts += 1
+                if metrics.get("cost_missing", cost <= 0.0):
+                    missing_cost_attempts += 1
+        return {
+            "attempts_total": attempts_total,
+            "attempts_counted": attempts_counted,
+            "uncounted_attempts": attempts_total - attempts_counted,
+            "total_cost_usd": total_cost,
+            "counted_cost_usd": counted_cost,
+            "total_tokens": total_tokens,
+            "missing_usage_attempts": missing_usage_attempts,
+            "missing_cost_attempts": missing_cost_attempts,
+        }
 
     @classmethod
     def load_or_create(
