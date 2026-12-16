@@ -6,7 +6,7 @@
  "skillsbench_repo_commit_date": "2026-05-03T19:22:42-04:00",
  "engine": "opencode",
  "engine_cli_version": "2.5.1",
- "model": "opencode-go/deepseek-v4-flash",
+ "model": "cascade/default",
  "task_count": 30,
  "task_ids": [
   "3d-scan-calc",
@@ -195,5 +195,7 @@
  ],
  "engine_cli_binary_sha256": "68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b",
  "observed_engine_cli_version": "2.5.1",
- "opencode_download_hint_version": "1.14.48"
+ "opencode_download_hint_version": "1.14.48",
+ "cascade_upstream_model": "opencode-go/deepseek-v4.1-flash",
+ "cascade_base_url": "http://100.64.236.108:8090/v1"
 }

@@ -573,9 +573,22 @@ def main() -> None:
         expected_task_ids = list(raw_ids)
 
     if args.engine == "opencode":
-        if not os.environ.get("OPENCODE_API_KEY"):
+        opencode_key = os.environ.get("OPENCODE_API_KEY")
+        cascade_key = os.environ.get("CASCADE_API_KEY")
+        cascade_url = os.environ.get("CASCADE_BASE_URL")
+        cascade_ready = bool(cascade_key and cascade_url)
+        if not opencode_key and not cascade_ready:
             if not args.dry_run:
-                parser.error("OPENCODE_API_KEY is required for --engine opencode")
+                parser.error(
+                    "OPENCODE_API_KEY is required for --engine opencode "
+                    "(or CASCADE_API_KEY and CASCADE_BASE_URL for a cascade/* model)"
+                )
+        if not opencode_key and cascade_ready and not args.dry_run:
+            model_setting = args.model or os.environ.get("OPENCODE_MODEL", "")
+            if not model_setting.startswith("cascade/"):
+                parser.error(
+                    "Cascade requires OPENCODE_MODEL=cascade/<alias> (for example cascade/default)"
+                )
     elif not os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("ANTHROPIC_AUTH_TOKEN"):
         if not args.dry_run:
             parser.error("ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN is required.")

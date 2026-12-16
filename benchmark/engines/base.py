@@ -45,6 +45,10 @@ class AgentEngine:
     def parse_output(self, stdout: str) -> EngineOutput:
         raise NotImplementedError
 
+    def agent_config(self) -> tuple[str, str] | None:
+        """Return (filename, content) for base agent config, or None."""
+        return None
+
     def mcp_config(self, ontomcp_path: str, ontology_root: str) -> tuple[str, str] | None:
         """Return (filename, content) for MCP config, or None if not supported."""
         return None

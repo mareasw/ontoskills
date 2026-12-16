@@ -619,6 +619,7 @@ class SkillsBenchWrapper:
             await trial.setup()
             await trial.start()
             await _install_agent_binary(trial._env, self._engine)
+            await self._inject_base_config(trial._env, task)
             await trial.install_agent()
             instruction = _build_agent_instruction(task, skill_nudge, self._engine)
             usage = await _run_agent_and_parse(
@@ -654,6 +655,33 @@ class SkillsBenchWrapper:
             cost=usage.get("cost"),
             num_turns=usage.get("num_turns", 0),
             agent_duration_sec=usage.get("duration_sec"),
+        )
+
+    async def _upload_engine_config(self, env, cfg: tuple[str, str]) -> str:
+        """Upload one engine config file into the container working directory."""
+        cfg_filename, cfg_content = cfg
+        result = await env.exec("pwd", timeout_sec=10)
+        cwd = (result.stdout or "").strip() or "/root"
+        cfg_dst = f"{cwd}/{cfg_filename}"
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", delete=False,
+        ) as f:
+            f.write(cfg_content)
+            config_tmp = f.name
+        try:
+            await env.upload_file(config_tmp, cfg_dst)
+        finally:
+            os.unlink(config_tmp)
+        return cfg_dst
+
+    async def _inject_base_config(self, env, task: dict) -> None:
+        cfg = self._engine.agent_config()
+        if cfg is None:
+            return
+        cfg_dst = await self._upload_engine_config(env, cfg)
+        logger.info(
+            "Engine config %s uploaded at %s (engine: %s, task: %s)",
+            cfg[0], cfg_dst, self._engine.name, task["task_id"],
         )
 
     async def _inject_mcp_into_container(self, env, task: dict) -> None:
@@ -696,20 +724,11 @@ class SkillsBenchWrapper:
         if mcp_cfg is None:
             logger.warning("Engine %s does not support MCP — skipping MCP config injection", self._engine.name)
         else:
-            cfg_filename, cfg_content = mcp_cfg
-            result = await env.exec("pwd", timeout_sec=10)
-            cwd = (result.stdout or "").strip() or "/root"
-            cfg_dst = f"{cwd}/{cfg_filename}"
-            with tempfile.NamedTemporaryFile(
-                mode="w", suffix=".json", delete=False,
-            ) as f:
-                f.write(cfg_content)
-                config_tmp = f.name
-            try:
-                await env.upload_file(config_tmp, cfg_dst)
-            finally:
-                os.unlink(config_tmp)
-            logger.info("MCP injected: ontomcp + TTLs + %s at %s (engine: %s)", cfg_filename, cfg_dst, self._engine.name)
+            cfg_dst = await self._upload_engine_config(env, mcp_cfg)
+            logger.info(
+                "MCP injected: ontomcp + TTLs + %s at %s (engine: %s)",
+                mcp_cfg[0], cfg_dst, self._engine.name,
+            )
 
     async def _run_acp_mcp_trial(
         self,

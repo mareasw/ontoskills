@@ -18,7 +18,9 @@ def test_frozen_task_list_matches_hash_and_protocol():
     assert [task["task_id"] for task in data["tasks"]] == task_ids
     digest = hashlib.sha256("\n".join(sorted(task_ids)).encode()).hexdigest()
     assert digest == data["sha256_of_sorted_task_ids_newline_joined"]
-    assert data["model"] == "opencode-go/deepseek-v4-flash"
+    assert data["model"] == "cascade/default"
+    assert data["cascade_upstream_model"] == "opencode-go/deepseek-v4.1-flash"
+    assert data["cascade_base_url"] == "http://100.64.236.108:8090/v1"
     assert data["engine"] == "opencode"
     assert data["engine_cli_version"] == "2.5.1"
     assert data["protocol"] == "benchmark/skills/TASK_EVAL.md"

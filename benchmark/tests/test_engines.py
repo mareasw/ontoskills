@@ -188,3 +188,33 @@ class TestOpencodeEnvironment:
             "XDG_STATE_HOME",
         ):
             assert env[key].startswith("/tmp/opencode-")
+
+
+class TestCascadeProviderConfig:
+    def test_provider_config_uses_env_placeholder_and_model_alias(self, monkeypatch):
+        monkeypatch.setenv("CASCADE_API_KEY", "secret-test-key")
+        monkeypatch.setenv("CASCADE_BASE_URL", "http://cascade.example/v1")
+        engine = OpencodeEngine()
+        engine.model = "cascade/default"
+
+        cfg = json.loads(engine.agent_config()[1])
+        provider = cfg["provider"]["cascade"]
+        assert provider["options"]["baseURL"] == "http://cascade.example/v1"
+        assert provider["options"]["apiKey"] == "{env:CASCADE_API_KEY}"
+        assert provider["models"] == {"default": {"name": "default"}}
+        assert "secret-test-key" not in json.dumps(cfg)
+        env = engine.env_vars
+        assert env["CASCADE_API_KEY"] == "secret-test-key"
+        assert env["CASCADE_BASE_URL"] == "http://cascade.example/v1"
+
+        mcp = json.loads(engine.mcp_config("/usr/local/bin/ontomcp", "/opt/ontoskills")[1])
+        assert "provider" in mcp and "mcp" in mcp
+
+    def test_no_cascade_config_without_env(self, monkeypatch):
+        monkeypatch.delenv("CASCADE_API_KEY", raising=False)
+        monkeypatch.delenv("CASCADE_BASE_URL", raising=False)
+        engine = OpencodeEngine()
+        engine.model = "cascade/default"
+        assert engine.agent_config() is None
+        mcp = json.loads(engine.mcp_config("/usr/local/bin/ontomcp", "/opt/ontoskills")[1])
+        assert "provider" not in mcp and "mcp" in mcp
