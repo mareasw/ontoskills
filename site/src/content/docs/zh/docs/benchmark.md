@@ -39,3 +39,4 @@ sidebar:
 
 它测量编译保真度与上下文大小，不测量任务成功率：目前唯一一次 25 任务智能体运行（2026 年 5 月 14 日）中，
 传统投递与 OntoMCP 为 14/24 对 14/24 平局。见[基准测试页面](/zh/benchmark/)和 `benchmark/skills/`。
+一个干净的、预注册的 30 任务重跑协议见 `benchmark/skills/TASK_EVAL.md`；它尚未运行，仍在等待 API 预算。

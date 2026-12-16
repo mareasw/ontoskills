@@ -48,4 +48,6 @@ compiled ontology modules:
 
 It measures compilation fidelity and context size, not task success: the only
 25-task agent run on record (14 May 2026) tied at 14/24 Traditional against 14/24
-MCP. See the [benchmark page](/benchmark/) and `benchmark/skills/`.
+MCP. See the [benchmark page](/benchmark/) and `benchmark/skills/`. A clean
+pre-registered 30-task re-run is specified in `benchmark/skills/TASK_EVAL.md`;
+it has not been run and is blocked on an API budget.

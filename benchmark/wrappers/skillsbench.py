@@ -192,7 +192,35 @@ async def _run_agent_and_parse(
             "startup error. Stderr: %.500s",
             engine.name, task["task_id"], mode, stderr,
         )
-    return stdout, stderr, parsed.tool_calls, duration_sec
+    return {
+        "tool_calls": parsed.tool_calls,
+        "duration_sec": duration_sec,
+        "tokens": dict(parsed.tokens or {}),
+        "cost": parsed.cost,
+        "num_turns": parsed.num_turns,
+    }
+
+
+def _result_metrics(
+    tool_calls: dict[str, int] | None,
+    duration_sec: float | None,
+    tokens: dict[str, int] | None,
+    cost: float | None,
+    num_turns: int,
+) -> dict:
+    """Normalize one attempt's token/cost/call usage for results.json and chart_data."""
+    usage = tokens if isinstance(tokens, dict) else {}
+    input_tokens = int(usage.get("input", usage.get("input_tokens", 0)) or 0)
+    output_tokens = int(usage.get("output", usage.get("output_tokens", 0)) or 0)
+    return {
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "cost_usd": round(float(cost or 0.0), 6),
+        "tool_calls": sum((tool_calls or {}).values()),
+        "turns": num_turns,
+        "latency_ms": round((duration_sec or 0.0) * 1000, 1),
+        "total_latency_ms": round((duration_sec or 0.0) * 1000, 1),
+    }
 
 
 def _build_trial_result(
@@ -202,8 +230,12 @@ def _build_trial_result(
     *,
     tool_calls: dict[str, int] | None = None,
     duration_sec: float | None = None,
+    tokens: dict[str, int] | None = None,
+    cost: float | None = None,
+    num_turns: int = 0,
 ) -> dict:
     """Build result dict from Trial, handling setup failures."""
+    metrics = _result_metrics(tool_calls, duration_sec, tokens, cost, num_turns)
     if trial._trial_dir is None:
         return {
             "task_id": task_id,
@@ -215,6 +247,7 @@ def _build_trial_result(
             "n_tool_calls": 0,
             "tool_calls": tool_calls or {},
             "duration_sec": duration_sec or 0.0,
+            "metrics": {**metrics, "tool_calls": 0, "turns": 0},
         }
     result = trial._build_result()
     reward = result.rewards.get("reward", 0.0) if result.rewards else 0.0
@@ -228,6 +261,7 @@ def _build_trial_result(
         "n_tool_calls": result.n_tool_calls,
         "tool_calls": tool_calls or {},
         "duration_sec": duration_sec or 0.0,
+        "metrics": metrics,
     }
 
 
@@ -520,6 +554,7 @@ class SkillsBenchWrapper:
         trial = await Trial.create(config)
         error = None
         tool_calls: dict[str, int] = {}
+        usage: dict[str, Any] = {}
         duration_sec = 0.0
         t0 = time.perf_counter()
         try:
@@ -528,9 +563,10 @@ class SkillsBenchWrapper:
             await _install_agent_binary(trial._env, self._engine)
             await trial.install_agent()
             instruction = _build_agent_instruction(task, skill_nudge, self._engine)
-            _, _, tool_calls, duration_sec = await _run_agent_and_parse(
+            usage = await _run_agent_and_parse(
                 trial, task, instruction, mode="acp", engine=self._engine,
             )
+            tool_calls = usage["tool_calls"]
             duration_sec = time.perf_counter() - t0
             await trial.verify()
         except (TimeoutError, ConnectionError) as e:
@@ -547,7 +583,13 @@ class SkillsBenchWrapper:
             except Exception as cleanup_exc:
                 logger.warning("Cleanup failed for %s: %s", task_id, cleanup_exc)
 
-        return _build_trial_result(trial, task_id, error, tool_calls=tool_calls, duration_sec=duration_sec)
+        return _build_trial_result(
+            trial, task_id, error,
+            tool_calls=tool_calls, duration_sec=duration_sec,
+            tokens=usage.get("tokens"),
+            cost=usage.get("cost"),
+            num_turns=usage.get("num_turns", 0),
+        )
 
     async def _inject_mcp_into_container(self, env, task: dict) -> None:
         """Inject ontomcp binary + TTL files + MCP config into container."""
@@ -637,6 +679,7 @@ class SkillsBenchWrapper:
         trial = await Trial.create(config)
         error = None
         tool_calls: dict[str, int] = {}
+        usage: dict[str, Any] = {}
         duration_sec = 0.0
         t0 = time.perf_counter()
         try:
@@ -645,9 +688,10 @@ class SkillsBenchWrapper:
             await _install_agent_binary(trial._env, self._engine)
             await self._inject_mcp_into_container(trial._env, task)
             await trial.install_agent()
-            _, _, tool_calls, duration_sec = await _run_agent_and_parse(
+            usage = await _run_agent_and_parse(
                 trial, task, instruction, mode="acp-mcp", engine=self._engine,
             )
+            tool_calls = usage["tool_calls"]
             duration_sec = time.perf_counter() - t0
             await trial.verify()
         except (TimeoutError, ConnectionError) as e:
@@ -664,7 +708,13 @@ class SkillsBenchWrapper:
             except Exception as cleanup_exc:
                 logger.warning("MCP cleanup failed for %s: %s", task_id, cleanup_exc)
 
-        return _build_trial_result(trial, task_id, error, tool_calls=tool_calls, duration_sec=duration_sec)
+        return _build_trial_result(
+            trial, task_id, error,
+            tool_calls=tool_calls, duration_sec=duration_sec,
+            tokens=usage.get("tokens"),
+            cost=usage.get("cost"),
+            num_turns=usage.get("num_turns", 0),
+        )
 
     async def _handle_attempt_result(
         self,

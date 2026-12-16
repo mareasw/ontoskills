@@ -4,8 +4,10 @@ results/
 # Downloaded datasets
 data/
 
-# Generated skills
+# Generated skills (keep the study docs tracked)
 skills/*.md
+!skills/README.md
+!skills/TASK_EVAL.md
 
 # Rust build artifacts
 ontomcp-bench/target/
