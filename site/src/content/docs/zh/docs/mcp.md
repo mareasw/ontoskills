@@ -63,21 +63,27 @@ OntoMCP 暴露五个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 
 ### `mcp__onto__skill`
 
-按名称或自然语言查询查找技能，然后加载其完整上下文 — 全在一次调用中。
+按名称或自然语言查询查找技能，或加载紧凑的、面向执行的技能上下文 — 全在一次调用中。
 
 ```json
 {
-  "q": "create a pdf document",
-  "top_k": 5
+  "q": "pdf",
+  "task": "extract tables from multi-page PDFs",
+  "view": "compact",
+  "budget": 4000
 }
 ```
 
 | 参数 | 类型 | 描述 |
 |------|------|------|
 | `q` | string | **必需。** 技能 ID（如 `pdf`）或自然语言查询（如 `create a pdf document`） |
+| `task` | string | 可选任务描述；用 BM25 对知识节点和示例排序，让预算优先给相关内容 |
+| `view` | string | `compact`（默认）返回受限的执行型对象；`full` 返回旧版完整技能对象 |
+| `budget` | integer | 紧凑 `context` 的最大字符数（默认 8 000，范围 512–50 000） |
 | `top_k` | integer | 查询不匹配技能 ID 时的最大搜索结果（默认 5） |
+| `format` | string | 文本内容格式：`compact`（默认）或 `raw`；`structuredContent` 始终是所选视图 |
 
-**当 `q` 匹配已知技能 ID 时** → 返回完整技能上下文：负载、依赖、知识节点、代码示例和参考表格。
+**当 `q` 匹配已知技能 ID 时** → 默认返回 `view: "compact"`：`skill` 元数据、`package`（`root` 及文件清单，含脚本/配置/数据）、受限的 `context`、`chars`、`truncated`、收录计数，以及可通过 `skill_query` 按需取回的其余内容。传 `view: "full"` 获取完整旧版对象（payload、全部知识节点、section）。
 
 **当 `q` 不匹配技能 ID 时** → 回退到搜索模式，使用 **BM25** 关键词排序（始终可用）。对于使用 `--features embeddings` 编译的大规模技能目录，当 BM25 置信度低时会使用语义回退：
 

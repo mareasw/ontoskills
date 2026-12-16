@@ -73,13 +73,33 @@ Advertised by `tools/list` (all read-only, deterministic, with `outputSchema` an
 
 | Tool | Purpose |
 |------|---------|
-| `skill` | Find or load a skill by id or natural-language query: an exact skill id returns that skill's structured context, otherwise BM25 keyword search (with optional semantic fallback) over the catalog |
+| `skill` | Find or load a skill by id or natural-language query: an exact id returns a compact execution-oriented context by default (`package_root`/files/scripts, task-ranked rules and examples, bounded by `budget`), `view: "full"` returns the legacy full object; otherwise BM25 keyword search (with optional semantic fallback) over the catalog |
 | `skill_query` | Filter a skill's knowledge nodes and/or sections by scope, optional BM25 query, kind, dimension, severity, applicable context, limit and section budget without loading the full skill context; returns `{count, nodes, scope, section_count, sections, chars}` |
 | `documents_ask` | Answer a question from a compiled corpus of documents: cited claims in rank order, each with its verbatim quote, locator, score and verifier verdict, plus the documents cited and any cross-document tensions. `budget` caps the returned claim text in characters |
 | `documents_claim` | Open one claim by id: every evidence item with role, quote and locator — re-checked against the source at query time — the verifier's verdict and reasons, its conflicts, the source document |
 | `documents_query` | Read-only SPARQL `SELECT`/`ASK` over the knowledge base's `graph.ttl`; mutations are refused with the keyword named, answers capped at 2 000 rows and 2 s |
 
 The older granular skill tools (`search`, `get_skill_context`, `evaluate_execution_plan`, `query_epistemic_rules`, `prefetch_knowledge`) are still dispatched for existing clients but are not advertised in `tools/list`. All advertised tools return `structuredContent` for programmatic/code-mode callers plus a compact text rendering; `format: "compact" | "raw"` controls the text format on `skill` and `skill_query`.
+
+### Compact skill view
+
+The default `skill` result is designed for agents and code-mode:
+
+```json
+{
+  "view": "compact",
+  "schema_version": 2,
+  "skill": { "id": "pdf", "qualified_id": "pdf/..." },
+  "package": { "root": "/opt/ontoskills/packages/...", "files": [{"path": "scripts/run.py", "kind": "script", "bytes": 812}] },
+  "context": "## pdf\nPackage: ...\nScripts: scripts/run.py\n...",
+  "chars": 3937,
+  "budget": 4000,
+  "truncated": true,
+  "counts": { "nodes_total": 84, "nodes_included": 5, "sections_total": 27, "sections_included": 3 }
+}
+```
+
+Pass `task` to rank nodes/sections with BM25 against the current task, `budget` to cap context characters, and `view: "full"` for the legacy full object. Omitted material stays reachable through `skill_query` (`scope`, `query`, `kind`, `dimension`, `severity_level`, `limit`, `budget`).
 
 The optional **Code Mode façade** (`mcp/code-mode/server.mjs`) exposes only `search` and `execute`: the agent writes JavaScript that calls `tools.onto.<name>(args)` in a worker thread, keeping intermediate results out of model context. See [`code-mode/README.md`](code-mode/README.md).
 

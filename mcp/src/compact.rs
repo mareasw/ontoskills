@@ -1,4 +1,4 @@
-use crate::catalog::{ExecutionPlanEvaluation, KnowledgeNodeInfo, SkillContextResult};
+use crate::catalog::{ExecutionPlanEvaluation, KnowledgeNodeInfo, SectionContent, SkillContextResult};
 use serde_json::Value;
 
 /// Priority ordering for knowledge node kinds.
@@ -256,6 +256,265 @@ pub fn compact_context_with_query(
     }
 
     lines.join("\n")
+}
+
+/// Result of the budgeted compact renderer used by the default `skill` view.
+#[derive(Debug, Clone)]
+pub struct CompactRender {
+    pub text: String,
+    pub chars: usize,
+    pub nodes_included: usize,
+    pub sections_included: usize,
+    pub nodes_total: usize,
+    pub sections_total: usize,
+    pub truncated: bool,
+}
+
+fn render_node_lines(node: &KnowledgeNodeInfo) -> Vec<String> {
+    let mut parts: Vec<String> = Vec::new();
+    parts.push(fmt_kind(&node.kind));
+    if let Some(ctx_str) = &node.applies_to_context
+        && !ctx_str.is_empty()
+    {
+        parts.push(format!("({})", ctx_str));
+    }
+    if let Some(sev) = &node.severity_level
+        && (sev == "CRITICAL" || sev == "HIGH")
+    {
+        parts.push(format!("[{}]", sev));
+    }
+    let mut lines = Vec::new();
+    lines.push(format!("  {}:", parts.join(" ")));
+    lines.push(format!("  {}", node.directive_content.trim()));
+    if let Some(sev) = &node.severity_level
+        && (sev == "CRITICAL" || sev == "HIGH")
+        && let Some(why) = &node.rationale
+        && !why.is_empty()
+    {
+        lines.push(format!("  Why: {}", why));
+    }
+    for link in &node.links {
+        match link.property.as_str() {
+            "correctAlternative" => {
+                lines.push(format!("  \u{2192} Correct: \"{}\"", link.target_title));
+            }
+            "appliesToStep" => {
+                lines.push(format!("  \u{2192} Applies to: {}", link.target_title));
+            }
+            _ => {}
+        }
+    }
+    lines
+}
+
+fn render_section_lines(section: &SectionContent) -> Vec<String> {
+    let mut lines = Vec::new();
+    if let Some(title) = &section.section_title
+        && !title.is_empty()
+    {
+        lines.push(format!("[{}]", title));
+    }
+    if section.content_type == "code_example" {
+        let lang = section.language.as_deref().unwrap_or("");
+        lines.push(format!("```{}", lang));
+        for line in section.content.lines() {
+            lines.push(line.to_string());
+        }
+        lines.push("```".to_string());
+    } else {
+        for line in section.content.lines() {
+            lines.push(line.to_string());
+        }
+    }
+    lines
+}
+
+fn lines_cost(lines: &[String]) -> usize {
+    lines.iter().map(|line| line.chars().count() + 1).sum()
+}
+
+/// Render a compact skill context within a character budget.
+///
+/// Priority: identity/requirements/package scripts, then knowledge nodes
+/// (70 % of the remaining budget at most), then code examples and tables with
+/// the remaining space. Optional `query` ranks nodes and sections by BM25.
+/// Omitted counts are returned and a short footer is appended when it fits.
+#[allow(clippy::too_many_arguments)]
+pub fn compact_context_budgeted(
+    skill_id: &str,
+    ctx: &SkillContextResult,
+    query: Option<&str>,
+    node_engine: Option<&crate::bm25_engine::NodeBm25Engine>,
+    section_engine: Option<&crate::bm25_engine::SectionBm25Engine>,
+    budget_chars: usize,
+    package_root: Option<&str>,
+    script_paths: &[String],
+) -> CompactRender {
+    let budget = budget_chars.max(256);
+    let nodes = &ctx.knowledge_nodes;
+    let sections = &ctx.sections;
+
+    let mut header: Vec<String> = Vec::new();
+    header.push(format!("## {}", skill_id));
+    let skill = &ctx.skill;
+    if let Some(diff) = &skill.differentia {
+        let genus = skill.genus.as_deref().unwrap_or("");
+        if genus.is_empty() {
+            header.push(diff.clone());
+        } else {
+            header.push(format!("{} — {}", genus, diff));
+        }
+    } else if !skill.nature.is_empty() {
+        header.push(skill.nature.clone());
+    }
+    if !skill.intents.is_empty() {
+        header.push(format!("Intents: {}", skill.intents.join("; ")));
+    }
+    let reqs: Vec<&str> = skill.requirements.iter().map(|r| r.value.as_str()).collect();
+    if !reqs.is_empty() {
+        header.push(format!("Requires: {}", reqs.join("; ")));
+    }
+    if let Some(root) = package_root.filter(|root| !root.is_empty()) {
+        header.push(format!("Package: {}", root));
+    }
+    if !script_paths.is_empty() {
+        let shown = script_paths.iter().take(8).cloned().collect::<Vec<_>>();
+        let mut line = format!("Scripts: {}", shown.join(", "));
+        if script_paths.len() > shown.len() {
+            line.push_str(&format!(" (+{} more)", script_paths.len() - shown.len()));
+        }
+        header.push(line);
+    }
+
+    let footer_reserve = 160usize.min(budget / 4);
+    let header_cost = lines_cost(&header) + 1;
+    let content_budget = budget.saturating_sub(header_cost + footer_reserve);
+
+    let ordered_section_indices: Vec<usize> = {
+        let ranked = match (query, section_engine) {
+            (Some(q), Some(engine)) if !q.is_empty() => Some(engine.rank_within_budget(q, sections, content_budget)),
+            _ => None,
+        };
+        ranked.unwrap_or_else(|| (0..sections.len()).collect())
+    };
+    // Reserve up to 35 % of the content budget for examples/tables first; if
+    // they need less, the unused part flows to knowledge nodes.
+    let mut selected_sections: Vec<usize> = Vec::new();
+    let mut section_used = 0usize;
+    let section_reserve = content_budget * 35 / 100;
+    for &idx in &ordered_section_indices {
+        let block = render_section_lines(&sections[idx]);
+        let cost = lines_cost(&block);
+        if section_used + cost > section_reserve {
+            continue;
+        }
+        section_used += cost;
+        selected_sections.push(idx);
+    }
+    let node_cap = content_budget.saturating_sub(section_used);
+
+    let fallback_indices = || -> Vec<usize> {
+        let mut indexed: Vec<(usize, i64, u8)> = nodes
+            .iter()
+            .enumerate()
+            .map(|(i, n)| (i, n.step_order.unwrap_or(999), kind_priority(&n.kind)))
+            .collect();
+        indexed.sort_by_key(|&(_, order, priority)| (order, priority));
+        indexed.into_iter().map(|(i, _, _)| i).collect()
+    };
+    let ordered_node_indices: Vec<usize> = match (query, node_engine) {
+        (Some(q), Some(engine)) if !q.is_empty() => {
+            let ranked = engine.rank_nodes(q);
+            if ranked.is_empty() {
+                fallback_indices()
+            } else {
+                let mut ordered: Vec<usize> = ranked.into_iter().map(|(idx, _)| idx).collect();
+                for fallback in fallback_indices() {
+                    if !ordered.contains(&fallback) {
+                        ordered.push(fallback);
+                    }
+                }
+                ordered
+            }
+        }
+        _ => fallback_indices(),
+    };
+
+    let mut body: Vec<String> = Vec::new();
+    let mut used = 0usize;
+    let mut nodes_included = 0usize;
+    for idx in ordered_node_indices {
+        let Some(node) = nodes.get(idx) else { continue };
+        let block = render_node_lines(node);
+        let cost = lines_cost(&block);
+        if used + cost > node_cap {
+            continue;
+        }
+        used += cost;
+        nodes_included += 1;
+        body.extend(block);
+    }
+
+    // Spend any remaining content budget on additional sections in order.
+    let remaining = content_budget.saturating_sub(section_used + used);
+    if remaining > 0 && !sections.is_empty() {
+        let mut extra_used = 0usize;
+        for &idx in &ordered_section_indices {
+            if selected_sections.contains(&idx) {
+                continue;
+            }
+            let block = render_section_lines(&sections[idx]);
+            let cost = lines_cost(&block);
+            if extra_used + cost > remaining {
+                continue;
+            }
+            extra_used += cost;
+            selected_sections.push(idx);
+        }
+    }
+    let sections_included = selected_sections.len();
+    if !selected_sections.is_empty() {
+        body.push(String::new());
+        body.push("Examples & Reference Tables:".to_string());
+        for idx in selected_sections {
+            if let Some(section) = sections.get(idx) {
+                body.extend(render_section_lines(section));
+            }
+        }
+    }
+
+    let omitted_nodes = nodes.len().saturating_sub(nodes_included);
+    let omitted_sections = sections.len().saturating_sub(sections_included);
+    let truncated = omitted_nodes > 0 || omitted_sections > 0;
+    let mut lines = header;
+    lines.push(String::new());
+    lines.extend(body);
+    if truncated {
+        let footer = format!(
+            "[truncated: {} nodes, {} sections omitted; call skill_query for more]",
+            omitted_nodes, omitted_sections
+        );
+        let current = lines_cost(&lines);
+        if current + footer.chars().count() < budget {
+            lines.push(footer);
+        }
+    }
+    let mut text = lines.join("\n");
+    // Hard guarantee: never exceed the caller's budget (only trims in an
+    // extreme edge when multibyte chars make the estimate off by one).
+    if text.chars().count() > budget {
+        text = text.chars().take(budget).collect();
+    }
+    let chars = text.chars().count();
+    CompactRender {
+        text,
+        chars,
+        nodes_included,
+        sections_included,
+        nodes_total: nodes.len(),
+        sections_total: sections.len(),
+        truncated,
+    }
 }
 
 /// Compact an `ExecutionPlanEvaluation` into token-efficient text.

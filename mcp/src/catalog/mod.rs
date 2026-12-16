@@ -265,6 +265,20 @@ pub struct SkillContextResult {
 }
 
 #[derive(Debug, Clone, Serialize)]
+pub struct SkillFileInfo {
+    pub path: String,
+    pub kind: String,
+    pub bytes: u64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct SkillPackageInfo {
+    pub root: String,
+    pub files: Vec<SkillFileInfo>,
+    pub truncated: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct PlanStep {
     pub skill_id: String,
     pub purpose: String,
@@ -347,6 +361,7 @@ struct SkillRecord {
     source: Option<String>,
     aliases: Vec<String>,
     uri: String,
+    module_path: PathBuf,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -943,6 +958,64 @@ impl Catalog {
         }
     }
 
+    /// Files shipped with a skill package (scripts, references, data files).
+    ///
+    /// The paths are relative to the package root; the root is the directory
+    /// that contains `ontoskill.ttl`. The list is capped at 200 entries.
+    pub fn skill_package_info(&self, skill_id: &str) -> Result<SkillPackageInfo, CatalogError> {
+        validate_skill_id(skill_id)?;
+        let record = self.resolve_skill_reference(skill_id)?;
+        let root = record
+            .module_path
+            .parent()
+            .unwrap_or(record.module_path.as_path());
+        let mut files = Vec::new();
+        for entry in WalkDir::new(root)
+            .max_depth(6)
+            .into_iter()
+            .filter_map(Result::ok)
+        {
+            if !entry.file_type().is_file() {
+                continue;
+            }
+            let name = entry.file_name().to_string_lossy();
+            if name.starts_with('.') {
+                continue;
+            }
+            let Ok(relative) = entry.path().strip_prefix(root) else {
+                continue;
+            };
+            let extension = entry
+                .path()
+                .extension()
+                .and_then(|ext| ext.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            let kind = match extension.as_str() {
+                "py" | "sh" | "bash" | "js" | "mjs" | "ts" | "rb" | "java" | "rs" | "go"
+                | "c" | "cpp" | "sql" => "script",
+                "md" | "txt" | "rst" => "text",
+                "json" | "yaml" | "yml" | "toml" | "ini" => "config",
+                "csv" | "tsv" | "xlsx" | "xls" | "parquet" => "data",
+                "ttl" | "rdf" | "jsonld" => "ontology",
+                _ => "file",
+            };
+            files.push(SkillFileInfo {
+                path: relative.to_string_lossy().replace('\\', "/"),
+                kind: kind.to_string(),
+                bytes: entry.metadata().map(|meta| meta.len()).unwrap_or(0),
+            });
+        }
+        files.sort_by(|left, right| left.path.cmp(&right.path));
+        let truncated = files.len() > 200;
+        files.truncate(200);
+        Ok(SkillPackageInfo {
+            root: root.to_string_lossy().to_string(),
+            files,
+            truncated,
+        })
+    }
+
     pub fn find_skills_yielding_state(
         &self,
         state: &str,
@@ -1477,6 +1550,7 @@ fn build_skill_record(
             source: entry.source.clone(),
             aliases: entry.aliases.clone(),
             uri,
+            module_path: module_path.to_path_buf(),
         };
     }
 
@@ -1508,6 +1582,7 @@ fn build_skill_record(
         source: None,
         aliases: vec![],
         uri,
+        module_path: module_path.to_path_buf(),
     }
 }
 
