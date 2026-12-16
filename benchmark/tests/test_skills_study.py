@@ -32,6 +32,10 @@ from benchmark.tests.test_task_eval_metrics import (  # noqa: E402,F401
     TestBuildTrialResultMetrics,
     TestStartupFailureAndDenominator,
 )
+from benchmark.tests.test_task_eval_analysis import (  # noqa: E402,F401
+    test_paired_metrics_and_state_fallback,
+    test_statistics_helpers,
+)
 from benchmark.tests.test_task_eval_protocol import (  # noqa: E402,F401
     test_frozen_task_list_matches_hash_and_protocol,
 )
