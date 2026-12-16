@@ -118,26 +118,33 @@ OntoMCP 暴露五个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 
 ### `skill_query`
 
-无需加载完整技能即可过滤其认知知识节点。只读、确定性，结构化输出为 `{count, nodes}`。
+无需加载完整技能即可过滤其知识节点和/或 section（代码示例与表格）。只读、确定性，结构化输出为 `{count, nodes, scope, section_count, sections, chars}`。
 
 ```json
 {
   "skill_id": "geospatial-analysis",
-  "dimension": "SecurityGuardrail",
-  "limit": 10
+  "scope": "all",
+  "query": "coordinate system constraints",
+  "limit": 10,
+  "budget": 3000
 }
 ```
 
 | 参数 | 类型 | 描述 |
 |------|------|------|
-| `skill_id` | string | **必需。** 要查询知识节点的技能 id |
+| `skill_id` | string | **必需。** 要查询的技能 id |
+| `scope` | string | `nodes`（默认）、`sections` 或 `all` |
+| `query` | string | 可选的自然语言 BM25 查询，用于对节点和 section 排序/筛选 |
 | `kind` | string | 节点类型（如 `NormativeRule`、`StrategicInsight`、`CodePattern`）；不区分大小写 |
 | `dimension` | string | 知识维度（如 `SecurityGuardrail`、`Observability`）；不区分大小写 |
 | `severity_level` | string | 严重级别过滤（如 `HIGH`、`MEDIUM`）；不区分大小写 |
 | `applies_to_context` | string | 对 `applies_to_context` 的子串匹配；不区分大小写 |
-| `include_inherited` | boolean | 是否包含从父技能继承的节点（默认 true） |
+| `include_inherited` | boolean | 是否包含继承的节点/技能（默认 true） |
 | `limit` | integer | 最多返回节点数，1–100（默认 25） |
+| `budget` | integer | section 内容最大字符数，默认 3 000（最大 50 000） |
 | `format` | string | 文本格式：`compact`（默认）或 `raw`；`structuredContent` 始终为完整 JSON |
+
+对于 code-mode 客户端，[`mcp/code-mode/server.mjs`](https://github.com/mareasw/ontoskills/tree/main/mcp/code-mode) 将这些工具包装为 `search` + `execute`：模型编写针对 `tools.onto.<name>(args)` 的 JavaScript，只有返回值进入其上下文。
 
 ### `documents_ask`
 

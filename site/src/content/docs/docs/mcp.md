@@ -118,26 +118,33 @@ No round-trips between search and context retrieval. When you only need a subset
 
 ### `skill_query`
 
-Filter a skill's epistemic knowledge nodes without loading the whole skill. Read-only, deterministic, structured output `{count, nodes}`.
+Filter a skill's knowledge nodes and/or sections (code examples and tables) without loading the whole skill. Read-only, deterministic, structured output `{count, nodes, scope, section_count, sections, chars}`.
 
 ```json
 {
   "skill_id": "geospatial-analysis",
-  "dimension": "SecurityGuardrail",
-  "limit": 10
+  "scope": "all",
+  "query": "coordinate system constraints",
+  "limit": 10,
+  "budget": 3000
 }
 ```
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `skill_id` | string | **Required.** Skill id whose knowledge nodes to query |
+| `skill_id` | string | **Required.** Skill id to query |
+| `scope` | string | `nodes` (default), `sections`, or `all` |
+| `query` | string | Optional natural-language BM25 query to rank/select nodes and sections |
 | `kind` | string | Node kind (e.g. `NormativeRule`, `StrategicInsight`, `CodePattern`); case-insensitive |
 | `dimension` | string | Knowledge dimension (e.g. `SecurityGuardrail`, `Observability`); case-insensitive |
 | `severity_level` | string | Severity filter (e.g. `HIGH`, `MEDIUM`); case-insensitive |
 | `applies_to_context` | string | Substring match on `applies_to_context`; case-insensitive |
-| `include_inherited` | boolean | Include inherited nodes from parent skills (default true) |
+| `include_inherited` | boolean | Include inherited nodes/skills (default true) |
 | `limit` | integer | Maximum nodes to return, 1–100 (default 25) |
+| `budget` | integer | Maximum characters of section content, default 3 000 (max 50 000) |
 | `format` | string | Text format: `compact` (default) or `raw`; `structuredContent` is always full JSON |
+
+For code-mode clients, [`mcp/code-mode/server.mjs`](https://github.com/mareasw/ontoskills/tree/main/mcp/code-mode) wraps these tools in `search` + `execute`: the model writes JavaScript against `tools.onto.<name>(args)` and only the returned value enters its context.
 
 ### `documents_ask`
 

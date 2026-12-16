@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 
 use catalog::{
     Catalog, CatalogError, EpistemicQueryParams, EvaluateExecutionPlanParams, SearchSkillsParams,
-    SkillType,
+    SectionContent, SkillType,
 };
 use bm25_engine::Bm25Engine;
 #[cfg(feature = "embeddings")]
@@ -619,21 +619,96 @@ fn handle_tool_call(
             (structured, text)
         }
         "skill_query" | "query_epistemic_rules" => {
-            let params = EpistemicQueryParams {
-                skill_id: optional_string(&arguments, "skill_id"),
-                kind: optional_string(&arguments, "kind"),
-                dimension: optional_string(&arguments, "dimension"),
-                severity_level: optional_string(&arguments, "severity_level"),
-                applies_to_context: optional_string(&arguments, "applies_to_context"),
-                include_inherited: optional_bool(&arguments, "include_inherited").unwrap_or(true),
-                limit: optional_usize(&arguments, "limit").unwrap_or(25),
-            };
-            let nodes = catalog
-                .query_epistemic_rules(params)
-                .map_err(public_error)?;
-            let structured = json!({ "count": nodes.len(), "nodes": &nodes });
+            let scope = optional_string(&arguments, "scope").unwrap_or_else(|| "nodes".to_string());
+            if !matches!(scope.as_str(), "nodes" | "sections" | "all") {
+                return Err(format!(
+                    "Invalid scope '{scope}'. Expected 'nodes', 'sections' or 'all'"
+                ));
+            }
+            let query = optional_string(&arguments, "query");
+            let limit = optional_usize(&arguments, "limit").unwrap_or(25);
+            let include_inherited = optional_bool(&arguments, "include_inherited").unwrap_or(true);
+            let skill_id = optional_string(&arguments, "skill_id");
+
+            let mut nodes = Vec::new();
+            if scope == "nodes" || scope == "all" {
+                let params = EpistemicQueryParams {
+                    skill_id: skill_id.clone(),
+                    kind: optional_string(&arguments, "kind"),
+                    dimension: optional_string(&arguments, "dimension"),
+                    severity_level: optional_string(&arguments, "severity_level"),
+                    applies_to_context: optional_string(&arguments, "applies_to_context"),
+                    include_inherited,
+                    limit: 100,
+                };
+                let mut filtered = catalog
+                    .query_epistemic_rules(params)
+                    .map_err(public_error)?;
+                if let Some(q) = query.as_deref().filter(|q| !q.trim().is_empty()) {
+                    let engine = crate::bm25_engine::NodeBm25Engine::from_nodes("", &filtered);
+                    let ranked = engine.rank_nodes(q);
+                    let mut ordered = Vec::with_capacity(ranked.len());
+                    for (index, _score) in ranked {
+                        if let Some(node) = filtered.get(index) {
+                            ordered.push(node.clone());
+                        }
+                    }
+                    filtered = ordered;
+                }
+                filtered.truncate(limit);
+                nodes = filtered;
+            }
+
+            let mut sections: Vec<SectionContent> = Vec::new();
+            if scope == "sections" || scope == "all" {
+                let Some(sid) = skill_id.as_deref() else {
+                    return Err("skill_id is required when scope includes sections".to_string());
+                };
+                let ctx = catalog
+                    .get_skill_context(sid, include_inherited)
+                    .map_err(public_error)?;
+                let query_text = query.clone().unwrap_or_default();
+                let budget = optional_usize(&arguments, "budget")
+                    .unwrap_or(crate::bm25_engine::SECTION_BUDGET_CHARS)
+                    .min(50_000);
+                let engine = crate::bm25_engine::SectionBm25Engine::from_sections(&ctx.sections);
+                let chosen = engine.rank_within_budget(&query_text, &ctx.sections, budget);
+                for index in chosen {
+                    if let Some(section) = ctx.sections.get(index) {
+                        sections.push(section.clone());
+                    }
+                }
+            }
+
+            let chars: usize = sections
+                .iter()
+                .map(|section| section.content.chars().count())
+                .sum();
+            let structured = json!({
+                "count": nodes.len(),
+                "nodes": &nodes,
+                "scope": scope,
+                "section_count": sections.len(),
+                "sections": &sections,
+                "chars": chars,
+            });
             let text = if use_compact {
-                compact::compact_epistemic_rules(&nodes)
+                let mut parts = Vec::new();
+                if !nodes.is_empty() {
+                    parts.push(compact::compact_epistemic_rules(&nodes));
+                }
+                for section in &sections {
+                    let title = section
+                        .section_title
+                        .clone()
+                        .unwrap_or_else(|| section.content_type.clone());
+                    parts.push(format!("## {title}\n{}", section.content));
+                }
+                if parts.is_empty() {
+                    "No matching skill knowledge.".to_string()
+                } else {
+                    parts.join("\n\n")
+                }
             } else {
                 serde_json::to_string_pretty(&structured).unwrap_or_default()
             };
@@ -989,26 +1064,33 @@ fn tool_definitions() -> Vec<Value> {
         ),
         tool(
             "skill_query",
-            "Query knowledge nodes of a compiled skill",
-            "Filter a skill's epistemic knowledge nodes (rules, constraints, guards, patterns, anti-patterns) by kind, dimension, severity or applicable context, with a result limit. Returns only matching nodes; does not load the full skill context. Read-only and deterministic.",
+            "Query knowledge nodes or sections of a compiled skill",
+            "Filter a skill's epistemic knowledge nodes and/or sections/code examples. Supports kind, dimension, severity, applicable-context and limit filters, optional BM25 query ranking, and a character budget for sections. Read-only and deterministic; avoids loading the full skill context.",
             json!({
                 "type": "object",
                 "properties": {
-                    "skill_id": { "type": "string", "description": "Skill id whose knowledge nodes to query" },
-                    "kind": { "type": "string", "description": "Node kind (e.g. NormativeRule, StrategicInsight, CodePattern); case-insensitive" },
-                    "dimension": { "type": "string", "description": "Knowledge dimension (e.g. SecurityGuardrail, Observability); case-insensitive" },
+                    "skill_id": { "type": "string", "description": "Skill id to query; required for sections and recommended for nodes" },
+                    "scope": { "type": "string", "enum": ["nodes", "sections", "all"], "default": "nodes", "description": "What to return: epistemic knowledge nodes, sections/code examples, or both" },
+                    "query": { "type": "string", "description": "Optional natural-language BM25 ranking/selection query for nodes and sections" },
+                    "kind": { "type": "string", "description": "Node kind filter (e.g. NormativeRule, StrategicInsight); case-insensitive" },
+                    "dimension": { "type": "string", "description": "Knowledge dimension filter (e.g. SecurityGuardrail, Observability); case-insensitive" },
                     "severity_level": { "type": "string", "description": "Severity filter (e.g. HIGH, MEDIUM); case-insensitive" },
                     "applies_to_context": { "type": "string", "description": "Substring match on applies_to_context; case-insensitive" },
-                    "include_inherited": { "type": "boolean", "description": "Include inherited nodes from parent skills", "default": true },
+                    "include_inherited": { "type": "boolean", "description": "Include inherited nodes/skills", "default": true },
                     "limit": { "type": "integer", "description": "Maximum nodes to return (1-100)", "default": 25 },
+                    "budget": { "type": "integer", "description": "Maximum characters of section content to return (default 3000, max 50000)" },
                     "format": format_property()
                 },
                 "required": ["skill_id"]
             }),
             output_object(json!({
                 "count": { "type": "integer" },
-                "nodes": { "type": "array", "items": node_schema }
-            }), &["count", "nodes"]),
+                "nodes": { "type": "array", "items": node_schema },
+                "scope": { "type": "string", "enum": ["nodes", "sections", "all"] },
+                "section_count": { "type": "integer" },
+                "sections": { "type": "array", "items": { "type": "object" } },
+                "chars": { "type": "integer" }
+            }), &["count", "nodes", "scope", "section_count", "sections", "chars"]),
         ),
         tool(
             "documents_ask",
@@ -1136,6 +1218,17 @@ oc:skill_calc a oc:Skill, oc:DeclarativeSkill ;
 oc:kn_units a oc:NormativeRule ;
   oc:directiveContent "Always use SI units" ;
   oc:severityLevel "HIGH" .
+oc:skill_calc oc:hasSection _:s1 .
+_:s1 a oc:Section ;
+  oc:sectionTitle "Overview" ;
+  oc:sectionLevel 2 ;
+  oc:sectionOrder 1 ;
+  oc:hasContent _:p1 .
+_:p1 a oc:CodeExample ;
+  oc:blockType "code_example" ;
+  oc:codeLanguage "python" ;
+  oc:codeContent "print('analyzer result')" ;
+  oc:contentOrder 1 .
 "#,
         )
         .expect("ttl");
@@ -1155,5 +1248,29 @@ oc:kn_units a oc:NormativeRule ;
         assert_eq!(response["structuredContent"]["count"], 1);
         assert_eq!(response["structuredContent"]["nodes"][0]["kind"], "normative_rule");
         assert!(!response["structuredContent"].get("skill").is_some());
+
+        let sections = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": {
+                    "skill_id": "calc-skill",
+                    "scope": "sections",
+                    "query": "analyzer result",
+                    "budget": 500
+                }
+            }),
+        )
+        .expect("sections query");
+        assert_eq!(sections["structuredContent"]["section_count"], 1);
+        assert!(sections["structuredContent"]["chars"].as_u64().unwrap() > 0);
+        assert!(
+            sections["structuredContent"]["sections"][0]["content"]
+                .as_str()
+                .unwrap_or_default()
+                .contains("analyzer")
+        );
     }
 }
