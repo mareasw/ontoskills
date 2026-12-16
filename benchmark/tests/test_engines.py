@@ -218,3 +218,7 @@ class TestCascadeProviderConfig:
         assert engine.agent_config() is None
         mcp = json.loads(engine.mcp_config("/usr/local/bin/ontomcp", "/opt/ontoskills")[1])
         assert "provider" not in mcp and "mcp" in mcp
+
+
+def test_opencode_mcp_tool_name_matches_v2_5_1_tool_path():
+    assert OpencodeEngine().mcp_tool_name == "tools.onto.skill"

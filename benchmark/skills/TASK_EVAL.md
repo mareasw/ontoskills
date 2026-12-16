@@ -1,10 +1,10 @@
 # Pre-registered task-level skill evaluation
 
 **Status: protocol frozen on 2026-12-16; amended 2026-12-16 before the first
-counted attempt for the Cascade provider (see Amendment below).** The
-evaluation is run through the internal Cascade tailnet endpoint with no
-external API spend. No paid external API or GPU spend is authorised by this
-protocol.
+counted attempt for the Cascade provider and again before the full 30-task run
+for the opencode MCP tool path (see Amendments below).** The evaluation is run
+through the internal Cascade tailnet endpoint with no external API spend. No
+paid external API or GPU spend is authorised by this protocol.
 
 The deterministic [skill compilation study](README.md) measures what OntoCore
 preserves from `SKILL.md` and how much context OntoMCP returns. It does not
@@ -53,6 +53,23 @@ nudges, outcomes, analysis, infrastructure rules and denominator are unchanged.
   and latency. The preflight accepts `cost_missing=true` and requires
   `usage_missing=false`. No `--max-cost-usd` cap applies to this internal
   endpoint.
+
+## Amendment 2026-12-16 (2) — opencode MCP tool path; preflight discarded
+
+The one-task preflight on `3d-scan-calc` completed all three arms with
+`build_ok=true` and usage populated, but showed that `opencode` v2.5.1 exposes
+the MCP skill tool under the code-mode path `tools.onto.skill`, while the
+harness nudge still named `onto_skill`. The MCP arm made one failed tool call
+before discovering the correct path. `benchmark/engines/opencode.py` now sets
+`mcp_tool_name = "tools.onto.skill"` so the nudge names the actual tool.
+
+Because this changes the MCP-arm prompt, the preflight output directory was
+moved to `benchmark/results/task-eval-2026-preflight-onto_skill/` and is **not**
+used in the analysis (baseline/acp outputs are discarded too so all 30 tasks
+run under one harness version). The full 30-task run starts fresh with the
+corrected harness. This amendment changes only the opencode MCP tool path; the
+frozen task set, arms, outcomes, analysis, denominator, Cascade endpoint/model
+and zero-external-spend budget are unchanged.
 
 ## Question and arms
 
