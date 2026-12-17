@@ -39,9 +39,10 @@ records the per-skill rows and the summary below.
 
 - **Task success.** This deterministic study does not compare agents solving
   tasks with raw `SKILL.md` against OntoMCP. The separate pre-registered 30-task
-  task-level evaluation is reported in [`EVAL_RESULTS.md`](EVAL_RESULTS.md);
-  its candidate compact-view run failed both pre-registered conditions (pass
-  non-inferiority and token reduction). Two earlier runs (8 May and 14 May 2026,
+  task-level evaluations are reported in [`EVAL_RESULTS.md`](EVAL_RESULTS.md)
+  and [`GRAPH_RESULTS.md`](GRAPH_RESULTS.md); both the compact-view and the
+  1.4.0 graph-tool candidate runs failed their pre-registered pass
+  non-inferiority conditions, so no task-success superiority claim is made. Two earlier runs (8 May and 14 May 2026,
   opencode) had unbalanced denominators and infrastructure failures and also
   support no task-accuracy claim: 8/19, 11/18, 10/18 and 9/25, 14/24, 14/24.
 - **Token counts.** Sizes are characters; tokenizers vary by model.
@@ -67,9 +68,15 @@ CI [-0.200, +0.067]) and it used **1.66×** the tokens and 1.18× the turns of
 traditional delivery. It fails both pre-registered conditions (non-inferiority
 at the -0.10 bound and token/turn reduction), so no task-success or efficiency
 claim is made for MCP; the 30-task harness also has disclosed verifier,
-provider-422 and timeout defects and material run-to-run drift. A graph /
-programmatic-tool-calling follow-up for OntoMCP 1.4.0 is pre-registered in
-[`GRAPH_EVAL.md`](GRAPH_EVAL.md); its results are not yet collected.
+provider-422 and timeout defects and material run-to-run drift. A graph / programmatic-tool-calling follow-up for OntoMCP 1.4.0
+([`GRAPH_EVAL.md`](GRAPH_EVAL.md)) ran on 2026-12-17: baseline 12/30,
+traditional 21/30, graph MCP 17/30; paired MCP vs traditional -0.133 (95 % CI
+[-0.267, -0.033]) and turns 1.030× — it fails the pre-registered non-inferiority
+and turn conditions, so no improvement claim is made. The graph tools were
+used in 23/30 MCP tasks; vs the 1.3.0 compact MCP run on 28 common valid tasks
+it kept passes equal (17 vs 17) with 0.812× tokens. Full report:
+[`GRAPH_RESULTS.md`](GRAPH_RESULTS.md), raw artifacts in
+`benchmark/results/task-eval-2026-graph/`.
 
 ## Reproduce
 

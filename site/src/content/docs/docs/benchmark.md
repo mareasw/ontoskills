@@ -67,3 +67,15 @@ task-success or efficiency claim is made. The 30-task benchmark also has
 disclosed verifier, provider-422 and timeout defects and material run-to-run
 drift; raw artifacts and the full report are in `benchmark/skills/EVAL_RESULTS.md`
 and `benchmark/results/task-eval-2026*/`.
+
+A pre-registered graph / programmatic-tool-calling follow-up for OntoMCP 1.4.0
+(`graph` + `graph_query` + graph-first nudge) ran on 2026-12-17 on the same 30
+tasks: baseline 12/30, traditional 21/30, graph MCP 17/30; paired MCP vs
+traditional **-0.133** (95 % CI [-0.267, -0.033]), tokens 0.948×, median 0.972×,
+turns 1.030×. It fails the pre-registered non-inferiority and turn conditions,
+so no improvement claim is made. The model used `graph` in 23/30 MCP tasks; on
+28 common valid tasks vs the 1.3.0 compact MCP run, passes stayed equal (17 vs
+17) with 0.812× tokens, a secondary comparison confounded by material drift
+(traditional arm 16 → 19 → 21 passes across runs). Details and raw artifacts:
+`benchmark/skills/GRAPH_RESULTS.md` and
+`benchmark/results/task-eval-2026-graph/`.
