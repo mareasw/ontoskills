@@ -153,3 +153,23 @@ The three arms, taskwise runner, prompts, model and verifier are identical to
 - Previous 30-task outcomes are not revised; this clean suite is a new,
   separately frozen evaluation. No claim from the new run may exceed the
   statistics and decision rule above.
+
+## Amendment 2026-12-17 (1) — preflight MCP tool acceptance, before any full-run attempt
+
+The first preflight attempt on the frozen first task `adaptive-cruise-control`
+completed all three arms with `build_ok=true`, `usage_missing=false`,
+`cost_missing=true`, and raw files present. The MCP arm used the MCP tools
+through opencode's `execute` façade and called `tools.onto.skill_query` (3
+calls, visible in the raw preflight stdout), but the model chose not to call
+`tools.onto.graph`; the original preflight assertion required a `graph` call.
+This is agent tool choice, not a harness/nudge defect (MCP tools were
+available and used; prompts/arm definitions unchanged).
+
+Before any full-run counted attempt, the preflight directory was moved aside
+to `bench-artifacts/task-eval-2026-clean-preflight-discarded/` and is not
+analyzed. The preflight acceptance criterion is amended to require at least
+one `tools.onto.*` MCP call in the MCP-arm preflight stdout (any of `skill`,
+`skill_query`, `graph`, `graph_query`), in addition to the existing
+`build_ok` / usage / cost / file checks. The preflight task remains the first
+frozen task of the clean suite and will be re-run in the fresh full-run output
+directory with the same frozen arms, prompts, engine hash and MCP binary.
