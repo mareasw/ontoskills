@@ -204,7 +204,15 @@ import Footer from '../../components/landing/Footer.astro';
             全部是确定性的：解析、OWL 2 序列化和 <code>skill</code> 工具的紧凑文本，不调用模型。它测量编译保真度与
             上下文大小，不测量任务成功率。已有两次智能体运行（2026 年 5 月 8 日和 5 月 14 日）存在分母不平衡和
             基础设施失败（基线 / 传统 / MCP：8/19、11/18、10/18；随后 9/25、14/24、14/24），因此不作任务准确率声明。
-            一个干净的 30 任务协议已经拟定，但尚未运行。
+          </p>
+          <p class="body-copy">
+            <strong>任务级检查（30 个 SkillsBench 任务，2026 年 12 月）。</strong>合并预注册基线为基线 12/30、
+            传统 <code>SKILL.md</code> 16/30、紧凑前 MCP 17/30（MCP 对传统的配对差 +0.033，95% CI [-0.133, +0.200]）。
+            紧凑视图候选（OntoMCP 1.3.0）为 14/30 / 19/30 / 17/30：MCP 对传统 -0.067（95% CI [-0.200, +0.067]），
+            令牌数 <strong>1.66 倍</strong>，轮数 1.18 倍。它同时未通过两项预注册条件（-0.10 边界下的非劣性与令牌/轮数下降），
+            因此不作任务成功率或效率声明；该基准也存在已披露的校验器、provider 422 与超时缺陷，以及明显的运行间漂移。
+            原始产物与完整报告见
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>。
           </p>
           <p class="body-copy">
             工具并非一律更小：393 个技能中 334 个（85 %）更小或持平，59 个短技能反而变大，因为结构化字段的成本

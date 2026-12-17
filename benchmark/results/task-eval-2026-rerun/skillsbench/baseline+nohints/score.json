@@ -1,0 +1,46 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.25,
+  "avg_reward": 0.25,
+  "tasks_passed": 1,
+  "tasks_partial": 0,
+  "tasks_failed": 3,
+  "total_tasks": 4,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "flink-query",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "syzkaller-ppdev-syzlang",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "video-tutorial-indexer",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "virtualhome-agent-planning",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 4,
+    "attempts_counted": 4,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 1961739,
+    "missing_usage_attempts": 2,
+    "missing_cost_attempts": 4
+  }
+}

@@ -50,6 +50,20 @@ It measures compilation fidelity and context size, not task success. Two
 earlier agent runs on record (8 May and 14 May 2026) had unbalanced denominators
 and infrastructure failures (baseline / Traditional / MCP: 8/19, 11/18, 10/18;
 then 9/25, 14/24, 14/24), so no task-accuracy claim is made. See the
-[benchmark page](/benchmark/) and `benchmark/skills/`. A clean pre-registered
-30-task re-run is specified in `benchmark/skills/TASK_EVAL.md`; it has not been
-run and is blocked on an API budget.
+[benchmark page](/benchmark/) and `benchmark/skills/`.
+
+### Task-level check (30 SkillsBench tasks)
+
+A pre-registered three-arm evaluation ran in December 2026 under
+`benchmark/skills/TASK_EVAL.md` and its compact-view follow-up
+`benchmark/skills/COMPACT_EVAL.md`. The combined baseline was 12/30 baseline,
+16/30 traditional `SKILL.md` (`acp+hints`) and 17/30 pre-compact MCP
+(`acp-mcp+hints`); paired MCP vs traditional +0.033 (95 % CI [-0.133, +0.200]).
+The compact-view candidate (OntoMCP 1.3.0) was 14/30 / 19/30 / 17/30; its paired
+MCP-vs-traditional pass difference was -0.067 (95 % CI [-0.200, +0.067]) with
+**1.66× tokens** and 1.18× turns. It fails both pre-registered conditions
+(non-inferiority at the -0.10 bound and token/turn reduction), so no
+task-success or efficiency claim is made. The 30-task benchmark also has
+disclosed verifier, provider-422 and timeout defects and material run-to-run
+drift; raw artifacts and the full report are in `benchmark/skills/EVAL_RESULTS.md`
+and `benchmark/results/task-eval-2026*/`.

@@ -222,8 +222,19 @@ import Footer from '../components/landing/Footer.astro';
             <code>skill</code> tool; no model call is involved. It measures compilation fidelity
             and context size, not task success. Two earlier agent runs (8 May and 14 May 2026) had
             unbalanced denominators and infrastructure failures (baseline / Traditional / MCP:
-            8/19, 11/18, 10/18; then 9/25, 14/24, 14/24), so no task-accuracy claim is made. A
-            clean 30-task protocol is prepared but not run.
+            8/19, 11/18, 10/18; then 9/25, 14/24, 14/24), so no task-accuracy claim is made.
+          </p>
+          <p class="body-copy">
+            <strong>Task-level check (30 SkillsBench tasks, December 2026).</strong> The combined
+            pre-registered baseline was 12/30 baseline, 16/30 traditional <code>SKILL.md</code>
+            and 17/30 pre-compact MCP (paired MCP vs traditional +0.033, 95 % CI [-0.133, +0.200]).
+            The compact-view candidate (OntoMCP 1.3.0) was 14/30 / 19/30 / 17/30: MCP vs
+            traditional -0.067 (95 % CI [-0.200, +0.067]), with <strong>1.66× the tokens</strong>
+            and 1.18× the turns. It fails both pre-registered conditions (non-inferiority at the
+            −0.10 bound and token/turn reduction), so no task-success or efficiency claim is made;
+            the harness also has disclosed verifier, provider-422 and timeout defects and material
+            run-to-run drift. Raw artifacts and the full report are in
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>.
           </p>
           <p class="body-copy">
             The tool is not uniformly smaller: 334 of 393 skills (85 %) are smaller or equal, while
