@@ -114,3 +114,15 @@ Frozen design:
   `benchmark_state.json` for all three arms and a written report
   (`GRAPH_RESULTS.md` plus README/docs/site updates), with no superiority
   claim if the decision rule fails.
+
+## Outcome (2026-12-17)
+
+The run completed all 30 tasks in every arm
+(`benchmark/results/task-eval-2026-graph/`). The decision rule **failed**:
+graph MCP passed 17/30 vs traditional 21/30 (paired difference -0.133, 95 % CI
+[-0.267, -0.033]; 95 % CI upper bound below zero and lower bound below -0.10),
+tokens sum ratio 0.948 and median pair ratio 0.972 but turns ratio 1.030. Both
+pass non-inferiority and the turn condition failed, so no improvement claim is
+made; the secondary 1.3.0 comparison kept passes equal (17 vs 17) with token
+ratio 0.812 on 28 common valid tasks. Full report:
+[`GRAPH_RESULTS.md`](GRAPH_RESULTS.md).

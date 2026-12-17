@@ -215,6 +215,15 @@ import Footer from '../../components/landing/Footer.astro';
             <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>。
           </p>
           <p class="body-copy">
+            <strong>图工具后续（OntoMCP 1.4.0，2026-12-17）。</strong>预注册的图工具运行结果为
+            基线 12/30、传统 21/30、图 MCP 17/30：MCP 对传统的配对差 <strong>−0.133</strong>
+            （95% CI [−0.267, −0.033]），令牌 0.948 倍、中位 0.972 倍、轮数 1.030 倍。它未通过
+            非劣性与轮数条件，因此不作改进声明。模型在 23/30 个 MCP 任务中使用了 <code>graph</code>；
+            与 1.3.0 紧凑 MCP 运行在 28 个共同有效任务上相比，通过数持平（17 对 17），令牌为 0.812 倍——
+            这是受运行间漂移（传统臂三次运行 16 → 19 → 21 个通过）影响的次要比较。详情见
+            <code>benchmark/skills/GRAPH_RESULTS.md</code>。
+          </p>
+          <p class="body-copy">
             工具并非一律更小：393 个技能中 334 个（85 %）更小或持平，59 个短技能反而变大，因为结构化字段的成本
             高于短原文。逐技能数据和方法见
             <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>。
