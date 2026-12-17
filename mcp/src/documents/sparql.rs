@@ -277,87 +277,102 @@ impl GraphStore {
     /// a `GraphStore` must not be able to skip the check by not calling
     /// [`check_read_only`] first.
     pub fn query(&self, sparql: &str) -> Result<QueryResult, SparqlError> {
-        let form = guard(sparql)?;
-        let started = Instant::now();
-        let watchdog = Watchdog::start();
-
-        let evaluator = evaluator()?;
-        let prepared = evaluator
-            .with_cancellation_token(watchdog.token().clone())
-            .parse_query(sparql)
-            .map_err(|error| SparqlError::Parse(error.to_string()))?;
-        let results = prepared
-            .on_store(&self.store)
-            .execute()
-            .map_err(evaluation_error)?;
-
-        let result = match results {
-            QueryResults::Boolean(value) => {
-                if form != QueryForm::Ask {
-                    return Err(SparqlError::Evaluation(
-                        "a SELECT query produced a boolean result".to_string(),
-                    ));
-                }
-                QueryResult {
-                    variables: Vec::new(),
-                    rows: vec![vec![Some(value.to_string())]],
-                    boolean: Some(value),
-                }
-            }
-            QueryResults::Solutions(solutions) => {
-                let variables = solutions
-                    .variables()
-                    .iter()
-                    .map(|variable| variable.as_str().to_string())
-                    .collect();
-                let mut rows = Vec::new();
-                for solution in solutions {
-                    // A 2001st row is the cap being hit, not a row to return.
-                    if rows.len() >= MAX_ROWS {
-                        return Err(SparqlError::Rows(MAX_ROWS));
-                    }
-                    if started.elapsed() > TIME_BUDGET {
-                        return Err(SparqlError::Timeout);
-                    }
-                    let solution = solution.map_err(evaluation_error)?;
-                    rows.push(
-                        solution
-                            .values()
-                            .iter()
-                            .map(|value| value.as_ref().map(|term| term.to_string()))
-                            .collect(),
-                    );
-                }
-                QueryResult {
-                    variables,
-                    rows,
-                    boolean: None,
-                }
-            }
-            // The guard admits only SELECT and ASK, so a graph result is a
-            // server bug rather than a user error; say so instead of guessing.
-            QueryResults::Graph(_) => {
-                return Err(SparqlError::Evaluation(
-                    "a SELECT/ASK query produced a graph result".to_string(),
-                ));
-            }
-        };
-
-        watchdog.stop();
-        if started.elapsed() > TIME_BUDGET {
-            return Err(SparqlError::Timeout);
-        }
-        Ok(result)
+        execute_read_only(&self.store, sparql, &[])
     }
 }
 
-/// An evaluator with the built-in prefixes already bound.
+/// Execute a read-only SELECT/ASK over any already-loaded store.
 ///
-/// The prefix IRIs are constants in this file, so a failure here is a server
-/// bug, not a user error; it is still reported rather than unwrapped.
-fn evaluator() -> Result<SparqlEvaluator, SparqlError> {
+/// The lexical guard runs again inside so a caller cannot bypass it. Extra
+/// prefixes are bound only for this query; built-in W3C/document prefixes stay
+/// available. The same 2 s cancellation and 2000-row cap apply to every caller.
+pub fn execute_read_only(
+    store: &Store,
+    sparql: &str,
+    extra_prefixes: &[(&str, &str)],
+) -> Result<QueryResult, SparqlError> {
+    let form = guard(sparql)?;
+    let started = Instant::now();
+    let watchdog = Watchdog::start();
+
+    let evaluator = evaluator_with_prefixes(extra_prefixes)?;
+    let prepared = evaluator
+        .with_cancellation_token(watchdog.token().clone())
+        .parse_query(sparql)
+        .map_err(|error| SparqlError::Parse(error.to_string()))?;
+    let results = prepared
+        .on_store(store)
+        .execute()
+        .map_err(evaluation_error)?;
+
+    let result = match results {
+        QueryResults::Boolean(value) => {
+            if form != QueryForm::Ask {
+                return Err(SparqlError::Evaluation(
+                    "a SELECT query produced a boolean result".to_string(),
+                ));
+            }
+            QueryResult {
+                variables: Vec::new(),
+                rows: vec![vec![Some(value.to_string())]],
+                boolean: Some(value),
+            }
+        }
+        QueryResults::Solutions(solutions) => {
+            let variables = solutions
+                .variables()
+                .iter()
+                .map(|variable| variable.as_str().to_string())
+                .collect();
+            let mut rows = Vec::new();
+            for solution in solutions {
+                // A 2001st row is the cap being hit, not a row to return.
+                if rows.len() >= MAX_ROWS {
+                    return Err(SparqlError::Rows(MAX_ROWS));
+                }
+                if started.elapsed() > TIME_BUDGET {
+                    return Err(SparqlError::Timeout);
+                }
+                let solution = solution.map_err(evaluation_error)?;
+                rows.push(
+                    solution
+                        .values()
+                        .iter()
+                        .map(|value| value.as_ref().map(|term| term.to_string()))
+                        .collect(),
+                );
+            }
+            QueryResult {
+                variables,
+                rows,
+                boolean: None,
+            }
+        }
+        // The guard admits only SELECT and ASK, so a graph result is a
+        // server bug rather than a user error; say so instead of guessing.
+        QueryResults::Graph(_) => {
+            return Err(SparqlError::Evaluation(
+                "a SELECT/ASK query produced a graph result".to_string(),
+            ));
+        }
+    };
+
+    watchdog.stop();
+    if started.elapsed() > TIME_BUDGET {
+        return Err(SparqlError::Timeout);
+    }
+    Ok(result)
+}
+
+/// An evaluator with the built-in prefixes plus caller-supplied ones bound.
+///
+/// The built-in prefix IRIs are constants in this file, so a failure here is a
+/// server bug, not a user error; it is still reported rather than unwrapped.
+fn evaluator_with_prefixes(
+    extra_prefixes: &[(&str, &str)],
+) -> Result<SparqlEvaluator, SparqlError> {
     let mut evaluator = SparqlEvaluator::new();
-    for (name, iri) in PREFIXES {
+    for (name, iri) in PREFIXES.iter().chain(extra_prefixes.iter()) {
         evaluator = evaluator
             .with_prefix(*name, *iri)
             .map_err(|error| SparqlError::Evaluation(format!("built-in prefix {name}: {error}")))?;
@@ -373,8 +388,17 @@ fn evaluator() -> Result<SparqlEvaluator, SparqlError> {
 // Not called yet: `main.rs` validates the argument before calling `query`.
 #[allow(dead_code)]
 pub fn check_read_only(sparql: &str) -> Result<QueryForm, SparqlError> {
+    check_read_only_with_prefixes(sparql, &[])
+}
+
+/// The same read-only boundary for a store that binds extra prefixes (for
+/// example `oc:` for the skill ontology). The syntax check uses those bindings.
+pub fn check_read_only_with_prefixes(
+    sparql: &str,
+    extra_prefixes: &[(&str, &str)],
+) -> Result<QueryForm, SparqlError> {
     let form = guard(sparql)?;
-    evaluator()?
+    evaluator_with_prefixes(extra_prefixes)?
         .parse_query(sparql)
         .map(|_| form)
         .map_err(|error| SparqlError::Parse(error.to_string()))
@@ -484,7 +508,7 @@ fn guard_error(keyword: &str) -> SparqlError {
         "DESCRIBE" => "only bound rows are returned, from SELECT and ASK; DESCRIBE would produce \
                        a graph"
             .to_string(),
-        _ => "SPARQL update keywords are refused: documents_query is read-only and accepts \
+        _ => "SPARQL update keywords are refused: this tool is read-only and accepts \
               SELECT and ASK only"
             .to_string(),
     };

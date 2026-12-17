@@ -86,7 +86,37 @@ return answer.citations.map((c) => ({
   page: c.locator.page,
   quote: c.quote,
 }));
+
+// Programmatic graph traversal over close-related nodes and related directed edges
+const hits = await tools.onto.graph({
+  op: "nodes",
+  skill: "pdf",
+  type: "knowledge_node",
+  query: "tables across pages",
+  limit: 8,
+});
+const details = await Promise.all(
+  hits.nodes.slice(0, 4).map(async (hit) => {
+    const [opened, around] = await Promise.all([
+      tools.onto.graph({ op: "node", id: hit.id }),
+      tools.onto.graph({ op: "neighbors", id: hit.id, depth: 1, limit: 10 }),
+    ]);
+    return {
+      id: hit.id,
+      directive: opened.node.content,
+      related: around.edges.map((edge) => `${edge.relation} -> ${edge.to}`),
+    };
+  }),
+);
+return details;
 ```
+
+The two new read-only tools are discovered by `search` like any other tool:
+`graph` (typed `nodes` / `node` / `edges` / `neighbors` over the compiled skill
+graph, with deterministic ids and pagination) and `graph_query` (read-only
+SPARQL `SELECT`/`ASK` over the skill ontology, same guard and caps as
+`documents_query`). List node refs cheaply, compose/filter in JavaScript, then
+call `node` only for the ids the answer needs.
 
 `execute` returns `structuredContent: { result, logs, error? }`; if the code
 throws or the worker exceeds `timeout_ms` (default 30 s, max 120 s), `isError`

@@ -13,7 +13,7 @@ sidebar:
 |---|---|
 | **OntoCore**（Python） | 将 `SKILL.md` 编译为经过验证的 OWL 2 本体，并将文档目录编译为声明图——原子声明带逐字引文、定位信息和确定性校验器（`ok` / `weak` / `no`） |
 | **OntoSkills store** | 编译后、带版本的技能 |
-| **OntoMCP**（Rust） | 本地 MCP 运行时：`skill` 工具；对文档知识库提供 `documents_ask`、`documents_claim`、`documents_query`，运行在内存 SPARQL 图上。查询时不调用模型 |
+| **OntoMCP**（Rust） | 本地 MCP 运行时：面向编译后的技能本体提供 `skill` / `skill_query` / `graph` / `graph_query`；对文档知识库提供 `documents_ask`、`documents_claim`、`documents_query`，运行在内存 SPARQL 图上。查询时不调用模型 |
 
 ## 已测量
 

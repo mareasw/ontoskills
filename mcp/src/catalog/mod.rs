@@ -14,6 +14,8 @@ use serde::Deserialize;
 
 use walkdir::WalkDir;
 
+mod graph;
+
 const DEFAULT_BASE_URI: &str = "https://ontoskills.sh/ontology#";
 const DEFAULT_LIMIT: usize = 25;
 const MAX_LIMIT: usize = 100;
@@ -349,6 +351,7 @@ pub struct Catalog {
     store: Store,
     base_uri: String,
     skill_index: Vec<SkillRecord>,
+    graph_cache: std::sync::OnceLock<Result<std::sync::Arc<graph::GraphIndex>, String>>,
 }
 
 #[derive(Debug, Clone)]
@@ -491,6 +494,7 @@ impl Catalog {
             store,
             base_uri,
             skill_index,
+            graph_cache: std::sync::OnceLock::new(),
         })
     }
 

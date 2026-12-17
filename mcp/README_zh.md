@@ -10,7 +10,7 @@ OntoSkills 生态系统中基于 Rust 的本地 MCP（模型上下文协议）�
 
 ## 概述
 
-OntoMCP 是 OntoSkills 的**运行时层**。它将编译后的本体（`.ttl` 文件）和文档知识库加载到内存中，通过模型上下文协议为 AI 智能体提供服务：`skill` 工具用于编译后的技能，`documents_ask` / `documents_claim` / `documents_query` 用于编译后的文档语料。查询时不调用模型。
+OntoMCP 是 OntoSkills 的**运行时层**。它将编译后的本体（`.ttl` 文件）和文档知识库加载到内存中，通过模型上下文协议为 AI 智能体提供服务：`skill` / `skill_query` / `graph` / `graph_query` 工具用于编译后的技能，`documents_ask` / `documents_claim` / `documents_query` 用于编译后的文档语料。查询时不调用模型。
 
 ```mermaid
 flowchart LR
@@ -69,21 +69,56 @@ flowchart LR
 
 ## 已实现的工具
 
-由 `tools/list` 公布的五个工具（全部只读、确定性，带 `outputSchema` 和只读 `annotations`）：
+由 `tools/list` 公布的七个工具（全部只读、确定性，带 `outputSchema` 和只读 `annotations`）：
 
 | 工具 | 用途 |
 |------|------|
 | `skill` | 按 id 或自然语言查询查找或加载技能：精确匹配 id 时默认返回紧凑的执行型上下文（包路径/文件/脚本、按 task 排序的规则与示例、受 budget 限制），`view: "full"` 返回旧版完整对象；否则在目录上执行 BM25 关键词搜索（可选语义回退） |
 | `skill_query` | 按 scope、可选 BM25 查询、kind、dimension、severity、适用上下文、limit 和 section 预算过滤技能的知识节点和/或 section，无需加载完整技能上下文；返回 `{count, nodes, scope, section_count, sections, chars}` |
+| `graph` | 面向程序化工具调用的编译技能只读图：`op: "nodes"` 列出轻量、可过滤/BM25 排序的节点引用并分页，`op: "node"` 打开单个节点，`op: "edges"` 列出带类型的边，`op: "neighbors"` 按方向/关系/深度遍历；节点类型含知识节点、技能、section、内容块、workflow、step、requirement 和 state，id 稳定确定 |
+| `graph_query` | 对编译后的技能本体执行只读 SPARQL `SELECT`/`ASK`（自动绑定 `oc:`、`dcterms:`、`skos:`、`prov:`、`rdf:`、`rdfs:`、`owl:`、`xsd:`）；写操作、`DESCRIBE`/`CONSTRUCT` 与 `SERVICE` 按关键字拒绝，答案上限 2 000 行、2 秒 |
 | `documents_ask` | 从编译后的文档语料回答一个问题：按排序返回带引用的声明，每条含逐字引文、定位信息、得分和校验结论，并列出所引文档和跨文档的数值冲突。`budget` 按字符数限制返回的声明文本 |
 | `documents_claim` | 按 id 打开一条声明：全部证据项（角色、引文、定位信息，查询时对源文重新核对）、校验结论与原因、冲突项、来源文档 |
 | `documents_query` | 对知识库的 `graph.ttl` 执行只读 SPARQL `SELECT`/`ASK`；写操作按关键字拒绝，答案上限 2 000 行、2 秒 |
 
-旧版细粒度技能工具（`search`、`get_skill_context`、`evaluate_execution_plan`、`query_epistemic_rules`、`prefetch_knowledge`）仍为既有客户端分派，但不在 `tools/list` 中公布。所有公布的工具都返回 `structuredContent` 供程序化/code-mode 调用，并提供紧凑文本；`skill` 和 `skill_query` 支持 `format: "compact" | "raw"` 控制文本格式。
+旧版细粒度技能工具（`search`、`get_skill_context`、`evaluate_execution_plan`、`query_epistemic_rules`、`prefetch_knowledge`）仍为既有客户端分派，但不在 `tools/list` 中公布。所有公布的工具都返回 `structuredContent` 供程序化/code-mode 调用，并提供紧凑文本；`skill`、`skill_query`、`graph` 和 `graph_query` 支持 `format: "compact" | "raw"` 控制文本格式。
 
 ### 紧凑技能视图
 
 默认的 `skill` 结果面向智能体与 code-mode：`view: "compact"`（`schema_version: 2`）包含 `skill` 元数据、`package`（根目录与文件清单，含脚本）、受 `budget` 限制的 `context`、`chars`、`truncated` 和节点/章节计数。传入 `task` 会用 BM25 对节点和章节按任务排序，`budget` 控制上下文字符上限（默认 8000，范围 512–50000），`view: "full"` 保留旧行为。被省略的内容可通过 `skill_query` 的 `scope`、`query`、`kind`、`dimension`、`severity_level`、`limit`、`budget` 取回。
+
+### 图与程序化工具调用
+
+图是编译后技能本体的 PTC 友好视图（首次调用 `graph` 或 `graph_query` 时惰性构建）：
+
+- **节点引用很小**（`id`、`type`、`kind`、`label`、`skill`、`severity`）；只有在 `op: "node"` 时才获取完整内容。
+- **节点**：`skill`、`knowledge_node`、`section`、`content`、`workflow`、`step`、`requirement`、`state`、`failure_mode`、`resource`。
+- **边**：`impartsKnowledge`、`correctAlternative`、`appliesToStep`、`derivedFromSection`、`hasSection`、`hasSubsection`、`hasContent`、`hasWorkflow`、`hasStep`、`stepDependsOn`、`dependsOnSkill`、`extends`、`contradicts`、`requiresState`、`yieldsState`、`handlesFailure`、`hasRequirement`。
+- **稳定 id**：命名资源保留紧凑 IRI（`oc:skill_...`、`oc:kn_...`、`oc:req_...`）；section、内容块、workflow 和 step 使用内容寻址的确定性 id，如 `oc:skill_...#section:<slug>:<hash>` 或 `#content:<kind>:<hash>`，跨重启稳定。
+- **`graph_query`** 在类型化操作不够时提供任意只读 `SELECT`/`ASK` SPARQL；`oc:` 前缀自动绑定。
+
+一个只返回任务相关规则的 code-mode 循环示例：
+
+```js
+const hits = await tools.onto.graph({
+  op: "nodes",
+  skill: "pdf",
+  type: "knowledge_node",
+  query: "tables across pages",
+  limit: 8,
+});
+const full = await Promise.all(
+  hits.nodes.map((n) => tools.onto.graph({ op: "node", id: n.id })),
+);
+return full.map(({ node }) => ({
+  id: node.id,
+  severity: node.severity,
+  context: node.applies_to_context,
+  directive: node.content,
+}));
+```
+
+`graph` 也把 `correctAlternative` 和 `appliesToStep` 的空白节点目标解析为真实节点，因此 `op: "neighbors"` 可以从规则走到代码示例或 workflow step，再继续到 workflow 依赖。
 
 可选的 **Code Mode 门面**（`mcp/code-mode/server.mjs`）只向模型暴露 `search` 和 `execute`：智能体编写 JavaScript，在工作线程中调用 `tools.onto.<name>(args)`，中间结果不进入模型上下文。见 [`code-mode/README.md`](code-mode/README.md)。
 

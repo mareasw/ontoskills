@@ -112,7 +112,7 @@ No API key is needed for these steps. Compiling your own skills needs an OpenAI-
 | Component | Language | Description |
 |-----------|----------|-------------|
 | **OntoCore** | Python | Neuro-symbolic compiler: SKILL.md → OWL 2 ontology; document folders → claim graph |
-| **OntoMCP** | Rust | Local MCP server: the `skill` tool and `documents_ask` / `documents_claim` / `documents_query`, over an in-memory SPARQL graph |
+| **OntoMCP** | Rust | Local MCP server: `skill` / `skill_query` / `graph` / `graph_query` for compiled skills and `documents_ask` / `documents_claim` / `documents_query` for document knowledge bases, over an in-memory SPARQL graph |
 | **OntoStore** | GitHub | Versioned skill registry |
 | **CLI** | Node.js | One-command installer (`npx ontoskills`) |
 

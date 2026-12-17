@@ -15,7 +15,7 @@ started and not finished.
 |---|---|
 | **OntoCore** (Python) | compiles `SKILL.md` into validated OWL 2 ontologies, and a folder of documents into a claim graph — atomic claims with a verbatim quote, a locator and a deterministic verifier (`ok` / `weak` / `no`) |
 | **OntoSkills store** | the compiled, versioned skills |
-| **OntoMCP** (Rust) | local MCP runtime: the `skill` tool and, for document knowledge bases, `documents_ask`, `documents_claim`, `documents_query` over an in-memory SPARQL graph. No model call at query time |
+| **OntoMCP** (Rust) | local MCP runtime: `skill` / `skill_query` / `graph` / `graph_query` for compiled skill ontologies and, for document knowledge bases, `documents_ask`, `documents_claim`, `documents_query` over an in-memory SPARQL graph. No model call at query time |
 
 ## Measured
 
