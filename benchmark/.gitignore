@@ -3,6 +3,7 @@ results/*
 !results/task-eval-2026/
 !results/task-eval-2026-rerun/
 !results/task-eval-2026-compact/
+!results/task-eval-2026-graph/
 
 # Downloaded datasets
 data/
@@ -13,6 +14,8 @@ skills/*.md
 !skills/TASK_EVAL.md
 !skills/COMPACT_EVAL.md
 !skills/EVAL_RESULTS.md
+!skills/GRAPH_EVAL.md
+!skills/GRAPH_RESULTS.md
 
 # Rust build artifacts
 ontomcp-bench/target/
