@@ -37,25 +37,37 @@ records the per-skill rows and the summary below.
 
 ## What it does not measure
 
-- **Task success.** This study does not compare agents solving tasks with raw
-  `SKILL.md` against OntoMCP. Two earlier agent runs on record (8 May and 14 May
-  2026, opencode) had unbalanced denominators and infrastructure failures and
-  support no task-accuracy claim: baseline / Traditional / MCP were 8/19,
-  11/18, 10/18 in the archived May 8 run and 9/25, 14/24, 14/24 on May 14.
-  Their result JSONs lack token/cost fields; the surviving May 14 stdout logs
-  retain partial usage/cost ($0.54 across 48 logs) and include 15 logs with no
-  step events (14 permission-denied startup errors, one empty output).
+- **Task success.** This deterministic study does not compare agents solving
+  tasks with raw `SKILL.md` against OntoMCP. The separate pre-registered 30-task
+  task-level evaluation is reported in [`EVAL_RESULTS.md`](EVAL_RESULTS.md);
+  its candidate compact-view run failed both pre-registered conditions (pass
+  non-inferiority and token reduction). Two earlier runs (8 May and 14 May 2026,
+  opencode) had unbalanced denominators and infrastructure failures and also
+  support no task-accuracy claim: 8/19, 11/18, 10/18 and 9/25, 14/24, 14/24.
 - **Token counts.** Sizes are characters; tokenizers vary by model.
 - **Quality of individual nodes.** Compilation fidelity is measured as parser
   coverage and typed-node counts, not as human grading of every node.
 
 ## Task-level evaluation
 
-No clean task-level re-run has been performed. A pre-registered 30-task protocol
-(three arms, frozen task list, analysis and infrastructure rules) is in
-[`TASK_EVAL.md`](TASK_EVAL.md) with the frozen IDs in
-[`task_eval_tasks.json`](task_eval_tasks.json). It is blocked on an explicit
-API budget and has no result yet.
+A pre-registered 30-task SkillsBench evaluation ran in December 2026 under
+[`TASK_EVAL.md`](TASK_EVAL.md) (frozen IDs in
+[`task_eval_tasks.json`](task_eval_tasks.json)) and its compact-view follow-up
+[`COMPACT_EVAL.md`](COMPACT_EVAL.md). Raw per-arm artifacts are in
+`benchmark/results/task-eval-2026/`, `task-eval-2026-rerun/` and
+`task-eval-2026-compact/`; the full report and failure analysis are in
+[`EVAL_RESULTS.md`](EVAL_RESULTS.md).
+
+The result is honestly negative for MCP. The combined baseline was 12/30
+(baseline), 16/30 (traditional `SKILL.md`, `acp+hints`) and 17/30 (pre-compact
+OntoMCP, `acp-mcp+hints`), with paired MCP-vs-traditional +0.033 (95 % CI
+[-0.133, +0.200]). The compact-view candidate (OntoMCP 1.3.0) was 14/30 /
+19/30 / 17/30; its paired MCP-vs-traditional pass difference was -0.067 (95 %
+CI [-0.200, +0.067]) and it used **1.66×** the tokens and 1.18× the turns of
+traditional delivery. It fails both pre-registered conditions (non-inferiority
+at the -0.10 bound and token/turn reduction), so no task-success or efficiency
+claim is made for MCP; the 30-task harness also has disclosed verifier,
+provider-422 and timeout defects and material run-to-run drift.
 
 ## Reproduce
 

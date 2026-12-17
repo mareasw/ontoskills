@@ -1,0 +1,33 @@
+[
+  {
+    "task_id": "flink-query",
+    "reward": 0.0,
+    "rewards": null,
+    "error": "Command timed out after 600 seconds",
+    "verifier_error": null,
+    "build_ok": false,
+    "n_tool_calls": 0,
+    "tool_calls": {},
+    "duration_sec": 634.8405216789979,
+    "metrics": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_tokens": 0,
+      "usage_missing": true,
+      "cost_missing": true,
+      "cost_usd": 0.0,
+      "tool_calls": 0,
+      "turns": 0,
+      "latency_ms": 634840.5,
+      "total_latency_ms": 634840.5
+    },
+    "attempt": 1,
+    "counted": true,
+    "best_reward": 0.0,
+    "attempts_completed": 1,
+    "attempts_total": 1
+  }
+]

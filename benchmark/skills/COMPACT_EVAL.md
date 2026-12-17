@@ -212,3 +212,14 @@ clear paired effect; otherwise state exactly which condition failed. A tie on
 pass rate with fewer tokens is the expected win condition; a pass-rate loss is
 a loss even if tokens fall. If the candidate is not better, keep the baseline
 conclusion and document what to fix next.
+
+## Outcome (2026-12-17)
+
+The candidate run completed all 30 tasks in every arm
+(`benchmark/results/task-eval-2026-compact/`). The decision rule **failed**:
+compact MCP passed 17/30 vs traditional 19/30 (paired difference -0.067, 95 % CI
+[-0.200, +0.067]; 95 % CI lower bound below the -0.10 non-inferiority bound)
+and used 1.66× the tokens and 1.18× the turns of traditional delivery on the
+shared valid tasks. The exploratory clean subset also showed no pass advantage
+and 1.95× the tokens. Full results, drift and failure analysis are in
+[`EVAL_RESULTS.md`](EVAL_RESULTS.md).

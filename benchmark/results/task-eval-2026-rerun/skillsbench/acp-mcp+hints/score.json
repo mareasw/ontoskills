@@ -1,0 +1,34 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.0,
+  "avg_reward": 0.0,
+  "tasks_passed": 0,
+  "tasks_partial": 0,
+  "tasks_failed": 2,
+  "total_tasks": 2,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "flink-query",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "sales-pivot-analysis",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 2,
+    "attempts_counted": 2,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 1173705,
+    "missing_usage_attempts": 1,
+    "missing_cost_attempts": 2
+  }
+}

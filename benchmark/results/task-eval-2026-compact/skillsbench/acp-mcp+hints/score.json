@@ -1,0 +1,202 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.5666666666666667,
+  "avg_reward": 0.5958333333333333,
+  "tasks_passed": 17,
+  "tasks_partial": 1,
+  "tasks_failed": 12,
+  "total_tasks": 30,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "3d-scan-calc",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "adaptive-cruise-control",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "earthquake-plate-calculation",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "econ-detrending-correlation",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "edit-pdf",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "exceltable-in-ppt",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "exoplanet-detection-period",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "flink-query",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "flood-risk-analysis",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "glm-lake-mendota",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "invoice-fraud-detection",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "jax-computing-basics",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "jpg-ocr-stat",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "multilingual-video-dubbing",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "paper-anonymizer",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "pddl-tpp-planning",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "protein-expression-analysis",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "quantum-numerical-simulation",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "r2r-mpc-control",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "sales-pivot-analysis",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "simpo-code-reproduction",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "spring-boot-jakarta-migration",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "syzkaller-ppdev-syzlang",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "taxonomy-tree-merge",
+      "reward": 0.875,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "travel-planning",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "video-filler-word-remover",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "video-silence-remover",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "video-tutorial-indexer",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "virtualhome-agent-planning",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "weighted-gdp-calc",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 30,
+    "attempts_counted": 30,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 21569915,
+    "missing_usage_attempts": 1,
+    "missing_cost_attempts": 30
+  }
+}

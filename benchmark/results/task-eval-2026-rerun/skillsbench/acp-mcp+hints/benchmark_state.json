@@ -1,0 +1,84 @@
+{
+  "run_id": "a0e5db9c",
+  "mode": "acp-mcp",
+  "skill_hints": true,
+  "engine": "opencode",
+  "model": "cascade/default",
+  "tasks": {
+    "sales-pivot-analysis": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "sales-pivot-analysis",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "execute": 6,
+            "shell": 33,
+            "write": 1
+          },
+          "duration_sec": 527.5932185880083,
+          "metrics": {
+            "input_tokens": 68395,
+            "output_tokens": 10692,
+            "reasoning_tokens": 11610,
+            "cache_read_tokens": 1083008,
+            "cache_write_tokens": 0,
+            "total_tokens": 1173705,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 40,
+            "turns": 27,
+            "latency_ms": 472744.0,
+            "total_latency_ms": 527593.2
+          },
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "flink-query": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "flink-query",
+          "reward": 0.0,
+          "rewards": null,
+          "error": "Command timed out after 600 seconds",
+          "verifier_error": null,
+          "build_ok": false,
+          "n_tool_calls": 0,
+          "tool_calls": {},
+          "duration_sec": 630.7964154390065,
+          "metrics": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "total_tokens": 0,
+            "usage_missing": true,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 0,
+            "turns": 0,
+            "latency_ms": 630796.4,
+            "total_latency_ms": 630796.4
+          },
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    }
+  },
+  "rate_limit_count": 0
+}

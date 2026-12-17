@@ -1,5 +1,8 @@
-# Benchmark results
-results/
+# Benchmark results (only the published task-level runs are tracked)
+results/*
+!results/task-eval-2026/
+!results/task-eval-2026-rerun/
+!results/task-eval-2026-compact/
 
 # Downloaded datasets
 data/
@@ -9,6 +12,7 @@ skills/*.md
 !skills/README.md
 !skills/TASK_EVAL.md
 !skills/COMPACT_EVAL.md
+!skills/EVAL_RESULTS.md
 
 # Rust build artifacts
 ontomcp-bench/target/

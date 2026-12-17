@@ -1,0 +1,28 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.0,
+  "avg_reward": 0.0,
+  "tasks_passed": 0,
+  "tasks_partial": 0,
+  "tasks_failed": 1,
+  "total_tasks": 1,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "flink-query",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 1,
+    "attempts_counted": 1,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 0,
+    "missing_usage_attempts": 1,
+    "missing_cost_attempts": 1
+  }
+}
