@@ -54,7 +54,11 @@ The three arms, taskwise runner, prompts, model and verifier are identical to
 
 - Engine: `opencode` v2.5.1, SHA-256
   `68a16c6e3c1ee6d1872bfdc8d5f42aeedfed863cfff3fc4a69e895678d9e025b`
-  (enforced with `--engine-sha256`).
+  (enforced with `--engine-sha256`). The binary is pinned locally at
+  `bench-artifacts/opencode-2.5.1/opencode` via `OPENCODE_BIN_PATH`, because
+  the host convenience binary auto-updated to v2.6.0 after this protocol was
+  frozen; the pinned copy was downloaded from the official v2.5.1 release and
+  verified to the exact frozen SHA-256 above before any run.
 - Model/endpoint: `OPENCODE_MODEL=cascade/default` via `CASCADE_BASE_URL`
   (`http://100.64.236.108:8090/v1`), internal Cascade key from `vps-orchid`;
   external API spend **$0**, `cost_missing=true` (no dollar-cost comparison).
