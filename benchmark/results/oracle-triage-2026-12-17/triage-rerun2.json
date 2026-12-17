@@ -1,0 +1,1599 @@
+{
+  "tasks_dir": "/home/marcello/.ontoskills/skillsbench/tasks",
+  "jobs_root": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2",
+  "generated_at": "2026-12-17T17:36:36+0100",
+  "tasks": {
+    "earthquake-phase-association": {
+      "static": {
+        "task_id": "earthquake-phase-association",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/earthquake-phase-association",
+        "category": "seismology",
+        "difficulty": "hard",
+        "author": "Haotian Shen",
+        "tags": [
+          "science",
+          "earth-science",
+          "seismology",
+          "ai4science"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 900.0
+        },
+        "resources": {
+          "cpus": 8,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1702,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "gamma-phase-associator",
+            "skill_md_bytes": 10107,
+            "skill_md_chars": 10107,
+            "files": 1,
+            "total_bytes": 10107,
+            "aux_files": []
+          },
+          {
+            "name": "licenses",
+            "skill_md_bytes": 0,
+            "skill_md_chars": 0,
+            "files": 2,
+            "total_bytes": 42989,
+            "aux_files": []
+          },
+          {
+            "name": "obspy-data-api",
+            "skill_md_bytes": 5488,
+            "skill_md_chars": 5446,
+            "files": 1,
+            "total_bytes": 5488,
+            "aux_files": []
+          },
+          {
+            "name": "seisbench-model-api",
+            "skill_md_bytes": 7410,
+            "skill_md_chars": 7410,
+            "files": 1,
+            "total_bytes": 7410,
+            "aux_files": []
+          },
+          {
+            "name": "seismic-picker-selection",
+            "skill_md_bytes": 4109,
+            "skill_md_chars": 4109,
+            "files": 1,
+            "total_bytes": 4109,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 5,
+        "skill_md_bytes_total": 27114,
+        "skill_total_bytes": 70103,
+        "has_scripts_or_references": false,
+        "env_files": 9,
+        "ext_counts": {
+          ".csv": 1,
+          ".license": 2,
+          ".md": 4,
+          ".mseed": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".tif"
+          ],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/catalog.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py",
+          "tests/test_utils.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 28870756
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "E               FileNotFoundError: [Errno 2] No such file or directory: '/root/results.csv'",
+        "elapsed_sec": 698.8,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 618.1,
+          "verifier": 24.2,
+          "total": 698.3
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/earthquake-phase-association/2026-12-17__17-36-37/earthquake-phase-association__40774d50/result.json",
+        "stdout_tail": "Task: earthquake-phase-association\nAgent: oracle\nRewards: {'reward': 0.0}\nTool calls: 0\n",
+        "stderr_tail": "Oracle solve.sh exited with rc=1\n"
+      }
+    },
+    "energy-ac-optimal-power-flow": {
+      "static": {
+        "task_id": "energy-ac-optimal-power-flow",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/energy-ac-optimal-power-flow",
+        "category": "energy",
+        "difficulty": "medium",
+        "author": "Wenbo Chen",
+        "tags": [
+          "energy",
+          "system-operation",
+          "ac-optimal-power-flow",
+          "non-convex-optimization"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1503,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "ac-branch-pi-model",
+            "skill_md_bytes": 4298,
+            "skill_md_chars": 4278,
+            "files": 2,
+            "total_bytes": 6718,
+            "aux_files": [
+              "scripts/branch_flows.py"
+            ]
+          },
+          {
+            "name": "casadi-ipopt-nlp",
+            "skill_md_bytes": 4928,
+            "skill_md_chars": 4926,
+            "files": 1,
+            "total_bytes": 4928,
+            "aux_files": []
+          },
+          {
+            "name": "power-flow-data",
+            "skill_md_bytes": 4367,
+            "skill_md_chars": 4358,
+            "files": 1,
+            "total_bytes": 4367,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 13593,
+        "skill_total_bytes": 16013,
+        "has_scripts_or_references": true,
+        "env_files": 7,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 4,
+          ".py": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 205993
+      },
+      "oracle": {
+        "status": "verifier_error",
+        "reward": null,
+        "error": null,
+        "verifier_error": "verifier timed out after 240.0s",
+        "verifier_failure": "collected 24 items\n\n. ...............s.......",
+        "elapsed_sec": 498.4,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 7.4,
+          "verifier": 240.1,
+          "total": 498.0
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/energy-ac-optimal-power-flow/2026-12-17__17-36-37/energy-ac-optimal-power-flow__e42c9d39/result.json",
+        "stdout_tail": "Task: energy-ac-optimal-power-flow\nAgent: oracle\nRewards: None\nTool calls: 0\n",
+        "stderr_tail": "verifier timed out after 240.0s\n"
+      }
+    },
+    "exceltable-in-ppt": {
+      "static": {
+        "task_id": "exceltable-in-ppt",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/exceltable-in-ppt",
+        "category": "Office Operation",
+        "difficulty": "medium",
+        "author": "Xinyi Liu",
+        "tags": [
+          "excel",
+          "pptx",
+          "table-update"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 749,
+        "instruction_mentions_skills": [
+          "pptx"
+        ],
+        "skills": [
+          {
+            "name": "pptx",
+            "skill_md_bytes": 25552,
+            "skill_md_chars": 25534,
+            "files": 56,
+            "total_bytes": 1230007,
+            "aux_files": [
+              "ooxml/scripts/pack.py",
+              "ooxml/scripts/unpack.py",
+              "ooxml/scripts/validate.py",
+              "ooxml/scripts/validation/__init__.py",
+              "ooxml/scripts/validation/base.py",
+              "ooxml/scripts/validation/docx.py",
+              "ooxml/scripts/validation/pptx.py",
+              "ooxml/scripts/validation/redlining.py",
+              "scripts/html2pptx.js",
+              "scripts/inventory.py",
+              "scripts/rearrange.py",
+              "scripts/replace.py",
+              "scripts/thumbnail.py"
+            ]
+          },
+          {
+            "name": "xlsx",
+            "skill_md_bytes": 10631,
+            "skill_md_chars": 10627,
+            "files": 3,
+            "total_bytes": 18362,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 2,
+        "skill_md_bytes_total": 36183,
+        "skill_total_bytes": 1248369,
+        "has_scripts_or_references": true,
+        "env_files": 61,
+        "ext_counts": {
+          ".js": 1,
+          ".md": 4,
+          ".pptx": 1,
+          ".py": 13,
+          ".txt": 2,
+          ".xsd": 39
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 1340767
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::test_formulas_preserved\nPASSED ::test_slide_structure_preserved\n============================== 8 passed in 1.98s ===============================",
+        "elapsed_sec": 321.8,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 285.4,
+          "verifier": 13.9,
+          "total": 320.9
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/exceltable-in-ppt/2026-12-17__17-44-56/exceltable-in-ppt__f4129a4f/result.json",
+        "stdout_tail": "Task: exceltable-in-ppt\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "find-topk-similiar-chemicals": {
+      "static": {
+        "task_id": "find-topk-similiar-chemicals",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/find-topk-similiar-chemicals",
+        "category": "chemistry",
+        "difficulty": "medium",
+        "author": "Haoran Lyu",
+        "tags": [
+          "chemistry",
+          "PDF",
+          "python"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 714,
+        "instruction_mentions_skills": [
+          "pdf",
+          "rdkit"
+        ],
+        "skills": [
+          {
+            "name": "pdf",
+            "skill_md_bytes": 9123,
+            "skill_md_chars": 9123,
+            "files": 12,
+            "total_bytes": 65980,
+            "aux_files": [
+              "scripts/check_bounding_boxes.py",
+              "scripts/check_bounding_boxes_test.py",
+              "scripts/check_fillable_fields.py",
+              "scripts/convert_pdf_to_images.py",
+              "scripts/create_validation_image.py",
+              "scripts/extract_form_field_info.py",
+              "scripts/fill_fillable_fields.py",
+              "scripts/fill_pdf_form_with_annotations.py"
+            ]
+          },
+          {
+            "name": "pubchem-database",
+            "skill_md_bytes": 17133,
+            "skill_md_chars": 17133,
+            "files": 4,
+            "total_bytes": 46011,
+            "aux_files": [
+              "references/api_reference.md",
+              "scripts/bioactivity_query.py",
+              "scripts/compound_search.py"
+            ]
+          },
+          {
+            "name": "rdkit",
+            "skill_md_bytes": 20789,
+            "skill_md_chars": 20789,
+            "files": 7,
+            "total_bytes": 86656,
+            "aux_files": [
+              "references/api_reference.md",
+              "references/descriptors_reference.md",
+              "references/smarts_patterns.md",
+              "scripts/molecular_properties.py",
+              "scripts/similarity_search.py",
+              "scripts/substructure_filter.py"
+            ]
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 47045,
+        "skill_total_bytes": 198647,
+        "has_scripts_or_references": true,
+        "env_files": 25,
+        "ext_counts": {
+          ".md": 9,
+          ".pdf": 1,
+          ".py": 13,
+          ".txt": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [
+            "molecules.pdf"
+          ],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": [
+            ".pdf"
+          ]
+        },
+        "has_media": true,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 316746
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.5,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "[FAILED] Glucose test: Expected molecule 'Sucrose' not found in Glucose results",
+        "elapsed_sec": 151.3,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 82.3,
+          "verifier": 51.0,
+          "total": 150.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/find-topk-similiar-chemicals/2026-12-17__17-48-16/find-topk-similiar-chemicals__f69088e8/result.json",
+        "stdout_tail": "Task: find-topk-similiar-chemicals\nAgent: oracle\nRewards: {'reward': 0.5}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "gh-repo-analytics": {
+      "static": {
+        "task_id": "gh-repo-analytics",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/gh-repo-analytics",
+        "category": "devops-analytics",
+        "difficulty": "medium",
+        "author": "SkillsBench",
+        "tags": [
+          "github",
+          "gh-cli",
+          "data-analysis",
+          "ci-cd",
+          "devops"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1408,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "gh-cli",
+            "skill_md_bytes": 6453,
+            "skill_md_chars": 6431,
+            "files": 1,
+            "total_bytes": 6453,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 6453,
+        "skill_total_bytes": 6453,
+        "has_scripts_or_references": false,
+        "env_files": 3,
+        "ext_counts": {
+          ".md": 1,
+          ".yaml": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".tif"
+          ],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/expected.json",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 13957
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "::TestPR::test_total FAILED                                              [ 12%]",
+        "elapsed_sec": 93.3,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 70.2,
+          "verifier": 4.7,
+          "total": 92.7
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/gh-repo-analytics/2026-12-17__17-50-18/gh-repo-analytics__e1d11629/result.json",
+        "stdout_tail": "Task: gh-repo-analytics\nAgent: oracle\nRewards: {'reward': 0.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "gravitational-wave-detection": {
+      "static": {
+        "task_id": "gravitational-wave-detection",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/gravitational-wave-detection",
+        "category": "astronomy",
+        "difficulty": "medium",
+        "author": "Steven Dillmann",
+        "tags": [
+          "science",
+          "astronomy",
+          "physics",
+          "gravitational-waves",
+          "signal-processing",
+          "python",
+          "pycbc"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 1800.0
+        },
+        "resources": {
+          "cpus": 8,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1000,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "conditioning",
+            "skill_md_bytes": 5373,
+            "skill_md_chars": 5373,
+            "files": 1,
+            "total_bytes": 5373,
+            "aux_files": []
+          },
+          {
+            "name": "matched-filtering",
+            "skill_md_bytes": 6404,
+            "skill_md_chars": 6400,
+            "files": 1,
+            "total_bytes": 6404,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 2,
+        "skill_md_bytes_total": 11777,
+        "skill_total_bytes": 11777,
+        "has_scripts_or_references": false,
+        "env_files": 4,
+        "ext_counts": {
+          ".gwf": 1,
+          ".md": 2
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.py",
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/expected_results.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 4053906
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "E       AssertionError: Output file /root/detection_results.csv not found",
+        "elapsed_sec": 174.0,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 149.0,
+          "verifier": 3.0,
+          "total": 173.6
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/gravitational-wave-detection/2026-12-17__17-50-47/gravitational-wave-detection__3eb2cbd8/result.json",
+        "stdout_tail": "Task: gravitational-wave-detection\nAgent: oracle\nRewards: {'reward': 0.0}\nTool calls: 0\n",
+        "stderr_tail": "Oracle solve.sh exited with rc=1\n"
+      }
+    },
+    "jax-computing-basics": {
+      "static": {
+        "task_id": "jax-computing-basics",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/jax-computing-basics",
+        "category": "research",
+        "difficulty": "medium",
+        "author": "Jack",
+        "tags": [
+          "jax-language",
+          "numerical-computing"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 766,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "jax-skills",
+            "skill_md_bytes": 4203,
+            "skill_md_chars": 4203,
+            "files": 9,
+            "total_bytes": 6239,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 4203,
+        "skill_total_bytes": 6239,
+        "has_scripts_or_references": false,
+        "env_files": 21,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 1,
+          ".npy": 6,
+          ".npz": 3,
+          ".py": 2,
+          ".skill": 7
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 24547
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestNumericalCorrectness::test_allclose[1e-05-1e-06]\nPASSED ::TestTaskIDs::test_no_duplicate_ids\n============================== 5 passed in 0.66s ===============================",
+        "elapsed_sec": 105.1,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 60.7,
+          "verifier": 23.9,
+          "total": 104.6
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/jax-computing-basics/2026-12-17__17-51-51/jax-computing-basics__cee0f435/result.json",
+        "stdout_tail": "Task: jax-computing-basics\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "mario-coin-counting": {
+      "static": {
+        "task_id": "mario-coin-counting",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/mario-coin-counting",
+        "category": "image-processing",
+        "difficulty": "medium",
+        "author": "Xuanqing Liu",
+        "tags": [
+          "video-processing",
+          "image-processing",
+          "computer-vision"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1547,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "ffmpeg",
+            "skill_md_bytes": 1993,
+            "skill_md_chars": 1993,
+            "files": 1,
+            "total_bytes": 1993,
+            "aux_files": []
+          },
+          {
+            "name": "image_editing",
+            "skill_md_bytes": 4327,
+            "skill_md_chars": 4327,
+            "files": 1,
+            "total_bytes": 4327,
+            "aux_files": []
+          },
+          {
+            "name": "object_counter",
+            "skill_md_bytes": 557,
+            "skill_md_chars": 557,
+            "files": 2,
+            "total_bytes": 3332,
+            "aux_files": [
+              "scripts/count_objects.py"
+            ]
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 6877,
+        "skill_total_bytes": 9652,
+        "has_scripts_or_references": true,
+        "env_files": 9,
+        "ext_counts": {
+          ".md": 3,
+          ".mp4": 1,
+          ".png": 3,
+          ".py": 1
+        },
+        "media": {
+          "images": [
+            "coin.png",
+            "enemy.png",
+            "turtle.png"
+          ],
+          "pdf": [],
+          "videos": [
+            "super-mario.mp4"
+          ],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".png"
+          ],
+          "pdf": []
+        },
+        "has_media": true,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/expected_output.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 15397750
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestFileExists::test_grayscale_applied\nPASSED ::TestFileExists::test_counting_results\n============================== 3 passed in 1.92s ===============================",
+        "elapsed_sec": 232.4,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 180.6,
+          "verifier": 18.1,
+          "total": 232.0
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/mario-coin-counting/2026-12-17__17-53-36/mario-coin-counting__26e69ddf/result.json",
+        "stdout_tail": "Task: mario-coin-counting\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "pddl-tpp-planning": {
+      "static": {
+        "task_id": "pddl-tpp-planning",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/pddl-tpp-planning",
+        "category": "research",
+        "difficulty": "medium",
+        "author": "Jack",
+        "tags": [
+          "dsl",
+          "planning"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1398,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "pddl-skills",
+            "skill_md_bytes": 3095,
+            "skill_md_chars": 3095,
+            "files": 5,
+            "total_bytes": 4756,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 3095,
+        "skill_total_bytes": 4756,
+        "has_scripts_or_references": false,
+        "env_files": 40,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 1,
+          ".pddl": 31,
+          ".py": 2,
+          ".skill": 4
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 232256
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestOutputFilesExist::test_all_output_files_exist\nPASSED ::TestNumericalCorrectness::test_allclose[1e-05-1e-06]\n============================== 2 passed in 4.20s ===============================",
+        "elapsed_sec": 45.4,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 10.3,
+          "verifier": 16.1,
+          "total": 45.0
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/pddl-tpp-planning/2026-12-17__17-53-41/pddl-tpp-planning__c8ef24b5/result.json",
+        "stdout_tail": "Task: pddl-tpp-planning\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "pptx-reference-formatting": {
+      "static": {
+        "task_id": "pptx-reference-formatting",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/pptx-reference-formatting",
+        "category": "office-suite",
+        "difficulty": "medium",
+        "author": "Jierun Chen",
+        "tags": [
+          "pptx",
+          "ppt",
+          "slides",
+          "formatting"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 589,
+        "instruction_mentions_skills": [
+          "pptx"
+        ],
+        "skills": [
+          {
+            "name": "pptx",
+            "skill_md_bytes": 25552,
+            "skill_md_chars": 25534,
+            "files": 56,
+            "total_bytes": 1225309,
+            "aux_files": [
+              "ooxml/scripts/pack.py",
+              "ooxml/scripts/unpack.py",
+              "ooxml/scripts/validate.py",
+              "ooxml/scripts/validation/__init__.py",
+              "ooxml/scripts/validation/base.py",
+              "ooxml/scripts/validation/docx.py",
+              "ooxml/scripts/validation/pptx.py",
+              "ooxml/scripts/validation/redlining.py",
+              "scripts/html2pptx.js",
+              "scripts/inventory.py",
+              "scripts/rearrange.py",
+              "scripts/replace.py",
+              "scripts/thumbnail.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 25552,
+        "skill_total_bytes": 1225309,
+        "has_scripts_or_references": true,
+        "env_files": 58,
+        "ext_counts": {
+          ".js": 1,
+          ".md": 3,
+          ".pptx": 1,
+          ".py": 12,
+          ".txt": 1,
+          ".xsd": 39
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 1549808
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::test_reference_has_no_duplicate_titles\nPASSED ::test_reference_matched_gt\n============================== 12 passed in 0.11s ==============================",
+        "elapsed_sec": 40.9,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 11.4,
+          "verifier": 10.9,
+          "total": 40.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/pptx-reference-formatting/2026-12-17__17-54-27/pptx-reference-formatting__40128352/result.json",
+        "stdout_tail": "Task: pptx-reference-formatting\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "r2r-mpc-control": {
+      "static": {
+        "task_id": "r2r-mpc-control",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/r2r-mpc-control",
+        "category": "control-systems",
+        "difficulty": "medium",
+        "author": "Jiachen Li",
+        "tags": [
+          "mpc",
+          "manufacturing",
+          "tension-control",
+          "lqr",
+          "python",
+          "state-space",
+          "r2r"
+        ],
+        "timeouts": {
+          "agent_sec": 1200.0,
+          "verifier_sec": 1200.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 4,
+          "memory_mb": null,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 2192,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "finite-horizon-lqr",
+            "skill_md_bytes": 1078,
+            "skill_md_chars": 1077,
+            "files": 1,
+            "total_bytes": 1078,
+            "aux_files": []
+          },
+          {
+            "name": "integral-action-design",
+            "skill_md_bytes": 1104,
+            "skill_md_chars": 1104,
+            "files": 1,
+            "total_bytes": 1104,
+            "aux_files": []
+          },
+          {
+            "name": "mpc-horizon-tuning",
+            "skill_md_bytes": 1197,
+            "skill_md_chars": 1189,
+            "files": 1,
+            "total_bytes": 1197,
+            "aux_files": []
+          },
+          {
+            "name": "state-space-linearization",
+            "skill_md_bytes": 1018,
+            "skill_md_chars": 991,
+            "files": 1,
+            "total_bytes": 1018,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 4,
+        "skill_md_bytes_total": 4397,
+        "skill_total_bytes": 4397,
+        "has_scripts_or_references": false,
+        "env_files": 7,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 4,
+          ".py": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 31808
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "::TestPerformance::test_performance FAILED                               [ 83%]",
+        "elapsed_sec": 76.0,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 42.3,
+          "verifier": 6.1,
+          "total": 75.3
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/r2r-mpc-control/2026-12-17__17-55-09/r2r-mpc-control__a7d02107/result.json",
+        "stdout_tail": "Task: r2r-mpc-control\nAgent: oracle\nRewards: {'reward': 0.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "reserves-at-risk-calc": {
+      "static": {
+        "task_id": "reserves-at-risk-calc",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/reserves-at-risk-calc",
+        "category": "financial-analysis",
+        "difficulty": "medium",
+        "author": "Shuyi Wang",
+        "tags": [
+          "excel",
+          "finance",
+          "macrofinance",
+          "office"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1662,
+        "instruction_mentions_skills": [
+          "xlsx"
+        ],
+        "skills": [
+          {
+            "name": "xlsx",
+            "skill_md_bytes": 10631,
+            "skill_md_chars": 10627,
+            "files": 3,
+            "total_bytes": 18308,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 10631,
+        "skill_total_bytes": 18308,
+        "has_scripts_or_references": false,
+        "env_files": 5,
+        "ext_counts": {
+          ".md": 1,
+          ".py": 1,
+          ".txt": 1,
+          ".xlsx": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/answer-rar.xlsx",
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 295041
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "::test_step1_volatility_calculations FAILED                              [ 20%]",
+        "elapsed_sec": 286.3,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 256.0,
+          "verifier": 9.5,
+          "total": 285.8
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/reserves-at-risk-calc/2026-12-17__17-56-25/reserves-at-risk-calc__9e278557/result.json",
+        "stdout_tail": "Task: reserves-at-risk-calc\nAgent: oracle\nRewards: {'reward': 0.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "seismic-phase-picking": {
+      "static": {
+        "task_id": "seismic-phase-picking",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/seismic-phase-picking",
+        "category": "seismology",
+        "difficulty": "hard",
+        "author": "Haotian Shen",
+        "tags": [
+          "science",
+          "earth-science",
+          "seismology",
+          "ai4science"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 900.0
+        },
+        "resources": {
+          "cpus": 4,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1573,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "licenses",
+            "skill_md_bytes": 0,
+            "skill_md_chars": 0,
+            "files": 2,
+            "total_bytes": 42989,
+            "aux_files": []
+          },
+          {
+            "name": "obspy-data-api",
+            "skill_md_bytes": 5488,
+            "skill_md_chars": 5446,
+            "files": 1,
+            "total_bytes": 5488,
+            "aux_files": []
+          },
+          {
+            "name": "obspy-datacenter-client",
+            "skill_md_bytes": 4658,
+            "skill_md_chars": 4656,
+            "files": 2,
+            "total_bytes": 14152,
+            "aux_files": []
+          },
+          {
+            "name": "seisbench-model-api",
+            "skill_md_bytes": 7410,
+            "skill_md_chars": 7410,
+            "files": 1,
+            "total_bytes": 7410,
+            "aux_files": []
+          },
+          {
+            "name": "seismic-picker-selection",
+            "skill_md_bytes": 4109,
+            "skill_md_chars": 4109,
+            "files": 1,
+            "total_bytes": 4109,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 5,
+        "skill_md_bytes_total": 21665,
+        "skill_total_bytes": 74148,
+        "has_scripts_or_references": false,
+        "env_files": 108,
+        "ext_counts": {
+          ".license": 2,
+          ".md": 5,
+          ".npz": 100
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/evaluate_picks.py",
+          "tests/labels.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 10425562
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment seismic-phase-picking. Command: docker compose --project-name seismic-phase-picking__21e33759 --project-directory /tmp/benchflow-task-iq7vnsji/seismic-phase-picking/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 225.3,
+        "returncode": 1,
+        "timing": {
+          "total": 224.8
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/seismic-phase-picking/2026-12-17__18-22-01/seismic-phase-picking__21e33759/result.json",
+        "stdout_tail": ">> sbm.DeepDenoiser.from_pretrained(\"original\")\n\n  23 | >>> PY\n\n  24 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c pip install --no-cache-dir \nseisbench==0.10.2 &&     python - <<'PY'\\nimport seisbench.models as \nsbm\\n\\nsbm.PhaseNet.from_pretrained(\\\"original\\\")\\nsbm.DeepDenoiser.from_pretrai\nned(\\\"original\\\")\\nPY\" did not complete successfully: exit code: 1\n\n. Stderr: None. \n",
+        "stderr_tail": "| >>> sbm.DeepDenoiser.from_pretrained(\"original\")\n\n  23 | >>> PY\n\n  24 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c pip install --no-cache-dir seisbench==0.10.2 &&     python - <<'PY'\\nimport seisbench.models as sbm\\n\\nsbm.PhaseNet.from_pretrained(\\\"original\\\")\\nsbm.DeepDenoiser.from_pretrained(\\\"original\\\")\\nPY\" did not complete successfully: exit code: 1\n\n. Stderr: None. \n"
+      }
+    },
+    "syzkaller-ppdev-syzlang": {
+      "static": {
+        "task_id": "syzkaller-ppdev-syzlang",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/syzkaller-ppdev-syzlang",
+        "category": "security",
+        "difficulty": "medium",
+        "author": "Shenghan Zheng",
+        "tags": [
+          "security",
+          "fuzzing",
+          "kernel",
+          "syzkaller",
+          "syzlang"
+        ],
+        "timeouts": {
+          "agent_sec": 1400.0,
+          "verifier_sec": 1200.0,
+          "build_sec": 1200.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 852,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "syz-extract-constants",
+            "skill_md_bytes": 3136,
+            "skill_md_chars": 3136,
+            "files": 1,
+            "total_bytes": 3136,
+            "aux_files": []
+          },
+          {
+            "name": "syzkaller-build-loop",
+            "skill_md_bytes": 1824,
+            "skill_md_chars": 1824,
+            "files": 1,
+            "total_bytes": 1824,
+            "aux_files": []
+          },
+          {
+            "name": "syzlang-ioctl-basics",
+            "skill_md_bytes": 2125,
+            "skill_md_chars": 2125,
+            "files": 1,
+            "total_bytes": 2125,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 7085,
+        "skill_total_bytes": 7085,
+        "has_scripts_or_references": false,
+        "env_files": 4,
+        "ext_counts": {
+          ".md": 3
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 24129
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestConstantValues::test_ioctl_and_mode_constant_values\nPASSED ::TestSyzkallerBuild::test_build_syzkaller\n============================== 7 passed in 35.35s ==============================",
+        "elapsed_sec": 2631.9,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 2048.0,
+          "verifier": 36.5,
+          "total": 2631.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/syzkaller-ppdev-syzlang/2026-12-17__18-01-11/syzkaller-ppdev-syzlang__17832488/result.json",
+        "stdout_tail": "Task: syzkaller-ppdev-syzlang\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "taxonomy-tree-merge": {
+      "static": {
+        "task_id": "taxonomy-tree-merge",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/taxonomy-tree-merge",
+        "category": "ML/NLP",
+        "difficulty": "hard",
+        "author": "Jianheng Hou",
+        "tags": [
+          "taxonomy-alignment",
+          "hierarchical-clustering",
+          "embeddings",
+          "nlp",
+          "ecommerce",
+          "ontology-merging"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 200.0
+        },
+        "resources": {
+          "cpus": 8,
+          "memory_mb": 16384,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 2013,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "hierarchical-taxonomy-clustering",
+            "skill_md_bytes": 3936,
+            "skill_md_chars": 3931,
+            "files": 6,
+            "total_bytes": 40582,
+            "aux_files": [
+              "scripts/pipeline.py",
+              "scripts/step1_preprocessing_and_merge.py",
+              "scripts/step2_weighted_embedding_generation.py",
+              "scripts/step3_recursive_clustering_naming.py",
+              "scripts/step4_result_assignments.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 3936,
+        "skill_total_bytes": 40582,
+        "has_scripts_or_references": true,
+        "env_files": 12,
+        "ext_counts": {
+          ".csv": 4,
+          ".md": 2,
+          ".py": 5
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 3687771
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "======================== 22 passed, 1 warning in 9.88s =========================\nP0: 13/13, P1: 7/7, P2: 2/2\nWeighted Score: 1.0000",
+        "elapsed_sec": 890.2,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 540.4,
+          "verifier": 17.7,
+          "total": 889.8
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun2/taxonomy-tree-merge/2026-12-17__18-02-19/taxonomy-tree-merge__f17b0370/result.json",
+        "stdout_tail": "Task: taxonomy-tree-merge\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    }
+  }
+}

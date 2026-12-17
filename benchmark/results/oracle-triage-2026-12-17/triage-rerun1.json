@@ -1,0 +1,2453 @@
+{
+  "tasks_dir": "/home/marcello/.ontoskills/skillsbench/tasks",
+  "jobs_root": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun",
+  "generated_at": "2026-12-17T17:22:43+0100",
+  "tasks": {
+    "3d-scan-calc": {
+      "static": {
+        "task_id": "3d-scan-calc",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/3d-scan-calc",
+        "category": "engineering",
+        "difficulty": "hard",
+        "author": "Wengao Ye",
+        "tags": [
+          "binary-parsing",
+          "algorithm",
+          "3d-geometry",
+          "stl"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 758,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "mesh-analysis",
+            "skill_md_bytes": 2230,
+            "skill_md_chars": 2227,
+            "files": 2,
+            "total_bytes": 6965,
+            "aux_files": [
+              "scripts/mesh_tool.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 2230,
+        "skill_total_bytes": 6965,
+        "has_scripts_or_references": true,
+        "env_files": 5,
+        "ext_counts": {
+          ".md": 2,
+          ".py": 1,
+          ".stl": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".tif"
+          ],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 31770
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestOutputs::test_file_exists\nPASSED ::TestOutputs::test_values_correct\n============================== 2 passed in 0.02s ===============================",
+        "elapsed_sec": 28.9,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 6.6,
+          "verifier": 4.9,
+          "total": 28.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/3d-scan-calc/2026-12-17__17-22-43/3d-scan-calc__1c26e430/result.json",
+        "stdout_tail": "Task: 3d-scan-calc\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "citation-check": {
+      "static": {
+        "task_id": "citation-check",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/citation-check",
+        "category": "research",
+        "difficulty": "medium",
+        "author": "Xuandong Zhao",
+        "tags": [
+          "citation",
+          "bibtex",
+          "academic",
+          "verification",
+          "api",
+          "crossref",
+          "semantic-scholar"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 765,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "citation-management",
+            "skill_md_bytes": 33415,
+            "skill_md_chars": 33411,
+            "files": 14,
+            "total_bytes": 215811,
+            "aux_files": [
+              "assets/bibtex_template.bib",
+              "assets/citation_checklist.md",
+              "references/bibtex_formatting.md",
+              "references/citation_validation.md",
+              "references/google_scholar_search.md",
+              "references/metadata_extraction.md",
+              "references/pubmed_search.md",
+              "scripts/doi_to_bibtex.py",
+              "scripts/extract_metadata.py",
+              "scripts/format_bibtex.py",
+              "scripts/search_google_scholar.py",
+              "scripts/search_pubmed.py",
+              "scripts/validate_citations.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 33415,
+        "skill_total_bytes": 215811,
+        "has_scripts_or_references": true,
+        "env_files": 16,
+        "ext_counts": {
+          ".bib": 2,
+          ".md": 7,
+          ".py": 6
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".tif"
+          ],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 258287
+      },
+      "oracle": {
+        "status": "verifier_fail",
+        "reward": 0.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "::TestCitationCount::test_correct_fake_count FAILED                      [ 88%]",
+        "elapsed_sec": 612.6,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 74.9,
+          "verifier": 11.2,
+          "total": 612.2
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/citation-check/2026-12-17__17-22-43/citation-check__f8c9c409/result.json",
+        "stdout_tail": "Task: citation-check\nAgent: oracle\nRewards: {'reward': 0.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "dialogue-parser": {
+      "static": {
+        "task_id": "dialogue-parser",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/dialogue-parser",
+        "category": "game",
+        "difficulty": "easy",
+        "author": "scriptwonder",
+        "tags": [
+          "game development",
+          "parsing"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1537,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "dialogue_graph",
+            "skill_md_bytes": 2386,
+            "skill_md_chars": 2386,
+            "files": 2,
+            "total_bytes": 8159,
+            "aux_files": [
+              "scripts/dialogue_graph.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 2386,
+        "skill_total_bytes": 8159,
+        "has_scripts_or_references": true,
+        "env_files": 4,
+        "ext_counts": {
+          ".md": 1,
+          ".py": 1,
+          ".txt": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/dialogue.json",
+          "solution/script.txt",
+          "solution/solution.py",
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 135657
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "======================================\n+ echo 1.0\n+ exit 0",
+        "elapsed_sec": 64.1,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 40.6,
+          "verifier": 5.0,
+          "total": 63.7
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/dialogue-parser/2026-12-17__17-23-12/dialogue-parser__15b58784/result.json",
+        "stdout_tail": "Task: dialogue-parser\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "earthquake-phase-association": {
+      "static": {
+        "task_id": "earthquake-phase-association",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/earthquake-phase-association",
+        "category": "seismology",
+        "difficulty": "hard",
+        "author": "Haotian Shen",
+        "tags": [
+          "science",
+          "earth-science",
+          "seismology",
+          "ai4science"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 900.0
+        },
+        "resources": {
+          "cpus": 8,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1702,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "gamma-phase-associator",
+            "skill_md_bytes": 10107,
+            "skill_md_chars": 10107,
+            "files": 1,
+            "total_bytes": 10107,
+            "aux_files": []
+          },
+          {
+            "name": "licenses",
+            "skill_md_bytes": 0,
+            "skill_md_chars": 0,
+            "files": 2,
+            "total_bytes": 42989,
+            "aux_files": []
+          },
+          {
+            "name": "obspy-data-api",
+            "skill_md_bytes": 5488,
+            "skill_md_chars": 5446,
+            "files": 1,
+            "total_bytes": 5488,
+            "aux_files": []
+          },
+          {
+            "name": "seisbench-model-api",
+            "skill_md_bytes": 7410,
+            "skill_md_chars": 7410,
+            "files": 1,
+            "total_bytes": 7410,
+            "aux_files": []
+          },
+          {
+            "name": "seismic-picker-selection",
+            "skill_md_bytes": 4109,
+            "skill_md_chars": 4109,
+            "files": 1,
+            "total_bytes": 4109,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 5,
+        "skill_md_bytes_total": 27114,
+        "skill_total_bytes": 70103,
+        "has_scripts_or_references": false,
+        "env_files": 9,
+        "ext_counts": {
+          ".csv": 1,
+          ".license": 2,
+          ".md": 4,
+          ".mseed": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".tif"
+          ],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/catalog.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py",
+          "tests/test_utils.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 28870756
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment earthquake-phase-association. Command: docker compose --project-name earthquake-phase-association__cb6f6d7e --project-directory /tmp/benchflow-task-55kj6ovm/earthquake-phase-association/environment -f /home/marcello/miniforge3/lib/python3.12/site-package",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 85.4,
+        "returncode": 1,
+        "timing": {
+          "total": 84.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/earthquake-phase-association/2026-12-17__17-24-16/earthquake-phase-association__cb6f6d7e/result.json",
+        "stdout_tail": "443): Read timed out.\n------\nDockerfile:17\n\n--------------------\n\n  16 |     \n\n  17 | >>> RUN pip install --no-cache-dir \\\n\n  18 | >>>     \"pandas==2.2.3\" \\\n\n  19 | >>>     seisbench==0.10.2\n\n  20 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c pip install --no-cache-dir     \n\\\"pandas==2.2.3\\\"     seisbench==0.10.2\" did not complete successfully: exit \ncode: 2\n\n. Stderr: None. \n",
+        "stderr_tail": "t=443): Read timed out.\n------\nDockerfile:17\n\n--------------------\n\n  16 |     \n\n  17 | >>> RUN pip install --no-cache-dir \\\n\n  18 | >>>     \"pandas==2.2.3\" \\\n\n  19 | >>>     seisbench==0.10.2\n\n  20 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c pip install --no-cache-dir     \\\"pandas==2.2.3\\\"     seisbench==0.10.2\" did not complete successfully: exit code: 2\n\n. Stderr: None. \n"
+      }
+    },
+    "energy-ac-optimal-power-flow": {
+      "static": {
+        "task_id": "energy-ac-optimal-power-flow",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/energy-ac-optimal-power-flow",
+        "category": "energy",
+        "difficulty": "medium",
+        "author": "Wenbo Chen",
+        "tags": [
+          "energy",
+          "system-operation",
+          "ac-optimal-power-flow",
+          "non-convex-optimization"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1503,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "ac-branch-pi-model",
+            "skill_md_bytes": 4298,
+            "skill_md_chars": 4278,
+            "files": 2,
+            "total_bytes": 6718,
+            "aux_files": [
+              "scripts/branch_flows.py"
+            ]
+          },
+          {
+            "name": "casadi-ipopt-nlp",
+            "skill_md_bytes": 4928,
+            "skill_md_chars": 4926,
+            "files": 1,
+            "total_bytes": 4928,
+            "aux_files": []
+          },
+          {
+            "name": "power-flow-data",
+            "skill_md_bytes": 4367,
+            "skill_md_chars": 4358,
+            "files": 1,
+            "total_bytes": 4367,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 13593,
+        "skill_total_bytes": 16013,
+        "has_scripts_or_references": true,
+        "env_files": 7,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 4,
+          ".py": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 205993
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment energy-ac-optimal-power-flow. Command: docker compose --project-name energy-ac-optimal-power-flow__472c2dac --project-directory /tmp/benchflow-task-aaa28wsv/energy-ac-optimal-power-flow/environment -f /home/marcello/miniforge3/lib/python3.12/site-package",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.8,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/energy-ac-optimal-power-flow/2026-12-17__17-25-42/energy-ac-optimal-power-flow__472c2dac/result.json",
+        "stdout_tail": "1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "   1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "exceltable-in-ppt": {
+      "static": {
+        "task_id": "exceltable-in-ppt",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/exceltable-in-ppt",
+        "category": "Office Operation",
+        "difficulty": "medium",
+        "author": "Xinyi Liu",
+        "tags": [
+          "excel",
+          "pptx",
+          "table-update"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 749,
+        "instruction_mentions_skills": [
+          "pptx"
+        ],
+        "skills": [
+          {
+            "name": "pptx",
+            "skill_md_bytes": 25552,
+            "skill_md_chars": 25534,
+            "files": 56,
+            "total_bytes": 1230007,
+            "aux_files": [
+              "ooxml/scripts/pack.py",
+              "ooxml/scripts/unpack.py",
+              "ooxml/scripts/validate.py",
+              "ooxml/scripts/validation/__init__.py",
+              "ooxml/scripts/validation/base.py",
+              "ooxml/scripts/validation/docx.py",
+              "ooxml/scripts/validation/pptx.py",
+              "ooxml/scripts/validation/redlining.py",
+              "scripts/html2pptx.js",
+              "scripts/inventory.py",
+              "scripts/rearrange.py",
+              "scripts/replace.py",
+              "scripts/thumbnail.py"
+            ]
+          },
+          {
+            "name": "xlsx",
+            "skill_md_bytes": 10631,
+            "skill_md_chars": 10627,
+            "files": 3,
+            "total_bytes": 18362,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 2,
+        "skill_md_bytes_total": 36183,
+        "skill_total_bytes": 1248369,
+        "has_scripts_or_references": true,
+        "env_files": 61,
+        "ext_counts": {
+          ".js": 1,
+          ".md": 4,
+          ".pptx": 1,
+          ".py": 13,
+          ".txt": 2,
+          ".xsd": 39
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 1340767
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment exceltable-in-ppt. Command: docker compose --project-name exceltable-in-ppt__bb32d9fc --project-directory /tmp/benchflow-task-f2yd5m7a/exceltable-in-ppt/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/docker/dock",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/exceltable-in-ppt/2026-12-17__17-25-43/exceltable-in-ppt__bb32d9fc/result.json",
+        "stdout_tail": "04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "24.04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "find-topk-similiar-chemicals": {
+      "static": {
+        "task_id": "find-topk-similiar-chemicals",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/find-topk-similiar-chemicals",
+        "category": "chemistry",
+        "difficulty": "medium",
+        "author": "Haoran Lyu",
+        "tags": [
+          "chemistry",
+          "PDF",
+          "python"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 714,
+        "instruction_mentions_skills": [
+          "pdf",
+          "rdkit"
+        ],
+        "skills": [
+          {
+            "name": "pdf",
+            "skill_md_bytes": 9123,
+            "skill_md_chars": 9123,
+            "files": 12,
+            "total_bytes": 65980,
+            "aux_files": [
+              "scripts/check_bounding_boxes.py",
+              "scripts/check_bounding_boxes_test.py",
+              "scripts/check_fillable_fields.py",
+              "scripts/convert_pdf_to_images.py",
+              "scripts/create_validation_image.py",
+              "scripts/extract_form_field_info.py",
+              "scripts/fill_fillable_fields.py",
+              "scripts/fill_pdf_form_with_annotations.py"
+            ]
+          },
+          {
+            "name": "pubchem-database",
+            "skill_md_bytes": 17133,
+            "skill_md_chars": 17133,
+            "files": 4,
+            "total_bytes": 46011,
+            "aux_files": [
+              "references/api_reference.md",
+              "scripts/bioactivity_query.py",
+              "scripts/compound_search.py"
+            ]
+          },
+          {
+            "name": "rdkit",
+            "skill_md_bytes": 20789,
+            "skill_md_chars": 20789,
+            "files": 7,
+            "total_bytes": 86656,
+            "aux_files": [
+              "references/api_reference.md",
+              "references/descriptors_reference.md",
+              "references/smarts_patterns.md",
+              "scripts/molecular_properties.py",
+              "scripts/similarity_search.py",
+              "scripts/substructure_filter.py"
+            ]
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 47045,
+        "skill_total_bytes": 198647,
+        "has_scripts_or_references": true,
+        "env_files": 25,
+        "ext_counts": {
+          ".md": 9,
+          ".pdf": 1,
+          ".py": 13,
+          ".txt": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [
+            "molecules.pdf"
+          ],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": [
+            ".pdf"
+          ]
+        },
+        "has_media": true,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 316746
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment find-topk-similiar-chemicals. Command: docker compose --project-name find-topk-similiar-chemicals__e2b5b748 --project-directory /tmp/benchflow-task-kyg8qv92/find-topk-similiar-chemicals/environment -f /home/marcello/miniforge3/lib/python3.12/site-package",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.8,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/find-topk-similiar-chemicals/2026-12-17__17-25-44/find-topk-similiar-chemicals__e2b5b748/result.json",
+        "stdout_tail": ".9-slim\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: python:3.12.9-slim: failed to resolve source metadata for \ndocker.io/library/python:3.12.9-slim: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/python/manifests/3.12.9-slim\": dial \ntcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": ".12.9-slim\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: python:3.12.9-slim: failed to resolve source metadata for docker.io/library/python:3.12.9-slim: failed to do request: Head \"https://registry-1.docker.io/v2/library/python/manifests/3.12.9-slim\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "gh-repo-analytics": {
+      "static": {
+        "task_id": "gh-repo-analytics",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/gh-repo-analytics",
+        "category": "devops-analytics",
+        "difficulty": "medium",
+        "author": "SkillsBench",
+        "tags": [
+          "github",
+          "gh-cli",
+          "data-analysis",
+          "ci-cd",
+          "devops"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1408,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "gh-cli",
+            "skill_md_bytes": 6453,
+            "skill_md_chars": 6431,
+            "files": 1,
+            "total_bytes": 6453,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 6453,
+        "skill_total_bytes": 6453,
+        "has_scripts_or_references": false,
+        "env_files": 3,
+        "ext_counts": {
+          ".md": 1,
+          ".yaml": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".tif"
+          ],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/expected.json",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 13957
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment gh-repo-analytics. Command: docker compose --project-name gh-repo-analytics__1a17aa96 --project-directory /tmp/benchflow-task-4e33mo4y/gh-repo-analytics/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/docker/dock",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/gh-repo-analytics/2026-12-17__17-25-45/gh-repo-analytics__1a17aa96/result.json",
+        "stdout_tail": "1 | >>> FROM ubuntu:24.04\n\n   2 |     ENV DEBIAN_FRONTEND=noninteractive\n\n   3 |     \n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "   1 | >>> FROM ubuntu:24.04\n\n   2 |     ENV DEBIAN_FRONTEND=noninteractive\n\n   3 |     \n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "gravitational-wave-detection": {
+      "static": {
+        "task_id": "gravitational-wave-detection",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/gravitational-wave-detection",
+        "category": "astronomy",
+        "difficulty": "medium",
+        "author": "Steven Dillmann",
+        "tags": [
+          "science",
+          "astronomy",
+          "physics",
+          "gravitational-waves",
+          "signal-processing",
+          "python",
+          "pycbc"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 1800.0
+        },
+        "resources": {
+          "cpus": 8,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1000,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "conditioning",
+            "skill_md_bytes": 5373,
+            "skill_md_chars": 5373,
+            "files": 1,
+            "total_bytes": 5373,
+            "aux_files": []
+          },
+          {
+            "name": "matched-filtering",
+            "skill_md_bytes": 6404,
+            "skill_md_chars": 6400,
+            "files": 1,
+            "total_bytes": 6404,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 2,
+        "skill_md_bytes_total": 11777,
+        "skill_total_bytes": 11777,
+        "has_scripts_or_references": false,
+        "env_files": 4,
+        "ext_counts": {
+          ".gwf": 1,
+          ".md": 2
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.py",
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/expected_results.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 4053906
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment gravitational-wave-detection. Command: docker compose --project-name gravitational-wave-detection__2a89f074 --project-directory /tmp/benchflow-task-ywspbm8r/gravitational-wave-detection/environment -f /home/marcello/miniforge3/lib/python3.12/site-package",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/gravitational-wave-detection/2026-12-17__17-25-46/gravitational-wave-detection__2a89f074/result.json",
+        "stdout_tail": "hon:3.12-slim\n\n   3 |     \n\n   4 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: python:3.12-slim: failed to resolve source metadata for \ndocker.io/library/python:3.12-slim: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/python/manifests/3.12-slim\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "python:3.12-slim\n\n   3 |     \n\n   4 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: python:3.12-slim: failed to resolve source metadata for docker.io/library/python:3.12-slim: failed to do request: Head \"https://registry-1.docker.io/v2/library/python/manifests/3.12-slim\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "jax-computing-basics": {
+      "static": {
+        "task_id": "jax-computing-basics",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/jax-computing-basics",
+        "category": "research",
+        "difficulty": "medium",
+        "author": "Jack",
+        "tags": [
+          "jax-language",
+          "numerical-computing"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 766,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "jax-skills",
+            "skill_md_bytes": 4203,
+            "skill_md_chars": 4203,
+            "files": 9,
+            "total_bytes": 6239,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 4203,
+        "skill_total_bytes": 6239,
+        "has_scripts_or_references": false,
+        "env_files": 21,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 1,
+          ".npy": 6,
+          ".npz": 3,
+          ".py": 2,
+          ".skill": 7
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 24547
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment jax-computing-basics. Command: docker compose --project-name jax-computing-basics__bc6ace1f --project-directory /tmp/benchflow-task-gu9v52ob/jax-computing-basics/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/do",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/jax-computing-basics/2026-12-17__17-25-47/jax-computing-basics__bc6ace1f/result.json",
+        "stdout_tail": "04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "24.04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "mario-coin-counting": {
+      "static": {
+        "task_id": "mario-coin-counting",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/mario-coin-counting",
+        "category": "image-processing",
+        "difficulty": "medium",
+        "author": "Xuanqing Liu",
+        "tags": [
+          "video-processing",
+          "image-processing",
+          "computer-vision"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 900.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1547,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "ffmpeg",
+            "skill_md_bytes": 1993,
+            "skill_md_chars": 1993,
+            "files": 1,
+            "total_bytes": 1993,
+            "aux_files": []
+          },
+          {
+            "name": "image_editing",
+            "skill_md_bytes": 4327,
+            "skill_md_chars": 4327,
+            "files": 1,
+            "total_bytes": 4327,
+            "aux_files": []
+          },
+          {
+            "name": "object_counter",
+            "skill_md_bytes": 557,
+            "skill_md_chars": 557,
+            "files": 2,
+            "total_bytes": 3332,
+            "aux_files": [
+              "scripts/count_objects.py"
+            ]
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 6877,
+        "skill_total_bytes": 9652,
+        "has_scripts_or_references": true,
+        "env_files": 9,
+        "ext_counts": {
+          ".md": 3,
+          ".mp4": 1,
+          ".png": 3,
+          ".py": 1
+        },
+        "media": {
+          "images": [
+            "coin.png",
+            "enemy.png",
+            "turtle.png"
+          ],
+          "pdf": [],
+          "videos": [
+            "super-mario.mp4"
+          ],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [
+            ".png"
+          ],
+          "pdf": []
+        },
+        "has_media": true,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/expected_output.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 15397750
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment mario-coin-counting. Command: docker compose --project-name mario-coin-counting__5d47b471 --project-directory /tmp/benchflow-task-unfewtdv/mario-coin-counting/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/docke",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/mario-coin-counting/2026-12-17__17-25-48/mario-coin-counting__5d47b471/result.json",
+        "stdout_tail": "1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "   1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "pddl-tpp-planning": {
+      "static": {
+        "task_id": "pddl-tpp-planning",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/pddl-tpp-planning",
+        "category": "research",
+        "difficulty": "medium",
+        "author": "Jack",
+        "tags": [
+          "dsl",
+          "planning"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1398,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "pddl-skills",
+            "skill_md_bytes": 3095,
+            "skill_md_chars": 3095,
+            "files": 5,
+            "total_bytes": 4756,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 3095,
+        "skill_total_bytes": 4756,
+        "has_scripts_or_references": false,
+        "env_files": 40,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 1,
+          ".pddl": 31,
+          ".py": 2,
+          ".skill": 4
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 232256
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment pddl-tpp-planning. Command: docker compose --project-name pddl-tpp-planning__4d87473d --project-directory /tmp/benchflow-task-htjd5j_l/pddl-tpp-planning/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/docker/dock",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/pddl-tpp-planning/2026-12-17__17-25-49/pddl-tpp-planning__4d87473d/result.json",
+        "stdout_tail": "04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "24.04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "pptx-reference-formatting": {
+      "static": {
+        "task_id": "pptx-reference-formatting",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/pptx-reference-formatting",
+        "category": "office-suite",
+        "difficulty": "medium",
+        "author": "Jierun Chen",
+        "tags": [
+          "pptx",
+          "ppt",
+          "slides",
+          "formatting"
+        ],
+        "timeouts": {
+          "agent_sec": 900.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 589,
+        "instruction_mentions_skills": [
+          "pptx"
+        ],
+        "skills": [
+          {
+            "name": "pptx",
+            "skill_md_bytes": 25552,
+            "skill_md_chars": 25534,
+            "files": 56,
+            "total_bytes": 1225309,
+            "aux_files": [
+              "ooxml/scripts/pack.py",
+              "ooxml/scripts/unpack.py",
+              "ooxml/scripts/validate.py",
+              "ooxml/scripts/validation/__init__.py",
+              "ooxml/scripts/validation/base.py",
+              "ooxml/scripts/validation/docx.py",
+              "ooxml/scripts/validation/pptx.py",
+              "ooxml/scripts/validation/redlining.py",
+              "scripts/html2pptx.js",
+              "scripts/inventory.py",
+              "scripts/rearrange.py",
+              "scripts/replace.py",
+              "scripts/thumbnail.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 25552,
+        "skill_total_bytes": 1225309,
+        "has_scripts_or_references": true,
+        "env_files": 58,
+        "ext_counts": {
+          ".js": 1,
+          ".md": 3,
+          ".pptx": 1,
+          ".py": 12,
+          ".txt": 1,
+          ".xsd": 39
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 1549808
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment pptx-reference-formatting. Command: docker compose --project-name pptx-reference-formatting__e51e3fe7 --project-directory /tmp/benchflow-task-90d05v6_/pptx-reference-formatting/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/pptx-reference-formatting/2026-12-17__17-25-50/pptx-reference-formatting__e51e3fe7/result.json",
+        "stdout_tail": "04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "24.04\n\n   2 |     \n\n   3 |     # Install or copy over any environment dependencies here.\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "r2r-mpc-control": {
+      "static": {
+        "task_id": "r2r-mpc-control",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/r2r-mpc-control",
+        "category": "control-systems",
+        "difficulty": "medium",
+        "author": "Jiachen Li",
+        "tags": [
+          "mpc",
+          "manufacturing",
+          "tension-control",
+          "lqr",
+          "python",
+          "state-space",
+          "r2r"
+        ],
+        "timeouts": {
+          "agent_sec": 1200.0,
+          "verifier_sec": 1200.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 4,
+          "memory_mb": null,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 2192,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "finite-horizon-lqr",
+            "skill_md_bytes": 1078,
+            "skill_md_chars": 1077,
+            "files": 1,
+            "total_bytes": 1078,
+            "aux_files": []
+          },
+          {
+            "name": "integral-action-design",
+            "skill_md_bytes": 1104,
+            "skill_md_chars": 1104,
+            "files": 1,
+            "total_bytes": 1104,
+            "aux_files": []
+          },
+          {
+            "name": "mpc-horizon-tuning",
+            "skill_md_bytes": 1197,
+            "skill_md_chars": 1189,
+            "files": 1,
+            "total_bytes": 1197,
+            "aux_files": []
+          },
+          {
+            "name": "state-space-linearization",
+            "skill_md_bytes": 1018,
+            "skill_md_chars": 991,
+            "files": 1,
+            "total_bytes": 1018,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 4,
+        "skill_md_bytes_total": 4397,
+        "skill_total_bytes": 4397,
+        "has_scripts_or_references": false,
+        "env_files": 7,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 4,
+          ".py": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 31808
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment r2r-mpc-control. Command: docker compose --project-name r2r-mpc-control__fcb5efa8 --project-directory /tmp/benchflow-task-se6j5u87/r2r-mpc-control/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/docker/docker-com",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.8,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/r2r-mpc-control/2026-12-17__17-25-51/r2r-mpc-control__fcb5efa8/result.json",
+        "stdout_tail": "1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "   1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "reserves-at-risk-calc": {
+      "static": {
+        "task_id": "reserves-at-risk-calc",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/reserves-at-risk-calc",
+        "category": "financial-analysis",
+        "difficulty": "medium",
+        "author": "Shuyi Wang",
+        "tags": [
+          "excel",
+          "finance",
+          "macrofinance",
+          "office"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1662,
+        "instruction_mentions_skills": [
+          "xlsx"
+        ],
+        "skills": [
+          {
+            "name": "xlsx",
+            "skill_md_bytes": 10631,
+            "skill_md_chars": 10627,
+            "files": 3,
+            "total_bytes": 18308,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 10631,
+        "skill_total_bytes": 18308,
+        "has_scripts_or_references": false,
+        "env_files": 5,
+        "ext_counts": {
+          ".md": 1,
+          ".py": 1,
+          ".txt": 1,
+          ".xlsx": 1
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/answer-rar.xlsx",
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 295041
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment reserves-at-risk-calc. Command: docker compose --project-name reserves-at-risk-calc__29d2c536 --project-directory /tmp/benchflow-task-9d3j7zd6/reserves-at-risk-calc/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/reserves-at-risk-calc/2026-12-17__17-25-51/reserves-at-risk-calc__29d2c536/result.json",
+        "stdout_tail": "1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "   1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "seismic-phase-picking": {
+      "static": {
+        "task_id": "seismic-phase-picking",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/seismic-phase-picking",
+        "category": "seismology",
+        "difficulty": "hard",
+        "author": "Haotian Shen",
+        "tags": [
+          "science",
+          "earth-science",
+          "seismology",
+          "ai4science"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 900.0
+        },
+        "resources": {
+          "cpus": 4,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1573,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "licenses",
+            "skill_md_bytes": 0,
+            "skill_md_chars": 0,
+            "files": 2,
+            "total_bytes": 42989,
+            "aux_files": []
+          },
+          {
+            "name": "obspy-data-api",
+            "skill_md_bytes": 5488,
+            "skill_md_chars": 5446,
+            "files": 1,
+            "total_bytes": 5488,
+            "aux_files": []
+          },
+          {
+            "name": "obspy-datacenter-client",
+            "skill_md_bytes": 4658,
+            "skill_md_chars": 4656,
+            "files": 2,
+            "total_bytes": 14152,
+            "aux_files": []
+          },
+          {
+            "name": "seisbench-model-api",
+            "skill_md_bytes": 7410,
+            "skill_md_chars": 7410,
+            "files": 1,
+            "total_bytes": 7410,
+            "aux_files": []
+          },
+          {
+            "name": "seismic-picker-selection",
+            "skill_md_bytes": 4109,
+            "skill_md_chars": 4109,
+            "files": 1,
+            "total_bytes": 4109,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 5,
+        "skill_md_bytes_total": 21665,
+        "skill_total_bytes": 74148,
+        "has_scripts_or_references": false,
+        "env_files": 108,
+        "ext_counts": {
+          ".license": 2,
+          ".md": 5,
+          ".npz": 100
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/evaluate_picks.py",
+          "tests/labels.csv",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 10425562
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment seismic-phase-picking. Command: docker compose --project-name seismic-phase-picking__f80152c0 --project-directory /tmp/benchflow-task-3kfjfcf4/seismic-phase-picking/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/seismic-phase-picking/2026-12-17__17-25-52/seismic-phase-picking__f80152c0/result.json",
+        "stdout_tail": ">> FROM python:3.12-slim\n\n   5 |     \n\n   6 |     # Set working directory\n\n--------------------\n\nfailed to solve: python:3.12-slim: failed to resolve source metadata for \ndocker.io/library/python:3.12-slim: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/python/manifests/3.12-slim\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "| >>> FROM python:3.12-slim\n\n   5 |     \n\n   6 |     # Set working directory\n\n--------------------\n\nfailed to solve: python:3.12-slim: failed to resolve source metadata for docker.io/library/python:3.12-slim: failed to do request: Head \"https://registry-1.docker.io/v2/library/python/manifests/3.12-slim\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "syzkaller-ppdev-syzlang": {
+      "static": {
+        "task_id": "syzkaller-ppdev-syzlang",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/syzkaller-ppdev-syzlang",
+        "category": "security",
+        "difficulty": "medium",
+        "author": "Shenghan Zheng",
+        "tags": [
+          "security",
+          "fuzzing",
+          "kernel",
+          "syzkaller",
+          "syzlang"
+        ],
+        "timeouts": {
+          "agent_sec": 1400.0,
+          "verifier_sec": 1200.0,
+          "build_sec": 1200.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 8192,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 852,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "syz-extract-constants",
+            "skill_md_bytes": 3136,
+            "skill_md_chars": 3136,
+            "files": 1,
+            "total_bytes": 3136,
+            "aux_files": []
+          },
+          {
+            "name": "syzkaller-build-loop",
+            "skill_md_bytes": 1824,
+            "skill_md_chars": 1824,
+            "files": 1,
+            "total_bytes": 1824,
+            "aux_files": []
+          },
+          {
+            "name": "syzlang-ioctl-basics",
+            "skill_md_bytes": 2125,
+            "skill_md_chars": 2125,
+            "files": 1,
+            "total_bytes": 2125,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 3,
+        "skill_md_bytes_total": 7085,
+        "skill_total_bytes": 7085,
+        "has_scripts_or_references": false,
+        "env_files": 4,
+        "ext_counts": {
+          ".md": 3
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 24129
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment syzkaller-ppdev-syzlang. Command: docker compose --project-name syzkaller-ppdev-syzlang__eeb7cef1 --project-directory /tmp/benchflow-task-mnwhbqpa/syzkaller-ppdev-syzlang/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/enviro",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.8,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/syzkaller-ppdev-syzlang/2026-12-17__17-25-53/syzkaller-ppdev-syzlang__eeb7cef1/result.json",
+        "stdout_tail": "1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for \ndocker.io/library/ubuntu:24.04: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "   1 | >>> FROM ubuntu:24.04\n\n   2 |     \n\n   3 |     ENV DEBIAN_FRONTEND=noninteractive\n\n--------------------\n\nfailed to solve: ubuntu:24.04: failed to resolve source metadata for docker.io/library/ubuntu:24.04: failed to do request: Head \"https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "taxonomy-tree-merge": {
+      "static": {
+        "task_id": "taxonomy-tree-merge",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/taxonomy-tree-merge",
+        "category": "ML/NLP",
+        "difficulty": "hard",
+        "author": "Jianheng Hou",
+        "tags": [
+          "taxonomy-alignment",
+          "hierarchical-clustering",
+          "embeddings",
+          "nlp",
+          "ecommerce",
+          "ontology-merging"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 200.0
+        },
+        "resources": {
+          "cpus": 8,
+          "memory_mb": 16384,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 2013,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "hierarchical-taxonomy-clustering",
+            "skill_md_bytes": 3936,
+            "skill_md_chars": 3931,
+            "files": 6,
+            "total_bytes": 40582,
+            "aux_files": [
+              "scripts/pipeline.py",
+              "scripts/step1_preprocessing_and_merge.py",
+              "scripts/step2_weighted_embedding_generation.py",
+              "scripts/step3_recursive_clustering_naming.py",
+              "scripts/step4_result_assignments.py"
+            ]
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 3936,
+        "skill_total_bytes": 40582,
+        "has_scripts_or_references": true,
+        "env_files": 12,
+        "ext_counts": {
+          ".csv": 4,
+          ".md": 2,
+          ".py": 5
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 3687771
+      },
+      "oracle": {
+        "status": "error",
+        "reward": null,
+        "error": "Docker compose command failed for environment taxonomy-tree-merge. Command: docker compose --project-name taxonomy-tree-merge__38fa8e3f --project-directory /tmp/benchflow-task-rmau0teq/taxonomy-tree-merge/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments/docke",
+        "verifier_error": null,
+        "verifier_failure": "",
+        "elapsed_sec": 0.9,
+        "returncode": 1,
+        "timing": {
+          "total": 0.4
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/taxonomy-tree-merge/2026-12-17__17-25-54/taxonomy-tree-merge__38fa8e3f/result.json",
+        "stdout_tail": " 2 |     \n\n   3 |     # Install system dependencies including build tools\n\n--------------------\n\nfailed to solve: python:3.12-slim: failed to resolve source metadata for \ndocker.io/library/python:3.12-slim: failed to do request: Head \n\"https://registry-1.docker.io/v2/library/python/manifests/3.12-slim\": dial tcp: \nlookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n",
+        "stderr_tail": "\n   2 |     \n\n   3 |     # Install system dependencies including build tools\n\n--------------------\n\nfailed to solve: python:3.12-slim: failed to resolve source metadata for docker.io/library/python:3.12-slim: failed to do request: Head \"https://registry-1.docker.io/v2/library/python/manifests/3.12-slim\": dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution\n\n. Stderr: None. \n"
+      }
+    },
+    "threejs-structure-parser": {
+      "static": {
+        "task_id": "threejs-structure-parser",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/threejs-structure-parser",
+        "category": "3d-graphics",
+        "difficulty": "medium",
+        "author": "Yipeng Gao",
+        "tags": [
+          "threejs",
+          "json",
+          "3d",
+          "3D parts understanding",
+          "javascript"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 300.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 975,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "obj-exporter",
+            "skill_md_bytes": 4576,
+            "skill_md_chars": 4576,
+            "files": 1,
+            "total_bytes": 4576,
+            "aux_files": []
+          },
+          {
+            "name": "threejs",
+            "skill_md_bytes": 3266,
+            "skill_md_chars": 3224,
+            "files": 7,
+            "total_bytes": 14240,
+            "aux_files": [
+              "references/joint-type-heuristics.md",
+              "references/link-export-rules.md",
+              "references/urdf-minimal.md",
+              "scripts/build_urdf_from_scene.mjs",
+              "scripts/export_instanced_obj.mjs",
+              "scripts/export_link_objs.mjs"
+            ]
+          }
+        ],
+        "skill_count": 2,
+        "skill_md_bytes_total": 7842,
+        "skill_total_bytes": 18816,
+        "has_scripts_or_references": true,
+        "env_files": 10,
+        "ext_counts": {
+          ".js": 1,
+          ".md": 5,
+          ".mjs": 3
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/gen_ground_truth.mjs",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 45784
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestMeshExport::test_part_meshes_match_ground_truth\nPASSED ::TestMeshExport::test_link_meshes_match_ground_truth\n============================== 3 passed in 0.86s ===============================",
+        "elapsed_sec": 152.1,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 115.5,
+          "verifier": 12.6,
+          "total": 151.7
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/threejs-structure-parser/2026-12-17__17-25-55/threejs-structure-parser__a51501cd/result.json",
+        "stdout_tail": "Task: threejs-structure-parser\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "threejs-to-obj": {
+      "static": {
+        "task_id": "threejs-to-obj",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/threejs-to-obj",
+        "category": "3d-graphics",
+        "difficulty": "medium",
+        "author": "Yipeng Gao",
+        "tags": [
+          "threejs",
+          "obj",
+          "3d",
+          "node",
+          "javascript"
+        ],
+        "timeouts": {
+          "agent_sec": 300.0,
+          "verifier_sec": 300.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 567,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "obj-exporter",
+            "skill_md_bytes": 2055,
+            "skill_md_chars": 2055,
+            "files": 1,
+            "total_bytes": 2055,
+            "aux_files": []
+          },
+          {
+            "name": "threejs",
+            "skill_md_bytes": 3266,
+            "skill_md_chars": 3224,
+            "files": 7,
+            "total_bytes": 14240,
+            "aux_files": [
+              "references/joint-type-heuristics.md",
+              "references/link-export-rules.md",
+              "references/urdf-minimal.md",
+              "scripts/build_urdf_from_scene.mjs",
+              "scripts/export_instanced_obj.mjs",
+              "scripts/export_link_objs.mjs"
+            ]
+          }
+        ],
+        "skill_count": 2,
+        "skill_md_bytes_total": 5321,
+        "skill_total_bytes": 16295,
+        "has_scripts_or_references": true,
+        "env_files": 10,
+        "ext_counts": {
+          ".js": 1,
+          ".md": 5,
+          ".mjs": 3
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/gen_ground_truth.mjs",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 32853
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestObjExport::test_obj_format_valid\nPASSED ::TestObjExport::test_geometry_matches_ground_truth\n============================== 3 passed in 32.49s ==============================",
+        "elapsed_sec": 76.4,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 12.5,
+          "verifier": 41.9,
+          "total": 76.0
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/threejs-to-obj/2026-12-17__17-28-28/threejs-to-obj__562264d0/result.json",
+        "stdout_tail": "Task: threejs-to-obj\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "travel-planning": {
+      "static": {
+        "task_id": "travel-planning",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/travel-planning",
+        "category": "travel-planning",
+        "difficulty": "medium",
+        "author": "Jiahao Liu",
+        "tags": [
+          "travel",
+          "planning",
+          "constraints"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 300.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 2,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 2029,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "search-accommodations",
+            "skill_md_bytes": 515,
+            "skill_md_chars": 515,
+            "files": 2,
+            "total_bytes": 4040,
+            "aux_files": [
+              "scripts/search_accommodations.py"
+            ]
+          },
+          {
+            "name": "search-attractions",
+            "skill_md_bytes": 451,
+            "skill_md_chars": 451,
+            "files": 2,
+            "total_bytes": 3443,
+            "aux_files": [
+              "scripts/search_attractions.py"
+            ]
+          },
+          {
+            "name": "search-cities",
+            "skill_md_bytes": 478,
+            "skill_md_chars": 478,
+            "files": 2,
+            "total_bytes": 3611,
+            "aux_files": [
+              "scripts/search_cities.py"
+            ]
+          },
+          {
+            "name": "search-driving-distance",
+            "skill_md_bytes": 579,
+            "skill_md_chars": 579,
+            "files": 2,
+            "total_bytes": 6360,
+            "aux_files": [
+              "scripts/search_driving_distance.py"
+            ]
+          },
+          {
+            "name": "search-flights",
+            "skill_md_bytes": 510,
+            "skill_md_chars": 510,
+            "files": 2,
+            "total_bytes": 4855,
+            "aux_files": [
+              "scripts/search_flights.py"
+            ]
+          },
+          {
+            "name": "search-restaurants",
+            "skill_md_bytes": 447,
+            "skill_md_chars": 447,
+            "files": 2,
+            "total_bytes": 4044,
+            "aux_files": [
+              "scripts/search_restaurants.py"
+            ]
+          }
+        ],
+        "skill_count": 6,
+        "skill_md_bytes_total": 2980,
+        "skill_total_bytes": 26353,
+        "has_scripts_or_references": true,
+        "env_files": 22,
+        "ext_counts": {
+          ".csv": 5,
+          ".md": 6,
+          ".py": 6,
+          ".txt": 3
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.ipynb",
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 33374864
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::test_attractions_non_empty\nPASSED ::test_tool_calls_present\n============================== 11 passed in 0.07s ==============================",
+        "elapsed_sec": 53.2,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 25.5,
+          "verifier": 9.9,
+          "total": 52.8
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/travel-planning/2026-12-17__17-29-44/travel-planning__d22ad1c0/result.json",
+        "stdout_tail": "Task: travel-planning\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "video-silence-remover": {
+      "static": {
+        "task_id": "video-silence-remover",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/video-silence-remover",
+        "category": "media-processing",
+        "difficulty": "hard",
+        "author": "Ze Ma",
+        "tags": [
+          "video",
+          "audio-analysis",
+          "ffmpeg",
+          "signal-processing"
+        ],
+        "timeouts": {
+          "agent_sec": 3600.0,
+          "verifier_sec": 240.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 4096,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1699,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "audio-extractor",
+            "skill_md_bytes": 1436,
+            "skill_md_chars": 1436,
+            "files": 2,
+            "total_bytes": 3075,
+            "aux_files": [
+              "scripts/extract_audio.py"
+            ]
+          },
+          {
+            "name": "energy-calculator",
+            "skill_md_bytes": 1747,
+            "skill_md_chars": 1747,
+            "files": 2,
+            "total_bytes": 3967,
+            "aux_files": [
+              "scripts/calc_energy.py"
+            ]
+          },
+          {
+            "name": "pause-detector",
+            "skill_md_bytes": 2568,
+            "skill_md_chars": 2567,
+            "files": 2,
+            "total_bytes": 5940,
+            "aux_files": [
+              "scripts/detect_pauses.py"
+            ]
+          },
+          {
+            "name": "report-generator",
+            "skill_md_bytes": 1795,
+            "skill_md_chars": 1794,
+            "files": 2,
+            "total_bytes": 4253,
+            "aux_files": [
+              "scripts/generate_report.py"
+            ]
+          },
+          {
+            "name": "segment-combiner",
+            "skill_md_bytes": 1643,
+            "skill_md_chars": 1643,
+            "files": 2,
+            "total_bytes": 3209,
+            "aux_files": [
+              "scripts/combine_segments.py"
+            ]
+          },
+          {
+            "name": "silence-detector",
+            "skill_md_bytes": 2396,
+            "skill_md_chars": 2396,
+            "files": 2,
+            "total_bytes": 5644,
+            "aux_files": [
+              "scripts/detect_silence.py"
+            ]
+          },
+          {
+            "name": "video-processor",
+            "skill_md_bytes": 3211,
+            "skill_md_chars": 3206,
+            "files": 2,
+            "total_bytes": 8648,
+            "aux_files": [
+              "scripts/process_video.py"
+            ]
+          }
+        ],
+        "skill_count": 7,
+        "skill_md_bytes_total": 14796,
+        "skill_total_bytes": 34736,
+        "has_scripts_or_references": true,
+        "env_files": 16,
+        "ext_counts": {
+          ".md": 7,
+          ".mp4": 1,
+          ".py": 7
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [
+            "data/input_video.mp4"
+          ],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": true,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/ground_truth.json",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 32784575
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::test_no_invalid_segments\nPASSED ::test_audio_matches_json_segments\n============================== 9 passed in 6.77s ===============================",
+        "elapsed_sec": 323.7,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 115.6,
+          "verifier": 9.8,
+          "total": 323.3
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/video-silence-remover/2026-12-17__17-30-37/video-silence-remover__c32e8d10/result.json",
+        "stdout_tail": "Task: video-silence-remover\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    },
+    "virtualhome-agent-planning": {
+      "static": {
+        "task_id": "virtualhome-agent-planning",
+        "path": "/home/marcello/.ontoskills/skillsbench/tasks/virtualhome-agent-planning",
+        "category": "research",
+        "difficulty": "medium",
+        "author": "Jack",
+        "tags": [
+          "dsl",
+          "planning"
+        ],
+        "timeouts": {
+          "agent_sec": 600.0,
+          "verifier_sec": 600.0,
+          "build_sec": 600.0
+        },
+        "resources": {
+          "cpus": 1,
+          "memory_mb": 2048,
+          "gpus": 0,
+          "allow_internet": true
+        },
+        "instruction_chars": 1602,
+        "instruction_mentions_skills": [],
+        "skills": [
+          {
+            "name": "pddl-skills",
+            "skill_md_bytes": 3095,
+            "skill_md_chars": 3095,
+            "files": 5,
+            "total_bytes": 4672,
+            "aux_files": []
+          }
+        ],
+        "skill_count": 1,
+        "skill_md_bytes_total": 3095,
+        "skill_total_bytes": 4672,
+        "has_scripts_or_references": false,
+        "env_files": 69,
+        "ext_counts": {
+          ".json": 1,
+          ".md": 1,
+          ".pddl": 60,
+          ".py": 2,
+          ".skill": 4
+        },
+        "media": {
+          "images": [],
+          "pdf": [],
+          "videos": [],
+          "audio": []
+        },
+        "media_mentioned_in_instruction": {
+          "images": [],
+          "pdf": []
+        },
+        "has_media": false,
+        "has_dockerfile": true,
+        "solution_files": [
+          "solution/solve.sh"
+        ],
+        "has_oracle_solve": true,
+        "test_files": [
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "declared_env": [],
+        "missing_env": [],
+        "total_task_bytes": 10689176
+      },
+      "oracle": {
+        "status": "pass",
+        "reward": 1.0,
+        "error": null,
+        "verifier_error": null,
+        "verifier_failure": "PASSED ::TestOutputFilesExist::test_all_output_files_exist\nPASSED ::TestNumericalCorrectness::test_allclose[1e-05-1e-06]\n============================== 2 passed in 5.49s ===============================",
+        "elapsed_sec": 141.2,
+        "returncode": 0,
+        "timing": {
+          "environment_setup": 100.9,
+          "verifier": 18.7,
+          "total": 140.5
+        },
+        "result_path": "/home/marcello/Documenti/progetti/personale/onto/bench-artifacts/oracle-triage-rerun/virtualhome-agent-planning/2026-12-17__17-32-56/virtualhome-agent-planning__61274de7/result.json",
+        "stdout_tail": "Task: virtualhome-agent-planning\nAgent: oracle\nRewards: {'reward': 1.0}\nTool calls: 0\n",
+        "stderr_tail": ""
+      }
+    }
+  }
+}
