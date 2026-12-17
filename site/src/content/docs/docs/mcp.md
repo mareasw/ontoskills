@@ -55,9 +55,9 @@ ONTOMCP_ONTOLOGY_ROOT=~/.ontoskills/ontologies
 
 ## Tool reference
 
-OntoMCP exposes five tools: the unified `skill` tool (`mcp__onto__skill` in Claude Code), which combines skill discovery with context retrieval; `skill_query`, which filters a skill's knowledge nodes without loading the full context; and three read-only tools over a compiled document knowledge base — `documents_ask`, `documents_claim`, `documents_query`. The names below are the protocol names; an MCP client prefixes them with its server key (`mcp__onto__skill`).
+OntoMCP exposes seven tools: the unified `skill` tool (`mcp__onto__skill` in Claude Code), which combines skill discovery with context retrieval; `skill_query`, which filters a skill's knowledge nodes without loading the full context; `graph` and `graph_query`, which expose the compiled skill ontology as a queryable node/edge graph with programmatic traversal and read-only SPARQL; and three read-only tools over a compiled document knowledge base — `documents_ask`, `documents_claim`, `documents_query`. The names below are the protocol names; an MCP client prefixes them with its server key (`mcp__onto__skill`).
 
-All five tools are read-only and deterministic, declare `outputSchema` and read-only `annotations`, and return `structuredContent` for code-mode/programmatic use plus a compact text rendering. `skill` and `skill_query` accept `format: "compact" | "raw"` (default `compact`) for the text content; `structuredContent` is always the full JSON.
+All seven tools are read-only and deterministic, declare `outputSchema` and read-only `annotations`, and return `structuredContent` for code-mode/programmatic use plus a compact text rendering. `skill`, `skill_query`, `graph` and `graph_query` accept `format: "compact" | "raw"` (default `compact`) for the text content; `structuredContent` is always the full JSON.
 
 > **Sparse serialization**: null values and empty arrays are omitted from responses. Only fields with actual values are included. This keeps responses compact and avoids cluttering the context window with empty data.
 
@@ -151,6 +151,34 @@ Filter a skill's knowledge nodes and/or sections (code examples and tables) with
 | `format` | string | Text format: `compact` (default) or `raw`; `structuredContent` is always full JSON |
 
 For code-mode clients, [`mcp/code-mode/server.mjs`](https://github.com/mareasw/ontoskills/tree/main/mcp/code-mode) wraps these tools in `search` + `execute`: the model writes JavaScript against `tools.onto.<name>(args)` and only the returned value enters its context.
+
+### `graph`
+
+Read-only node/edge view of the compiled skill ontology, built lazily on the first call. Node references are small (`id`, `type`, `kind`, `label`, `skill`, `severity`); full content is fetched only for the ids the answer needs. This is the tool designed for **programmatic tool calling**: list cheaply, traverse in JavaScript, open only selected nodes.
+
+| Operation | Arguments | Returns |
+|---|---|---|
+| `op: "nodes"` | `skill`, `type`, `kind`, `severity`, `applies_to_context`, `query` (BM25), `limit` (default 25, max 100), `offset` | `{op, count, returned, offset, next_offset?, nodes}` |
+| `op: "node"` | `id` | `{op, node}` with full `content`, `rationale`, `applies_to_context`, `severity`, ordering fields, etc. |
+| `op: "edges"` | `skill`, `from`, `to`, `relation`, `limit` (default 100, max 500), `offset` | `{op, count, returned, offset, next_offset?, edges}` |
+| `op: "neighbors"` | `id`, `direction` (`out`/`in`/`both`), `relation` or `relations[]`, `depth` (1–3), `limit` (default 50, max 200) | `{op, root, depth, truncated, nodes, edges}` |
+
+- **Node types**: `skill`, `knowledge_node`, `section`, `content`, `workflow`, `step`, `requirement`, `state`, `failure_mode`, `resource`.
+- **Relations**: `impartsKnowledge`, `correctAlternative`, `appliesToStep`, `derivedFromSection`, `hasSection`, `hasSubsection`, `hasContent`, `hasWorkflow`, `hasStep`, `stepDependsOn`, `dependsOnSkill`, `extends`, `contradicts`, `requiresState`, `yieldsState`, `handlesFailure`, `hasRequirement`.
+- **Stable ids**: named resources keep their compact IRI (`oc:skill_...`, `oc:kn_...`, `oc:req_...`); blank nodes — sections, content blocks, workflows and steps — receive deterministic content-addressed ids (`oc:skill_...#section:<slug>:<hash>`, `#content:<kind>:<hash>`, `#workflow:...`, `#step:...`) stable across restarts.
+
+```js
+const hits = await tools.onto.graph({
+  op: "nodes", skill: "pdf", type: "knowledge_node",
+  query: "tables across pages", limit: 8,
+});
+const full = await Promise.all(hits.nodes.map((n) => tools.onto.graph({ op: "node", id: n.id })));
+return full.map(({ node }) => ({ id: node.id, severity: node.severity, directive: node.content }));
+```
+
+### `graph_query`
+
+Run a read-only SPARQL `SELECT` or `ASK` over the compiled skill ontology when the typed graph operations are not enough. `oc:`, `dcterms:`, `skos:`, `prov:`, `rdf:`, `rdfs:`, `owl:` and `xsd:` are bound automatically. Writes, `DESCRIBE`, `CONSTRUCT` and `SERVICE` are refused with the keyword named; answers are capped at 2 000 rows and 2 seconds, with the same guard as `documents_query`.
 
 ### `documents_ask`
 

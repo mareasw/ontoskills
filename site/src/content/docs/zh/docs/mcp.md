@@ -55,9 +55,9 @@ ONTOMCP_ONTOLOGY_ROOT=~/.ontoskills/ontologies
 
 ## 工具参考
 
-OntoMCP 暴露五个工具：统一的 `skill` 工具（Claude Code 中为 `mcp__onto__skill`），集技能发现与上下文检索于一体；`skill_query`，无需加载完整上下文即可过滤技能的知识节点；以及面向编译后文档知识库的三个只读工具——`documents_ask`、`documents_claim`、`documents_query`。下方使用协议中的工具名；MCP 客户端会加上自己的服务器前缀（`mcp__onto__skill`）。
+OntoMCP 暴露七个工具：统一的 `skill` 工具（Claude Code 中为 `mcp__onto__skill`），集技能发现与上下文检索于一体；`skill_query`，无需加载完整上下文即可过滤技能的知识节点；`graph` 与 `graph_query`，将编译后的技能本体暴露为可查询的节点/边图，支持程序化遍历与只读 SPARQL；以及面向编译后文档知识库的三个只读工具——`documents_ask`、`documents_claim`、`documents_query`。下方使用协议中的工具名；MCP 客户端会加上自己的服务器前缀（`mcp__onto__skill`）。
 
-五个工具全部只读且确定性，声明了 `outputSchema` 和只读 `annotations`，并返回 `structuredContent` 供 code-mode/程序化调用，同时给出紧凑文本。`skill` 和 `skill_query` 支持 `format: "compact" | "raw"`（默认 `compact`）控制文本内容；`structuredContent` 始终是完整 JSON。
+七个工具全部只读且确定性，声明了 `outputSchema` 和只读 `annotations`，并返回 `structuredContent` 供 code-mode/程序化调用，同时给出紧凑文本。`skill`、`skill_query`、`graph` 和 `graph_query` 支持 `format: "compact" | "raw"`（默认 `compact`）控制文本内容；`structuredContent` 始终是完整 JSON。
 
 > **稀疏序列化**：响应中省略空值和空数组。仅包含有实际值的字段。这使响应保持紧凑，避免用空数据填充上下文窗口。
 
@@ -151,6 +151,34 @@ OntoMCP 暴露五个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 | `format` | string | 文本格式：`compact`（默认）或 `raw`；`structuredContent` 始终为完整 JSON |
 
 对于 code-mode 客户端，[`mcp/code-mode/server.mjs`](https://github.com/mareasw/ontoskills/tree/main/mcp/code-mode) 将这些工具包装为 `search` + `execute`：模型编写针对 `tools.onto.<name>(args)` 的 JavaScript，只有返回值进入其上下文。
+
+### `graph`
+
+编译后技能本体的只读节点/边视图，首次调用时惰性构建。节点引用很小（`id`、`type`、`kind`、`label`、`skill`、`severity`）；只有 `op: "node"` 才返回完整内容。该工具为**程序化工具调用**设计：低成本列出、在 JavaScript 中遍历、只打开答案需要的节点。
+
+| 操作 | 参数 | 返回 |
+|---|---|---|
+| `op: "nodes"` | `skill`、`type`、`kind`、`severity`、`applies_to_context`、`query`（BM25）、`limit`（默认 25，最大 100）、`offset` | `{op, count, returned, offset, next_offset?, nodes}` |
+| `op: "node"` | `id` | `{op, node}`，含完整 `content`、`rationale`、`applies_to_context`、`severity` 与排序字段等 |
+| `op: "edges"` | `skill`、`from`、`to`、`relation`、`limit`（默认 100，最大 500）、`offset` | `{op, count, returned, offset, next_offset?, edges}` |
+| `op: "neighbors"` | `id`、`direction`（`out`/`in`/`both`）、`relation` 或 `relations[]`、`depth`（1–3）、`limit`（默认 50，最大 200） | `{op, root, depth, truncated, nodes, edges}` |
+
+- **节点类型**：`skill`、`knowledge_node`、`section`、`content`、`workflow`、`step`、`requirement`、`state`、`failure_mode`、`resource`。
+- **关系**：`impartsKnowledge`、`correctAlternative`、`appliesToStep`、`derivedFromSection`、`hasSection`、`hasSubsection`、`hasContent`、`hasWorkflow`、`hasStep`、`stepDependsOn`、`dependsOnSkill`、`extends`、`contradicts`、`requiresState`、`yieldsState`、`handlesFailure`、`hasRequirement`。
+- **稳定 id**：命名资源保留紧凑 IRI（`oc:skill_...`、`oc:kn_...`、`oc:req_...`）；section、内容块、workflow 和 step 等空白节点使用内容寻址的确定性 id（`oc:skill_...#section:<slug>:<hash>`、`#content:<kind>:<hash>`、`#workflow:...`、`#step:...`），跨重启稳定。
+
+```js
+const hits = await tools.onto.graph({
+  op: "nodes", skill: "pdf", type: "knowledge_node",
+  query: "tables across pages", limit: 8,
+});
+const full = await Promise.all(hits.nodes.map((n) => tools.onto.graph({ op: "node", id: n.id })));
+return full.map(({ node }) => ({ id: node.id, severity: node.severity, directive: node.content }));
+```
+
+### `graph_query`
+
+当类型化的图操作不够时，对编译后的技能本体执行只读 SPARQL `SELECT` 或 `ASK`。自动绑定 `oc:`、`dcterms:`、`skos:`、`prov:`、`rdf:`、`rdfs:`、`owl:` 和 `xsd:`。写操作、`DESCRIBE`、`CONSTRUCT` 与 `SERVICE` 按关键字拒绝；答案上限 2 000 行、2 秒，使用与 `documents_query` 相同的守卫。
 
 ### `documents_ask`
 

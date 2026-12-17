@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-17
+
+### Added
+
+- **`graph` tool — programmatic node/edge access to compiled skills** — A read-only graph over the loaded skill ontology with four operations: `nodes` (list lightweight node refs filtered by skill, type, kind, severity, applicable context and optional BM25 `query`, with `offset`/`limit` pagination), `node` (open one node's full content/fields), `edges` (list typed edges by `from`, `to`, `relation` and `skill`) and `neighbors` (bounded BFS traversal by `direction`, `relation`/`relations` and `depth` 1–3). Node types are `skill`, `knowledge_node`, `section`, `content`, `workflow`, `step`, `requirement`, `state`, `failure_mode` and `resource`; relations are `impartsKnowledge`, `correctAlternative`, `appliesToStep`, `derivedFromSection`, `hasSection`, `hasSubsection`, `hasContent`, `hasWorkflow`, `hasStep`, `stepDependsOn`, `dependsOnSkill`, `extends`, `contradicts`, `requiresState`, `yieldsState`, `handlesFailure` and `hasRequirement`. The graph is built lazily on first use; named resources keep their compact IRI and blank nodes (sections, content blocks, workflows, steps) receive deterministic content-addressed ids (`oc:skill_...#section:<slug>:<hash>` / `#content:...` / `#workflow:...` / `#step:...`) so handles stay stable across restarts. Designed for code mode: list IDs/labels cheaply, traverse in JavaScript, open only the selected nodes.
+- **`graph_query` tool — read-only SPARQL over the compiled skill ontology** — Runs `SELECT` or `ASK` over the same in-memory store with `oc:`, `dcterms:`, `skos:`, `prov:`, `rdf:`, `rdfs:`, `owl:` and `xsd:` bound. Uses the same lexical guard as `documents_query` (writes, `DESCRIBE`, `CONSTRUCT` and `SERVICE` are refused with the keyword named), the same 2 s cancellation watchdog and the same 2 000-row cap. Useful for arbitrary patterns beyond the typed `graph` operations.
+- **Tests and docs** — Rust tests cover filtering/BM25/pagination, blank-node edge resolution, neighbour traversal, deterministic IDs across catalog loads, the read-only SPARQL guard and MCP tool routing; the Code Mode façade proxies the new tools with no changes; EN/ZH MCP references and Code Mode examples document a graph-first programmatic workflow.
+
 ## [1.3.0] - 2026-12-16
 
 ### Added

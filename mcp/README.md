@@ -10,7 +10,7 @@ Rust-based local MCP (Model Context Protocol) server for the OntoSkills ecosyste
 
 ## Overview
 
-OntoMCP is the **runtime layer** of OntoSkills. It loads compiled ontologies (`.ttl` files) and document knowledge bases into memory and serves them to AI agents through the Model Context Protocol: the `skill` tool for compiled skills, and `documents_ask` / `documents_claim` / `documents_query` for compiled document corpora. Queries call no model.
+OntoMCP is the **runtime layer** of OntoSkills. It loads compiled ontologies (`.ttl` files) and document knowledge bases into memory and serves them to AI agents through the Model Context Protocol: the `skill` / `skill_query` / `graph` / `graph_query` tools for compiled skills, and `documents_ask` / `documents_claim` / `documents_query` for compiled document corpora. Queries call no model.
 
 ```mermaid
 flowchart LR
@@ -75,11 +75,13 @@ Advertised by `tools/list` (all read-only, deterministic, with `outputSchema` an
 |------|---------|
 | `skill` | Find or load a skill by id or natural-language query: an exact id returns a compact execution-oriented context by default (`package_root`/files/scripts, task-ranked rules and examples, bounded by `budget`), `view: "full"` returns the legacy full object; otherwise BM25 keyword search (with optional semantic fallback) over the catalog |
 | `skill_query` | Filter a skill's knowledge nodes and/or sections by scope, optional BM25 query, kind, dimension, severity, applicable context, limit and section budget without loading the full skill context; returns `{count, nodes, scope, section_count, sections, chars}` |
+| `graph` | Read-only graph over compiled skills for programmatic tool calling: `op: "nodes"` lists lightweight filtered/BM25-ranked node references with pagination, `op: "node"` opens one node, `op: "edges"` lists typed edges, `op: "neighbors"` traverses edges by direction/relation/depth; node types include knowledge nodes, skills, sections, content blocks, workflows, steps, requirements and states, with deterministic ids |
+| `graph_query` | Read-only SPARQL `SELECT`/`ASK` over the compiled skill ontology (`oc:`, `dcterms:`, `skos:`, `prov:`, `rdf:`, `rdfs:`, `owl:`, `xsd:` bound); mutations, `DESCRIBE`/`CONSTRUCT` and `SERVICE` refused, answers capped at 2 000 rows and 2 s |
 | `documents_ask` | Answer a question from a compiled corpus of documents: cited claims in rank order, each with its verbatim quote, locator, score and verifier verdict, plus the documents cited and any cross-document tensions. `budget` caps the returned claim text in characters |
 | `documents_claim` | Open one claim by id: every evidence item with role, quote and locator — re-checked against the source at query time — the verifier's verdict and reasons, its conflicts, the source document |
 | `documents_query` | Read-only SPARQL `SELECT`/`ASK` over the knowledge base's `graph.ttl`; mutations are refused with the keyword named, answers capped at 2 000 rows and 2 s |
 
-The older granular skill tools (`search`, `get_skill_context`, `evaluate_execution_plan`, `query_epistemic_rules`, `prefetch_knowledge`) are still dispatched for existing clients but are not advertised in `tools/list`. All advertised tools return `structuredContent` for programmatic/code-mode callers plus a compact text rendering; `format: "compact" | "raw"` controls the text format on `skill` and `skill_query`.
+The older granular skill tools (`search`, `get_skill_context`, `evaluate_execution_plan`, `query_epistemic_rules`, `prefetch_knowledge`) are still dispatched for existing clients but are not advertised in `tools/list`. All advertised tools return `structuredContent` for programmatic/code-mode callers plus a compact text rendering; `format: "compact" | "raw"` controls the text format on `skill`, `skill_query`, `graph` and `graph_query`.
 
 ### Compact skill view
 
@@ -100,6 +102,39 @@ The default `skill` result is designed for agents and code-mode:
 ```
 
 Pass `task` to rank nodes/sections with BM25 against the current task, `budget` to cap context characters, and `view: "full"` for the legacy full object. Omitted material stays reachable through `skill_query` (`scope`, `query`, `kind`, `dimension`, `severity_level`, `limit`, `budget`).
+
+### Graph and programmatic tool calling
+
+The graph is the PTC-friendly view of the compiled skill ontology (built lazily on the first `graph` or `graph_query` call):
+
+- **Node references are small** (`id`, `type`, `kind`, `label`, `skill`, `severity`); full content is fetched only with `op: "node"`.
+- **Nodes**: `skill`, `knowledge_node`, `section`, `content`, `workflow`, `step`, `requirement`, `state`, `failure_mode`, `resource`.
+- **Edges**: `impartsKnowledge`, `correctAlternative`, `appliesToStep`, `derivedFromSection`, `hasSection`, `hasSubsection`, `hasContent`, `hasWorkflow`, `hasStep`, `stepDependsOn`, `dependsOnSkill`, `extends`, `contradicts`, `requiresState`, `yieldsState`, `handlesFailure`, `hasRequirement`.
+- **Stable ids**: named resources keep their compact IRI (`oc:skill_...`, `oc:kn_...`, `oc:req_...`); sections, content blocks, workflows and steps get deterministic content-addressed ids such as `oc:skill_...#section:<slug>:<hash>` or `#content:<kind>:<hash>`, stable across restarts.
+- **`graph_query`** gives arbitrary read-only `SELECT`/`ASK` SPARQL when the typed operations are not enough; the `oc:` prefix is bound automatically.
+
+A code-mode loop that returns only the rules relevant to a task looks like this:
+
+```js
+const hits = await tools.onto.graph({
+  op: "nodes",
+  skill: "pdf",
+  type: "knowledge_node",
+  query: "tables across pages",
+  limit: 8,
+});
+const full = await Promise.all(
+  hits.nodes.map((n) => tools.onto.graph({ op: "node", id: n.id })),
+);
+return full.map(({ node }) => ({
+  id: node.id,
+  severity: node.severity,
+  context: node.applies_to_context,
+  directive: node.content,
+}));
+```
+
+`graph` also resolves the blank-node targets of `correctAlternative` and `appliesToStep` to real nodes, so `op: "neighbors"` can walk from a rule to its code example or workflow step and on to workflow dependencies.
 
 The optional **Code Mode façade** (`mcp/code-mode/server.mjs`) exposes only `search` and `execute`: the agent writes JavaScript that calls `tools.onto.<name>(args)` in a worker thread, keeping intermediate results out of model context. See [`code-mode/README.md`](code-mode/README.md).
 

@@ -145,7 +145,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                             "listChanged": false
                         }
                     },
-                    "instructions": "Read-only, deterministic tools for compiled skills and document knowledge bases. `skill` returns a compact, execution-oriented context by default (pass `task` to rank it, `view=\"full\"` for the legacy full object); `skill_query` filters knowledge nodes and sections without loading the full context; `documents_ask` returns cited claims with verbatim quotes and locators, `documents_claim` opens one claim and its evidence, and `documents_query` runs read-only SPARQL over a document graph (pass `kb` or set ONTOSKILLS_KB_ROOT). All tools return small structuredContent for programmatic/code-mode use plus a compact text rendering."
+                    "instructions": "Read-only, deterministic tools for compiled skills and document knowledge bases. `skill` returns a compact, execution-oriented context by default (pass `task` to rank it, `view=\"full\"` for the legacy full object); `skill_query` filters knowledge nodes and sections without loading the full context; `graph` queries and traverses the compiled skill graph by nodes, edges and neighbours, and `graph_query` runs read-only SPARQL over that ontology; `documents_ask` returns cited claims with verbatim quotes and locators, `documents_claim` opens one claim and its evidence, and `documents_query` runs read-only SPARQL over a document graph (pass `kb` or set ONTOSKILLS_KB_ROOT). All tools return small structuredContent for programmatic/code-mode use plus a compact text rendering."
                 });
                 respond_ok(&mut writer, wire_mode, request.id, result)?;
             }
@@ -775,6 +775,24 @@ fn handle_tool_call(
             };
             (structured, text)
         }
+        "graph" => {
+            let (structured, compact_text) = catalog.handle_graph_tool(&arguments)?;
+            let text = if use_compact {
+                compact_text
+            } else {
+                serde_json::to_string_pretty(&structured).unwrap_or_default()
+            };
+            (structured, text)
+        }
+        "graph_query" => {
+            let (structured, compact_text) = catalog.handle_graph_query(&arguments)?;
+            let text = if use_compact {
+                compact_text
+            } else {
+                serde_json::to_string_pretty(&structured).unwrap_or_default()
+            };
+            (structured, text)
+        }
         _ => return Err(format!("Unknown tool: {tool_name}")),
     };
 
@@ -1173,6 +1191,73 @@ fn tool_definitions() -> Vec<Value> {
             }), &["count", "nodes", "scope", "section_count", "sections", "chars"]),
         ),
         tool(
+            "graph",
+            "Query and traverse the compiled skill graph",
+            "Read-only graph over compiled skills: op=\"nodes\" lists lightweight node references (knowledge rules, skills, sections, examples, workflows, steps, requirements, states), op=\"node\" opens one node's content and fields, op=\"edges\" lists typed edges, and op=\"neighbors\" traverses edges by direction/depth/relation. Compose it in code mode to return only the relevant subgraph instead of whole skill contexts.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "op": { "type": "string", "enum": ["nodes", "node", "edges", "neighbors"], "description": "Operation to run" },
+                    "id": { "type": "string", "description": "Node id for op=node or op=neighbors (ids come from op=nodes or graph_query)" },
+                    "skill": { "type": "string", "description": "Skill id (short, qualified or alias) restricting op=nodes/op=edges to that skill" },
+                    "type": { "type": "string", "enum": ["skill", "knowledge_node", "section", "content", "workflow", "step", "requirement", "state", "failure_mode", "resource"], "description": "Node type filter for op=nodes" },
+                    "kind": { "type": "string", "description": "Node subtype filter (e.g. anti_pattern, normative_rule, code_example)" },
+                    "severity": { "type": "string", "description": "Knowledge node severity filter (e.g. HIGH, CRITICAL)" },
+                    "applies_to_context": { "type": "string", "description": "Case-insensitive substring match on knowledge node applies_to_context" },
+                    "query": { "type": "string", "description": "BM25 query for op=nodes over label, content, context and kind" },
+                    "from": { "type": "string", "description": "Source node id filter for op=edges" },
+                    "to": { "type": "string", "description": "Target node id filter for op=edges" },
+                    "relation": { "type": "string", "description": "Typed edge relation filter: impartsKnowledge, correctAlternative, appliesToStep, derivedFromSection, hasSection, hasSubsection, hasContent, hasWorkflow, hasStep, stepDependsOn, dependsOnSkill, extends, contradicts, requiresState, yieldsState, handlesFailure, hasRequirement" },
+                    "relations": { "type": "array", "items": { "type": "string" }, "description": "Relation allow-list for op=neighbors" },
+                    "direction": { "type": "string", "enum": ["out", "in", "both"], "default": "both", "description": "Traversal direction for op=neighbors" },
+                    "depth": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1, "description": "Traversal depth for op=neighbors (1-3)" },
+                    "limit": { "type": "integer", "description": "Page/traversal size: nodes default 25 max 100; edges default 100 max 500; neighbors default 50 max 200" },
+                    "offset": { "type": "integer", "minimum": 0, "default": 0, "description": "Pagination offset for op=nodes/op=edges" },
+                    "format": format_property()
+                },
+                "required": ["op"]
+            }),
+            output_object(
+                json!({
+                    "op": { "type": "string" },
+                    "count": { "type": "integer" },
+                    "returned": { "type": "integer" },
+                    "offset": { "type": "integer" },
+                    "next_offset": { "type": "integer" },
+                    "nodes": { "type": "array", "items": { "type": "object" } },
+                    "node": { "type": "object" },
+                    "edges": { "type": "array", "items": { "type": "object" } },
+                    "root": { "type": "string" },
+                    "depth": { "type": "integer" },
+                    "truncated": { "type": "boolean" }
+                }),
+                &[],
+            ),
+        ),
+        tool(
+            "graph_query",
+            "Run read-only SPARQL on the compiled skill ontology",
+            "Run a read-only SPARQL SELECT or ASK over the loaded compiled skill ontology. Prefixes oc:, dcterms:, skos:, prov:, rdf:, rdfs:, owl: and xsd: are bound. Writes, DESCRIBE and SERVICE are refused with the keyword named; results are capped at 2000 rows and 2 s. Use graph for typed node/edge traversal and graph_query for arbitrary patterns.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "sparql": { "type": "string", "description": "A SPARQL SELECT or ASK query over the compiled skill ontology (oc: prefix bound)" },
+                    "format": format_property()
+                },
+                "required": ["sparql"]
+            }),
+            output_object(
+                json!({
+                    "form": { "type": "string", "enum": ["select", "ask"] },
+                    "variables": { "type": "array", "items": { "type": "string" } },
+                    "rows": { "type": "array", "items": { "type": "array", "items": { "type": ["string", "null"] } } },
+                    "boolean": { "type": ["boolean", "null"] },
+                    "triples": { "type": "integer" }
+                }),
+                &["form", "variables", "rows", "triples"],
+            ),
+        ),
+        tool(
             "documents_ask",
             "Ask a document knowledge base with citations",
             "Answer a question over a compiled document corpus with ranked verified claims: statement, verbatim quote, locator (page, section, offsets, url), verifier verdict, cited documents and cross-document tensions. Read-only: no model call and no network at query time.",
@@ -1259,7 +1344,15 @@ mod tests {
             .collect();
         assert_eq!(
             names,
-            vec!["skill", "skill_query", "documents_ask", "documents_claim", "documents_query"]
+            vec![
+                "skill",
+                "skill_query",
+                "graph",
+                "graph_query",
+                "documents_ask",
+                "documents_claim",
+                "documents_query",
+            ]
         );
         for tool in &tools {
             assert!(tool["title"].as_str().is_some_and(|value| !value.is_empty()));
@@ -1434,5 +1527,386 @@ oc:kn_other a oc:StrategicInsight ;
         .expect("full skill");
         assert!(full["structuredContent"].get("knowledge_nodes").is_some());
         assert!(full["structuredContent"].get("context").is_none());
+    }
+
+    fn graph_catalog() -> (tempfile::TempDir, Catalog) {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
+        let skill_dir = root.join("author/test/alpha");
+        std::fs::create_dir_all(&skill_dir).expect("dirs");
+        std::fs::write(
+            skill_dir.join("ontoskill.ttl"),
+            r#"
+@prefix oc: <https://ontoskills.sh/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+oc:KnowledgeNode a rdfs:Class .
+oc:NormativeRule a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+oc:AntiPattern a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+oc:skill_alpha a oc:Skill, oc:DeclarativeSkill ;
+    dcterms:identifier "alpha-skill" ;
+    oc:hasName "Alpha Skill" ;
+    oc:hasDescription "Alpha skill description" ;
+    oc:hasCategory "testing" ;
+    oc:nature "Workflow" ;
+    oc:dependsOnSkill oc:skill_beta ;
+    oc:extends oc:skill_beta ;
+    oc:contradicts oc:skill_gamma ;
+    oc:requiresState oc:ReadyState ;
+    oc:yieldsState oc:DoneState ;
+    oc:handlesFailure oc:FailureBoom ;
+    oc:hasRequirement oc:req_1 ;
+    oc:hasSection _:s1 ;
+    oc:hasWorkflow _:w1 ;
+    oc:impartsKnowledge oc:kn_rule, oc:kn_anti .
+oc:req_1 a oc:RequirementTool ;
+    oc:isOptional false ;
+    oc:requirementValue "python3" .
+oc:kn_rule a oc:NormativeRule ;
+    oc:appliesToContext "During calculations" ;
+    oc:codeLanguage "python" ;
+    oc:derivedFromSection _:s1 ;
+    oc:directiveContent "Always use SI units" ;
+    oc:hasRationale "Units prevent mistakes" ;
+    oc:severityLevel "HIGH" ;
+    oc:stepOrder 1 .
+oc:kn_anti a oc:AntiPattern ;
+    oc:appliesToContext "When writing code" ;
+    oc:appliesToStep _:st2 ;
+    oc:correctAlternative _:c1 ;
+    oc:directiveContent "Never hardcode values" ;
+    oc:severityLevel "CRITICAL" .
+_:s1 a oc:Section ;
+    oc:hasContent _:p1, _:c1 ;
+    oc:sectionLevel 2 ;
+    oc:sectionOrder 1 ;
+    oc:sectionTitle "Overview" .
+_:p1 a oc:Paragraph ;
+    oc:blockType "paragraph" ;
+    oc:contentOrder 1 ;
+    oc:textContent "Intro paragraph" .
+_:c1 a oc:CodeExample ;
+    oc:blockType "code_block" ;
+    oc:codeContent "print('hi')" ;
+    oc:codeLanguage "python" ;
+    oc:contentOrder 2 ;
+    oc:sourceLocation "lines 1-1" .
+_:w1 a oc:Workflow ;
+    dcterms:description "Flow description" ;
+    oc:hasStep _:st1, _:st2 ;
+    oc:workflowId "alpha-flow" ;
+    oc:workflowName "Alpha Flow" .
+_:st1 a oc:WorkflowStep ;
+    dcterms:description "First step" ;
+    oc:expectedOutcome "First done" ;
+    oc:stepId "first" ;
+    oc:stepOrder 1 .
+_:st2 a oc:WorkflowStep ;
+    dcterms:description "Second step" ;
+    oc:expectedOutcome "Second done" ;
+    oc:stepDependsOn _:st1 ;
+    oc:stepId "second" ;
+    oc:stepOrder 2 .
+"#,
+        )
+        .expect("ttl");
+        let catalog = Catalog::load(root).expect("catalog");
+        (dir, catalog)
+    }
+
+    #[test]
+    fn graph_nodes_filter_rank_and_paginate() {
+        let (_dir, catalog) = graph_catalog();
+        let (structured, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "nodes",
+                "skill": "alpha-skill",
+                "type": "knowledge_node",
+                "limit": 1
+            }))
+            .expect("nodes");
+        assert_eq!(structured["count"], 2);
+        assert_eq!(structured["returned"], 1);
+        assert_eq!(structured["next_offset"], 1);
+        assert_eq!(structured["nodes"][0]["id"], "oc:kn_anti");
+
+        let (ranked, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "nodes",
+                "skill": "alpha-skill",
+                "type": "knowledge_node",
+                "query": "hardcode",
+                "limit": 5
+            }))
+            .expect("ranked nodes");
+        assert_eq!(ranked["count"], 1);
+        assert_eq!(ranked["nodes"][0]["id"], "oc:kn_anti");
+        assert!(ranked["nodes"][0]["score"].as_f64().unwrap() > 0.0);
+
+        let (by_kind, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "nodes",
+                "skill": "alpha-skill",
+                "kind": "NormativeRule"
+            }))
+            .expect("by kind");
+        assert_eq!(by_kind["nodes"][0]["id"], "oc:kn_rule");
+
+        let (by_context, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "nodes",
+                "skill": "alpha-skill",
+                "type": "knowledge_node",
+                "applies_to_context": "calculations"
+            }))
+            .expect("by context");
+        assert_eq!(by_context["count"], 1);
+        assert_eq!(by_context["nodes"][0]["id"], "oc:kn_rule");
+
+        let (skills, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "nodes",
+                "type": "skill",
+                "skill": "alpha-skill"
+            }))
+            .expect("skill nodes");
+        assert_eq!(skills["count"], 1);
+        assert_eq!(skills["nodes"][0]["label"], "Alpha Skill");
+        assert_eq!(skills["nodes"][0]["skill"], "alpha-skill");
+        assert_eq!(skills["nodes"][0]["kind"], "declarative_skill");
+
+        let (paged, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "nodes",
+                "skill": "alpha-skill",
+                "type": "knowledge_node",
+                "offset": 1,
+                "limit": 1
+            }))
+            .expect("offset page");
+        assert_eq!(paged["returned"], 1);
+        assert_eq!(paged["nodes"][0]["id"], "oc:kn_rule");
+        assert!(paged.get("next_offset").is_none());
+    }
+
+    #[test]
+    fn graph_node_edges_and_neighbors_resolve_blanks() {
+        let (_dir, catalog) = graph_catalog();
+        let (node, _) = catalog
+            .handle_graph_tool(&json!({ "op": "node", "id": "oc:kn_anti" }))
+            .expect("node");
+        assert_eq!(node["node"]["kind"], "anti_pattern");
+        assert_eq!(node["node"]["severity"], "CRITICAL");
+        assert_eq!(node["node"]["content"], "Never hardcode values");
+        assert_eq!(node["node"]["skill"], "alpha-skill");
+        assert_eq!(node["node"]["skill_qualified_id"], "test/alpha-skill");
+
+        let (edges, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "edges",
+                "from": "oc:kn_anti",
+                "relation": "correctAlternative"
+            }))
+            .expect("edges");
+        assert_eq!(edges["count"], 1);
+        let target = edges["edges"][0]["to"].as_str().unwrap().to_string();
+        assert!(target.contains("#content:code_example:"));
+        let (target_node, _) = catalog
+            .handle_graph_tool(&json!({ "op": "node", "id": target }))
+            .expect("target node");
+        assert_eq!(target_node["node"]["type"], "content");
+        assert_eq!(target_node["node"]["content"], "print('hi')");
+        assert_eq!(target_node["node"]["code_language"], "python");
+
+        let (step_edges, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "edges",
+                "from": "oc:kn_anti",
+                "relation": "appliesToStep"
+            }))
+            .expect("step edges");
+        assert_eq!(step_edges["count"], 1);
+        let step_id = step_edges["edges"][0]["to"].as_str().unwrap().to_string();
+        let (step, _) = catalog
+            .handle_graph_tool(&json!({ "op": "node", "id": step_id }))
+            .expect("step");
+        assert_eq!(step["node"]["type"], "step");
+        assert_eq!(step["node"]["step_id"], "second");
+        assert_eq!(step["node"]["content"], "Second step");
+
+        let (neighbors, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "neighbors",
+                "id": "oc:kn_anti",
+                "depth": 1,
+                "limit": 30
+            }))
+            .expect("neighbors");
+        let types: Vec<&str> = neighbors["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|node| node["type"].as_str())
+            .collect();
+        assert!(types.contains(&"skill"));
+        assert!(types.contains(&"content"));
+        assert!(types.contains(&"step"));
+        let relations: Vec<&str> = neighbors["edges"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|edge| edge["relation"].as_str())
+            .collect();
+        assert!(relations.contains(&"impartsKnowledge"));
+        assert!(relations.contains(&"correctAlternative"));
+        assert!(relations.contains(&"appliesToStep"));
+
+        let (workflows, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "edges",
+                "skill": "alpha-skill",
+                "relation": "has_workflow"
+            }))
+            .expect("workflow edges");
+        assert_eq!(workflows["count"], 1);
+        assert_eq!(workflows["edges"][0]["relation"], "hasWorkflow");
+        let wf_id = workflows["edges"][0]["to"].as_str().unwrap().to_string();
+        let (wf, _) = catalog
+            .handle_graph_tool(&json!({ "op": "node", "id": wf_id }))
+            .expect("workflow");
+        assert_eq!(wf["node"]["type"], "workflow");
+        assert_eq!(wf["node"]["label"], "Alpha Flow");
+        assert_eq!(wf["node"]["content"], "Flow description");
+
+        let (wf_neighbors, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "neighbors",
+                "id": wf_id,
+                "depth": 1,
+                "relations": ["hasStep"],
+                "limit": 10
+            }))
+            .expect("workflow neighbors");
+        assert_eq!(wf_neighbors["nodes"].as_array().unwrap().len(), 3);
+        assert_eq!(wf_neighbors["edges"].as_array().unwrap().len(), 2);
+        let (deps, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "edges",
+                "relation": "stepDependsOn",
+                "skill": "alpha-skill"
+            }))
+            .expect("step deps");
+        assert_eq!(deps["count"], 1);
+
+        let (req, _) = catalog
+            .handle_graph_tool(&json!({
+                "op": "edges",
+                "skill": "alpha-skill",
+                "relation": "hasRequirement"
+            }))
+            .expect("requirements");
+        assert_eq!(req["count"], 1);
+        let req_id = req["edges"][0]["to"].as_str().unwrap().to_string();
+        let (req_node, _) = catalog
+            .handle_graph_tool(&json!({ "op": "node", "id": req_id }))
+            .expect("requirement node");
+        assert_eq!(req_node["node"]["type"], "requirement");
+        assert_eq!(req_node["node"]["kind"], "requirement_tool");
+        assert_eq!(req_node["node"]["content"], "python3");
+        assert_eq!(req_node["node"]["optional"], false);
+    }
+
+    #[test]
+    fn graph_query_is_read_only_and_prefixes_are_bound() {
+        let (_dir, catalog) = graph_catalog();
+        let (select, text) = catalog
+            .handle_graph_query(&json!({
+                "sparql": "SELECT ?s WHERE { ?s a oc:NormativeRule }"
+            }))
+            .expect("select");
+        assert_eq!(select["form"], "select");
+        assert_eq!(select["rows"].as_array().unwrap().len(), 1);
+        assert!(select["rows"][0][0].as_str().unwrap().contains("kn_rule"));
+        assert!(select["triples"].as_u64().unwrap() > 0);
+        assert!(text.contains("1 row(s)"));
+
+        let (ask, _) = catalog
+            .handle_graph_query(&json!({
+                "sparql": "ASK { ?s a oc:Skill }"
+            }))
+            .expect("ask");
+        assert_eq!(ask["form"], "ask");
+        assert_eq!(ask["boolean"], true);
+
+        for (query, keyword) in [
+            ("DELETE WHERE { ?s ?p ?o }", "DELETE"),
+            (
+                "SELECT * WHERE { SERVICE <http://x/sparql> { ?s ?p ?o } }",
+                "SERVICE",
+            ),
+            ("DESCRIBE <https://ontoskills.sh/ontology#x>", "DESCRIBE"),
+        ] {
+            let error = catalog
+                .handle_graph_query(&json!({ "sparql": query }))
+                .expect_err(keyword);
+            assert!(error.contains("[sparql_guard]"), "{error}");
+            assert!(error.contains(keyword), "{error}");
+        }
+    }
+
+    #[test]
+    fn graph_ids_are_deterministic_across_catalogs() {
+        let (_dir, first) = graph_catalog();
+        let (_dir2, second) = graph_catalog();
+        for node_type in ["section", "content", "workflow", "step", "knowledge_node"] {
+            let query = json!({ "op": "nodes", "type": node_type, "limit": 100 });
+            let (a, _) = first.handle_graph_tool(&query).expect("first");
+            let (b, _) = second.handle_graph_tool(&query).expect("second");
+            let ids_a: Vec<&str> = a["nodes"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter_map(|node| node["id"].as_str())
+                .collect();
+            let ids_b: Vec<&str> = b["nodes"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter_map(|node| node["id"].as_str())
+                .collect();
+            assert!(!ids_a.is_empty(), "{node_type}");
+            assert_eq!(ids_a, ids_b, "{node_type}");
+        }
+    }
+
+    #[test]
+    fn graph_tools_route_through_handle_tool_call() {
+        let (_dir, catalog) = graph_catalog();
+        let bm25 = Bm25Engine::from_catalog(&catalog).expect("bm25");
+        let response = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "graph",
+                "arguments": { "op": "nodes", "type": "knowledge_node", "limit": 10 }
+            }),
+        )
+        .expect("graph tool");
+        assert_eq!(response["isError"], false);
+        assert_eq!(response["structuredContent"]["count"], 2);
+        let query_response = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "graph_query",
+                "arguments": { "sparql": "ASK { ?s a oc:Skill }" }
+            }),
+        )
+        .expect("graph_query tool");
+        assert_eq!(query_response["structuredContent"]["boolean"], true);
     }
 }

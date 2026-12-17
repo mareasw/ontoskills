@@ -98,7 +98,7 @@ Every skill is extracted with:
 |-----------|----------|-------------|
 | **ontoskills** | CLI | User-facing installer and manager |
 | **OntoCore** | Python | Neuro-symbolic compiler: `SKILL.md` → OWL 2 ontology, document folders → cited claim graph |
-| **OntoMCP** | Rust | Local MCP server: `skill` tool plus `documents_ask` / `documents_claim` / `documents_query` over an in-memory SPARQL graph |
+| **OntoMCP** | Rust | Local MCP server: `skill` / `skill_query` / `graph` / `graph_query` for compiled skills plus `documents_ask` / `documents_claim` / `documents_query` over an in-memory SPARQL graph |
 | **OntoStore** | GitHub repo | Official compiled skill store |
 | `skills/` | Markdown | Human-authored source skills |
 | `ontoskills/` | Turtle | Compiled ontology artifacts |
