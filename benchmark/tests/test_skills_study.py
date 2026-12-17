@@ -41,6 +41,7 @@ from benchmark.tests.test_task_eval_analysis import (  # noqa: E402,F401
 from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
     test_acp_trial_accepts_mode_parameter,
     test_baseline_runner_uses_distinct_log_mode,
+    test_mcp_graph_nudge_points_at_graph_tools,
 )
 from benchmark.tests.test_task_eval_protocol import (  # noqa: E402,F401
     test_frozen_task_list_matches_hash_and_protocol,

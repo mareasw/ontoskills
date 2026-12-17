@@ -67,7 +67,9 @@ CI [-0.200, +0.067]) and it used **1.66×** the tokens and 1.18× the turns of
 traditional delivery. It fails both pre-registered conditions (non-inferiority
 at the -0.10 bound and token/turn reduction), so no task-success or efficiency
 claim is made for MCP; the 30-task harness also has disclosed verifier,
-provider-422 and timeout defects and material run-to-run drift.
+provider-422 and timeout defects and material run-to-run drift. A graph /
+programmatic-tool-calling follow-up for OntoMCP 1.4.0 is pre-registered in
+[`GRAPH_EVAL.md`](GRAPH_EVAL.md); its results are not yet collected.
 
 ## Reproduce
 

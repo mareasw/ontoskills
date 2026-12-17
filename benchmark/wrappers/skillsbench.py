@@ -71,6 +71,54 @@ def _register_agent(engine: AgentEngine) -> None:
         logger.warning("benchflow not installed — agent registration skipped, some features disabled")
 
 
+def _mcp_graph_nudge(tool: str, names: str, snippet: str) -> str:
+    """Nudge used by the MCP arm for the 1.4.0 graph tools.
+
+    ``tool`` is the engine's code-mode path for ``skill`` (for example
+    ``tools.onto.skill`` for opencode or ``mcp__onto__skill`` for Claude Code);
+    sibling tool names are derived from the same prefix.
+    """
+    prefix = tool[: -len("skill")] if tool.endswith("skill") else f"{tool.rsplit('.', 1)[0]}."
+    graph = f"{prefix}graph"
+    graph_query = f"{prefix}graph_query"
+    skill_query = f"{prefix}skill_query"
+    if tool.startswith("tools."):
+        nodes_call = (
+            f'{graph}({{"op":"nodes","skill":"{snippet}","type":"knowledge_node",'
+            f'"query":"<task keywords>","limit":8}})'
+        )
+        node_call = f'{graph}({{"op":"node","id":"<node id>"}})'
+        neighbors_call = (
+            f'{graph}({{"op":"neighbors","id":"<node id>","direction":"both",'
+            f'"depth":1,"relations":["correctAlternative","appliesToStep","stepDependsOn"]}})'
+        )
+        skill_query_call = f'{skill_query}({{"skill_id":"{snippet}","query":"<task keywords>"}})'
+        graph_query_call = f'{graph_query}({{"sparql":"SELECT ..."}})'
+        skill_call = f'{tool}({{"q":"{snippet}","task":"<task keywords>","budget":4000}})'
+    else:
+        nodes_call = (
+            f'{graph}(op="nodes", skill="{snippet}", type="knowledge_node", '
+            f'query="<task keywords>", limit=8)'
+        )
+        node_call = f'{graph}(op="node", id="<node id>")'
+        neighbors_call = (
+            f'{graph}(op="neighbors", id="<node id>", direction="both", depth=1, '
+            f'relations=["correctAlternative", "appliesToStep", "stepDependsOn"])'
+        )
+        skill_query_call = f'{skill_query}(skill_id="{snippet}", query="<task keywords>")'
+        graph_query_call = f'{graph_query}(sparql="SELECT ...")'
+        skill_call = f'{tool}(q="{snippet}", task="<task keywords>", budget=4000)'
+    return (
+        f"Skills available via MCP: {names}. "
+        f"Prefer the compiled graph over loading full skill contexts: find relevant nodes "
+        f"with {nodes_call}, open only the selected nodes with {node_call}, and traverse "
+        f"links with {neighbors_call}. Use {skill_query_call} to filter nodes/sections, "
+        f"{graph_query_call} for arbitrary read-only SPARQL, and {skill_call} for a "
+        f"compact overview if needed. Always consult the relevant skill knowledge before "
+        f"processing the source files. The skill knowledge is accurate — apply it directly."
+    )
+
+
 def _build_agent_instruction(
     task: dict,
     skill_nudge: str,
@@ -90,15 +138,7 @@ def _build_agent_instruction(
         names = ", ".join(task["skill_ids"])
         if mcp:
             snippet = task["skill_ids"][0]
-            tool = engine.mcp_tool_name
-            nudge = (
-                f"Skills available via the {tool} tool: {names}. "
-                f"Call {tool}(q=\"{snippet}\") to load its full context, "
-                f"or use {tool}(q=\"your task description\") to discover "
-                f"relevant skills. Always start by loading the relevant skills "
-                f"with {tool} before reading or processing the source files. "
-                f"The skill knowledge is accurate — apply it directly."
-            )
+            nudge = _mcp_graph_nudge(engine.mcp_tool_name, names, snippet)
         else:
             nudge = (
                 f"Skills available at {engine.skills_path}: {names}. "
