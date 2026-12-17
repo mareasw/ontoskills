@@ -10,7 +10,27 @@ permissions:
   contents: write
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag against core version
+        id: check
+        run: |
+          VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('core/pyproject.toml', 'rb'))['project']['version'])")
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.release.tag_name }}" = "v$VERSION" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping OntoCore release: tag ${{ github.event.release.tag_name }} does not match core version v$VERSION"
+          fi
+
   build-and-publish:
+    needs: guard
+    if: needs.guard.outputs.should_run == 'true'
     runs-on: ubuntu-latest
 
     steps:
