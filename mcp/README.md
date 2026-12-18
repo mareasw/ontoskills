@@ -74,7 +74,7 @@ Advertised by `tools/list` (all read-only, deterministic, with `outputSchema` an
 | Tool | Purpose |
 |------|---------|
 | `skill` | Find or load a skill by id or natural-language query: an exact id returns a compact execution-oriented context by default (`package_root`/files/scripts, task-ranked rules and examples, bounded by `budget`), `view: "full"` returns the legacy full object; otherwise BM25 keyword search (with optional semantic fallback) over the catalog |
-| `skill_query` | Filter a skill's knowledge nodes and/or sections by scope, optional BM25 query, kind, dimension, severity, applicable context, limit and section budget without loading the full skill context; returns `{count, nodes, scope, section_count, sections, chars}` |
+| `skill_query` | Filter a skill's knowledge nodes and sections (code examples, tables, workflow-step descriptions and bullet-item notes, including nested blocks) by scope, optional BM25 query, kind, dimension, severity, applicable context, limit and section budget without loading the full skill context; a non-empty `query` without explicit `scope` defaults to `all`, otherwise `nodes`. Returns `{count, nodes, scope, section_count, sections, chars}` |
 | `graph` | Read-only graph over compiled skills for programmatic tool calling: `op: "nodes"` lists lightweight filtered/BM25-ranked node references with pagination, `op: "node"` opens one node, `op: "edges"` lists typed edges, `op: "neighbors"` traverses edges by direction/relation/depth; node types include knowledge nodes, skills, sections, content blocks, workflows, steps, requirements and states, with deterministic ids |
 | `graph_query` | Read-only SPARQL `SELECT`/`ASK` over the compiled skill ontology (`oc:`, `dcterms:`, `skos:`, `prov:`, `rdf:`, `rdfs:`, `owl:`, `xsd:` bound); mutations, `DESCRIBE`/`CONSTRUCT` and `SERVICE` refused, answers capped at 2 000 rows and 2 s |
 | `documents_ask` | Answer a question from a compiled corpus of documents: cited claims in rank order, each with its verbatim quote, locator, score and verifier verdict, plus the documents cited and any cross-document tensions. `budget` caps the returned claim text in characters |
@@ -101,7 +101,7 @@ The default `skill` result is designed for agents and code-mode:
 }
 ```
 
-Pass `task` to rank nodes/sections with BM25 against the current task, `budget` to cap context characters, and `view: "full"` for the legacy full object. Omitted material stays reachable through `skill_query` (`scope`, `query`, `kind`, `dimension`, `severity_level`, `limit`, `budget`).
+Pass `task` to rank nodes/sections with BM25 against the current task, `budget` to cap context characters, and `view: "full"` for the legacy full object. Omitted material stays reachable through `skill_query` (`scope`, `query`, `kind`, `dimension`, `severity_level`, `limit`, `budget`); a non-empty `query` defaults to `scope: "all"` (nodes + sections), while a query without an explicit scope still includes sections. Section retrieval includes nested code/table blocks and workflow-step/bullet prose, not only blocks attached directly to a section.
 
 ### Graph and programmatic tool calling
 

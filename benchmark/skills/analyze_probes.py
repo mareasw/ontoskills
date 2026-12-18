@@ -218,8 +218,15 @@ def main() -> None:
     # Re-run probes through OntoMCP (shared clean-suite corpus).
     # ------------------------------------------------------------------
     variant_specs = {
+        # The frozen 2026-12-17 study called skill_query with the then-default
+        # scope (nodes). Pin it explicitly so replay stays identical after
+        # product defaults change; `query_default` measures the live default.
         "nodes_default": ("skill_query", lambda p: {
-            "skill_id": p["skill_id"], "query": p["query"], "budget": 3000,
+            "skill_id": p["skill_id"], "query": p["query"],
+            "scope": "nodes", "budget": 3000,
+        }),
+        "query_default": ("skill_query", lambda p: {
+            "skill_id": p["skill_id"], "query": p["query"],
         }),
         "sections_q_b3000": ("skill_query", lambda p: {
             "skill_id": p["skill_id"], "query": p["query"],
@@ -259,7 +266,8 @@ def main() -> None:
         }),
     }
     method_names = [
-        "skill_compact", "skill_compact_task", "nodes_default", "sections_q_b3000",
+        "skill_compact", "skill_compact_task", "nodes_default", "query_default",
+        "sections_q_b3000",
         "all_q_b3000", "all_q_b8000", "all_tokens_b8000", "sections_tokens_b8000",
         "all_limit100_b50000", "all_noquery_limit100_b50000", "nodes_limit100",
         "graph_nodes_q_limit12", "graph_nodes_q_limit100",

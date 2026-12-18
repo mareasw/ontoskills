@@ -124,7 +124,7 @@ OntoMCP 暴露七个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 
 ### `skill_query`
 
-无需加载完整技能即可过滤其知识节点和/或 section（代码示例与表格）。只读、确定性，结构化输出为 `{count, nodes, scope, section_count, sections, chars}`。
+无需加载完整技能即可过滤其知识节点和 section（代码示例、表格、工作流步骤描述与要点说明，含嵌套块）。只读、确定性，结构化输出为 `{count, nodes, scope, section_count, sections, chars}`。
 
 ```json
 {
@@ -139,7 +139,7 @@ OntoMCP 暴露七个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 | 参数 | 类型 | 描述 |
 |------|------|------|
 | `skill_id` | string | **必需。** 要查询的技能 id |
-| `scope` | string | `nodes`（默认）、`sections` 或 `all` |
+| `scope` | string | 存在非空 `query` 时默认 `all`，否则默认 `nodes`；显式 `nodes`、`sections` 或 `all` 均会遵循 |
 | `query` | string | 可选的自然语言 BM25 查询，用于对节点和 section 排序/筛选 |
 | `kind` | string | 节点类型（如 `NormativeRule`、`StrategicInsight`、`CodePattern`）；不区分大小写 |
 | `dimension` | string | 知识维度（如 `SecurityGuardrail`、`Observability`）；不区分大小写 |

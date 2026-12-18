@@ -388,3 +388,169 @@ fn catalog_resolves_short_id_with_local_precedence_and_exact_qualified_id() {
     assert_eq!(imported.qualified_id, "marea/office/xlsx");
     assert_eq!(imported.trust_tier, "verified");
 }
+
+fn write_nested_prose_ontology(root: &Path) {
+    let ttl = format!(
+        r#"
+@prefix oc: <{base}> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+oc:KnowledgeNode a rdfs:Class .
+oc:NormativeRule a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+
+oc:skill_nested a oc:Skill, oc:DeclarativeSkill ;
+    dcterms:identifier "nested-skill" ;
+    oc:nature "Nested content test skill" ;
+    oc:impartsKnowledge oc:kn_nested ;
+    oc:hasSection _:s1 ;
+    oc:hasWorkflow _:wf1 .
+
+oc:kn_nested a oc:NormativeRule ;
+    oc:directiveContent "node_rule_token always verifies outputs" ;
+    oc:severityLevel "HIGH" .
+
+_:s1 a oc:Section ;
+    oc:sectionTitle "Overview" ;
+    oc:sectionLevel 2 ;
+    oc:sectionOrder 1 ;
+    oc:hasContent _:direct_code, _:checklist .
+
+_:direct_code a oc:CodeExample ;
+    oc:blockType "code_block" ;
+    oc:codeContent "direct_code_token = 1" ;
+    oc:codeLanguage "python" ;
+    oc:contentOrder 1 .
+
+_:checklist a oc:BulletList ;
+    oc:blockType "bullet_list" ;
+    oc:contentOrder 2 ;
+    oc:hasItem _:item1 .
+
+_:item1 a oc:BulletItem ;
+    oc:blockType "bullet_item" ;
+    oc:itemText "bullet_item_rule_token do not skip validation" ;
+    oc:itemOrder 1 ;
+    oc:hasChild _:nested_bullet_code, _:nested_table .
+
+_:nested_bullet_code a oc:CodeExample ;
+    oc:blockType "code_block" ;
+    oc:codeContent "nested_bullet_code_token = 2" ;
+    oc:codeLanguage "python" ;
+    oc:contentOrder 3 .
+
+_:nested_table a oc:Table ;
+    oc:blockType "table" ;
+    oc:tableCaption "Nested table caption" ;
+    oc:tableMarkdown "| col | value |\n| --- | --- |\n| nested_table_cell | 3 |" ;
+    oc:contentOrder 4 .
+
+_:wf1 a oc:Workflow ;
+    oc:workflowId "outer-flow" ;
+    oc:workflowName "Outer workflow" ;
+    dcterms:description "Workflow description" ;
+    oc:hasStep _:step1 .
+
+_:step1 a oc:WorkflowStep ;
+    oc:stepId "step_a" ;
+    oc:stepOrder 2 ;
+    dcterms:description "workflow_step_rule_token only integrate when not saturated" ;
+    oc:hasChild _:nested_step_code .
+
+_:nested_step_code a oc:CodeExample ;
+    oc:blockType "code_block" ;
+    oc:codeContent "nested_step_code_token = 3" ;
+    oc:codeLanguage "python" ;
+    oc:contentOrder 5 .
+"#,
+        base = DEFAULT_BASE_URI
+    );
+    fs::create_dir_all(root).unwrap();
+    fs::write(root.join("index.ttl"), ttl).unwrap();
+}
+
+#[test]
+fn section_content_includes_nested_code_tables_bullets_and_workflow_prose() {
+    let dir = tempdir().unwrap();
+    write_nested_prose_ontology(dir.path());
+    let catalog = Catalog::load(dir.path()).unwrap();
+
+    let context = catalog.get_skill_context("nested-skill", true).unwrap();
+    let sections = &context.sections;
+
+    let expected = [
+        ("direct_code_token", "code_example"),
+        ("nested_bullet_code_token", "code_example"),
+        ("nested_table_cell", "table"),
+        ("bullet_item_rule_token", "bullet_item"),
+        ("workflow_step_rule_token", "workflow_step"),
+        ("nested_step_code_token", "code_example"),
+    ];
+    for (token, content_type) in expected {
+        let matches: Vec<&SectionContent> = sections
+            .iter()
+            .filter(|section| section.content.contains(token))
+            .collect();
+        assert_eq!(
+            matches.len(),
+            1,
+            "expected exactly one section containing {token}: {sections:?}"
+        );
+        assert_eq!(matches[0].content_type, content_type, "token {token}");
+    }
+
+    let nested_table = sections
+        .iter()
+        .find(|section| section.content.contains("nested_table_cell"))
+        .unwrap();
+    assert_eq!(
+        nested_table.section_title.as_deref(),
+        Some("Overview"),
+        "table inherits its section title"
+    );
+    assert!(
+        nested_table.content.starts_with("Nested table caption\n"),
+        "table caption is prepended: {:?}",
+        nested_table.content
+    );
+
+    let bullet = sections
+        .iter()
+        .find(|section| section.content.contains("bullet_item_rule_token"))
+        .unwrap();
+    assert_eq!(bullet.section_title.as_deref(), Some("Overview"));
+
+    let step_prose = sections
+        .iter()
+        .find(|section| section.content.contains("workflow_step_rule_token"))
+        .unwrap();
+    assert_eq!(
+        step_prose.section_title.as_deref(),
+        Some("Outer workflow — step step_a")
+    );
+
+    let step_code = sections
+        .iter()
+        .find(|section| section.content.contains("nested_step_code_token"))
+        .unwrap();
+    assert_eq!(
+        step_code.section_title.as_deref(),
+        Some("Outer workflow — step step_a")
+    );
+
+    // Deterministic ordering: a second load returns the identical sequence.
+    let second = Catalog::load(dir.path())
+        .unwrap()
+        .get_skill_context("nested-skill", true)
+        .unwrap();
+    let first_seq: Vec<_> = sections
+        .iter()
+        .map(|s| (s.content_type.clone(), s.section_title.clone(), s.content.clone()))
+        .collect();
+    let second_seq: Vec<_> = second
+        .sections
+        .iter()
+        .map(|s| (s.content_type.clone(), s.section_title.clone(), s.content.clone()))
+        .collect();
+    assert_eq!(first_seq, second_seq);
+}

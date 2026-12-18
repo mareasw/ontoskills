@@ -74,7 +74,7 @@ flowchart LR
 | 工具 | 用途 |
 |------|------|
 | `skill` | 按 id 或自然语言查询查找或加载技能：精确匹配 id 时默认返回紧凑的执行型上下文（包路径/文件/脚本、按 task 排序的规则与示例、受 budget 限制），`view: "full"` 返回旧版完整对象；否则在目录上执行 BM25 关键词搜索（可选语义回退） |
-| `skill_query` | 按 scope、可选 BM25 查询、kind、dimension、severity、适用上下文、limit 和 section 预算过滤技能的知识节点和/或 section，无需加载完整技能上下文；返回 `{count, nodes, scope, section_count, sections, chars}` |
+| `skill_query` | 按 scope、可选 BM25 查询、kind、dimension、severity、适用上下文、limit 和 section 预算过滤技能的知识节点和 section（代码示例、表格、工作流步骤描述与要点说明，含嵌套块），无需加载完整技能上下文；非空 `query` 且未显式指定 `scope` 时默认 `all`，否则默认 `nodes`。返回 `{count, nodes, scope, section_count, sections, chars}` |
 | `graph` | 面向程序化工具调用的编译技能只读图：`op: "nodes"` 列出轻量、可过滤/BM25 排序的节点引用并分页，`op: "node"` 打开单个节点，`op: "edges"` 列出带类型的边，`op: "neighbors"` 按方向/关系/深度遍历；节点类型含知识节点、技能、section、内容块、workflow、step、requirement 和 state，id 稳定确定 |
 | `graph_query` | 对编译后的技能本体执行只读 SPARQL `SELECT`/`ASK`（自动绑定 `oc:`、`dcterms:`、`skos:`、`prov:`、`rdf:`、`rdfs:`、`owl:`、`xsd:`）；写操作、`DESCRIBE`/`CONSTRUCT` 与 `SERVICE` 按关键字拒绝，答案上限 2 000 行、2 秒 |
 | `documents_ask` | 从编译后的文档语料回答一个问题：按排序返回带引用的声明，每条含逐字引文、定位信息、得分和校验结论，并列出所引文档和跨文档的数值冲突。`budget` 按字符数限制返回的声明文本 |
@@ -85,7 +85,7 @@ flowchart LR
 
 ### 紧凑技能视图
 
-默认的 `skill` 结果面向智能体与 code-mode：`view: "compact"`（`schema_version: 2`）包含 `skill` 元数据、`package`（根目录与文件清单，含脚本）、受 `budget` 限制的 `context`、`chars`、`truncated` 和节点/章节计数。传入 `task` 会用 BM25 对节点和章节按任务排序，`budget` 控制上下文字符上限（默认 8000，范围 512–50000），`view: "full"` 保留旧行为。被省略的内容可通过 `skill_query` 的 `scope`、`query`、`kind`、`dimension`、`severity_level`、`limit`、`budget` 取回。
+默认的 `skill` 结果面向智能体与 code-mode：`view: "compact"`（`schema_version: 2`）包含 `skill` 元数据、`package`（根目录与文件清单，含脚本）、受 `budget` 限制的 `context`、`chars`、`truncated` 和节点/章节计数。传入 `task` 会用 BM25 对节点和章节按任务排序，`budget` 控制上下文字符上限（默认 8000，范围 512–50000），`view: "full"` 保留旧行为。被省略的内容可通过 `skill_query` 的 `scope`、`query`、`kind`、`dimension`、`severity_level`、`limit`、`budget` 取回；非空 `query` 默认 `scope: "all"`，section 检索包含嵌套代码/表格块及工作流步骤、要点说明。
 
 ### 图与程序化工具调用
 

@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`skill_query` query default includes sections:** when a non-empty `query` is supplied without an explicit `scope`, `scope` now defaults to `all` (knowledge nodes + sections) instead of `nodes`; with no query it still defaults to `nodes`, and any explicit `scope` is respected. This makes natural-language queries find code blocks, tables, workflow-step descriptions and bullet-item notes without requiring every caller to pass `scope`. Tool schema/description updated.
+- **Section retrieval includes nested blocks and prose:** `skill`/`skill_query` section content now traverses `oc:hasChild`/`oc:hasItem` under `WorkflowStep` and `BulletItem` (nested `CodeExample`/`Table` blocks were previously invisible) and indexes `WorkflowStep.dcterms:description` (`content_type: "workflow_step"`) and `BulletItem.oc:itemText` (`content_type: "bullet_item"`) as searchable sections. Deterministic deduplication/order added. Compact text labels the section area `Examples & References:` and renders non-code prose types.
+
 ## [1.4.0] - 2026-12-17
 
 ### Added

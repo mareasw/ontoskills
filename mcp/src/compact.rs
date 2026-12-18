@@ -200,9 +200,8 @@ pub fn compact_context_with_query(
         }
     }
 
-    // Section tree content: code examples + reference tables only.
-    // Paragraphs and bullet lists are NOT included here because their
-    // content is already captured by knowledge nodes' directive_content.
+    // Section and prose content: code examples, reference tables, workflow
+    // step descriptions and bullet item text that are not covered by nodes.
     let sections = &ctx.sections;
     if !sections.is_empty() {
         let budget = crate::bm25_engine::SECTION_BUDGET_CHARS;
@@ -229,7 +228,7 @@ pub fn compact_context_with_query(
 
         if !selected_indices.is_empty() {
             lines.push(String::new());
-            lines.push("Examples & Reference Tables:".to_string());
+            lines.push("Examples & References:".to_string());
 
             for idx in &selected_indices {
                 let section = &sections[*idx];
@@ -247,6 +246,11 @@ pub fn compact_context_with_query(
                     lines.push("```".to_string());
                 } else if section.content_type == "table" {
                     // Table markdown is already formatted, render as-is.
+                    for line in section.content.lines() {
+                        lines.push(line.to_string());
+                    }
+                } else {
+                    // Workflow-step and bullet-item prose is rendered as written.
                     for line in section.content.lines() {
                         lines.push(line.to_string());
                     }
@@ -475,7 +479,7 @@ pub fn compact_context_budgeted(
     let sections_included = selected_sections.len();
     if !selected_sections.is_empty() {
         body.push(String::new());
-        body.push("Examples & Reference Tables:".to_string());
+        body.push("Examples & References:".to_string());
         for idx in selected_sections {
             if let Some(section) = sections.get(idx) {
                 body.extend(render_section_lines(section));
@@ -930,4 +934,65 @@ mod tests {
         assert!(result.contains("Node A content here"));
         assert!(result.contains("Node B content here"));
     }
+
+    #[test]
+    fn test_compact_context_renders_workflow_and_bullet_prose_sections() {
+        let ctx = SkillContextResult {
+            skill: SkillDetails {
+                id: "nested".to_string(),
+                qualified_id: "pkg/nested".to_string(),
+                package_id: "pkg".to_string(),
+                trust_tier: "local".to_string(),
+                version: None,
+                source: None,
+                aliases: vec![],
+                uri: String::new(),
+                skill_type: SkillType::Executable,
+                nature: "tool".to_string(),
+                genus: None,
+                differentia: Some("nested sections".to_string()),
+                intents: vec![],
+                requirements: vec![],
+                depends_on: vec![],
+                extends: vec![],
+                contradicts: vec![],
+                requires_state: vec![],
+                yields_state: vec![],
+                handles_failure: vec![],
+                generated_by: None,
+            },
+            payload: PayloadInfo {
+                skill_id: "nested".to_string(),
+                available: false,
+                executor: None,
+                code: None,
+                timeout: None,
+                safety_notes: vec![],
+            },
+            knowledge_nodes: vec![],
+            sections: vec![
+                SectionContent {
+                    content_type: "workflow_step".to_string(),
+                    section_title: Some("Outer workflow — step step_a".to_string()),
+                    content: "workflow_prose_token only integrate when not saturated".to_string(),
+                    language: None,
+                    section_order: Some(1),
+                },
+                SectionContent {
+                    content_type: "bullet_item".to_string(),
+                    section_title: Some("Overview".to_string()),
+                    content: "bullet_prose_token do not skip validation".to_string(),
+                    language: None,
+                    section_order: Some(2),
+                },
+            ],
+            include_inherited_knowledge: true,
+        };
+
+        let result = compact_context("nested", &ctx);
+        assert!(result.contains("Examples & References:"));
+        assert!(result.contains("workflow_prose_token only integrate when not saturated"));
+        assert!(result.contains("bullet_prose_token do not skip validation"));
+    }
+
 }

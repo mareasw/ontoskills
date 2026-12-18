@@ -39,6 +39,7 @@ def test_mcp_graph_nudge_points_at_graph_tools():
     assert 'tools.onto.graph({"op":"nodes","skill":"pdf"' in opencode
     assert 'tools.onto.graph({"op":"node","id":"<node id>"})' in opencode
     assert 'tools.onto.skill_query({"skill_id":"pdf"' in opencode
+    assert '"scope":"all"' in opencode
     assert 'tools.onto.graph_query({"sparql":"SELECT ..."})' in opencode
     assert "Always consult the relevant skill knowledge" in opencode
 
@@ -46,3 +47,4 @@ def test_mcp_graph_nudge_points_at_graph_tools():
     assert 'mcp__onto__graph(op="nodes", skill="pdf"' in claude
     assert "mcp__onto__graph_query(sparql=" in claude
     assert "mcp__onto__skill_query(skill_id=" in claude
+    assert 'scope="all"' in claude

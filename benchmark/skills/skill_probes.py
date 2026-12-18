@@ -340,9 +340,14 @@ def main() -> None:
 
                 probe_rows = []
                 for probe in probes:
+                    # Pin the 2026-12-17 study's original default scope explicitly:
+                    # when this study was frozen `scope` defaulted to "nodes".
+                    # Pin it so the raw results stay reproducible after the
+                    # product default changed for query-bearing calls.
                     response = client.tool("skill_query", {
                         "skill_id": identifier,
                         "query": probe["query"],
+                        "scope": "nodes",
                         "budget": args.budget,
                     })
                     hit_count = sum(

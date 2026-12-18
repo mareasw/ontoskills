@@ -124,7 +124,7 @@ No round-trips between search and context retrieval. When you only need a subset
 
 ### `skill_query`
 
-Filter a skill's knowledge nodes and/or sections (code examples and tables) without loading the whole skill. Read-only, deterministic, structured output `{count, nodes, scope, section_count, sections, chars}`.
+Filter a skill's knowledge nodes and sections (code examples, tables, workflow-step descriptions and bullet-item notes, including nested blocks) without loading the whole skill. Read-only, deterministic, structured output `{count, nodes, scope, section_count, sections, chars}`.
 
 ```json
 {
@@ -139,7 +139,7 @@ Filter a skill's knowledge nodes and/or sections (code examples and tables) with
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `skill_id` | string | **Required.** Skill id to query |
-| `scope` | string | `nodes` (default), `sections`, or `all` |
+| `scope` | string | `all` when `query` is present and non-empty, otherwise `nodes`; explicit `nodes`, `sections`, or `all` is respected |
 | `query` | string | Optional natural-language BM25 query to rank/select nodes and sections |
 | `kind` | string | Node kind (e.g. `NormativeRule`, `StrategicInsight`, `CodePattern`); case-insensitive |
 | `dimension` | string | Knowledge dimension (e.g. `SecurityGuardrail`, `Observability`); case-insensitive |
