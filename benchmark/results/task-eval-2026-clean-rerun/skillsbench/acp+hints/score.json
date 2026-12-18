@@ -1,0 +1,52 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.0,
+  "avg_reward": 0.0,
+  "tasks_passed": 0,
+  "tasks_partial": 0,
+  "tasks_failed": 5,
+  "total_tasks": 5,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "civ6-adjacency-optimizer",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "energy-unit-commitment",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "manufacturing-codebook-normalization",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "manufacturing-fjsp-optimization",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "paratransit-routing",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 5,
+    "attempts_counted": 5,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 1626227,
+    "missing_usage_attempts": 3,
+    "missing_cost_attempts": 5
+  }
+}

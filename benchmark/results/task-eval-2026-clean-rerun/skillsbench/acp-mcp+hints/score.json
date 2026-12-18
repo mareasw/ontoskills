@@ -1,0 +1,64 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.0,
+  "avg_reward": 0.0,
+  "tasks_passed": 0,
+  "tasks_partial": 0,
+  "tasks_failed": 7,
+  "total_tasks": 7,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "bike-rebalance",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "civ6-adjacency-optimizer",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "energy-unit-commitment",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "manufacturing-codebook-normalization",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "paratransit-routing",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "python-scala-translation",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "radar-vital-signs",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 7,
+    "attempts_counted": 7,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 387904,
+    "missing_usage_attempts": 6,
+    "missing_cost_attempts": 7
+  }
+}
