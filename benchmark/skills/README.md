@@ -78,6 +78,26 @@ it kept passes equal (17 vs 17) with 0.812× tokens. Full report:
 [`GRAPH_RESULTS.md`](GRAPH_RESULTS.md), raw artifacts in
 `benchmark/results/task-eval-2026-graph/`.
 
+A clean-suite follow-up ([`TRIAGE.md`](TRIAGE.md),
+[`CLEAN_TASK_EVAL.md`](CLEAN_TASK_EVAL.md), [`CLEAN_RESULTS.md`](CLEAN_RESULTS.md))
+triaged all 88 SkillsBench tasks, froze 34 clean tasks / 84 compiled skills
+and ran the three arms with OntoMCP 1.4.0. Run 1 and a pre-registered re-run
+of 19 timed-out arm-task pairs (agent `agent.timeout_sec`, `workers 1`) left
+`build_ok=false` / zero-step failures in baseline 6/34 (17.6 %), traditional
+3/34 (8.8 %) and MCP 6/34 (17.6 %). Under the >10 % infrastructure rule the
+run is **not publishable as a pass-rate or efficiency comparison** and no
+primary claim is made; exploratory overlay passes were baseline 14/34,
+traditional 23/34, MCP 22/34 (MCP-vs-traditional -0.029, 95 % CI
+[-0.147, +0.088]; tokens sum ratio 0.755, median 1.068; turns ratio 0.921),
+failing the pre-registered non-inferiority and median-token conditions anyway.
+The deterministic per-skill probes ([`SKILL_PROBES.md`](SKILL_PROBES.md), no
+model calls) resolved 84/84 skills and report median compact ratio 0.901,
+median anchor recall 0.959, probe recall 0.527 and attribution 83/84
+(skill search) / 84/84 (graph). Raw artifacts:
+`benchmark/results/oracle-triage-2026-12-17/`,
+`benchmark/results/task-eval-2026-clean/` and
+`benchmark/results/task-eval-2026-clean-rerun/`.
+
 ## Reproduce
 
 From the repository root, with OntoCore importable (for example

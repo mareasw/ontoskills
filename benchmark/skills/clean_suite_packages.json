@@ -1,0 +1,1199 @@
+{
+  "task_count": 34,
+  "skill_count": 84,
+  "tasks": [
+    {
+      "task_id": "adaptive-cruise-control",
+      "skills": [
+        {
+          "skill_dir": "csv-processing",
+          "identifier": "csv-processing",
+          "source_hash": "55d028e5d0c96af6c81ab4f5f0cb438b46b2f29702fd5284dcdee53d9fa177b7",
+          "ttl_sha256": "8a54c7da357b6f4090d355219b8d62f08384e438b617dc6744f889ffe8006fa1",
+          "intents_sha256": "5dae404fd0d7919a839fc271588be78eab44af51621c0d490c7850018dbc5a67",
+          "ttl_bytes": 9628,
+          "source_chars": 1819,
+          "assets": []
+        },
+        {
+          "skill_dir": "pid-controller",
+          "identifier": "pid-controller",
+          "source_hash": "5fd68b642eae58567ba0624307deb211779f884cd5ffed6f216fbe38b38248a5",
+          "ttl_sha256": "67dbda56d04140b3aeba50c75b3089a1f590ba04195e997ae414127b19fd0909",
+          "intents_sha256": "8b7cff6efd6d243df8bab0518bcaa1b1e25e6079b2ac4259838e3102c72b13b4",
+          "ttl_bytes": 16636,
+          "source_chars": 2690,
+          "assets": []
+        },
+        {
+          "skill_dir": "simulation-metrics",
+          "identifier": "simulation-metrics",
+          "source_hash": "a2daddc45bcf28ce5f3e0745f824542377c2c9c02bb0499336188664e404653d",
+          "ttl_sha256": "e68de9d57b90143637da8e9c995e5647a867c6fca6da00f4a181d8e62da10ad3",
+          "intents_sha256": "ffc829a33e0e867f3acd2257f315ae5911d4f7caa51f3a25deef17b97875806c",
+          "ttl_bytes": 11761,
+          "source_chars": 2157,
+          "assets": []
+        },
+        {
+          "skill_dir": "vehicle-dynamics",
+          "identifier": "vehicle-dynamics",
+          "source_hash": "85fa334604776b2eee0723df9057d9d120ac182d25fbaf622044641289cd96c8",
+          "ttl_sha256": "f267543d73efecc8d720b18a265f7518553c4b80c5186ccef0a43d36d0892504",
+          "intents_sha256": "666f9cb8e1ccc7b0738a50886c87ba634f74da5ff8bc2dbf0915bcb0fc462b05",
+          "ttl_bytes": 12893,
+          "source_chars": 2261,
+          "assets": []
+        },
+        {
+          "skill_dir": "yaml-config",
+          "identifier": "yaml-config",
+          "source_hash": "3c4c7e40911e12408359ee3efeafbc94fee3fc4cb4bd73a4366e32fd571a0973",
+          "ttl_sha256": "7f421eaa51b6f651cdff59777b8d94f7945cf925202f604d7dce0dae11411f66",
+          "intents_sha256": "411e275f7d452e48445f0eaeae6ecaae3a69b920894679184fe0187b8d4dbe17",
+          "ttl_bytes": 10690,
+          "source_chars": 1580,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "bike-rebalance",
+      "skills": [
+        {
+          "skill_dir": "geospatial-routing-data",
+          "identifier": "geospatial-routing-data",
+          "source_hash": "f2a80260a2210a80e95a64f769df0b2b04e079b070a96b65c83ba422e8fae0fc",
+          "ttl_sha256": "d4666cf92accd1e6b56e1389fb1fc3fb3e82e632ac7fb594a26dc9a49cdf4c8d",
+          "intents_sha256": "b9036963f520d26e816a9c4ad12c87e795ce902ede4bf500a89698bd3784239f",
+          "ttl_bytes": 30945,
+          "source_chars": 5879,
+          "assets": []
+        },
+        {
+          "skill_dir": "logistics-rules-to-optimization",
+          "identifier": "logistics-rules-to-optimization",
+          "source_hash": "998ee561d2121770215dca5a7915ba97aa0adae0bd16fb72aebf5d91e0591b4d",
+          "ttl_sha256": "d4dfa533e899d2eba8c397e852bcb8f9397bae2dc57beda862705260560d3ed6",
+          "intents_sha256": "19db6d737ad78a26ce4a7c3a2b5af8e675badbb9174980c6dcab41100d074c22",
+          "ttl_bytes": 34419,
+          "source_chars": 11015,
+          "assets": []
+        },
+        {
+          "skill_dir": "routing-subtour-elimination",
+          "identifier": "routing-subtour-elimination",
+          "source_hash": "866487f8865145cdb3b3db0b6b486c5f5f290a30f578f794633f6c0bc988c785",
+          "ttl_sha256": "ea72b6d767fd998fbf2cb2976af0e0709c53df1da20301b82b895c87dabef93b",
+          "intents_sha256": "cdb2cf6835772db0a9c8b3be7062c347658346aad3e9b4ba7e321a86dcd55f35",
+          "ttl_bytes": 36493,
+          "source_chars": 8701,
+          "assets": []
+        },
+        {
+          "skill_dir": "scip-opt",
+          "identifier": "scip-opt",
+          "source_hash": "bee3162aa59c1e3602e59ba432dad7ea227a99c6ee217647812a678373ca5752",
+          "ttl_sha256": "d018ae49ecd26b684bb1c7f7dbc25734886b64508d5732e00703faf8df8275f0",
+          "intents_sha256": "753884d59e452f45c601dfea418a29841eec2e7ef5d434a8a5fc8f46ee020f95",
+          "ttl_bytes": 28076,
+          "source_chars": 7101,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "civ6-adjacency-optimizer",
+      "skills": [
+        {
+          "skill_dir": "civ6lib",
+          "identifier": "civ6lib",
+          "source_hash": "560c12d3d0ab8c07d0ca682a77db9905d8f39cfe0688b451362f5efde554aeb8",
+          "ttl_sha256": "874a5621e4403edd2c00c017a314a1a6766313b46f2efb50a2f505ab91d1b384",
+          "intents_sha256": "117f77542f2740a504fae356e4b0645055a0ddc03acbe6ebd59278b768711801",
+          "ttl_bytes": 31130,
+          "source_chars": 6917,
+          "assets": [
+            "scripts/adjacency_rules.py",
+            "scripts/hex_utils.py",
+            "scripts/placement_rules.py"
+          ]
+        },
+        {
+          "skill_dir": "hex-grid-spatial",
+          "identifier": "hex-grid-spatial",
+          "source_hash": "1472dbcceb6b4813a24e0a7f356abd9a020ba9fd8e7cd2391b1a2e7d64b4de18",
+          "ttl_sha256": "f1641443e869476154a5b6b0586da63a40d34d407e5c301ea0e74b0bed70231d",
+          "intents_sha256": "539ced0b5936c808d58e296b64b5410c4f51a69397810bdb3648e87ef7ccc528",
+          "ttl_bytes": 11644,
+          "source_chars": 2757,
+          "assets": [
+            "scripts/hex_utils.py"
+          ]
+        },
+        {
+          "skill_dir": "map-optimization-strategy",
+          "identifier": "map-optimization-strategy",
+          "source_hash": "512076b0cb9cf0487c2f7f4cec1bc2d008e17c1bb8ad79f4d1fc0b895717f2f9",
+          "ttl_sha256": "1a5e792ca4f37391cb014be7bb5404219710f13754081029c593d75dd66995d8",
+          "intents_sha256": "69df09985150fea102355d6def4b51df6b870d8f35b60eb3e7768a64e54329c8",
+          "ttl_bytes": 19851,
+          "source_chars": 4446,
+          "assets": []
+        },
+        {
+          "skill_dir": "sqlite-map-parser",
+          "identifier": "sqlite-map-parser",
+          "source_hash": "8726a444f4f0ffbd06e48d7b83fa9871138b61f2382be8963df944076ebf4eca",
+          "ttl_sha256": "fda27e5384eeeebcee0ded5c73764ef573fdc9ca10412738d037f25b7ce3f898",
+          "intents_sha256": "4498f449d813e4c3930bfb99306599b4d229fcbfa962d4ae8a8edb5d494c0b8d",
+          "ttl_bytes": 18601,
+          "source_chars": 4160,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "dapt-intrusion-detection",
+      "skills": [
+        {
+          "skill_dir": "pcap-analysis",
+          "identifier": "pcap-analysis",
+          "source_hash": "e6a00fe03c559934cc673c769007b155af5cec33ee25b64f4994e0aaeb48f9f2",
+          "ttl_sha256": "1c2914e9f534d9ec94276427a424b46795ec5b1d157ed74bdfa19793ff863efd",
+          "intents_sha256": "0bf397da4429bc810df22971986dcf022b8656f9de0bce85301e62541d790399",
+          "ttl_bytes": 39593,
+          "source_chars": 15020,
+          "assets": [
+            "pcap_utils.py"
+          ]
+        },
+        {
+          "skill_dir": "threat-detection",
+          "identifier": "threat-detection",
+          "source_hash": "3578869701ece4c5c497b096872cb698d105ec6935734f48bdf560f276eb73ad",
+          "ttl_sha256": "9e87128f27c0d1a81cebf9ecab2faccdfa37e357fc61f395cc35aacf3b64eef6",
+          "intents_sha256": "dc457a923c54a6fd85bf7a575a52a7635649d550fb0a5c6c85c509da7872a32a",
+          "ttl_bytes": 17128,
+          "source_chars": 5136,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "data-to-d3",
+      "skills": [
+        {
+          "skill_dir": "d3-visualization",
+          "identifier": "d3js-visualization",
+          "source_hash": "edc77902ad2869918e0906a85a85d4f55706fc8183fc2a65dab769867594ce4a",
+          "ttl_sha256": "c6787a409a03d934e0d6793541b508268c6aa329a30cacf4cdf7c53dcab5f0c9",
+          "intents_sha256": "74d3ce6c3ac7e4d347d2c6ac81ee47f52cc24f0ba0d63280718bbd3fc64b6fc2",
+          "ttl_bytes": 32341,
+          "source_chars": 6204,
+          "assets": [
+            "scripts/bubble_chart_example.js",
+            "scripts/check_tooltip.js",
+            "scripts/interactive_table_example.js",
+            "scripts/tooltip_handler.js"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dialogue-parser",
+      "skills": [
+        {
+          "skill_dir": "dialogue_graph",
+          "identifier": "dialogue-graph",
+          "source_hash": "625418395d7ea4b587fdcb9ce34f74fc3390bbd23d6823744da8f7cf197aebd7",
+          "ttl_sha256": "83f2e56c8bfae2b6595bca89cccdaa01b4b432dcac2e232755ca858122d2583a",
+          "intents_sha256": "a949bf80c694d0ba77b08a2f695f1acda77115191538e03254185335bdaab9c8",
+          "ttl_bytes": 21369,
+          "source_chars": 2386,
+          "assets": [
+            "scripts/dialogue_graph.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "earthquake-plate-calculation",
+      "skills": [
+        {
+          "skill_dir": "geospatial-analysis",
+          "identifier": "geospatial-analysis",
+          "source_hash": "4bd9f969f845973fc18021a566e9c54518c6528069f9c32ca64af0234c330181",
+          "ttl_sha256": "acc8b3a42ec7244bed7db2d1486e1e9dcf91084c0cd88207745e30320ef0c62b",
+          "intents_sha256": "a8c8f1b1221dd82405c5994a45a73cb06ee8054dad3f9b51c6595e0ec1107efd",
+          "ttl_bytes": 25766,
+          "source_chars": 7543,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "econ-detrending-correlation",
+      "skills": [
+        {
+          "skill_dir": "timeseries-detrending",
+          "identifier": "timeseries-detrending",
+          "source_hash": "1ca3c23acd46c849219be9d75dc420811ef183ab9fb3fd25ff016f816ad7c614",
+          "ttl_sha256": "41006224f6727351a4a7b352828515cf76b41f36e27087bb763e8c290c7f61c9",
+          "intents_sha256": "12d0781f8c4996d10a9a774d748e6122a90aee2ba3ee71f8b38d9947a0670445",
+          "ttl_bytes": 22278,
+          "source_chars": 4658,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "energy-unit-commitment",
+      "skills": [
+        {
+          "skill_dir": "milp-solver-workflow",
+          "identifier": "milp-solver-workflow",
+          "source_hash": "f4ed2e6967a3fb46b979b36976e31b1df79b2d92ee6fc304839435848da65fad",
+          "ttl_sha256": "6c5367d9b147ad9c9aff9e18cd75953e89fe49084afbbdea469a6f64953bb665",
+          "intents_sha256": "c1a43b2ae3e1afb0bddd0b261e5695ad989be2c52e0bd389f33422af0d035f85",
+          "ttl_bytes": 26579,
+          "source_chars": 6563,
+          "assets": []
+        },
+        {
+          "skill_dir": "unit-commitment-data-modeling",
+          "identifier": "unit-commitment-data-modeling",
+          "source_hash": "0581a8438361af6f14a77111101611715480cd788eab1c93133b48d1781063ce",
+          "ttl_sha256": "570155a6a43c38bfe9daa151878c0141846cb79166b7a95c31b409537dab9191",
+          "intents_sha256": "fd63669787986577130228fd3dca49224530afe205aa5d815bd2ade9f78ed850",
+          "ttl_bytes": 33358,
+          "source_chars": 6924,
+          "assets": []
+        },
+        {
+          "skill_dir": "unit-commitment-operating-rules",
+          "identifier": "unit-commitment-operating-rules",
+          "source_hash": "e7738df299bd53d77d7002277e7cea9ce0232b89cfb06975b4a2decfda0d8ba5",
+          "ttl_sha256": "4a27ab3aabbb5fe2f9a4135692fcb7ae9d923ee90d013f3ac57635555797a98f",
+          "intents_sha256": "e8a56bb1457369ffebbf213189cdc6a5a96fc8b27e1d0d577d58c2cb58b64e73",
+          "ttl_bytes": 33779,
+          "source_chars": 8199,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "enterprise-information-search",
+      "skills": [
+        {
+          "skill_dir": "enterprise-artifact-search",
+          "identifier": "enterprise-artifact-search",
+          "source_hash": "fb001d86de41352696a66a361795231411397e96e963a5fc8f799feca81f8455",
+          "ttl_sha256": "fc3cbe8922a82ba9c07f4906ecdb9b434e9268a045d549a8889f4a608a3575ef",
+          "intents_sha256": "33d07b640040df296a632667178fa61bf7a2e5d4c045b131c90342e9a96d7b55",
+          "ttl_bytes": 51925,
+          "source_chars": 10126,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "exceltable-in-ppt",
+      "skills": [
+        {
+          "skill_dir": "pptx",
+          "identifier": "pptx",
+          "source_hash": "63146b012b579e5df695bc2765482bde0850c4aefd9ce882e5f649a617345250",
+          "ttl_sha256": "d8388ffd4dce9450f9ae9e43ffc1a393e9447dcbb37612c3c0217567fbf47374",
+          "intents_sha256": "ba7a4ab7bc914bda6d57ca879bdaded05f4b22ffe2d16a111af3447a4f6a4aac",
+          "ttl_bytes": 100060,
+          "source_chars": 25552,
+          "assets": [
+            "LICENSE.txt",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/pml.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/sml.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/wml.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/xml.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-digSig.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-relationships.xsd",
+            "ooxml/schemas/mce/mc.xsd",
+            "ooxml/schemas/microsoft/wml-2010.xsd",
+            "ooxml/schemas/microsoft/wml-2012.xsd",
+            "ooxml/schemas/microsoft/wml-2018.xsd",
+            "ooxml/schemas/microsoft/wml-cex-2018.xsd",
+            "ooxml/schemas/microsoft/wml-cid-2016.xsd",
+            "ooxml/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+            "ooxml/schemas/microsoft/wml-symex-2015.xsd",
+            "ooxml/scripts/pack.py",
+            "ooxml/scripts/unpack.py",
+            "ooxml/scripts/validate.py",
+            "ooxml/scripts/validation/__init__.py",
+            "ooxml/scripts/validation/base.py",
+            "ooxml/scripts/validation/docx.py",
+            "ooxml/scripts/validation/pptx.py",
+            "ooxml/scripts/validation/redlining.py",
+            "scripts/html2pptx.js",
+            "scripts/inventory.py",
+            "scripts/rearrange.py",
+            "scripts/replace.py",
+            "scripts/thumbnail.py"
+          ]
+        },
+        {
+          "skill_dir": "xlsx",
+          "identifier": "xlsx",
+          "source_hash": "086a922780dce1f8398b027f1a9d055c53b8dcd21b239d394d25853a57165c96",
+          "ttl_sha256": "4c66d8e5c5c91f55add611e2ef43faada671487f2503a25d651054d3e671a578",
+          "intents_sha256": "48c1bc06d0891fd3a2eecab77535a237f108716c9937bef997e3395d606faa13",
+          "ttl_bytes": 46949,
+          "source_chars": 10631,
+          "assets": [
+            "LICENSE.txt",
+            "recalc.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "exoplanet-detection-period",
+      "skills": [
+        {
+          "skill_dir": "box-least-squares",
+          "identifier": "box-least-squares",
+          "source_hash": "e6a3b17b0b31cc9d163836473b58148ee597c6aa03a69cd140c951ba1c489f86",
+          "ttl_sha256": "2c18a5fa0bf3f33cac788f56296319ccd615a49b5a7057cc086790ad35aca1a6",
+          "intents_sha256": "41472056d16743320065b78c540fe108005fdb396579fe3ae0124ddaeab5077c",
+          "ttl_bytes": 49252,
+          "source_chars": 10281,
+          "assets": []
+        },
+        {
+          "skill_dir": "exoplanet-workflows",
+          "identifier": "exoplanet-workflows",
+          "source_hash": "6e3ebc8407968eade65e39d0ad18446b1012da8dd71a78713e8f82ff05e525d6",
+          "ttl_sha256": "e65fdb853f8634714b2d239d36731abeffcca2690dd284285bc5890821aa68a4",
+          "intents_sha256": "28c092889225e9ba3be966cf532107cb325dd4c4108dd79c7982ce2b8379b2f7",
+          "ttl_bytes": 46714,
+          "source_chars": 6363,
+          "assets": []
+        },
+        {
+          "skill_dir": "light-curve-preprocessing",
+          "identifier": "light-curve-preprocessing",
+          "source_hash": "f6109ef5022fb07b156c0a0a6d575211f8340d38a8053dbdc4455689a57ceb67",
+          "ttl_sha256": "97f0676bc39f083b59c5db02e1dffb2b3a30c16e2c5187b0443ee3169e0e7d8b",
+          "intents_sha256": "20f7416542ee0e497ceba60a2100855e30734753497b79e51dbe7bfc85d6e16a",
+          "ttl_bytes": 26800,
+          "source_chars": 5511,
+          "assets": []
+        },
+        {
+          "skill_dir": "lomb-scargle-periodogram",
+          "identifier": "lomb-scargle-periodogram",
+          "source_hash": "04e8c4ffd4d9b2c391dd8348a2b529c31433a30ed45514fc1451a66948b79193",
+          "ttl_sha256": "b0fa4216477a0b3fee3d0eb1c7a3ffc9b355120b9446fbb1340af6ef0a92959c",
+          "intents_sha256": "ed8aebff64c607d2402f6198ed008be8f45c999965ad75944cc500b2f2a15764",
+          "ttl_bytes": 19191,
+          "source_chars": 3529,
+          "assets": []
+        },
+        {
+          "skill_dir": "transit-least-squares",
+          "identifier": "transit-least-squares",
+          "source_hash": "122c7a2fa1575345b3af1f7432953fbd09d063d78df0d3ae7cef4517c90b4325",
+          "ttl_sha256": "bb0edec2a3c2e1b615487538c9cb7bd3704ee4f5519c4b55ac1493e59920c51f",
+          "intents_sha256": "eedcaede4ceab4ae2f5e29bb831e7d17a257bdfd457b26016f75d79c3b7940f8",
+          "ttl_bytes": 36939,
+          "source_chars": 7895,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "glm-lake-mendota",
+      "skills": [
+        {
+          "skill_dir": "glm-basics",
+          "identifier": "glm-basics",
+          "source_hash": "5acb93c72d0b7b2ec088eadaaadabef8a66f7158934b682cad3c503aef153ea9",
+          "ttl_sha256": "e80e12b6b461b22ed5861e9fccbf20f745bf5c4b6ae1634ed048ca7218f07a0a",
+          "intents_sha256": "78b7c236fcfacd3cc38c432a655404c8f4af7b61f5bcf50b936687196f807554",
+          "ttl_bytes": 12945,
+          "source_chars": 2158,
+          "assets": []
+        },
+        {
+          "skill_dir": "glm-calibration",
+          "identifier": "glm-calibration",
+          "source_hash": "ae3bedce63df6947411e69a52e88a877e6ab6152b38ee5342db0c5ecd791a3a5",
+          "ttl_sha256": "f63464c2137367c54bd066d56ffb89e6044f37174c49c9353a0de558ef082c40",
+          "intents_sha256": "e11f200b6b112c1aa57e1f6d543865094adf67969843471c6747a42a7513c032",
+          "ttl_bytes": 14072,
+          "source_chars": 3144,
+          "assets": []
+        },
+        {
+          "skill_dir": "glm-output",
+          "identifier": "glm-output",
+          "source_hash": "222058b8e58212056ab7e06892e0467091459b50f0ff2336301bc88ebf1ffe52",
+          "ttl_sha256": "23cf607b748b40f0eaf61a0b308f7f897fb34149e8413d9397a3b6c5fa128f4f",
+          "intents_sha256": "d0572b611af159d63782ef372d148692fabe2cf22ecf8783c7b18bff8cfa4e50",
+          "ttl_bytes": 13144,
+          "source_chars": 4009,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "hvac-control",
+      "skills": [
+        {
+          "skill_dir": "excitation-signal-design",
+          "identifier": "excitation-signal-design",
+          "source_hash": "5d368c582c49ed3e8b4d43b8391773007626c50734312dc140a8c54d4d7a4b11",
+          "ttl_sha256": "01b0768371b753ce55d8186670974688f1b2b409a118b69a25393c263f87c4c0",
+          "intents_sha256": "a83bfe135aebd224083daba5dab6f97d57b05f0c687ed8976c23611e68f455ca",
+          "ttl_bytes": 14923,
+          "source_chars": 2569,
+          "assets": []
+        },
+        {
+          "skill_dir": "first-order-model-fitting",
+          "identifier": "first-order-model-fitting",
+          "source_hash": "e20cd9be569cf1486edc19569aa7c37d63f3f330132431fde60cdf5b6689bcc2",
+          "ttl_sha256": "ba6c870be497350a699d2054382e0855c991627d0202c76da88c24781f070f2e",
+          "intents_sha256": "378ff3a1cd0760e8a74230c9f9c28116bc14a211139703ee47b5d5ea57aa95eb",
+          "ttl_bytes": 16073,
+          "source_chars": 2606,
+          "assets": []
+        },
+        {
+          "skill_dir": "imc-tuning-rules",
+          "identifier": "imc-tuning-rules",
+          "source_hash": "05804c640af1746a209b90709e845adaa6a10dcb13b6dfe35036c8e4ad76b49a",
+          "ttl_sha256": "b34993500998ec97a4308ccfbf344873347a3a2b2382ae16e990d0f3f7aa27ae",
+          "intents_sha256": "d8b1aa3a0f3e470121e6e52a4edcffdcc7e5c2b986d8e70afdd4edb78ffa49e3",
+          "ttl_bytes": 17723,
+          "source_chars": 3613,
+          "assets": []
+        },
+        {
+          "skill_dir": "safety-interlocks",
+          "identifier": "safety-interlocks",
+          "source_hash": "a41cbe431d989720aa1012c32df694215185127804bed8d976f0bf2145bd20d7",
+          "ttl_sha256": "f6747611c30b8ef2e0e2dd240885fee29e6e8e0576a321df539d823d1343a733",
+          "intents_sha256": "68e587f79f87e50ac7d7831ba827ad87a5716650c1415fa5225a4e37e0d67d45",
+          "ttl_bytes": 15992,
+          "source_chars": 4114,
+          "assets": []
+        },
+        {
+          "skill_dir": "scipy-curve-fit",
+          "identifier": "scipy-curve-fit",
+          "source_hash": "eda4bf70a07c9fbbfb6268b981235db4a0639934e3bab22e255d6653eef6d546",
+          "ttl_sha256": "7045546f50375d70c190aac7288af137d0d33193379527b3c3948c289fef3265",
+          "intents_sha256": "eff09b8368fd0667d5c848e9a2a689855426ee9ffb93fadadc589a5a4dfe4157",
+          "ttl_bytes": 18038,
+          "source_chars": 4095,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "jax-computing-basics",
+      "skills": [
+        {
+          "skill_dir": "jax-skills",
+          "identifier": "jax-skills",
+          "source_hash": "65f27106eddaab2b1282edbf5d80734ee9016ad1dfbd205b914c2aee168fb7a7",
+          "ttl_sha256": "f59a4a7cb9eaf4463a8375210d76d7905394ebbce45eb24432d7f79fe129fe8d",
+          "intents_sha256": "f31505cae6b81b5902b9b463c6805433ba5da2376d127ea6815d4a3062f06570",
+          "ttl_bytes": 28217,
+          "source_chars": 4203,
+          "assets": [
+            "jax_grad.skill",
+            "jax_jit.skill",
+            "jax_load.skill",
+            "jax_map.skill",
+            "jax_reduce.skill",
+            "jax_save.skill",
+            "jax_scan.skill",
+            "jax_skills.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "lab-unit-harmonization",
+      "skills": [
+        {
+          "skill_dir": "lab-unit-harmonization",
+          "identifier": "lab-unit-harmonization",
+          "source_hash": "659d27c9b683772c225e4cfdc883bd902ecde9f2fe2448e857e33bf32d375f70",
+          "ttl_sha256": "dc06fd9c75480d23aea946a58f6849c66c12cc65dbf59f69546b03a0b9c66c99",
+          "intents_sha256": "02092974295592d96df236615553efc844fa299c7952a8efd751684c071676cb",
+          "ttl_bytes": 34177,
+          "source_chars": 10764,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "lake-warming-attribution",
+      "skills": [
+        {
+          "skill_dir": "contribution-analysis",
+          "identifier": "contribution-analysis",
+          "source_hash": "b0cd1935f65b96b2e10990da37da9174dd0aaba8bf15896479498646e01bf4f9",
+          "ttl_sha256": "3506dbfd20857411b77e311d519f5d6bf972e1a363b114a01c286fa23d5c052f",
+          "intents_sha256": "7fea45b4c39c1b424258638ee49e5b2d62c7955102ae2e593e7f797a13a8fb0e",
+          "ttl_bytes": 13516,
+          "source_chars": 2959,
+          "assets": []
+        },
+        {
+          "skill_dir": "meteorology-driver-classification",
+          "identifier": "meteorology-driver-classification",
+          "source_hash": "bd4464f4b20b6fc4ff8118ca3e95e31a3c77ca04ea06c7d6008e403e1c6153d7",
+          "ttl_sha256": "9a213b3b23280898d3feec8afa415e1dd480687081d92dab78c27e536751ba63",
+          "intents_sha256": "3c27d13b125cdb2b595983a4f246a7640f8290fd31ea9ab91a44a3c78831f167",
+          "ttl_bytes": 15881,
+          "source_chars": 1946,
+          "assets": []
+        },
+        {
+          "skill_dir": "pca-decomposition",
+          "identifier": "pca-decomposition",
+          "source_hash": "366916f4761d612254ee626b68cb970865461f4b80a85662288f3f7b37147118",
+          "ttl_sha256": "bbe50993616db1ab0f890f0babc16b99d312ef86c508e1169fc3aa73fd50abb0",
+          "intents_sha256": "cfe9012b9ac11fd20e8dd9ae75b37c37e3d14f2651bacaaf1ccddf0b09cd34e9",
+          "ttl_bytes": 18643,
+          "source_chars": 3961,
+          "assets": []
+        },
+        {
+          "skill_dir": "trend-analysis",
+          "identifier": "trend-analysis",
+          "source_hash": "c70ad1e8f7aaa18b3d541dfe0d6d50d12365831d99a3d50e5d6be27c467cf4d2",
+          "ttl_sha256": "4cd9a0238cf4cc905dbb2f69b89aa3f4a54bbc7b51e67dc8795988ec4bd34a0c",
+          "intents_sha256": "6120804ff1433be7d520c522989ecc16762c0d9877ea9229fb6759261e6663a0",
+          "ttl_bytes": 13661,
+          "source_chars": 2788,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "manufacturing-codebook-normalization",
+      "skills": [
+        {
+          "skill_dir": "manufacturing-failure-reason-codebook-normalization",
+          "identifier": "manufacturing-failure-reason-codebook-normalization",
+          "source_hash": "6ead17b3c3ed896edce0e0a05098b8003fd260b217f25629df75d7872725858e",
+          "ttl_sha256": "49a218bf4fa5df39282e512b4e955af90171925f22c65d46e3de84727e57aefb",
+          "intents_sha256": "aca8c802059da273b44a99f04bfeaa3f4395752b0213985c908043b85c153d8f",
+          "ttl_bytes": 16730,
+          "source_chars": 4475,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "manufacturing-fjsp-optimization",
+      "skills": [
+        {
+          "skill_dir": "fjsp-baseline-repair-with-downtime-and-policy",
+          "identifier": "fjsp-baseline-repair-with-downtime-and-policy",
+          "source_hash": "9a30f5dd8e4ea9c30e19d9c52cba202dd7fed06b1d9216c5e26230e5f3798cc1",
+          "ttl_sha256": "ef59dbb466602e76abf6ce88fa382ac3daffcdc21e098312a8cba859b600dcb6",
+          "intents_sha256": "8369aa3754bcf583ee2a18af8b17f7735388afee3ddb9d111b3d0eb21389da13",
+          "ttl_bytes": 16975,
+          "source_chars": 4824,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "mars-clouds-clustering",
+      "skills": [
+        {
+          "skill_dir": "custom-distance-metrics",
+          "identifier": "custom-distance-metrics",
+          "source_hash": "548b4bc6f93b0ea8c61be81f1a919662f376d496c66876cba2b6075cdda6e078",
+          "ttl_sha256": "0dd5a7200faba8849b8c49c467c1848e2180feffe14d367abe1edc8d5fba59ac",
+          "intents_sha256": "d62e8daa9621429ddf75f9b58980c3b7f437e25bdb3bb30a9ae6f88e654566e3",
+          "ttl_bytes": 9832,
+          "source_chars": 2696,
+          "assets": []
+        },
+        {
+          "skill_dir": "parallel-processing",
+          "identifier": "parallel-processing",
+          "source_hash": "a27d932c5c60ac6a7a9dc7b27ae4c73349d9cd7041a8457cc6fde39d9487cb0c",
+          "ttl_sha256": "b64d63304194fb30e491c3d3b25f792e257c6d9532ebc670b70c6451490c2ae3",
+          "intents_sha256": "10c03db6c951323499b3bf930e29742af3a7fd2e0671f20bcde5e0f21ea93acb",
+          "ttl_bytes": 11414,
+          "source_chars": 2042,
+          "assets": []
+        },
+        {
+          "skill_dir": "pareto-optimization",
+          "identifier": "pareto-optimization",
+          "source_hash": "c8bd427537e4c9332e0eef8125350ec3f0ccf849c0db43d28babedf874807209",
+          "ttl_sha256": "ced94fab69543f9bd7f27a72ecb2655a997d64a75d48c8836069ce8fd6acc260",
+          "intents_sha256": "4852c0f54c5b866d99b94f59a5d8263367be4ec7487a48c3cb6f620890fa38b1",
+          "ttl_bytes": 13410,
+          "source_chars": 4166,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "offer-letter-generator",
+      "skills": [
+        {
+          "skill_dir": "docx",
+          "identifier": "docx",
+          "source_hash": "43a42dcf6f8bdbcd1718c038bc0ddc71aa88f5503dcbeb8c7719d54d521e0e65",
+          "ttl_sha256": "f49121a0d2fd8ba8a1b144daa2ac252c54e98ba91ce0e41e3d92e600fc997cd6",
+          "intents_sha256": "e298dfe26b75dd9976f1edaf8a4f88a4375776da38b5ae477a1a2926b2fb1348",
+          "ttl_bytes": 20873,
+          "source_chars": 7869,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "paratransit-routing",
+      "skills": [
+        {
+          "skill_dir": "ortools-pickup-delivery-routing",
+          "identifier": "ortools-pickup-delivery-routing",
+          "source_hash": "de926360bd330f455f52c529ca1cb7ffcaeda0cf20b4c55c5c2ce106f8c10dd2",
+          "ttl_sha256": "7b631b5bbf1a5471d1ccbfb03290fb18c96a5ec63d88205c80d60f055d60c2b5",
+          "intents_sha256": "428531401c62b2ebad8b464d5a9c833c7bff336913094255ceff59185c1b3b1c",
+          "ttl_bytes": 29153,
+          "source_chars": 7920,
+          "assets": []
+        },
+        {
+          "skill_dir": "ortools-routing-modeling",
+          "identifier": "ortools-routing-modeling",
+          "source_hash": "12d0c193bf657bdb027f81477db443dbcc641016c115a27dfe25037ed647d695",
+          "ttl_sha256": "d66b61343c93d678641786549b3324773086e867da57f42f05fe8f475e0e4398",
+          "intents_sha256": "e7b126f596a1a28f30bded4bb57672b82183cc2ec1b3dcbfb1ae59f05c7d84e3",
+          "ttl_bytes": 28027,
+          "source_chars": 11200,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "pdf-excel-diff",
+      "skills": [
+        {
+          "skill_dir": "pdf",
+          "identifier": "pdf",
+          "source_hash": "f91008c524f6ff5c7a158bd635ef4b578aa578bdbe7ff0403adae12257f8c59e",
+          "ttl_sha256": "fb3589ac69983accb67cfa90d2b4d2808d29ca324a36ba37bc598fc7b9cf2409",
+          "intents_sha256": "dbaba538e0e4fbc3940e7d54f7b4762582129dbe59b6ae5e7315511d04e50605",
+          "ttl_bytes": 29731,
+          "source_chars": 7068,
+          "assets": [
+            "LICENSE.txt",
+            "scripts/check_bounding_boxes.py",
+            "scripts/check_bounding_boxes_test.py",
+            "scripts/check_fillable_fields.py",
+            "scripts/convert_pdf_to_images.py",
+            "scripts/create_validation_image.py",
+            "scripts/extract_form_field_info.py",
+            "scripts/fill_fillable_fields.py",
+            "scripts/fill_pdf_form_with_annotations.py"
+          ]
+        },
+        {
+          "skill_dir": "xlsx",
+          "identifier": "xlsx",
+          "source_hash": "511b3815068048886fcde150f84957e9511dbac0c6cfd804745d0ea5de7266bd",
+          "ttl_sha256": "7888be6f5d04d2b6cd45382ec23c7709114d0ba915825200e86e2c529eede750",
+          "intents_sha256": "2dd9e340960cbc8f58e68b5ac506b6ed1224248fb66f8c6872ba5560637497b1",
+          "ttl_bytes": 43701,
+          "source_chars": 10631,
+          "assets": [
+            "LICENSE.txt",
+            "recalc.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "pptx-reference-formatting",
+      "skills": [
+        {
+          "skill_dir": "pptx",
+          "identifier": "pptx",
+          "source_hash": "a5abd72c662aaf766353c3906182f8e26a66a4be2b0408c1f1a79650d369f11e",
+          "ttl_sha256": "b41d66327cdbe8543e3cbc7ae03c9854135bbc109bb711fcb8ef84f791c5b318",
+          "intents_sha256": "9e61b6935b21bf48c017b027109559351da5bda13d7578460c76cea91a52fca6",
+          "ttl_bytes": 96084,
+          "source_chars": 25552,
+          "assets": [
+            "LICENSE.txt",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/pml.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/sml.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/wml.xsd",
+            "ooxml/schemas/ISO-IEC29500-4_2016/xml.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-digSig.xsd",
+            "ooxml/schemas/ecma/fouth-edition/opc-relationships.xsd",
+            "ooxml/schemas/mce/mc.xsd",
+            "ooxml/schemas/microsoft/wml-2010.xsd",
+            "ooxml/schemas/microsoft/wml-2012.xsd",
+            "ooxml/schemas/microsoft/wml-2018.xsd",
+            "ooxml/schemas/microsoft/wml-cex-2018.xsd",
+            "ooxml/schemas/microsoft/wml-cid-2016.xsd",
+            "ooxml/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+            "ooxml/schemas/microsoft/wml-symex-2015.xsd",
+            "ooxml/scripts/pack.py",
+            "ooxml/scripts/unpack.py",
+            "ooxml/scripts/validate.py",
+            "ooxml/scripts/validation/__init__.py",
+            "ooxml/scripts/validation/base.py",
+            "ooxml/scripts/validation/docx.py",
+            "ooxml/scripts/validation/pptx.py",
+            "ooxml/scripts/validation/redlining.py",
+            "scripts/html2pptx.js",
+            "scripts/inventory.py",
+            "scripts/rearrange.py",
+            "scripts/replace.py",
+            "scripts/thumbnail.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "protein-expression-analysis",
+      "skills": [
+        {
+          "skill_dir": "xlsx",
+          "identifier": "xlsx",
+          "source_hash": "511b3815068048886fcde150f84957e9511dbac0c6cfd804745d0ea5de7266bd",
+          "ttl_sha256": "4589f64629faf73b8564c3750004a3fbc21b7a3ae9adc0318797e29d9cc6e2ac",
+          "intents_sha256": "3dec3ad0b9d5cb831fa8d78b78b8d1a2a3865d2684599ba9e2b22b73ef2e6d47",
+          "ttl_bytes": 48303,
+          "source_chars": 10631,
+          "assets": [
+            "LICENSE.txt",
+            "recalc.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "python-scala-translation",
+      "skills": [
+        {
+          "skill_dir": "python-scala-collections",
+          "identifier": "python-scala-collections",
+          "source_hash": "feb0d23de9eead60ca1ddf6eadf15f81e3bad88cffe839459ce5ffd192eb3d26",
+          "ttl_sha256": "1bbdc3bd3301e2da5f21db22615bd5953c61e6520fad41c3e1d42ecb8bce2bc1",
+          "intents_sha256": "0629da61f0c6d6b16da6782bbfbe5df4d28aae02087db12a75104381fb78701a",
+          "ttl_bytes": 26071,
+          "source_chars": 6394,
+          "assets": []
+        },
+        {
+          "skill_dir": "python-scala-functional",
+          "identifier": "python-scala-functional",
+          "source_hash": "70bea7309b0c37fea5cb495488cd27c217040c80d111e45e37f96e146cdafc79",
+          "ttl_sha256": "f5f192f54544465cfadd54d048281da2380f0dd1edeb1e3619ebb16fd6121d27",
+          "intents_sha256": "69f8a383addaaf70b861d97e804bdf0ef9e1690a9cf4bba38c2dc9f5c7118c99",
+          "ttl_bytes": 22992,
+          "source_chars": 7983,
+          "assets": []
+        },
+        {
+          "skill_dir": "python-scala-idioms",
+          "identifier": "python-scala-idioms",
+          "source_hash": "7a81f13422fe4612220fe17870aa76ae803acd15c08236c5ca6664dd7adb123d",
+          "ttl_sha256": "148919e387c364a35ba92eafca0db26934777f8b2fb0b8dfd69d395399dd75f6",
+          "intents_sha256": "06d32b24206c0b0df54344e0f30dfc0ac286e76e928c2f8bc867bac5096a25af",
+          "ttl_bytes": 25010,
+          "source_chars": 7510,
+          "assets": []
+        },
+        {
+          "skill_dir": "python-scala-libraries",
+          "identifier": "python-scala-libraries",
+          "source_hash": "d78f9cdd8560d3063c74e2b5d0000e8dbd6f2a347fd6361a4b09863150436276",
+          "ttl_sha256": "403ef34091a1d7ba02dc8d715cd0f89a6ff6a3f94e99288b070688f2e0853799",
+          "intents_sha256": "a94969dffc2759e076011d4716bd80e25919aabac91525ba4478876fa99b8e73",
+          "ttl_bytes": 22493,
+          "source_chars": 8947,
+          "assets": []
+        },
+        {
+          "skill_dir": "python-scala-oop",
+          "identifier": "python-scala-oop",
+          "source_hash": "8843ece108c9dce6c11786a187396da082638fbc657615af2a1e68b7a6523948",
+          "ttl_sha256": "e8bc25fbd6c066daaa44d2ddb0afb795e94662058362d5e04bbba087cfce4720",
+          "intents_sha256": "dd164fdfbd9240219911f95b641c1aae238d93843ad2791cd794834f03cd2123",
+          "ttl_bytes": 20449,
+          "source_chars": 7605,
+          "assets": []
+        },
+        {
+          "skill_dir": "python-scala-syntax-mapping",
+          "identifier": "python-scala-syntax-mapping",
+          "source_hash": "153b40821553cfcec83c7f8b4d9b7b4e0e0a986cc5b019b11aa5d09930cccf60",
+          "ttl_sha256": "954d1ae29676407dc8763c7b3d08af807e7ecf32cddac0be701640f952006c01",
+          "intents_sha256": "8f9e3c75fb6c99ec9408b0d49d3ab87bde4d838ea3cf6e0cc705bea143825855",
+          "ttl_bytes": 15604,
+          "source_chars": 4050,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "radar-vital-signs",
+      "skills": [
+        {
+          "skill_dir": "radar-signal-processing",
+          "identifier": "radar-signal-processing",
+          "source_hash": "3a8a01924c79bfa8c7cb796034fe82928a130f6ba5616fe6bb3c91b3b2afdc96",
+          "ttl_sha256": "fce00b3bdf324454738e45760fdadd937a0aaa75cc3ecb18660a3bfb5901b744",
+          "intents_sha256": "fc4ab68647e109bcb937ecb25cc6e54ddcd6a85e343a414be9cf5857dabb79ea",
+          "ttl_bytes": 20159,
+          "source_chars": 2353,
+          "assets": []
+        },
+        {
+          "skill_dir": "radar-vital-signs",
+          "identifier": "radar-vital-signs",
+          "source_hash": "0a6f9fc23c8b17ff396b33c013ef363f8f24b89daa081c8a87d96cb92d2ac9c0",
+          "ttl_sha256": "c149fa4db3dddfdabff8a8220727d0caacdfd3f38fdc5f742f04494d79eb8851",
+          "intents_sha256": "c07db03b300d39336f29d4322572fe3916f5b1c1b5cc243768b8c436748fab81",
+          "ttl_bytes": 22456,
+          "source_chars": 6336,
+          "assets": []
+        },
+        {
+          "skill_dir": "vital-sign-extraction",
+          "identifier": "vital-sign-extraction",
+          "source_hash": "d6d2d06a70eb2449c62a690fc010b85f1706f5c128357ece3641080fbbbbe593",
+          "ttl_sha256": "a635df83a1aa6e7b6629571027768fda040fb6d6a46fa3b1917dc1e37bffa820",
+          "intents_sha256": "dfaeafe5815a4ae9299499636e5527b563011eea9ffae22fad3e41107e3de131",
+          "ttl_bytes": 19521,
+          "source_chars": 3742,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "sec-financial-report",
+      "skills": [
+        {
+          "skill_dir": "13f-analyzer",
+          "identifier": "13f-analyzer",
+          "source_hash": "052b127ddcbf984bbce51b8b401212a2bca6a940e52ded8db9b2f069c2beb2d8",
+          "ttl_sha256": "3a75e6a996e1983bb7fffa8de6951e3b01411ee209135317d64753198046fb74",
+          "intents_sha256": "7760c67cdd4010e101799c31b17a337a9accd3485f59346743a7207aa602b6ba",
+          "ttl_bytes": 9652,
+          "source_chars": 1340,
+          "assets": [
+            "scripts/holding_analysis.py",
+            "scripts/one_fund_analysis.py"
+          ]
+        },
+        {
+          "skill_dir": "fuzzy-name-search",
+          "identifier": "fuzzy-name-search",
+          "source_hash": "20106afd1bb89cc153b8e39043a11db1b85823ee7c48975728c31285be3b0d41",
+          "ttl_sha256": "b8f1e31862873a5b5c0850dc9e5cc71056d0e6dd8edc9b65fb1cd44866208f0d",
+          "intents_sha256": "64778f1f27f271d7f5060a53d2d3e84b35ea6eb68c29f2d57079929c2bedabaf",
+          "ttl_bytes": 11654,
+          "source_chars": 2383,
+          "assets": [
+            "scripts/search_fund.py",
+            "scripts/search_stock_cusip.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "software-dependency-audit",
+      "skills": [
+        {
+          "skill_dir": "cvss-score-extraction",
+          "identifier": "cvss-score-extraction",
+          "source_hash": "418c3fc3c08d04e1d8114158cf1d50097baced3712d54dcf481e4b5c34018251",
+          "ttl_sha256": "ba75ad8340f62d5c4795330581e135fad452c5bfb06a991654f0dd709c1fceba",
+          "intents_sha256": "598d1880be9440828fd39817fb504a31bbae0242e3efeb4aced6f988059f72d8",
+          "ttl_bytes": 31574,
+          "source_chars": 9163,
+          "assets": []
+        },
+        {
+          "skill_dir": "trivy-offline-vulnerability-scanning",
+          "identifier": "trivy-offline-vulnerability-scanning",
+          "source_hash": "75cd76db7750ca2156db36cb9f5f7ccac0abfd61c82af2d3a95cc3f5427b7cd2",
+          "ttl_sha256": "0f9f956da4e4b8bc7cd7f40d5d242e131410cacd2c4072e4749523a6bff1dfd6",
+          "intents_sha256": "b80df2f395401c2c06fb8f22ddcd28b2ef9aa930b69f86bb73b317b2dc3bf5c9",
+          "ttl_bytes": 28925,
+          "source_chars": 7180,
+          "assets": []
+        },
+        {
+          "skill_dir": "vulnerability-csv-reporting",
+          "identifier": "vulnerability-csv-reporting",
+          "source_hash": "51290b23c90bede7066e3a82e19b4037476a7fad375bed4e17bec502507f09fc",
+          "ttl_sha256": "efbb22fcda4016811f494b747860df9db9f1cf0a2a389939586e73664e3bcb56",
+          "intents_sha256": "e54b572d5f391171b6324491f1af1fb877835d39877a78a3b674f223544d42c6",
+          "ttl_bytes": 39640,
+          "source_chars": 12202,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "spring-boot-jakarta-migration",
+      "skills": [
+        {
+          "skill_dir": "hibernate-upgrade",
+          "identifier": "hibernate-upgrade",
+          "source_hash": "35270b4869e27612d4fb4fce9730c4201267206724fdf3cad5a46267c65d4f45",
+          "ttl_sha256": "665a6622b04e0bc2d2b4b96317363d59fb4d044097c554ee4662c1c96a12c533",
+          "intents_sha256": "60bb2944fbfcd6bac59892377b1a2ea30cfadb9e972e036e6eb83a892c5e9771",
+          "ttl_bytes": 31445,
+          "source_chars": 7507,
+          "assets": []
+        },
+        {
+          "skill_dir": "jakarta-namespace",
+          "identifier": "jakarta-namespace",
+          "source_hash": "f8efbaac74dcac0056cad8ab37f3abb4593b07b1d5711c9dcf70a5679fb21927",
+          "ttl_sha256": "e5250d7f50344bdeeadb35d7bd40930ad604a5e22dd0e4fcd3435da2d9795e2b",
+          "intents_sha256": "6ab434df98236934367db16effe61d88d297bc9c12efc1a748945ee07995444f",
+          "ttl_bytes": 28252,
+          "source_chars": 7656,
+          "assets": []
+        },
+        {
+          "skill_dir": "restclient-migration",
+          "identifier": "restclient-migration",
+          "source_hash": "1bff104659d041a9fb6d1e26e2d123763b3a8a7d0f5aec7cce8d607b10621266",
+          "ttl_sha256": "e7856f6c4f8d8e265607cc1953d70cebce107c7e7690ad75f20156f45fd98e2d",
+          "intents_sha256": "3a8dc168f89ee7972c299c733b20fe84f8570d71f5df6de49245431a929d8562",
+          "ttl_bytes": 25759,
+          "source_chars": 8515,
+          "assets": []
+        },
+        {
+          "skill_dir": "spring-boot-migration",
+          "identifier": "spring-boot-migration",
+          "source_hash": "edbd57afa1ecaf67647e64b0bb7a6ef332f18f0acaf6f7126e8bc42b54336e80",
+          "ttl_sha256": "51630df233299844b6ae8f716f47c6289c94c42b4b63218b8139e3cb39a2ae07",
+          "intents_sha256": "d76cd0f8cb327074d9fe8c46873a92a43d14f87312ca6e9355bac920142d9ed3",
+          "ttl_bytes": 34401,
+          "source_chars": 8735,
+          "assets": []
+        },
+        {
+          "skill_dir": "spring-security-6",
+          "identifier": "spring-security-6",
+          "source_hash": "39d8f3fd7a202e84e35dc91c69ac5b92a7d7d7dda9bdf149f185d7260846bf7b",
+          "ttl_sha256": "1e7997aabcbcc182b50a5259faa271b2c5d6391dc03bbfa548b055a842ca80dc",
+          "intents_sha256": "430f7321ae652860e6fd74ec5f9a84de0573e1c2e256b4d3bbc35c50ec4582ed",
+          "ttl_bytes": 37756,
+          "source_chars": 12988,
+          "assets": []
+        }
+      ]
+    },
+    {
+      "task_id": "taxonomy-tree-merge",
+      "skills": [
+        {
+          "skill_dir": "hierarchical-taxonomy-clustering",
+          "identifier": "hierarchical-taxonomy-clustering",
+          "source_hash": "58c1268ff8cd244280feff5f6e9d6185ba4efcee6af1f6381f0259cf2115423d",
+          "ttl_sha256": "6cfe0633919630b0dc39bdea9692968b63647b06335984b39a19a148ff51f534",
+          "intents_sha256": "abc11d16941909d4b63afbb0d807bdabfec2369f430c2cbbee81a45d6189caa3",
+          "ttl_bytes": 26956,
+          "source_chars": 3936,
+          "assets": [
+            "scripts/pipeline.py",
+            "scripts/step1_preprocessing_and_merge.py",
+            "scripts/step2_weighted_embedding_generation.py",
+            "scripts/step3_recursive_clustering_naming.py",
+            "scripts/step4_result_assignments.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "travel-planning",
+      "skills": [
+        {
+          "skill_dir": "search-accommodations",
+          "identifier": "search-accommodations",
+          "source_hash": "4faa1d5612e04d206fdeab409c2431c80f1ad431fe91c8273ec71de6798c490b",
+          "ttl_sha256": "65b872141692b6e1a039c5056a0886f83eab71182be5afc225a8a48990eb113f",
+          "intents_sha256": "9a5a7f999674065b06e5b597b17f71101857a17f450b4c945f4a8074536d7489",
+          "ttl_bytes": 5375,
+          "source_chars": 515,
+          "assets": [
+            "scripts/search_accommodations.py"
+          ]
+        },
+        {
+          "skill_dir": "search-attractions",
+          "identifier": "search-attractions",
+          "source_hash": "d9b6d4f05dbba8793a4656ce39833379b45d9be6cc6b2bac9cd474cf91701867",
+          "ttl_sha256": "be7877a4aca54c36f2ffe74e2bae8ca315b27e14097e52466cd0c1341a95cbb3",
+          "intents_sha256": "7e2929a4c0aa73b4f9427627790ae60d798b1ae6d45e269003b40a6ccd307c80",
+          "ttl_bytes": 7817,
+          "source_chars": 451,
+          "assets": [
+            "scripts/search_attractions.py"
+          ]
+        },
+        {
+          "skill_dir": "search-cities",
+          "identifier": "search-cities",
+          "source_hash": "93183ee2e6d5552b17a5283b1fff95f411bdaa78142d9b4fc53052ef46f075a7",
+          "ttl_sha256": "c58954fc090c9acd46b092775572bf849994dba99ed07a9dd05a75abb9536430",
+          "intents_sha256": "903b23fa11884fecc6eea752cf2257e3f1ae00f16d942d8c8ffc47b8c8e1f9f3",
+          "ttl_bytes": 5898,
+          "source_chars": 478,
+          "assets": [
+            "scripts/search_cities.py"
+          ]
+        },
+        {
+          "skill_dir": "search-driving-distance",
+          "identifier": "search-driving-distance",
+          "source_hash": "f50591acb76c7961c4c0d9f7b4bae5b4229d1e2cf66f686337e4467dd9166fed",
+          "ttl_sha256": "69fbed2b1abb94797f47a53c327d8e92fd63a2041c5e00b15117a44b10d8467a",
+          "intents_sha256": "a6a8b36b4bd822a1c5e78052c4370d9281ad324cb5dbaae0ac0273e29234eeba",
+          "ttl_bytes": 7431,
+          "source_chars": 579,
+          "assets": [
+            "scripts/search_driving_distance.py"
+          ]
+        },
+        {
+          "skill_dir": "search-flights",
+          "identifier": "search-flights",
+          "source_hash": "bbb8fb99b1dca893c7213097b7dd1b92ab1e57c1b27069861d8334578728cf9e",
+          "ttl_sha256": "1762087ceee5e50581af6335dde45fa5d74459586594909a92868e418d987983",
+          "intents_sha256": "c8f544fca80254efed07ad67a542fff33658cc11c03b591fa3c5851f706e18e3",
+          "ttl_bytes": 10751,
+          "source_chars": 510,
+          "assets": [
+            "scripts/search_flights.py"
+          ]
+        },
+        {
+          "skill_dir": "search-restaurants",
+          "identifier": "search-restaurants",
+          "source_hash": "7e320aca811344dfe3915876ee4739d9216e157f4452859b80c241dc81c267fa",
+          "ttl_sha256": "35c54550c5ead449d5732115c0f3605fcdd12ceb87548e9345c8632162db1aaa",
+          "intents_sha256": "30064247029f84ba1de42ba9a251498e79beb66994529f4bb71e2a6a2df159b0",
+          "ttl_bytes": 8045,
+          "source_chars": 447,
+          "assets": [
+            "scripts/search_restaurants.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "virtualhome-agent-planning",
+      "skills": [
+        {
+          "skill_dir": "pddl-skills",
+          "identifier": "pddl-skills",
+          "source_hash": "52b0f82178187bc230d8962ee47c504176fcbf97913ab7f756bd29f6a293a0d2",
+          "ttl_sha256": "0d170fd64fb9e75d1f179815b908807e6d873caadbb4f3ebdab452ebb612b6a3",
+          "intents_sha256": "74b372c507517e9a10c4d5ea05fe9ba7e4b74fb2d49fbe7912bd107344ab20f0",
+          "ttl_bytes": 25093,
+          "source_chars": 3095,
+          "assets": [
+            "generate_plan.skill",
+            "load_problem.skill",
+            "save_plan.skill",
+            "validate.skill"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "weighted-gdp-calc",
+      "skills": [
+        {
+          "skill_dir": "xlsx",
+          "identifier": "xlsx",
+          "source_hash": "511b3815068048886fcde150f84957e9511dbac0c6cfd804745d0ea5de7266bd",
+          "ttl_sha256": "06f05438ab397f294e1cefc5b5d57858d6378c79d18036022619caa83c0be612",
+          "intents_sha256": "9f590afae27156da0df99ed22bd2d09e2f41969ac98e8fd868400c1bc5824e0b",
+          "ttl_bytes": 49019,
+          "source_chars": 10631,
+          "assets": [
+            "LICENSE.txt",
+            "recalc.py"
+          ]
+        }
+      ]
+    }
+  ]
+}

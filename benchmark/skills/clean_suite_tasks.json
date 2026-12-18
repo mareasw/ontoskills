@@ -1,0 +1,1870 @@
+{
+  "generated_on": "2026-12-17",
+  "criteria": [
+    "oracle reference solution passes its verifier with the final triage runner",
+    "no known verifier, specification or infrastructure defect",
+    "no image/PDF/video/audio inputs (provider 422 risk)",
+    "no missing declared environment variables",
+    "self-contained task data: no external network/data needed for solving, all solving dependencies baked in the task image (generic verifier package bootstrap is documented harness infrastructure)",
+    "no timing-sensitive or flaky verifier",
+    "every required SKILL.md compiles with OntoCore from the frozen source",
+    "no known fragile build history (large external build fetches)",
+    "not in the benchmark wrapper default _SKIP_TASKS list"
+  ],
+  "task_count": 34,
+  "task_ids": [
+    "adaptive-cruise-control",
+    "bike-rebalance",
+    "civ6-adjacency-optimizer",
+    "dapt-intrusion-detection",
+    "data-to-d3",
+    "dialogue-parser",
+    "earthquake-plate-calculation",
+    "econ-detrending-correlation",
+    "energy-unit-commitment",
+    "enterprise-information-search",
+    "exceltable-in-ppt",
+    "exoplanet-detection-period",
+    "glm-lake-mendota",
+    "hvac-control",
+    "jax-computing-basics",
+    "lab-unit-harmonization",
+    "lake-warming-attribution",
+    "manufacturing-codebook-normalization",
+    "manufacturing-fjsp-optimization",
+    "mars-clouds-clustering",
+    "offer-letter-generator",
+    "paratransit-routing",
+    "pdf-excel-diff",
+    "pptx-reference-formatting",
+    "protein-expression-analysis",
+    "python-scala-translation",
+    "radar-vital-signs",
+    "sec-financial-report",
+    "software-dependency-audit",
+    "spring-boot-jakarta-migration",
+    "taxonomy-tree-merge",
+    "travel-planning",
+    "virtualhome-agent-planning",
+    "weighted-gdp-calc"
+  ],
+  "sha256_of_sorted_task_ids_newline_joined": "b7dd1afa1060f1dbbff47b8c57f7cc6bf9c5db52a9e6f9390f5f8d222b06ac3e",
+  "total_tasks_triaged": 88,
+  "excluded_count": 54,
+  "excluded": [
+    {
+      "task_id": "3d-scan-calc",
+      "category": "verifier_defect",
+      "reason": "STL volume is in mm^3 but verifier multiplies by g/cm^3 without /1000; oracle passes only with the same unit bug (correct mass 34.65 g, verifier expects ~34648 g)",
+      "tags": [
+        "verifier_defect"
+      ]
+    },
+    {
+      "task_id": "azure-bgp-oscillation-route-leak",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: images",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "citation-check",
+      "category": "oracle_verifier_fail",
+      "reason": "::TestCitationCount::test_correct_fake_count FAILED                      [ 88%]",
+      "tags": [
+        "oracle_verifier_fail",
+        "verifier_defect"
+      ]
+    },
+    {
+      "task_id": "court-form-filling",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "crystallographic-wyckoff-position-analysis",
+      "category": "compile_timeout",
+      "reason": "OntoCore compilation of two large skills plus reference docs exceeded the 30-minute per-task compile window (main sympy/pymatgen TTLs not produced)",
+      "tags": [
+        "compile_timeout"
+      ]
+    },
+    {
+      "task_id": "dynamic-object-aware-egomotion",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: videos",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "earthquake-phase-association",
+      "category": "oracle_verifier_fail",
+      "reason": "E               FileNotFoundError: [Errno 2] No such file or directory: '/root/results.csv'",
+      "tags": [
+        "infra_defect",
+        "oracle_verifier_fail"
+      ]
+    },
+    {
+      "task_id": "edit-pdf",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "energy-ac-optimal-power-flow",
+      "category": "oracle_verifier_error",
+      "reason": "collected 24 items\n\n. ...............s.......",
+      "tags": [
+        "oracle_verifier_error",
+        "verifier_timeout"
+      ]
+    },
+    {
+      "task_id": "energy-market-pricing",
+      "category": "non_self_contained",
+      "reason": "image lacks numpy/scipy/cvxpy; solve.sh installs them from the network",
+      "tags": [
+        "non_self_contained"
+      ]
+    },
+    {
+      "task_id": "financial-modeling-qa",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "find-topk-similiar-chemicals",
+      "category": "oracle_verifier_fail",
+      "reason": "[FAILED] Glucose test: Expected molecule 'Sucrose' not found in Glucose results",
+      "tags": [
+        "media_inputs",
+        "oracle_verifier_fail"
+      ]
+    },
+    {
+      "task_id": "fix-build-agentops",
+      "category": "missing_env",
+      "reason": "REPO_ID; bugswarm_image_tag",
+      "tags": [
+        "missing_env"
+      ]
+    },
+    {
+      "task_id": "fix-build-google-auto",
+      "category": "missing_env",
+      "reason": "REPO_ID; bugswarm_image_tag",
+      "tags": [
+        "missing_env"
+      ]
+    },
+    {
+      "task_id": "fix-druid-loophole-cve",
+      "category": "missing_env",
+      "reason": "DRUID_HOME; DRUID_VERSION; WORKSPACE",
+      "tags": [
+        "missing_env"
+      ]
+    },
+    {
+      "task_id": "fix-erlang-ssh-cve",
+      "category": "harness_skip",
+      "reason": "benchmark/wrappers/skillsbench.py _SKIP_TASKS (Erlang setup)",
+      "tags": [
+        "harness_skip"
+      ]
+    },
+    {
+      "task_id": "fix-visual-stability",
+      "category": "timing_sensitive",
+      "reason": "CLS browser measurement threshold; runtime pip+playwright install; also in harness _SKIP_TASKS",
+      "tags": [
+        "timing_sensitive"
+      ]
+    },
+    {
+      "task_id": "flink-query",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "flood-risk-analysis",
+      "category": "oracle_timeout",
+      "reason": "",
+      "tags": [
+        "external_network",
+        "oracle_timeout"
+      ]
+    },
+    {
+      "task_id": "gh-repo-analytics",
+      "category": "oracle_verifier_fail",
+      "reason": "::TestPR::test_total FAILED                                              [ 12%]",
+      "tags": [
+        "oracle_verifier_fail"
+      ]
+    },
+    {
+      "task_id": "gravitational-wave-detection",
+      "category": "oracle_verifier_fail",
+      "reason": "E       AssertionError: Output file /root/detection_results.csv not found",
+      "tags": [
+        "oracle_verifier_fail"
+      ]
+    },
+    {
+      "task_id": "grid-dispatch-operator",
+      "category": "non_self_contained",
+      "reason": "image lacks numpy/scipy/cvxpy; solve.sh installs them from the network",
+      "tags": [
+        "non_self_contained"
+      ]
+    },
+    {
+      "task_id": "invoice-fraud-detection",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs",
+        "spec_ambiguity"
+      ]
+    },
+    {
+      "task_id": "jpg-ocr-stat",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: images",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "latex-formula-extraction",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "lean4-proof",
+      "category": "compile_timeout",
+      "reason": "22 reference markdown files treated as auxiliary sub-skills plus a false-positive security review blocked `lean4-memories`; compilation exceeded the per-task window",
+      "tags": [
+        "compile_timeout"
+      ]
+    },
+    {
+      "task_id": "manufacturing-equipment-maintenance",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "mario-coin-counting",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: images,videos",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "multilingual-video-dubbing",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: videos",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "organize-messy-files",
+      "category": "harness_skip",
+      "reason": "benchmark/wrappers/skillsbench.py _SKIP_TASKS (BuildKit heredoc)",
+      "tags": [
+        "harness_skip"
+      ]
+    },
+    {
+      "task_id": "paper-anonymizer",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "parallel-tfidf-search",
+      "category": "timing_sensitive",
+      "reason": "verifier asserts >= 1.5x parallel speedup, sensitive to CPU contention",
+      "tags": [
+        "timing_sensitive"
+      ]
+    },
+    {
+      "task_id": "pddl-tpp-planning",
+      "category": "verifier_defect",
+      "reason": "verifier opens task01.pkl not requested by the instruction (FileNotFoundError in all previous arms)",
+      "tags": [
+        "verifier_defect"
+      ]
+    },
+    {
+      "task_id": "pedestrian-traffic-counting",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: videos",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "pg-essay-to-audiobook",
+      "category": "missing_env",
+      "reason": "OPENAI_API_KEY",
+      "tags": [
+        "missing_env"
+      ]
+    },
+    {
+      "task_id": "powerlifting-coef-calc",
+      "category": "non_self_contained",
+      "reason": "solve.sh runs uv add from the network; image lacks polars/xlsxwriter",
+      "tags": [
+        "non_self_contained"
+      ]
+    },
+    {
+      "task_id": "quantum-numerical-simulation",
+      "category": "spec_ambiguity",
+      "reason": "all previous arms fail the same Wigner reference checks; unresolved reference mismatch",
+      "tags": [
+        "spec_ambiguity"
+      ]
+    },
+    {
+      "task_id": "r2r-mpc-control",
+      "category": "oracle_verifier_fail",
+      "reason": "::TestPerformance::test_performance FAILED                               [ 83%]",
+      "tags": [
+        "oracle_verifier_fail",
+        "verifier_defect"
+      ]
+    },
+    {
+      "task_id": "react-performance-debugging",
+      "category": "timing_sensitive",
+      "reason": "latency threshold browser verifier; runtime pip+playwright install; also in harness _SKIP_TASKS",
+      "tags": [
+        "timing_sensitive"
+      ]
+    },
+    {
+      "task_id": "reserves-at-risk-calc",
+      "category": "oracle_verifier_fail",
+      "reason": "::test_step1_volatility_calculations FAILED                              [ 20%]",
+      "tags": [
+        "external_network",
+        "oracle_verifier_fail"
+      ]
+    },
+    {
+      "task_id": "sales-pivot-analysis",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: pdf",
+      "tags": [
+        "media_inputs",
+        "verifier_defect"
+      ]
+    },
+    {
+      "task_id": "seismic-phase-picking",
+      "category": "oracle_error",
+      "reason": "Docker compose command failed for environment seismic-phase-picking. Command: docker compose --project-name seismic-phase-picking__21e33759 --project-directory /tmp/benchflow-task-iq7vnsji/seismic-phase-picking/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments",
+      "tags": [
+        "oracle_error"
+      ]
+    },
+    {
+      "task_id": "setup-fuzzing-py",
+      "category": "non_self_contained",
+      "reason": "task requires package installs from the network (uv sync/pip)",
+      "tags": [
+        "non_self_contained"
+      ]
+    },
+    {
+      "task_id": "shock-analysis-demand",
+      "category": "external_network",
+      "reason": "requires downloading PWT/IMF/ECB data during solving",
+      "tags": [
+        "external_network"
+      ]
+    },
+    {
+      "task_id": "shock-analysis-supply",
+      "category": "external_network",
+      "reason": "requires downloading PWT/IMF/ECB data during solving",
+      "tags": [
+        "external_network"
+      ]
+    },
+    {
+      "task_id": "simpo-code-reproduction",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: images,pdf",
+      "tags": [
+        "media_inputs",
+        "verifier_defect"
+      ]
+    },
+    {
+      "task_id": "suricata-custom-exfil",
+      "category": "harness_skip",
+      "reason": "benchmark/wrappers/skillsbench.py _SKIP_TASKS (jasonish/suricata image)",
+      "tags": [
+        "harness_skip"
+      ]
+    },
+    {
+      "task_id": "syzkaller-ppdev-syzlang",
+      "category": "build_fragile",
+      "reason": "Dockerfile git-clones syzkaller at build time (build_timeout 1200 s); the previous 30-task baseline build failed after 2750 s on a git-clone reset and oracle rerun2 took 2631 s",
+      "tags": [
+        "build_fragile"
+      ]
+    },
+    {
+      "task_id": "threejs-structure-parser",
+      "category": "uncompilable_skill",
+      "reason": "SKILL.md `threejs` has invalid YAML frontmatter (unquoted colon in description); OntoCore phase-1 scan rejects it",
+      "tags": [
+        "uncompilable_skill"
+      ]
+    },
+    {
+      "task_id": "threejs-to-obj",
+      "category": "uncompilable_skill",
+      "reason": "SKILL.md `threejs` has invalid YAML frontmatter (unquoted colon in description); OntoCore phase-1 scan rejects it",
+      "tags": [
+        "uncompilable_skill"
+      ]
+    },
+    {
+      "task_id": "video-filler-word-remover",
+      "category": "missing_env",
+      "reason": "OPENAI_API_KEY",
+      "tags": [
+        "media_inputs",
+        "missing_env"
+      ]
+    },
+    {
+      "task_id": "video-silence-remover",
+      "category": "media_inputs",
+      "reason": "media/provider-422 risk: videos",
+      "tags": [
+        "media_inputs"
+      ]
+    },
+    {
+      "task_id": "video-tutorial-indexer",
+      "category": "missing_env",
+      "reason": "OPENAI_API_KEY",
+      "tags": [
+        "media_inputs",
+        "missing_env"
+      ]
+    },
+    {
+      "task_id": "xlsx-recover-data",
+      "category": "uncompilable_skill",
+      "reason": "SKILL.md `data-reconciliation` lacks YAML frontmatter delimiters; OntoCore phase-1 scan rejects it",
+      "tags": [
+        "uncompilable_skill"
+      ]
+    }
+  ],
+  "per_task": {
+    "3d-scan-calc": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 28.9,
+      "difficulty": "hard",
+      "skill_count": 1,
+      "skill_md_bytes_total": 2230,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "verifier_defect",
+      "exclusion_reason": "STL volume is in mm^3 but verifier multiplies by g/cm^3 without /1000; oracle passes only with the same unit bug (correct mass 34.65 g, verifier expects ~34648 g)",
+      "exclusion_tags": [
+        "verifier_defect"
+      ]
+    },
+    "adaptive-cruise-control": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 49.6,
+      "difficulty": "medium",
+      "skill_count": 5,
+      "skill_md_bytes_total": 10507,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "azure-bgp-oscillation-route-leak": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 38.6,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 9824,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: images",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "bike-rebalance": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 628.4,
+      "difficulty": "medium",
+      "skill_count": 4,
+      "skill_md_bytes_total": 32696,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "citation-check": {
+      "status": "verifier_fail",
+      "reward": 0.0,
+      "elapsed_sec": 612.6,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 33415,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "::TestCitationCount::test_correct_fake_count FAILED                      [ 88%]",
+      "exclusion_tags": [
+        "oracle_verifier_fail",
+        "verifier_defect"
+      ]
+    },
+    "civ6-adjacency-optimizer": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 28.5,
+      "difficulty": "hard",
+      "skill_count": 4,
+      "skill_md_bytes_total": 18280,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "court-form-filling": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 155.8,
+      "difficulty": "easy",
+      "skill_count": 1,
+      "skill_md_bytes_total": 7068,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "crystallographic-wyckoff-position-analysis": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 190.2,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 35141,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "compile_timeout",
+      "exclusion_reason": "OntoCore compilation of two large skills plus reference docs exceeded the 30-minute per-task compile window (main sympy/pymatgen TTLs not produced)",
+      "exclusion_tags": [
+        "compile_timeout"
+      ]
+    },
+    "dapt-intrusion-detection": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 204.2,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 20156,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "data-to-d3": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 662.6,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 6204,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "dialogue-parser": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 64.1,
+      "difficulty": "easy",
+      "skill_count": 1,
+      "skill_md_bytes_total": 2386,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "dynamic-object-aware-egomotion": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 200.9,
+      "difficulty": "medium",
+      "skill_count": 4,
+      "skill_md_bytes_total": 7400,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: videos",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "earthquake-phase-association": {
+      "status": "verifier_fail",
+      "reward": 0.0,
+      "elapsed_sec": 698.8,
+      "difficulty": "hard",
+      "skill_count": 5,
+      "skill_md_bytes_total": 27114,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "E               FileNotFoundError: [Errno 2] No such file or directory: '/root/results.csv'",
+      "exclusion_tags": [
+        "infra_defect",
+        "oracle_verifier_fail"
+      ]
+    },
+    "earthquake-plate-calculation": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 37.2,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 7543,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "econ-detrending-correlation": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 44.4,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 4658,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "edit-pdf": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 270.1,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 10941,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "energy-ac-optimal-power-flow": {
+      "status": "verifier_error",
+      "reward": null,
+      "elapsed_sec": 498.4,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 13593,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_error",
+      "exclusion_reason": "collected 24 items\n\n. ...............s.......",
+      "exclusion_tags": [
+        "oracle_verifier_error",
+        "verifier_timeout"
+      ]
+    },
+    "energy-market-pricing": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 226.3,
+      "difficulty": "hard",
+      "skill_count": 4,
+      "skill_md_bytes_total": 16927,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "non_self_contained",
+      "exclusion_reason": "image lacks numpy/scipy/cvxpy; solve.sh installs them from the network",
+      "exclusion_tags": [
+        "non_self_contained"
+      ]
+    },
+    "energy-unit-commitment": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 196.5,
+      "difficulty": "hard",
+      "skill_count": 3,
+      "skill_md_bytes_total": 21686,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "enterprise-information-search": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 113.0,
+      "difficulty": "hard",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10126,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "exceltable-in-ppt": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 321.8,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 36183,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "exoplanet-detection-period": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 382.3,
+      "difficulty": "medium",
+      "skill_count": 5,
+      "skill_md_bytes_total": 33579,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "financial-modeling-qa": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 150.1,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 17700,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "find-topk-similiar-chemicals": {
+      "status": "verifier_fail",
+      "reward": 0.5,
+      "elapsed_sec": 151.3,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 47045,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "[FAILED] Glucose test: Expected molecule 'Sucrose' not found in Glucose results",
+      "exclusion_tags": [
+        "media_inputs",
+        "oracle_verifier_fail"
+      ]
+    },
+    "fix-build-agentops": {
+      "status": "skipped_missing_env",
+      "reward": null,
+      "elapsed_sec": null,
+      "difficulty": "easy",
+      "skill_count": 4,
+      "skill_md_bytes_total": 27305,
+      "has_media": false,
+      "missing_env": [
+        "REPO_ID",
+        "bugswarm_image_tag"
+      ],
+      "kept": false,
+      "exclusion_category": "missing_env",
+      "exclusion_reason": "REPO_ID; bugswarm_image_tag",
+      "exclusion_tags": [
+        "missing_env"
+      ]
+    },
+    "fix-build-google-auto": {
+      "status": "skipped_missing_env",
+      "reward": null,
+      "elapsed_sec": null,
+      "difficulty": "easy",
+      "skill_count": 3,
+      "skill_md_bytes_total": 42986,
+      "has_media": false,
+      "missing_env": [
+        "REPO_ID",
+        "bugswarm_image_tag"
+      ],
+      "kept": false,
+      "exclusion_category": "missing_env",
+      "exclusion_reason": "REPO_ID; bugswarm_image_tag",
+      "exclusion_tags": [
+        "missing_env"
+      ]
+    },
+    "fix-druid-loophole-cve": {
+      "status": "skipped_missing_env",
+      "reward": null,
+      "elapsed_sec": null,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 24397,
+      "has_media": false,
+      "missing_env": [
+        "DRUID_HOME",
+        "DRUID_VERSION",
+        "WORKSPACE"
+      ],
+      "kept": false,
+      "exclusion_category": "missing_env",
+      "exclusion_reason": "DRUID_HOME; DRUID_VERSION; WORKSPACE",
+      "exclusion_tags": [
+        "missing_env"
+      ]
+    },
+    "fix-erlang-ssh-cve": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 325.7,
+      "difficulty": "hard",
+      "skill_count": 6,
+      "skill_md_bytes_total": 58932,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "harness_skip",
+      "exclusion_reason": "benchmark/wrappers/skillsbench.py _SKIP_TASKS (Erlang setup)",
+      "exclusion_tags": [
+        "harness_skip"
+      ]
+    },
+    "fix-visual-stability": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 529.6,
+      "difficulty": "hard",
+      "skill_count": 3,
+      "skill_md_bytes_total": 14650,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "timing_sensitive",
+      "exclusion_reason": "CLS browser measurement threshold; runtime pip+playwright install; also in harness _SKIP_TASKS",
+      "exclusion_tags": [
+        "timing_sensitive"
+      ]
+    },
+    "flink-query": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 1024.3,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 30746,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "flood-risk-analysis": {
+      "status": "timeout",
+      "reward": null,
+      "elapsed_sec": 4500.1,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 11322,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_timeout",
+      "exclusion_reason": "",
+      "exclusion_tags": [
+        "external_network",
+        "oracle_timeout"
+      ]
+    },
+    "gh-repo-analytics": {
+      "status": "verifier_fail",
+      "reward": 0.0,
+      "elapsed_sec": 93.3,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 6453,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "::TestPR::test_total FAILED                                              [ 12%]",
+      "exclusion_tags": [
+        "oracle_verifier_fail"
+      ]
+    },
+    "glm-lake-mendota": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 382.2,
+      "difficulty": "hard",
+      "skill_count": 3,
+      "skill_md_bytes_total": 9311,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "gravitational-wave-detection": {
+      "status": "verifier_fail",
+      "reward": 0.0,
+      "elapsed_sec": 174.0,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 11777,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "E       AssertionError: Output file /root/detection_results.csv not found",
+      "exclusion_tags": [
+        "oracle_verifier_fail"
+      ]
+    },
+    "grid-dispatch-operator": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 196.8,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 12181,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "non_self_contained",
+      "exclusion_reason": "image lacks numpy/scipy/cvxpy; solve.sh installs them from the network",
+      "exclusion_tags": [
+        "non_self_contained"
+      ]
+    },
+    "hvac-control": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 70.6,
+      "difficulty": "medium",
+      "skill_count": 5,
+      "skill_md_bytes_total": 16997,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "invoice-fraud-detection": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 325.8,
+      "difficulty": "hard",
+      "skill_count": 3,
+      "skill_md_bytes_total": 20872,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs",
+        "spec_ambiguity"
+      ]
+    },
+    "jax-computing-basics": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 105.1,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 4203,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "jpg-ocr-stat": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 517.6,
+      "difficulty": "hard",
+      "skill_count": 5,
+      "skill_md_bytes_total": 63066,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: images",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "lab-unit-harmonization": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 116.5,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10764,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "lake-warming-attribution": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 75.3,
+      "difficulty": "medium",
+      "skill_count": 4,
+      "skill_md_bytes_total": 11654,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "latex-formula-extraction": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 1321.1,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 9148,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "lean4-proof": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 1143.2,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 21791,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "compile_timeout",
+      "exclusion_reason": "22 reference markdown files treated as auxiliary sub-skills plus a false-positive security review blocked `lean4-memories`; compilation exceeded the per-task window",
+      "exclusion_tags": [
+        "compile_timeout"
+      ]
+    },
+    "manufacturing-codebook-normalization": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 110.9,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 4475,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "manufacturing-equipment-maintenance": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 69.1,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 12083,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "manufacturing-fjsp-optimization": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 37.2,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 4824,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "mario-coin-counting": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 232.4,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 6877,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: images,videos",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "mars-clouds-clustering": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 320.4,
+      "difficulty": "hard",
+      "skill_count": 3,
+      "skill_md_bytes_total": 8904,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "multilingual-video-dubbing": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 499.3,
+      "difficulty": "medium",
+      "skill_count": 6,
+      "skill_md_bytes_total": 17732,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: videos",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "offer-letter-generator": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 321.3,
+      "difficulty": "easy",
+      "skill_count": 1,
+      "skill_md_bytes_total": 7869,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "organize-messy-files": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 446.2,
+      "difficulty": "medium",
+      "skill_count": 5,
+      "skill_md_bytes_total": 60627,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "harness_skip",
+      "exclusion_reason": "benchmark/wrappers/skillsbench.py _SKIP_TASKS (BuildKit heredoc)",
+      "exclusion_tags": [
+        "harness_skip"
+      ]
+    },
+    "paper-anonymizer": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 117.0,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 10809,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "parallel-tfidf-search": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 129.1,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 19844,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "timing_sensitive",
+      "exclusion_reason": "verifier asserts >= 1.5x parallel speedup, sensitive to CPU contention",
+      "exclusion_tags": [
+        "timing_sensitive"
+      ]
+    },
+    "paratransit-routing": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 662.8,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 19120,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "pddl-tpp-planning": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 45.4,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 3095,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "verifier_defect",
+      "exclusion_reason": "verifier opens task01.pkl not requested by the instruction (FileNotFoundError in all previous arms)",
+      "exclusion_tags": [
+        "verifier_defect"
+      ]
+    },
+    "pdf-excel-diff": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 159.2,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 17699,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "pedestrian-traffic-counting": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 1287.5,
+      "difficulty": "hard",
+      "skill_count": 4,
+      "skill_md_bytes_total": 53900,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: videos",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "pg-essay-to-audiobook": {
+      "status": "skipped_missing_env",
+      "reward": null,
+      "elapsed_sec": null,
+      "difficulty": "medium",
+      "skill_count": 4,
+      "skill_md_bytes_total": 19128,
+      "has_media": false,
+      "missing_env": [
+        "OPENAI_API_KEY"
+      ],
+      "kept": false,
+      "exclusion_category": "missing_env",
+      "exclusion_reason": "OPENAI_API_KEY",
+      "exclusion_tags": [
+        "missing_env"
+      ]
+    },
+    "powerlifting-coef-calc": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 326.8,
+      "difficulty": "easy",
+      "skill_count": 3,
+      "skill_md_bytes_total": 31171,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "non_self_contained",
+      "exclusion_reason": "solve.sh runs uv add from the network; image lacks polars/xlsxwriter",
+      "exclusion_tags": [
+        "non_self_contained"
+      ]
+    },
+    "pptx-reference-formatting": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 40.9,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 25552,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "protein-expression-analysis": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 358.2,
+      "difficulty": "middle",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10631,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "python-scala-translation": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 368.9,
+      "difficulty": "medium",
+      "skill_count": 6,
+      "skill_md_bytes_total": 42489,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "quantum-numerical-simulation": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 629.2,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 9310,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "spec_ambiguity",
+      "exclusion_reason": "all previous arms fail the same Wigner reference checks; unresolved reference mismatch",
+      "exclusion_tags": [
+        "spec_ambiguity"
+      ]
+    },
+    "r2r-mpc-control": {
+      "status": "verifier_fail",
+      "reward": 0.0,
+      "elapsed_sec": 76.0,
+      "difficulty": "medium",
+      "skill_count": 4,
+      "skill_md_bytes_total": 4397,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "::TestPerformance::test_performance FAILED                               [ 83%]",
+      "exclusion_tags": [
+        "oracle_verifier_fail",
+        "verifier_defect"
+      ]
+    },
+    "radar-vital-signs": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 147.8,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 12431,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "react-performance-debugging": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 615.3,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 11788,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "timing_sensitive",
+      "exclusion_reason": "latency threshold browser verifier; runtime pip+playwright install; also in harness _SKIP_TASKS",
+      "exclusion_tags": [
+        "timing_sensitive"
+      ]
+    },
+    "reserves-at-risk-calc": {
+      "status": "verifier_fail",
+      "reward": 0.0,
+      "elapsed_sec": 286.3,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10631,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_verifier_fail",
+      "exclusion_reason": "::test_step1_volatility_calculations FAILED                              [ 20%]",
+      "exclusion_tags": [
+        "external_network",
+        "oracle_verifier_fail"
+      ]
+    },
+    "sales-pivot-analysis": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 87.2,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 14297,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: pdf",
+      "exclusion_tags": [
+        "media_inputs",
+        "verifier_defect"
+      ]
+    },
+    "sec-financial-report": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 209.7,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 3723,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "seismic-phase-picking": {
+      "status": "error",
+      "reward": null,
+      "elapsed_sec": 225.3,
+      "difficulty": "hard",
+      "skill_count": 5,
+      "skill_md_bytes_total": 21665,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "oracle_error",
+      "exclusion_reason": "Docker compose command failed for environment seismic-phase-picking. Command: docker compose --project-name seismic-phase-picking__21e33759 --project-directory /tmp/benchflow-task-iq7vnsji/seismic-phase-picking/environment -f /home/marcello/miniforge3/lib/python3.12/site-packages/harbor/environments",
+      "exclusion_tags": [
+        "oracle_error"
+      ]
+    },
+    "setup-fuzzing-py": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 302.2,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 33056,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "non_self_contained",
+      "exclusion_reason": "task requires package installs from the network (uv sync/pip)",
+      "exclusion_tags": [
+        "non_self_contained"
+      ]
+    },
+    "shock-analysis-demand": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 300.7,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10631,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "external_network",
+      "exclusion_reason": "requires downloading PWT/IMF/ECB data during solving",
+      "exclusion_tags": [
+        "external_network"
+      ]
+    },
+    "shock-analysis-supply": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 229.8,
+      "difficulty": "hard",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10631,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "external_network",
+      "exclusion_reason": "requires downloading PWT/IMF/ECB data during solving",
+      "exclusion_tags": [
+        "external_network"
+      ]
+    },
+    "simpo-code-reproduction": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 522.7,
+      "difficulty": "hard",
+      "skill_count": 2,
+      "skill_md_bytes_total": 9100,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: images,pdf",
+      "exclusion_tags": [
+        "media_inputs",
+        "verifier_defect"
+      ]
+    },
+    "software-dependency-audit": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 102.7,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 28545,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "spring-boot-jakarta-migration": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 305.6,
+      "difficulty": "hard",
+      "skill_count": 5,
+      "skill_md_bytes_total": 45401,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "suricata-custom-exfil": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 139.7,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 6651,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "harness_skip",
+      "exclusion_reason": "benchmark/wrappers/skillsbench.py _SKIP_TASKS (jasonish/suricata image)",
+      "exclusion_tags": [
+        "harness_skip"
+      ]
+    },
+    "syzkaller-ppdev-syzlang": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 2631.9,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 7085,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "build_fragile",
+      "exclusion_reason": "Dockerfile git-clones syzkaller at build time (build_timeout 1200 s); the previous 30-task baseline build failed after 2750 s on a git-clone reset and oracle rerun2 took 2631 s",
+      "exclusion_tags": [
+        "build_fragile"
+      ]
+    },
+    "taxonomy-tree-merge": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 890.2,
+      "difficulty": "hard",
+      "skill_count": 1,
+      "skill_md_bytes_total": 3936,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "threejs-structure-parser": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 152.1,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 7842,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "uncompilable_skill",
+      "exclusion_reason": "SKILL.md `threejs` has invalid YAML frontmatter (unquoted colon in description); OntoCore phase-1 scan rejects it",
+      "exclusion_tags": [
+        "uncompilable_skill"
+      ]
+    },
+    "threejs-to-obj": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 76.4,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 5321,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "uncompilable_skill",
+      "exclusion_reason": "SKILL.md `threejs` has invalid YAML frontmatter (unquoted colon in description); OntoCore phase-1 scan rejects it",
+      "exclusion_tags": [
+        "uncompilable_skill"
+      ]
+    },
+    "travel-planning": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 53.2,
+      "difficulty": "medium",
+      "skill_count": 6,
+      "skill_md_bytes_total": 2980,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "video-filler-word-remover": {
+      "status": "skipped_missing_env",
+      "reward": null,
+      "elapsed_sec": null,
+      "difficulty": "medium",
+      "skill_count": 3,
+      "skill_md_bytes_total": 12592,
+      "has_media": true,
+      "missing_env": [
+        "OPENAI_API_KEY"
+      ],
+      "kept": false,
+      "exclusion_category": "missing_env",
+      "exclusion_reason": "OPENAI_API_KEY",
+      "exclusion_tags": [
+        "media_inputs",
+        "missing_env"
+      ]
+    },
+    "video-silence-remover": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 323.7,
+      "difficulty": "hard",
+      "skill_count": 7,
+      "skill_md_bytes_total": 14796,
+      "has_media": true,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "media_inputs",
+      "exclusion_reason": "media/provider-422 risk: videos",
+      "exclusion_tags": [
+        "media_inputs"
+      ]
+    },
+    "video-tutorial-indexer": {
+      "status": "skipped_missing_env",
+      "reward": null,
+      "elapsed_sec": null,
+      "difficulty": "hard",
+      "skill_count": 1,
+      "skill_md_bytes_total": 487,
+      "has_media": true,
+      "missing_env": [
+        "OPENAI_API_KEY"
+      ],
+      "kept": false,
+      "exclusion_category": "missing_env",
+      "exclusion_reason": "OPENAI_API_KEY",
+      "exclusion_tags": [
+        "media_inputs",
+        "missing_env"
+      ]
+    },
+    "virtualhome-agent-planning": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 141.2,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 3095,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "weighted-gdp-calc": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 75.9,
+      "difficulty": "medium",
+      "skill_count": 1,
+      "skill_md_bytes_total": 10631,
+      "has_media": false,
+      "missing_env": [],
+      "kept": true,
+      "exclusion_category": null,
+      "exclusion_reason": null,
+      "exclusion_tags": []
+    },
+    "xlsx-recover-data": {
+      "status": "pass",
+      "reward": 1.0,
+      "elapsed_sec": 50.4,
+      "difficulty": "medium",
+      "skill_count": 2,
+      "skill_md_bytes_total": 13123,
+      "has_media": false,
+      "missing_env": [],
+      "kept": false,
+      "exclusion_category": "uncompilable_skill",
+      "exclusion_reason": "SKILL.md `data-reconciliation` lacks YAML frontmatter delimiters; OntoCore phase-1 scan rejects it",
+      "exclusion_tags": [
+        "uncompilable_skill"
+      ]
+    }
+  }
+}

@@ -60,3 +60,14 @@ sidebar:
 28 个共同有效任务上，通过数持平（17 对 17），令牌为 0.812 倍——这是受显著运行间漂移
 （传统臂三次运行 16 → 19 → 21 个通过）影响的次要比较。详情与原始产物见
 `benchmark/skills/GRAPH_RESULTS.md` 和 `benchmark/results/task-eval-2026-graph/`。
+
+洁净套件后续评估筛查了全部 88 个 SkillsBench 任务，冻结 34 个洁净任务 / 84 个已编译技能
+（`benchmark/skills/TRIAGE.md`、`CLEAN_TASK_EVAL.md`）；合并运行与超时重跑后为基线 14/34、
+传统 23/34、MCP 22/34（MCP 对传统 -0.029，95% CI [-0.147, +0.088]；令牌总和 0.755 倍、
+中位 1.068 倍；轮数 0.921 倍）。由于基线 6/34（17.6%）和 MCP 6/34（17.6%）的尝试是记录为
+`build_ok=false` 的智能体超时，该运行**不能作为通过率或效率比较发布**，不作主要声明；判定规则
+也未通过通过率非劣性与中位令牌条件。确定性逐技能探针（不调用模型）解析了 84/84 个技能
+（紧凑比中位 0.901、锚点召回中位 0.959、探针召回 0.527、技能检索归因 83/84 与图归因 84/84）。
+完整报告见 `benchmark/skills/CLEAN_RESULTS.md` 与 `SKILL_PROBES.md`；原始产物位于
+`benchmark/results/oracle-triage-2026-12-17/`、`task-eval-2026-clean/` 和
+`task-eval-2026-clean-rerun/`。
