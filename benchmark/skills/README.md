@@ -92,8 +92,11 @@ traditional 23/34, MCP 22/34 (MCP-vs-traditional -0.029, 95 % CI
 failing the pre-registered non-inferiority and median-token conditions anyway.
 The deterministic per-skill probes ([`SKILL_PROBES.md`](SKILL_PROBES.md), no
 model calls) resolved 84/84 skills and report median compact ratio 0.901,
-median anchor recall 0.959, probe recall 0.527 and attribution 83/84
-(skill search) / 84/84 (graph). Raw artifacts:
+median anchor recall 0.959 and attribution 83/84 (skill search) / 84/84
+(graph). The follow-up [`PROBE_FAILURE_ANALYSIS.md`](PROBE_FAILURE_ANALYSIS.md)
+shows the original 0.527 `skill_query` default-nodes recall is not TTL loss
+(all 577/577 normalized evidence strings are in TTLs; `skill` compact+task
+551/577, graph 545/577, scope=all 538/577; 16/577 structural gaps). Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
 `benchmark/results/task-eval-2026-clean/` and
 `benchmark/results/task-eval-2026-clean-rerun/`.

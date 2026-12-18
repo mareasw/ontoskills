@@ -90,7 +90,12 @@ recorded as `build_ok=false`, the run is **not publishable as a pass-rate or
 efficiency comparison** and no primary claim is made; the decision rule also
 fails pass non-inferiority and median tokens. Deterministic per-skill probes
 (no model calls) resolved 84/84 skills (median compact ratio 0.901, anchor
-recall median 0.959, probe recall 0.527, attribution 83/84 skill search and
-84/84 graph). Full report: `benchmark/skills/CLEAN_RESULTS.md` and
-`SKILL_PROBES.md`; raw artifacts in `benchmark/results/oracle-triage-2026-12-17/`,
-`task-eval-2026-clean/` and `task-eval-2026-clean-rerun/`.
+recall median 0.959, attribution 83/84 skill search and 84/84 graph). The
+original 0.527 probe recall used `skill_query(scope="nodes")` default; the
+follow-up analysis shows all 577/577 normalized evidence strings are preserved
+in TTLs and correct retrieval reaches 551/577 (skill compact with task),
+545/577 (graph) or 561/577 with any tested tool, with 16/577 structural gaps.
+Full reports: `benchmark/skills/CLEAN_RESULTS.md`, `SKILL_PROBES.md` and
+`PROBE_FAILURE_ANALYSIS.md`; raw artifacts in
+`benchmark/results/oracle-triage-2026-12-17/`, `task-eval-2026-clean/` and
+`task-eval-2026-clean-rerun/`.

@@ -143,11 +143,16 @@ paired token ratio is >1 (1.068), so **MCP improvement is not claimed**.
 [`SKILL_PROBES.md`](SKILL_PROBES.md) and
 [`skill_probe_results.json`](skill_probe_results.json): all 84 clean-suite
 skills resolve through OntoMCP; compact/source median ratio **0.901**; anchor
-recall median **0.959**; `skill_query` synthetic probe recall 304/577
-(mean **0.527**); description attribution top-1 **83/84** (skill search) and
-graph hit **84/84**. These are deterministic knowledge-retention/attribution
-diagnostics, not task-success claims; 12 lowest-probe skills are listed in
-`SKILL_PROBES.md`.
+recall median **0.959**; description attribution top-1 **83/84** (skill search)
+and graph hit **84/84**. The original headline probe recall 304/577 (0.527)
+was measured with `skill_query(scope="nodes")` default and is **not**
+compilation loss: the follow-up [`PROBE_FAILURE_ANALYSIS.md`](PROBE_FAILURE_ANALYSIS.md)
+shows all 577/577 probes' normalized evidence is verbatim in the TTL; with
+`skill` compact+`task` it is **551/577 (95.5 %)**, `graph` **545/577
+(94.5 %)**, `skill_query(scope="all")` **538/577 (93.2 %)**, any tested method
+**561/577 (97.2 %)**, with 16 structural retrieval gaps (nested
+CodeExample/step prose). These are deterministic knowledge-retention/
+attribution diagnostics, not task-success claims.
 
 ## Artifacts and reproduction
 

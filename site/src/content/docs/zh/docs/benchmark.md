@@ -67,7 +67,11 @@ sidebar:
 中位 1.068 倍；轮数 0.921 倍）。由于基线 6/34（17.6%）和 MCP 6/34（17.6%）的尝试是记录为
 `build_ok=false` 的智能体超时，该运行**不能作为通过率或效率比较发布**，不作主要声明；判定规则
 也未通过通过率非劣性与中位令牌条件。确定性逐技能探针（不调用模型）解析了 84/84 个技能
-（紧凑比中位 0.901、锚点召回中位 0.959、探针召回 0.527、技能检索归因 83/84 与图归因 84/84）。
-完整报告见 `benchmark/skills/CLEAN_RESULTS.md` 与 `SKILL_PROBES.md`；原始产物位于
+（紧凑比中位 0.901、锚点召回中位 0.959、技能检索归因 83/84 与图归因 84/84）。
+原始 0.527 的探针召回使用了 `skill_query(scope="nodes")` 默认参数；后续分析表明
+577/577 条规范化证据均保存在 TTL 中，正确检索可达 551/577（带 task 的 skill compact）、
+545/577（graph）或使用任一已测工具达 561/577，剩余 16/577 为结构性检索缺口。
+完整报告见 `benchmark/skills/CLEAN_RESULTS.md`、`SKILL_PROBES.md` 与
+`PROBE_FAILURE_ANALYSIS.md`；原始产物位于
 `benchmark/results/oracle-triage-2026-12-17/`、`task-eval-2026-clean/` 和
 `task-eval-2026-clean-rerun/`。
