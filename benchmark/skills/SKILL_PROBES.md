@@ -96,3 +96,29 @@ need review before treating compiled delivery as equivalent to full
 - The ranking is a diagnostic of the compiled representation, not a
   pre-registered causal claim about task success; use it alongside the
   task-level clean evaluation.
+
+## Addendum (2026-12-18): retrieval-interface root-cause analysis
+
+A deterministic follow-up (`analyze_probes.py`, [`PROBE_FAILURE_ANALYSIS.md`](PROBE_FAILURE_ANALYSIS.md),
+[`probe_failure_analysis.json`](probe_failure_analysis.json)) replayed all 577
+probes and checked the source/TTL evidence. The headline **0.527** probe recall
+is specifically the default **`skill_query(scope="nodes")`** call; it is not
+evidence of ontology loss:
+
+- all expected tokens are in the TTL literals for **577/577** probes, and the
+  normalized source evidence is verbatim in the TTL for **577/577** probes
+  (raw exact 555/577, list-number-normalized 572/577, heading-normalized
+  577/577);
+- with the intended parameters/tools on the same probes: `skill` compact with
+  `task=query` **551/577 (95.5 %)**, `graph(op="nodes")` **545/577 (94.5 %)**,
+  `skill_query(scope="all", budget=8000)` **538/577 (93.2 %)**; any tested
+  method covers **561/577 (97.2 %)**; `nodes_limit100` stays at 304/577,
+  proving the issue is scope/exposure, not a node limit;
+- the remaining **16/577** unrecovered probes are structural gaps: nested
+  `CodeExample` nodes under `WorkflowStep`/`BulletItem` via `oc:hasChild` are
+  skipped by `get_section_content`'s `oc:hasContent`-only query (11 probe
+  instances in `pptx`, `radar-vital-signs`, `software-dependency-audit`), and
+  workflow-step/bullet prose is not indexed by node/section search (5 probes).
+  Details, duplicate-ID collisions (`pptx` ×2, `xlsx` ×4 packages), probe
+  quality limits and prioritized fixes are in
+  [`PROBE_FAILURE_ANALYSIS.md`](PROBE_FAILURE_ANALYSIS.md).

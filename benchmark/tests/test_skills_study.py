@@ -46,3 +46,43 @@ from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
 from benchmark.tests.test_task_eval_protocol import (  # noqa: E402,F401
     test_frozen_task_list_matches_hash_and_protocol,
 )
+
+# Deterministic probe failure analysis helpers.
+from benchmark.skills.analyze_probes import (  # noqa: E402
+    decode_ttl_literals,
+    extract_probes_with_evidence,
+    method_result,
+    normalize_ws,
+)
+
+
+def test_decode_ttl_literals_triple_quote_escapes():
+    text = '<x> oc:codeContent """print(\\"hi\\")\\npath = "a\\\\b" """ .'
+    decoded = normalize_ws(decode_ttl_literals(text))
+    assert decoded == 'print("hi") path = "a\\b"'
+
+
+def test_extract_probes_with_evidence_matches_probe_fields():
+    src = (
+        "---\nname: demo\ndescription: Demo skill\n---\n\n"
+        "## Run\n\n```python\nimport demo\nvalue = demo.calculate(42)\n```\n\n"
+        "## Rules\n\n- Never use a hardcoded result when computing the value.\n\n"
+        "Use `demo/cli.py` to inspect output.\n"
+    )
+    probes = extract_probes_with_evidence(src)
+    assert [p["kind"] for p in probes] == ["code_block", "constraint", "inline_code"]
+    assert probes[0]["expected_tokens"] == ["demo", "demo.calculate"]
+    assert "demo.calculate(42)" in probes[0]["evidence"]
+    assert "Never use a hardcoded result" in probes[1]["evidence"]
+    assert probes[2]["evidence"] == "demo/cli.py"
+
+
+def test_method_result_half_threshold_and_strict_hit():
+    tokens = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta"]
+    half = method_result(tokens, "alpha beta gamma")
+    assert half["matched"] == 3
+    assert half["hit"] is True
+    assert half["strict_hit"] is False
+    assert half["token_coverage"] == 0.5
+    strict = method_result(tokens, " ".join(tokens))
+    assert strict["hit"] is True and strict["strict_hit"] is True
