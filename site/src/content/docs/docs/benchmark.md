@@ -79,3 +79,18 @@ so no improvement claim is made. The model used `graph` in 23/30 MCP tasks; on
 (traditional arm 16 → 19 → 21 passes across runs). Details and raw artifacts:
 `benchmark/skills/GRAPH_RESULTS.md` and
 `benchmark/results/task-eval-2026-graph/`.
+
+A clean-suite follow-up triaged all 88 SkillsBench tasks, froze 34 clean
+tasks / 84 compiled skills (`benchmark/skills/TRIAGE.md`,
+`CLEAN_TASK_EVAL.md`) and ran baseline 14/34, traditional 23/34, MCP 22/34 in
+the combined run + timeout re-run (MCP vs traditional -0.029, 95 % CI
+[-0.147, +0.088]; tokens sum 0.755×, median 1.068×; turns 0.921×). Because
+6/34 baseline (17.6 %) and 6/34 MCP (17.6 %) attempts were agent timeouts
+recorded as `build_ok=false`, the run is **not publishable as a pass-rate or
+efficiency comparison** and no primary claim is made; the decision rule also
+fails pass non-inferiority and median tokens. Deterministic per-skill probes
+(no model calls) resolved 84/84 skills (median compact ratio 0.901, anchor
+recall median 0.959, probe recall 0.527, attribution 83/84 skill search and
+84/84 graph). Full report: `benchmark/skills/CLEAN_RESULTS.md` and
+`SKILL_PROBES.md`; raw artifacts in `benchmark/results/oracle-triage-2026-12-17/`,
+`task-eval-2026-clean/` and `task-eval-2026-clean-rerun/`.
