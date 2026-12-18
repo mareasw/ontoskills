@@ -6,7 +6,7 @@ use std::io::BufReader;
 use std::path::{Path, PathBuf};
 
 use oxigraph::io::RdfFormat;
-use oxigraph::model::Term;
+use oxigraph::model::{BlankNodeRef, NamedNodeRef, NamedOrBlankNodeRef, Term};
 use oxigraph::sparql::{QueryResults, SparqlEvaluator};
 use oxigraph::store::Store;
 use serde::Serialize;
@@ -1268,88 +1268,428 @@ impl Catalog {
         Ok(nodes)
     }
 
-    /// Retrieve CodeExample and Table content from the skill's section tree.
+    /// Retrieve code examples, tables and prose blocks belonging to a skill.
     ///
-    /// Only retrieves CodeExample (code blocks) and Table (reference tables).
-    /// Paragraphs and BulletLists are NOT retrieved because their content is
-    /// already captured by knowledge nodes' `directive_content`.
+    /// CodeExamples and Tables are collected from the whole skill content tree,
+    /// including blocks nested under WorkflowStep/BulletItem via `oc:hasChild`
+    /// and `oc:hasItem` (not only blocks directly attached with `oc:hasContent`).
+    /// WorkflowStep `dcterms:description` and BulletItem `oc:itemText` are also
+    /// returned as searchable sections because some rules exist only in those
+    /// prose blocks and are not covered by epistemic knowledge nodes.
     fn get_section_content(
         &self,
         skill_id: &str,
     ) -> Result<Vec<SectionContent>, CatalogError> {
         validate_skill_id(skill_id)?;
         let record = self.resolve_skill_reference(skill_id)?;
-        let skill_uri = record.uri.clone();
+        let skill_node = RdfNode::Named(record.uri.clone());
 
-        let query = format!(
-            r#"
-            PREFIX oc: <https://ontoskills.sh/ontology#>
-            SELECT DISTINCT ?blockType ?codeContent ?tableMarkdown ?textContent ?language ?tableCaption ?sectionTitle ?sectionOrder
-            WHERE {{
-                <{skill_uri}> oc:hasSection ?s1 .
-                ?s1 (oc:hasSubsection)* ?section .
-                ?section oc:hasContent ?block .
-                ?block a ?blockType .
-                OPTIONAL {{ ?block oc:codeContent ?codeContent }}
-                OPTIONAL {{ ?block oc:tableMarkdown ?tableMarkdown }}
-                OPTIONAL {{ ?block oc:tableCaption ?tableCaption }}
-                OPTIONAL {{ ?block oc:textContent ?textContent }}
-                OPTIONAL {{ ?block oc:codeLanguage ?language }}
-                OPTIONAL {{ ?section oc:sectionTitle ?sectionTitle }}
-                OPTIONAL {{ ?section oc:sectionOrder ?sectionOrder }}
-                FILTER (?blockType IN (oc:CodeExample, oc:Table))
-            }}
-            ORDER BY ?sectionOrder ?blockType
-            "#
-        );
+        let mut candidates: Vec<SectionCandidate> = Vec::new();
+        let mut cache = QuadCache::new(&self.store);
 
-        let mut results: Vec<SectionContent> = Vec::new();
-        for row in self.select_rows(&query)? {
-            let block_type = row
-                .optional_iri("blockType")
-                .map(|v| compact_fragment(&v))
-                .unwrap_or_default();
+        // 1) CodeExample, Table and BulletItem content reachable from sections.
+        let has_section = oc_iri("hasSection");
+        let has_subsection = oc_iri("hasSubsection");
+        let section_title = oc_iri("sectionTitle");
+        let section_order = oc_iri("sectionOrder");
+        let mut section_stack = cache.node_values(&skill_node, &has_section)?;
+        let mut seen_sections: HashSet<RdfNode> = HashSet::new();
+        while let Some(section) = section_stack.pop() {
+            if !seen_sections.insert(section.clone()) {
+                continue;
+            }
+            for child in cache.node_values(&section, &has_subsection)? {
+                if !seen_sections.contains(&child) {
+                    section_stack.push(child);
+                }
+            }
 
-            // CodeExample: use codeContent. Table: use tableMarkdown, fallback textContent.
-            let content = if block_type == "code_example" {
-                row.optional_literal("codeContent")
-            } else {
-                row.optional_literal("tableMarkdown")
-                    .or_else(|| row.optional_literal("textContent"))
+            let title = first_literal(cache.literal_values(&section, &section_title)?);
+            let order = min_order_option(&cache.literal_values(&section, &section_order)?);
+            collect_reachable_content(&mut cache, &section, &title, order, &mut candidates)?;
+        }
+
+        // 2) Workflows: step prose and content reachable from workflow steps.
+        let has_workflow = oc_iri("hasWorkflow");
+        let workflow_name_pred = oc_iri("workflowName");
+        let workflow_id_pred = oc_iri("workflowId");
+        let has_step = oc_iri("hasStep");
+        let step_id_pred = oc_iri("stepId");
+        let step_order_pred = oc_iri("stepOrder");
+        for workflow in cache.node_values(&skill_node, &has_workflow)? {
+            let workflow_name =
+                first_literal(cache.literal_values(&workflow, &workflow_name_pred)?);
+            let workflow_id = first_literal(cache.literal_values(&workflow, &workflow_id_pred)?);
+            for step in cache.node_values(&workflow, &has_step)? {
+                let step_id = first_literal(cache.literal_values(&step, &step_id_pred)?);
+                let order = min_order_option(&cache.literal_values(&step, &step_order_pred)?);
+                let title = workflow_step_title(
+                    workflow_name.as_deref(),
+                    workflow_id.as_deref(),
+                    step_id.as_deref(),
+                );
+
+                for description in cache.literal_values(&step, DCTERMS_DESCRIPTION)? {
+                    if description.trim().is_empty() {
+                        continue;
+                    }
+                    let section = SectionContent {
+                        content_type: "workflow_step".to_string(),
+                        section_title: title.clone(),
+                        content: description,
+                        language: None,
+                        section_order: order,
+                    };
+                    push_section_candidate(
+                        &mut candidates,
+                        order,
+                        2,
+                        None,
+                        format!("step:{}", step.to_iri_string()),
+                        section,
+                    );
+                }
+
+                collect_reachable_content(&mut cache, &step, &title, order, &mut candidates)?;
+            }
+        }
+
+        candidates.sort_by(|left, right| {
+            left.0
+                .cmp(&right.0)
+                .then_with(|| left.1.cmp(&right.1))
+        });
+        let mut seen = HashSet::new();
+        let mut results = Vec::with_capacity(candidates.len());
+        for (_, key, section) in candidates {
+            if seen.insert(key) {
+                results.push(section);
+            }
+        }
+        Ok(results)
+    }
+}
+
+const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+const DCTERMS_DESCRIPTION: &str = "http://purl.org/dc/terms/description";
+const OC_CODE_EXAMPLE: &str = "https://ontoskills.sh/ontology#CodeExample";
+const OC_TABLE: &str = "https://ontoskills.sh/ontology#Table";
+const OC_BULLET_ITEM: &str = "https://ontoskills.sh/ontology#BulletItem";
+
+// ((order, group, sub_order, title, content_type, content), dedupe_key, section)
+type SectionCandidate = ((i64, u8, i64, String, String, String), String, SectionContent);
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+enum RdfNode {
+    Named(String),
+    Blank(String),
+}
+
+impl RdfNode {
+    fn from_term(term: &Term) -> Option<Self> {
+        match term {
+            Term::NamedNode(node) => Some(Self::Named(node.as_str().to_string())),
+            Term::BlankNode(node) => Some(Self::Blank(node.as_str().to_string())),
+            _ => None,
+        }
+    }
+
+    fn as_ref(&self) -> NamedOrBlankNodeRef<'_> {
+        match self {
+            Self::Named(iri) => NamedNodeRef::new_unchecked(iri).into(),
+            Self::Blank(id) => BlankNodeRef::new_unchecked(id).into(),
+        }
+    }
+
+    fn to_iri_string(&self) -> String {
+        match self {
+            Self::Named(iri) => iri.clone(),
+            Self::Blank(id) => format!("_:{id}"),
+        }
+    }
+}
+
+fn oc_iri(local: &str) -> String {
+    format!("{DEFAULT_BASE_URI}{local}")
+}
+
+struct QuadCache<'a> {
+    store: &'a Store,
+    outgoing: HashMap<RdfNode, Vec<(String, Term)>>,
+}
+
+impl<'a> QuadCache<'a> {
+    fn new(store: &'a Store) -> Self {
+        Self {
+            store,
+            outgoing: HashMap::new(),
+        }
+    }
+
+    fn outgoing(&mut self, node: &RdfNode) -> Result<&[(String, Term)], CatalogError> {
+        if !self.outgoing.contains_key(node) {
+            let mut entries = Vec::new();
+            for quad in self
+                .store
+                .quads_for_pattern(Some(node.as_ref()), None, None, None)
+            {
+                let quad = quad.map_err(|err| CatalogError::Oxigraph(err.to_string()))?;
+                entries.push((quad.predicate.as_str().to_string(), quad.object));
+            }
+            self.outgoing.insert(node.clone(), entries);
+        }
+        Ok(self
+            .outgoing
+            .get(node)
+            .map(Vec::as_slice)
+            .unwrap_or(&[]))
+    }
+
+    fn literal_values(
+        &mut self,
+        node: &RdfNode,
+        predicate: &str,
+    ) -> Result<Vec<String>, CatalogError> {
+        let mut values: Vec<String> = self
+            .outgoing(node)?
+            .iter()
+            .filter(|(name, _)| name == predicate)
+            .filter_map(|(_, term)| term_to_literal(term))
+            .collect();
+        values.sort();
+        values.dedup();
+        Ok(values)
+    }
+
+    fn node_values(
+        &mut self,
+        node: &RdfNode,
+        predicate: &str,
+    ) -> Result<Vec<RdfNode>, CatalogError> {
+        let mut values: Vec<RdfNode> = self
+            .outgoing(node)?
+            .iter()
+            .filter(|(name, _)| name == predicate)
+            .filter_map(|(_, term)| RdfNode::from_term(term))
+            .collect();
+        values.sort();
+        values.dedup();
+        Ok(values)
+    }
+
+    fn has_type(&mut self, node: &RdfNode, type_iri: &str) -> Result<bool, CatalogError> {
+        Ok(self.outgoing(node)?.iter().any(|(predicate, term)| {
+            predicate == RDF_TYPE
+                && matches!(term, Term::NamedNode(value) if value.as_str() == type_iri)
+        }))
+    }
+}
+
+fn first_literal(values: Vec<String>) -> Option<String> {
+    values.into_iter().next()
+}
+
+fn min_order_option(values: &[String]) -> Option<i64> {
+    values
+        .iter()
+        .map(|value| value.parse::<i64>().ok())
+        .min_by_key(|value| value.unwrap_or(999))
+        .flatten()
+}
+
+fn push_section_candidate(
+    candidates: &mut Vec<SectionCandidate>,
+    order: Option<i64>,
+    group: u8,
+    sub_order: Option<i64>,
+    key: String,
+    section: SectionContent,
+) {
+    let sort_key = (
+        order.unwrap_or(999),
+        group,
+        sub_order.unwrap_or(999),
+        section.section_title.clone().unwrap_or_default(),
+        section.content_type.clone(),
+        section.content.clone(),
+    );
+    candidates.push((sort_key, key, section));
+}
+
+fn collect_reachable_content(
+    cache: &mut QuadCache<'_>,
+    start: &RdfNode,
+    origin_title: &Option<String>,
+    origin_order: Option<i64>,
+    candidates: &mut Vec<SectionCandidate>,
+) -> Result<(), CatalogError> {
+    let child_predicates = [
+        oc_iri("hasContent"),
+        oc_iri("hasChild"),
+        oc_iri("hasItem"),
+    ];
+    let mut visited: HashSet<RdfNode> = HashSet::new();
+    let mut stack = vec![start.clone()];
+    while let Some(node) = stack.pop() {
+        if !visited.insert(node.clone()) {
+            continue;
+        }
+        emit_content_node(cache, &node, origin_title, origin_order, candidates)?;
+        for predicate in &child_predicates {
+            for child in cache.node_values(&node, predicate)? {
+                if !visited.contains(&child) {
+                    stack.push(child);
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn emit_content_node(
+    cache: &mut QuadCache<'_>,
+    node: &RdfNode,
+    origin_title: &Option<String>,
+    origin_order: Option<i64>,
+    candidates: &mut Vec<SectionCandidate>,
+) -> Result<(), CatalogError> {
+    if cache.has_type(node, OC_CODE_EXAMPLE)? {
+        emit_block_candidates(
+            cache,
+            node,
+            "code_example",
+            origin_title,
+            origin_order,
+            candidates,
+        )?;
+    }
+    if cache.has_type(node, OC_TABLE)? {
+        emit_block_candidates(
+            cache,
+            node,
+            "table",
+            origin_title,
+            origin_order,
+            candidates,
+        )?;
+    }
+    if cache.has_type(node, OC_BULLET_ITEM)? {
+        let item_order =
+            min_order_option(&cache.literal_values(node, &oc_iri("itemOrder"))?);
+        let node_key = node.to_iri_string();
+        for text in cache.literal_values(node, &oc_iri("itemText"))? {
+            if text.trim().is_empty() {
+                continue;
+            }
+            let section = SectionContent {
+                content_type: "bullet_item".to_string(),
+                section_title: origin_title.clone(),
+                content: text,
+                language: None,
+                section_order: origin_order,
             };
+            push_section_candidate(
+                candidates,
+                origin_order,
+                3,
+                item_order,
+                format!("item:{node_key}"),
+                section,
+            );
+        }
+    }
+    Ok(())
+}
 
-            let Some(content) = content else { continue };
+fn emit_block_candidates(
+    cache: &mut QuadCache<'_>,
+    node: &RdfNode,
+    block_type: &str,
+    origin_title: &Option<String>,
+    origin_order: Option<i64>,
+    candidates: &mut Vec<SectionCandidate>,
+) -> Result<(), CatalogError> {
+    let node_key = node.to_iri_string();
+    let content_order =
+        min_order_option(&cache.literal_values(node, &oc_iri("contentOrder"))?);
+    let language = first_literal(cache.literal_values(node, &oc_iri("codeLanguage"))?);
+
+    if block_type == "code_example" {
+        for content in cache.literal_values(node, &oc_iri("codeContent"))? {
             if content.trim().is_empty() {
                 continue;
             }
-
-            // For tables, prepend caption if available.
-            let final_content = if block_type == "table" {
-                if let Some(caption) = row.optional_literal("tableCaption") {
-                    if !caption.is_empty() {
-                        format!("{}\n{}", caption, content)
-                    } else {
-                        content
-                    }
-                } else {
-                    content
-                }
-            } else {
-                content
+            let section = SectionContent {
+                content_type: "code_example".to_string(),
+                section_title: origin_title.clone(),
+                content,
+                language: language.clone(),
+                section_order: origin_order,
             };
-
-            results.push(SectionContent {
-                content_type: block_type,
-                section_title: row.optional_literal("sectionTitle"),
-                content: final_content,
-                language: row.optional_literal("language"),
-                section_order: row.optional_i64("sectionOrder"),
-            });
+            push_section_candidate(
+                candidates,
+                origin_order,
+                0,
+                content_order,
+                format!("block:{node_key}"),
+                section,
+            );
         }
+        return Ok(());
+    }
 
-        results.sort_by_key(|s| s.section_order.unwrap_or(999));
+    let table_markdown = cache.literal_values(node, &oc_iri("tableMarkdown"))?;
+    let contents = if table_markdown.is_empty() {
+        cache.literal_values(node, &oc_iri("textContent"))?
+    } else {
+        table_markdown
+    };
+    let captions = cache.literal_values(node, &oc_iri("tableCaption"))?;
+    let captions: Vec<Option<String>> = if captions.is_empty() {
+        vec![None]
+    } else {
+        captions.into_iter().map(Some).collect()
+    };
+    for content in contents {
+        if content.trim().is_empty() {
+            continue;
+        }
+        for caption in &captions {
+            let final_content = match caption {
+                Some(caption) if !caption.is_empty() => format!("{caption}\n{content}"),
+                _ => content.clone(),
+            };
+            let section = SectionContent {
+                content_type: "table".to_string(),
+                section_title: origin_title.clone(),
+                content: final_content,
+                language: language.clone(),
+                section_order: origin_order,
+            };
+            push_section_candidate(
+                candidates,
+                origin_order,
+                1,
+                content_order,
+                format!("block:{node_key}"),
+                section,
+            );
+        }
+    }
+    Ok(())
+}
 
-        Ok(results)
+fn workflow_step_title(
+    workflow_name: Option<&str>,
+    workflow_id: Option<&str>,
+    step_id: Option<&str>,
+) -> Option<String> {
+    let workflow = workflow_name.or(workflow_id);
+    match (workflow, step_id) {
+        (Some(workflow), Some(step)) => Some(format!("{workflow} — step {step}")),
+        (Some(workflow), None) => Some(format!("{workflow} — step")),
+        (None, Some(step)) => Some(format!("Workflow — step {step}")),
+        (None, None) => None,
     }
 }
 

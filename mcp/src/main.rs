@@ -680,13 +680,19 @@ fn handle_tool_call(
             (structured, text)
         }
         "skill_query" | "query_epistemic_rules" => {
-            let scope = optional_string(&arguments, "scope").unwrap_or_else(|| "nodes".to_string());
+            let query = optional_string(&arguments, "query");
+            let scope = match optional_string(&arguments, "scope") {
+                Some(scope) => scope,
+                None if query.as_deref().is_some_and(|q| !q.trim().is_empty()) => {
+                    "all".to_string()
+                }
+                None => "nodes".to_string(),
+            };
             if !matches!(scope.as_str(), "nodes" | "sections" | "all") {
                 return Err(format!(
                     "Invalid scope '{scope}'. Expected 'nodes', 'sections' or 'all'"
                 ));
             }
-            let query = optional_string(&arguments, "query");
             let limit = optional_usize(&arguments, "limit").unwrap_or(25);
             let include_inherited = optional_bool(&arguments, "include_inherited").unwrap_or(true);
             let skill_id = optional_string(&arguments, "skill_id");
@@ -1163,12 +1169,12 @@ fn tool_definitions() -> Vec<Value> {
         tool(
             "skill_query",
             "Query knowledge nodes or sections of a compiled skill",
-            "Filter a skill's epistemic knowledge nodes and/or sections/code examples. Supports kind, dimension, severity, applicable-context and limit filters, optional BM25 query ranking, and a character budget for sections. Read-only and deterministic; avoids loading the full skill context.",
+            "Filter a skill's epistemic knowledge nodes and sections: code examples, tables, workflow-step and bullet-item prose. With a non-empty query and no explicit scope, searches all scopes by default. Supports kind, dimension, severity, applicable-context and limit filters, BM25 ranking, and a section character budget. Read-only and deterministic.",
             json!({
                 "type": "object",
                 "properties": {
                     "skill_id": { "type": "string", "description": "Skill id to query; required for sections and recommended for nodes" },
-                    "scope": { "type": "string", "enum": ["nodes", "sections", "all"], "default": "nodes", "description": "What to return: epistemic knowledge nodes, sections/code examples, or both" },
+                    "scope": { "type": "string", "enum": ["nodes", "sections", "all"], "description": "What to return: epistemic knowledge nodes, sections/code examples/workflow notes, or both. Defaults to all when a non-empty query is present, otherwise nodes" },
                     "query": { "type": "string", "description": "Optional natural-language BM25 ranking/selection query for nodes and sections" },
                     "kind": { "type": "string", "description": "Node kind filter (e.g. NormativeRule, StrategicInsight); case-insensitive" },
                     "dimension": { "type": "string", "description": "Knowledge dimension filter (e.g. SecurityGuardrail, Observability); case-insensitive" },
@@ -1909,4 +1915,278 @@ _:st2 a oc:WorkflowStep ;
         .expect("graph_query tool");
         assert_eq!(query_response["structuredContent"]["boolean"], true);
     }
+    fn nested_skill_catalog() -> (tempfile::TempDir, Catalog, Bm25Engine) {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("author/test/skill")).expect("dirs");
+        std::fs::write(
+            root.join("author/test/skill/ontoskill.ttl"),
+            r#"
+@prefix oc: <https://ontoskills.sh/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+oc:KnowledgeNode a rdfs:Class .
+oc:NormativeRule a rdfs:Class ; rdfs:subClassOf oc:KnowledgeNode .
+
+oc:skill_nested a oc:Skill, oc:DeclarativeSkill ;
+    dcterms:identifier "nested-skill" ;
+    oc:nature "Nested content test skill" ;
+    oc:impartsKnowledge oc:kn_nested ;
+    oc:hasSection _:s1 ;
+    oc:hasWorkflow _:wf1 .
+
+oc:kn_nested a oc:NormativeRule ;
+    oc:directiveContent "node_token_rule always verifies outputs" ;
+    oc:severityLevel "HIGH" .
+
+_:s1 a oc:Section ;
+    oc:sectionTitle "Overview" ;
+    oc:sectionOrder 1 ;
+    oc:hasContent _:bl1 .
+
+_:bl1 a oc:BulletList ;
+    oc:blockType "bullet_list" ;
+    oc:hasItem _:bi1 .
+
+_:bi1 a oc:BulletItem ;
+    oc:blockType "bullet_item" ;
+    oc:itemText "bullet_prose_token do not skip validation" ;
+    oc:itemOrder 1 ;
+    oc:hasChild _:nested_code .
+
+_:nested_code a oc:CodeExample ;
+    oc:blockType "code_block" ;
+    oc:codeContent "nested_code_token = 42" ;
+    oc:codeLanguage "python" ;
+    oc:contentOrder 2 .
+
+_:wf1 a oc:Workflow ;
+    oc:workflowId "outer-flow" ;
+    oc:workflowName "Outer workflow" ;
+    oc:hasStep _:step1 .
+
+_:step1 a oc:WorkflowStep ;
+    oc:stepId "step_a" ;
+    oc:stepOrder 2 ;
+    dcterms:description "workflow_prose_token only integrate when not saturated" ;
+    oc:hasChild _:step_code .
+
+_:step_code a oc:CodeExample ;
+    oc:blockType "code_block" ;
+    oc:codeContent "step_code_token = 7" ;
+    oc:codeLanguage "python" ;
+    oc:contentOrder 3 .
+"#,
+        )
+        .expect("ttl");
+        let catalog = Catalog::load(root).expect("catalog");
+        let bm25 = Bm25Engine::from_catalog(&catalog).expect("bm25");
+        (dir, catalog, bm25)
+    }
+
+    #[test]
+    fn skill_query_defaults_to_all_only_when_query_is_present() {
+        let (_dir, catalog, bm25) = nested_skill_catalog();
+
+        let default_query = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": { "skill_id": "nested-skill", "query": "nested_code_token" }
+            }),
+        )
+        .expect("default query");
+        assert_eq!(default_query["structuredContent"]["scope"], "all");
+        assert!(
+            default_query["structuredContent"]["section_count"]
+                .as_u64()
+                .unwrap_or(0)
+                > 0
+        );
+        assert!(
+            default_query["structuredContent"]["sections"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|section| section["content"]
+                    .as_str()
+                    .is_some_and(|content| content.contains("nested_code_token"))),
+            "query default must include section/code evidence: {}",
+            default_query["structuredContent"]["sections"]
+        );
+
+        let default_node_query = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": { "skill_id": "nested-skill", "query": "node_token_rule" }
+            }),
+        )
+        .expect("default node query");
+        assert_eq!(default_node_query["structuredContent"]["scope"], "all");
+        assert_eq!(default_node_query["structuredContent"]["count"], 1);
+
+        let no_query = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": { "skill_id": "nested-skill" }
+            }),
+        )
+        .expect("no query");
+        assert_eq!(no_query["structuredContent"]["scope"], "nodes");
+        assert_eq!(no_query["structuredContent"]["count"], 1);
+        assert_eq!(no_query["structuredContent"]["section_count"], 0);
+
+        let explicit_nodes = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": {
+                    "skill_id": "nested-skill",
+                    "scope": "nodes",
+                    "query": "nested_code_token"
+                }
+            }),
+        )
+        .expect("explicit nodes");
+        assert_eq!(explicit_nodes["structuredContent"]["scope"], "nodes");
+        assert_eq!(explicit_nodes["structuredContent"]["section_count"], 0);
+
+        let blank_query = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": { "skill_id": "nested-skill", "query": "  " }
+            }),
+        )
+        .expect("blank query");
+        assert_eq!(blank_query["structuredContent"]["scope"], "nodes");
+
+        let explicit_sections = handle_tool_call(
+            &catalog,
+            &bm25,
+            None,
+            json!({
+                "name": "skill_query",
+                "arguments": {
+                    "skill_id": "nested-skill",
+                    "scope": "sections",
+                    "query": "nested_code_token"
+                }
+            }),
+        )
+        .expect("explicit sections");
+        assert_eq!(explicit_sections["structuredContent"]["scope"], "sections");
+        assert!(
+            explicit_sections["structuredContent"]["section_count"]
+                .as_u64()
+                .unwrap_or(0)
+                > 0
+        );
+        assert_eq!(explicit_sections["structuredContent"]["count"], 0);
+    }
+
+    #[test]
+    fn skill_query_sections_retrieve_bullet_prose_and_workflow_text() {
+        let (_dir, catalog, bm25) = nested_skill_catalog();
+        for (query, content_type) in [
+            ("bullet_prose_token", "bullet_item"),
+            ("workflow_prose_token", "workflow_step"),
+            ("step_code_token", "code_example"),
+        ] {
+            let response = handle_tool_call(
+                &catalog,
+                &bm25,
+                None,
+                json!({
+                    "name": "skill_query",
+                    "arguments": {
+                        "skill_id": "nested-skill",
+                        "scope": "sections",
+                        "query": query,
+                        "budget": 1000
+                    }
+                }),
+            )
+            .expect("sections query");
+            let sections = response["structuredContent"]["sections"]
+                .as_array()
+                .expect("sections array");
+            assert!(
+                sections.iter().any(|section| {
+                    section["content"]
+                        .as_str()
+                        .is_some_and(|content| content.contains(query))
+                        && section["content_type"] == content_type
+                }),
+                "missing {content_type} section for {query}: {sections:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn skill_query_tool_schema_announces_query_scope_default() {
+        let tools = tool_definitions();
+        let query = tools
+            .iter()
+            .find(|tool| tool["name"] == "skill_query")
+            .expect("skill_query");
+        let scope = &query["inputSchema"]["properties"]["scope"];
+        assert!(
+            scope["description"]
+                .as_str()
+                .unwrap_or_default()
+                .contains("Defaults to all when a non-empty query is present"),
+            "scope description: {scope}"
+        );
+        assert!(
+            scope.get("default").is_none(),
+            "conditional default must not be advertised as always-nodes: {scope}"
+        );
+    }
+
+    #[test]
+    fn skill_compact_task_renders_nested_code_and_prose_sections() {
+        let (_dir, catalog, bm25) = nested_skill_catalog();
+        for (task, expected) in [
+            ("nested_code_token", "nested_code_token = 42"),
+            ("workflow_prose_token", "workflow_prose_token only integrate"),
+            ("bullet_prose_token", "bullet_prose_token do not skip validation"),
+        ] {
+            let response = handle_tool_call(
+                &catalog,
+                &bm25,
+                None,
+                json!({
+                    "name": "skill",
+                    "arguments": {
+                        "q": "nested-skill",
+                        "task": task,
+                        "budget": 4000
+                    }
+                }),
+            )
+            .expect("compact skill");
+            let context = response["structuredContent"]["context"]
+                .as_str()
+                .expect("context");
+            assert!(
+                context.contains(expected),
+                "compact context missing {expected:?}: {context}"
+            );
+        }
+    }
+
 }

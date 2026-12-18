@@ -96,7 +96,12 @@ median anchor recall 0.959 and attribution 83/84 (skill search) / 84/84
 (graph). The follow-up [`PROBE_FAILURE_ANALYSIS.md`](PROBE_FAILURE_ANALYSIS.md)
 shows the original 0.527 `skill_query` default-nodes recall is not TTL loss
 (all 577/577 normalized evidence strings are in TTLs; `skill` compact+task
-551/577, graph 545/577, scope=all 538/577; 16/577 structural gaps). Raw artifacts:
+551/577, graph 545/577, scope=all 538/577; 16/577 structural gaps). The
+Blocco 1 retrieval fix is verified in [`PROBE_RETRIEVAL_FIX.md`](PROBE_RETRIEVAL_FIX.md)
+with new raw analysis [`probe_retrieval_fix_analysis.json`](probe_retrieval_fix_analysis.json):
+all 16 structural gaps are recovered (`skill` compact+task 573/577, live
+`skill_query` default 567/577, graph unchanged 545/577, union 577/577) while
+default budgets stay bounded. Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
 `benchmark/results/task-eval-2026-clean/` and
 `benchmark/results/task-eval-2026-clean-rerun/`.

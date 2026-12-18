@@ -92,7 +92,9 @@ def _mcp_graph_nudge(tool: str, names: str, snippet: str) -> str:
             f'{graph}({{"op":"neighbors","id":"<node id>","direction":"both",'
             f'"depth":1,"relations":["correctAlternative","appliesToStep","stepDependsOn"]}})'
         )
-        skill_query_call = f'{skill_query}({{"skill_id":"{snippet}","query":"<task keywords>"}})'
+        skill_query_call = (
+            f'{skill_query}({{"skill_id":"{snippet}","query":"<task keywords>","scope":"all"}})'
+        )
         graph_query_call = f'{graph_query}({{"sparql":"SELECT ..."}})'
         skill_call = f'{tool}({{"q":"{snippet}","task":"<task keywords>","budget":4000}})'
     else:
@@ -105,7 +107,9 @@ def _mcp_graph_nudge(tool: str, names: str, snippet: str) -> str:
             f'{graph}(op="neighbors", id="<node id>", direction="both", depth=1, '
             f'relations=["correctAlternative", "appliesToStep", "stepDependsOn"])'
         )
-        skill_query_call = f'{skill_query}(skill_id="{snippet}", query="<task keywords>")'
+        skill_query_call = (
+            f'{skill_query}(skill_id="{snippet}", query="<task keywords>", scope="all")'
+        )
         graph_query_call = f'{graph_query}(sparql="SELECT ...")'
         skill_call = f'{tool}(q="{snippet}", task="<task keywords>", budget=4000)'
     return (

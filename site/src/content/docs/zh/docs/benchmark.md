@@ -74,4 +74,7 @@ sidebar:
 完整报告见 `benchmark/skills/CLEAN_RESULTS.md`、`SKILL_PROBES.md` 与
 `PROBE_FAILURE_ANALYSIS.md`；原始产物位于
 `benchmark/results/oracle-triage-2026-12-17/`、`task-eval-2026-clean/` 和
-`task-eval-2026-clean-rerun/`。
+`task-eval-2026-clean-rerun/`。随后的确定性检索修复（`PROBE_RETRIEVAL_FIX.md`、
+`probe_retrieval_fix_analysis.json`）补回了全部 16 个结构性缺口：带 task 的
+`skill` compact 573/577、实时 `skill_query` 默认 567/577、graph 保持 545/577，
+并集覆盖 577/577；已冻结的任务级结果不变。
