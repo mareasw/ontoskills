@@ -220,3 +220,20 @@ generated PNG) remain ordinary counted reward-0 outcomes and are not retried.
 If the combined overlay still exceeds the 10 % pre-agent/no-step-event failure
 threshold in any arm, the protocol result is reported as not publishable rather
 than claiming a pass-rate difference.
+
+## Outcome (2026-12-18)
+
+Run 1 completed 34 tasks × 3 arms (24 471 s): baseline 13/34, traditional
+23/34, MCP 22/34, but 19/102 arm-task attempts ended in agent execution
+timeouts (`build_ok=false`, no parsed steps) — 7/5/7 per arm (20.6/14.7/20.6 %
+> 10 %). Per Amendment (2), 19 missing pairs were re-run in a fresh directory
+with `--workers 1`: baseline 1/7, traditional 0/5, MCP 0/7; 15 timeouts
+remained. The combined overlay has 6/3/6 `build_ok=false` failures
+(17.6/8.8/17.6 %), still above the 10 % threshold in baseline and MCP, and MCP
+has >10 % missing usage. Therefore the run is **not publishable as a
+pass-rate/efficiency comparison** and no primary claim is made. Exploratory
+overlay: MCP vs traditional pass 22 vs 23, diff -0.029, 95 % CI
+[-0.147, +0.088], McNemar p = 1.000; tokens sum ratio 0.755, median 1.068;
+turns ratio 0.921; the improvement rule fails pass non-inferiority and median
+tokens anyway. Full report and all raw artifacts:
+[`CLEAN_RESULTS.md`](CLEAN_RESULTS.md).
