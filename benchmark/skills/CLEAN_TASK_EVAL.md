@@ -173,3 +173,50 @@ one `tools.onto.*` MCP call in the MCP-arm preflight stdout (any of `skill`,
 `build_ok` / usage / cost / file checks. The preflight task remains the first
 frozen task of the clean suite and will be re-run in the fresh full-run output
 directory with the same frozen arms, prompts, engine hash and MCP binary.
+
+## Amendment 2026-12-17 (2) — infrastructure re-run of 19 timed-out arm-task pairs
+
+The first full clean run completed all 34 tasks × 3 arms
+(`benchmark/results/task-eval-2026-clean/`, 24,471 s). Its raw pass counts are
+baseline 13/34, traditional 23/34, MCP 22/34, but 19 of 102 arm-task attempts
+(18.6 %) ended with the harness `error="Command timed out after <task
+agent.timeout_sec> seconds"`, zero parsed step events and `build_ok=false`
+(baseline 7, traditional 5, MCP 7). Under the frozen infrastructure rule
+(`build_ok=false` / no-step-event failures above 10 % in any arm) the original
+run alone is **not publishable as the pass-rate comparison**. Every failure is
+an agent execution timeout at the task's own `agent.timeout_sec`
+(600/900/1200/1800 s), not a Docker build failure; no task/verifier/prompt
+outcome is changed.
+
+Before inspecting any rerun outcome, the original run is preserved untouched.
+The infrastructure fix is to re-run only the 19 missing arm-task pairs in a
+fresh output directory `benchmark/results/task-eval-2026-clean-rerun/` with the
+same frozen tasks, expected task list, prompts, engine binary/hash, MCP
+binary/hash, model/endpoint, task timeouts and scoring, but with **`--workers
+1`** (one opencode agent at a time instead of two concurrent agents sharing
+the single Cascade endpoint, which plausibly doubled per-turn latency and
+pushed long tasks over their task timeouts). The rerun is executed arm-by-arm
+(`--mode baseline`, `--mode acp`, `--mode acp-mcp`) over the exact failed
+task lists so no already-valid arm-task row is replaced:
+
+- baseline missing (7): `bike-rebalance`, `civ6-adjacency-optimizer`,
+  `data-to-d3`, `energy-unit-commitment`, `lab-unit-harmonization`,
+  `paratransit-routing`, `python-scala-translation`;
+- traditional missing (5): `civ6-adjacency-optimizer`,
+  `energy-unit-commitment`, `manufacturing-codebook-normalization`,
+  `manufacturing-fjsp-optimization`, `paratransit-routing`;
+- MCP missing (7): `bike-rebalance`, `civ6-adjacency-optimizer`,
+  `energy-unit-commitment`, `manufacturing-codebook-normalization`,
+  `paratransit-routing`, `python-scala-translation`, `radar-vital-signs`.
+
+Analysis will report (a) the original run, (b) the rerun of the 19 pairs, and
+(c) the combined pre-registered overlay where rerun rows replace only the
+original failed rows, using the same arithmetic as `analyze_eval.py
+--overlay-dir`. Both runs' raw artifacts are published; no dollar cost exists
+(internal endpoint, $0) and both token totals are reported. Provider 422
+events observed in the original run (three: `data-to-d3` acp and acp-mcp,
+`radar-vital-signs` baseline, each immediately after the agent read a
+generated PNG) remain ordinary counted reward-0 outcomes and are not retried.
+If the combined overlay still exceeds the 10 % pre-agent/no-step-event failure
+threshold in any arm, the protocol result is reported as not publishable rather
+than claiming a pass-rate difference.
