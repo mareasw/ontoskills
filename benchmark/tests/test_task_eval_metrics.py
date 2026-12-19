@@ -228,3 +228,67 @@ class TestAgentRunStartup:
         assert "no events" in usage["error"]
         assert usage["tokens"] == {}
         assert usage["cost"] == 0.0
+
+
+class TestHarnessFailureSemantics:
+    def test_agent_timeout_is_ordinary_failed_attempt(self):
+        result = _build_trial_result(
+            _Trial(Path("/tmp/trial")),
+            "task-1",
+            "Agent timed out after 900s",
+            agent_timeout=True,
+        )
+        assert result["build_ok"] is True
+        assert result["reward"] == 0.0
+        assert result["agent_timeout"] is True
+        assert result["failure_category"] == "agent_timeout"
+        assert "timed out" in (result["error"] or "")
+
+    def test_setup_timeout_remains_build_failure(self):
+        result = _build_trial_result(
+            None, "task-1", "Command timed out during setup",
+        )
+        assert result["build_ok"] is False
+        assert result["failure_category"] == "infrastructure_timeout"
+
+    def test_provider_422_image_is_classified_as_infrastructure_noise(self):
+        result = _build_trial_result(
+            _Trial(Path("/tmp/trial")),
+            "task-1",
+            "APIStatusError: HTTP 422 input_image is not supported",
+        )
+        assert result["build_ok"] is False
+        assert result["failure_category"] == "provider_422_image"
+        plain = _build_trial_result(
+            _Trial(Path("/tmp/trial")),
+            "task-2",
+            "APIStatusError: HTTP 422 invalid_model",
+        )
+        assert plain["failure_category"] == "provider_422"
+
+    def test_run_agent_and_parse_marks_agent_timeout(self, tmp_path):
+        class _TimeoutEnv:
+            calls = 0
+
+            async def exec(self, *args, **kwargs):
+                self.calls += 1
+                if self.calls == 1:
+                    return SimpleNamespace(stdout="WARMUP_DONE", stderr="")
+                raise TimeoutError("command timed out")
+
+        env = _TimeoutEnv()
+        trial = SimpleNamespace(_env=env)
+        task = {
+            "task_id": "t1",
+            "task_dir": str(tmp_path / "a" / "b" / "task"),
+            "agent_timeout_sec": 7,
+        }
+        usage = asyncio.run(_run_agent_and_parse(
+            trial, task, "do the task", "acp", OpencodeEngine(),
+        ))
+        assert usage["agent_timeout"] is True
+        assert usage["timeout_sec"] == 7
+        assert "timed out" in usage["error"]
+        assert usage["tokens"] == {}
+        assert usage["cost"] == 0.0
+        assert usage["duration_sec"] >= 0.0

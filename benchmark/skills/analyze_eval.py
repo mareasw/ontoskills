@@ -128,6 +128,8 @@ def _rows_from_arm_dir(
             "build_ok": row.get("build_ok"),
             "metrics": metrics,
             "error": row.get("error"),
+            "failure_category": row.get("failure_category"),
+            "agent_timeout": bool(row.get("agent_timeout", False)),
         })
     return rows, score, state
 
@@ -151,6 +153,13 @@ def load_arm(
         for task in state.get("tasks", {}).values()
         for attempt in task.get("attempts", [])
     ]
+    failure_categories: dict[str, int] = {}
+    for row in rows:
+        if not row["present"]:
+            continue
+        category = row.get("failure_category")
+        if category:
+            failure_categories[category] = failure_categories.get(category, 0) + 1
     return {
         "arm": arm,
         "rows": rows,
@@ -158,6 +167,15 @@ def load_arm(
         "state": state,
         "attempts_total": len(attempts),
         "build_failures": sum(1 for row in rows if row["present"] and row["build_ok"] is False),
+        "agent_timeouts": sum(
+            1 for row in rows if row["present"] and row.get("agent_timeout")
+        ),
+        "provider_422": sum(
+            1 for row in rows
+            if row["present"]
+            and str(row.get("failure_category") or "").startswith("provider_422")
+        ),
+        "failure_categories": dict(sorted(failure_categories.items())),
         "missing_usage": sum(
             1 for row in rows
             if row["present"] and row["metrics"].get("usage_missing", False)
@@ -187,6 +205,9 @@ def arm_summary(data: dict, expected: list[str]) -> dict:
         "wilson_high": hi,
         "mean_reward": sum(row["reward"] for row in rows) / len(expected) if expected else 0.0,
         "build_failures": data["build_failures"],
+        "agent_timeouts": data.get("agent_timeouts", 0),
+        "provider_422": data.get("provider_422", 0),
+        "failure_categories": data.get("failure_categories", {}),
         "missing_usage": data["missing_usage"],
         "missing_cost": data["missing_cost"],
         "valid_usage_tasks": len(valid),

@@ -245,6 +245,33 @@ def _agent_startup_error(stdout: str, stderr: str, parsed) -> str | None:
     return None
 
 
+def _classify_failure_category(
+    error: str | None,
+    *,
+    agent_timeout: bool = False,
+) -> str:
+    """Classify a trial result failure without losing the agent-error message.
+
+    Semantics (pre-registered for future task runs):
+    - agent timeout -> ordinary failed attempt (``build_ok=True``, reward 0);
+    - setup/infrastructure timeout -> ``build_ok=False``;
+    - provider 422 / image-reading errors -> infrastructure noise category;
+    - other errors with a live trial -> agent error; without a trial -> setup.
+    """
+    if agent_timeout:
+        return "agent_timeout"
+    if not error:
+        return "none"
+    lower = error.lower()
+    if "422" in error or "unprocessable entity" in lower:
+        if "image" in lower or "input_image" in lower or "image_url" in lower:
+            return "provider_422_image"
+        return "provider_422"
+    if "timed out" in lower or "timeout" in lower:
+        return "infrastructure_timeout"
+    return "agent_error"
+
+
 async def _run_agent_and_parse(
     trial,
     task: dict,
@@ -275,12 +302,34 @@ async def _run_agent_and_parse(
 
     t_start = time.perf_counter()
     cmd = engine.build_run_cmd(instruction)
-    result = await trial._env.exec(
-        cmd,
-        timeout_sec=task_timeout,
-        user="agent",
-        env=env,
-    )
+    try:
+        result = await trial._env.exec(
+            cmd,
+            timeout_sec=task_timeout,
+            user="agent",
+            env=env,
+        )
+    except TimeoutError as exc:
+        duration_sec = time.perf_counter() - t_start
+        error = f"Agent timed out after {task_timeout}s: {exc}"
+        logger.error(
+            "%s %s (mode=%s): %s",
+            engine.name, task["task_id"], mode, error,
+        )
+        _save_agent_logs(
+            Path(task["task_dir"]).parent.parent / ".benchflow_jobs",
+            "", error, task["task_id"], mode=mode,
+        )
+        return {
+            "tool_calls": {},
+            "duration_sec": duration_sec,
+            "tokens": {},
+            "cost": 0.0,
+            "num_turns": 0,
+            "error": error,
+            "agent_timeout": True,
+            "timeout_sec": task_timeout,
+        }
     duration_sec = time.perf_counter() - t_start
     stdout = (result.stdout or "").strip()
     stderr = (result.stderr or "").strip()
@@ -310,6 +359,8 @@ async def _run_agent_and_parse(
         "cost": parsed.cost,
         "num_turns": parsed.num_turns,
         "error": startup_error,
+        "agent_timeout": False,
+        "timeout_sec": task_timeout,
     }
 
 
@@ -370,12 +421,18 @@ def _build_trial_result(
     cost: float | None = None,
     num_turns: int = 0,
     agent_duration_sec: float | None = None,
+    agent_timeout: bool = False,
 ) -> dict:
-    """Build result dict from Trial, handling setup failures."""
+    """Build result dict from Trial, handling setup failures and timeouts."""
     metrics = _result_metrics(
         tool_calls, duration_sec, tokens, cost, num_turns, agent_duration_sec,
     )
+    failure_category = _classify_failure_category(
+        error, agent_timeout=agent_timeout,
+    )
     if trial is None or getattr(trial, "_trial_dir", None) is None:
+        if failure_category == "agent_error":
+            failure_category = "setup_failure"
         return {
             "task_id": task_id,
             "reward": 0.0,
@@ -383,6 +440,8 @@ def _build_trial_result(
             "error": error or "Setup failed",
             "verifier_error": None,
             "build_ok": False,
+            "failure_category": failure_category,
+            "agent_timeout": False,
             "n_tool_calls": 0,
             "tool_calls": tool_calls or {},
             "duration_sec": duration_sec or 0.0,
@@ -390,13 +449,17 @@ def _build_trial_result(
         }
     result = trial._build_result()
     reward = result.rewards.get("reward", 0.0) if result.rewards else 0.0
+    if agent_timeout:
+        reward = 0.0
     return {
         "task_id": task_id,
         "reward": reward,
         "rewards": result.rewards,
         "error": error,
         "verifier_error": result.verifier_error,
-        "build_ok": error is None,
+        "build_ok": error is None or agent_timeout,
+        "failure_category": failure_category,
+        "agent_timeout": bool(agent_timeout),
         "n_tool_calls": result.n_tool_calls,
         "tool_calls": tool_calls or {},
         "duration_sec": duration_sec or 0.0,
@@ -725,10 +788,14 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             if usage.get("error"):
                 error = usage["error"]
-            else:
+            elif not usage.get("agent_timeout"):
                 await trial.verify()
         except (TimeoutError, ConnectionError) as e:
-            error = str(e)
+            error = (
+                f"Infrastructure timeout: {e}"
+                if isinstance(e, TimeoutError)
+                else str(e)
+            )
             duration_sec = time.perf_counter() - t0
             logger.error("Trial error for %s: %s", task_id, error)
         except Exception as exc:
@@ -751,6 +818,7 @@ class SkillsBenchWrapper:
             cost=usage.get("cost"),
             num_turns=usage.get("num_turns", 0),
             agent_duration_sec=usage.get("duration_sec"),
+            agent_timeout=bool(usage.get("agent_timeout", False)),
         )
 
     async def _upload_engine_config(self, env, cfg: tuple[str, str]) -> str:
@@ -878,10 +946,14 @@ class SkillsBenchWrapper:
             duration_sec = time.perf_counter() - t0
             if usage.get("error"):
                 error = usage["error"]
-            else:
+            elif not usage.get("agent_timeout"):
                 await trial.verify()
         except (TimeoutError, ConnectionError) as e:
-            error = str(e)
+            error = (
+                f"Infrastructure timeout: {e}"
+                if isinstance(e, TimeoutError)
+                else str(e)
+            )
             duration_sec = time.perf_counter() - t0
             logger.error("MCP Trial error for %s: %s", task_id, error)
         except Exception as exc:
@@ -904,6 +976,7 @@ class SkillsBenchWrapper:
             cost=usage.get("cost"),
             num_turns=usage.get("num_turns", 0),
             agent_duration_sec=usage.get("duration_sec"),
+            agent_timeout=bool(usage.get("agent_timeout", False)),
         )
 
     async def _handle_attempt_result(
