@@ -21,10 +21,12 @@ Requires: docker (or podman with docker alias), benchflow, harbor packages.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 import os
 import random
+import re
 import shutil
 import signal
 import inspect
@@ -42,6 +44,55 @@ from benchmark.engines import AgentEngine, ClaudeEngine
 logger = logging.getLogger(__name__)
 
 _AGENT_REGISTERED = False
+
+
+def _task_package_sources(src: Path, task: dict) -> list[tuple[Path, Path]]:
+    """Return ``(source_dir, relative_destination)`` packages for one task.
+
+    Prefer the task-scoped compiled folder ``skillsbench/<task_id>/`` and fall
+    back to top-level ``skillsbench/<skill_id>/`` packages for older layouts.
+    """
+    task_id = str(task.get("task_id") or "").strip()
+    if task_id and task_id not in {".", ".."} and "/" not in task_id and "\\" not in task_id:
+        task_dir = src / task_id
+        if task_dir.is_dir() and any(task_dir.rglob("ontoskill.ttl")):
+            return [(task_dir, Path("skillsbench") / task_id)]
+
+    sources: list[tuple[Path, Path]] = []
+    seen: set[str] = set()
+    for raw_skill_id in sorted(str(item) for item in (task.get("skill_ids") or [])):
+        skill_id = raw_skill_id.strip()
+        if (
+            not skill_id
+            or skill_id in {".", ".."}
+            or "/" in skill_id
+            or "\\" in skill_id
+            or skill_id in seen
+        ):
+            continue
+        skill_dir = src / skill_id
+        if skill_dir.is_dir() and any(skill_dir.rglob("ontoskill.ttl")):
+            sources.append((skill_dir, Path("skillsbench") / skill_id))
+            seen.add(skill_id)
+    return sources
+
+
+def _package_sources_signature(sources: list[tuple[Path, Path]]) -> str:
+    """Stable fingerprint of source package trees for cache invalidation."""
+    digest = hashlib.sha256()
+    for source_dir, relative_dest in sources:
+        digest.update(relative_dest.as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        files = sorted(path for path in source_dir.rglob("*") if path.is_file())
+        for path in files:
+            stat = path.stat()
+            digest.update(path.relative_to(source_dir).as_posix().encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(str(stat.st_size).encode("ascii"))
+            digest.update(b"\0")
+            digest.update(str(stat.st_mtime_ns).encode("ascii"))
+            digest.update(b"\0")
+    return digest.hexdigest()
 
 
 def _register_agent(engine: AgentEngine) -> None:
@@ -735,9 +786,11 @@ class SkillsBenchWrapper:
 
         from benchmark.config import ONTOMCP_BIN_PATH
 
-        ontology_root = self._prepare_skillsbench_ontology_root()
+        ontology_root = self._prepare_skillsbench_ontology_root(task)
         if not ontology_root:
-            raise RuntimeError("No SkillsBench ontology root available for MCP injection")
+            raise RuntimeError(
+                f"No SkillsBench ontology root available for MCP injection (task {task.get('task_id')})"
+            )
 
         ontomcp_bin = Path(ONTOMCP_BIN_PATH)
         if not ontomcp_bin.exists():
@@ -1357,63 +1410,67 @@ class SkillsBenchWrapper:
 
         mcp_client = None
         if not is_traditional and hasattr(agent, "_mcp_client"):
-            skillsbench_root = self._prepare_skillsbench_ontology_root()
-            if skillsbench_root:
-                agent._mcp_client._ontology_root = skillsbench_root
             mcp_client = agent._mcp_client
-            mcp_client.__enter__()
-            mcp_client.initialize()
 
         results: list[dict] = []
-        try:
-            for i, task in enumerate(tasks, 1):
-                logger.info(
-                    "Generating [%d/%d]: %s (%s)",
-                    i, len(tasks), task["task_id"], task.get("category", ""),
+        for i, task in enumerate(tasks, 1):
+            logger.info(
+                "Generating [%d/%d]: %s (%s)",
+                i, len(tasks), task["task_id"], task.get("category", ""),
+            )
+
+            task_agent = agent
+            if is_traditional:
+                task_agent = self._make_scoped_traditional_agent(
+                    agent.model, task.get("skills_content", {}),
                 )
 
-                task_agent = agent
-                if is_traditional:
-                    task_agent = self._make_scoped_traditional_agent(
-                        agent.model, task.get("skills_content", {}),
-                    )
-
-                try:
-                    result = self.run_task(
-                        task_agent, task, mcp_client=mcp_client,
-                        skill_hints=skill_hints,
-                    )
-
-                    # Verify via Trial.
-                    solution_script = result.get("solution_script", "")
-                    if solution_script.strip():
-                        verification = asyncio.run(
-                            self._run_with_trial(task, solution_script)
-                        )
-                        result["verification"] = verification
-                        result["reward"] = verification.get("reward", 0.0)
-                    else:
-                        result["verification"] = {"reward": 0.0}
-                        result["reward"] = 0.0
-
-                except Exception:
-                    logger.exception("Task %s failed", task["task_id"])
-                    result = {
-                        "task_id": task["task_id"],
-                        "model_answer": "",
-                        "solution_script": "",
-                        "metrics": None,
-                        "reward": 0.0,
-                    }
-
-                results.append(result)
-
-        finally:
+            task_mcp_client = None
             if mcp_client is not None:
-                try:
-                    mcp_client.__exit__(None, None, None)
-                except Exception:
-                    pass
+                # Re-open the MCP client against a task-scoped ontology root so
+                # duplicate short skill IDs from other tasks cannot leak in.
+                skillsbench_root = self._prepare_skillsbench_ontology_root(task)
+                if skillsbench_root:
+                    mcp_client._ontology_root = skillsbench_root
+                mcp_client.__enter__()
+                mcp_client.initialize()
+                task_mcp_client = mcp_client
+
+            try:
+                result = self.run_task(
+                    task_agent, task, mcp_client=task_mcp_client,
+                    skill_hints=skill_hints,
+                )
+
+                # Verify via Trial.
+                solution_script = result.get("solution_script", "")
+                if solution_script.strip():
+                    verification = asyncio.run(
+                        self._run_with_trial(task, solution_script)
+                    )
+                    result["verification"] = verification
+                    result["reward"] = verification.get("reward", 0.0)
+                else:
+                    result["verification"] = {"reward": 0.0}
+                    result["reward"] = 0.0
+
+            except Exception:
+                logger.exception("Task %s failed", task["task_id"])
+                result = {
+                    "task_id": task["task_id"],
+                    "model_answer": "",
+                    "solution_script": "",
+                    "metrics": None,
+                    "reward": 0.0,
+                }
+            finally:
+                if task_mcp_client is not None:
+                    try:
+                        task_mcp_client.__exit__(None, None, None)
+                    except Exception:
+                        pass
+
+            results.append(result)
 
         return results
 
@@ -1525,35 +1582,95 @@ class SkillsBenchWrapper:
     # Helpers
     # ------------------------------------------------------------------
 
-    def _prepare_skillsbench_ontology_root(self) -> str | None:
-        """Create a SkillsBench-only ontology root for faster MCP loading."""
-        packages_root = os.path.expanduser("~/.ontoskills/packages")
-        src = Path(packages_root) / "skillsbench"
+    def _prepare_skillsbench_ontology_root(
+        self,
+        task: dict | None = None,
+        *,
+        packages_root: str | Path | None = None,
+        cache_root: str | Path | None = None,
+    ) -> str | None:
+        """Create a task-scoped SkillsBench ontology root for faster, isolated MCP loading.
+
+        With ``task`` supplied, only that task's compiled package tree (or the
+        task's top-level skill packages when no task folder exists) is copied.
+        This prevents duplicate short skill IDs and colliding skill URIs from
+        different tasks from being loaded into the same OntoMCP store.
+        Calling without ``task`` keeps the legacy shared-root behavior for
+        older callers.
+        """
+        packages_path = (
+            Path(packages_root)
+            if packages_root is not None
+            else Path(os.path.expanduser("~/.ontoskills/packages"))
+        )
+        src = packages_path / "skillsbench"
         if not src.is_dir():
             return None
 
-        dst = Path(tempfile.gettempdir()) / "skillsbench_ontology" / "skillsbench"
-        dst.parent.mkdir(parents=True, exist_ok=True)
+        cache_base = (
+            Path(cache_root)
+            if cache_root is not None
+            else Path(tempfile.gettempdir()) / "skillsbench_ontology"
+        )
 
+        if task is not None:
+            sources = _task_package_sources(src, task)
+            if not sources:
+                return None
+            safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", str(task.get("task_id") or "task")).strip("._") or "task"
+            tasks_cache = cache_base / "tasks"
+            tasks_cache.mkdir(parents=True, exist_ok=True)
+            dst_root = tasks_cache / safe_id
+            signature_path = tasks_cache / f"{safe_id}.sig"
+            signature = _package_sources_signature(sources)
+            if (
+                dst_root.is_dir()
+                and signature_path.is_file()
+                and signature_path.read_text(encoding="utf-8") == signature
+            ):
+                return str(dst_root)
+
+            tmp_root = Path(tempfile.mkdtemp(prefix=f".{safe_id}-", dir=str(tasks_cache)))
+            try:
+                for source_dir, relative_dest in sources:
+                    target = tmp_root / relative_dest
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copytree(source_dir, target)
+                if dst_root.exists():
+                    shutil.rmtree(dst_root)
+                tmp_root.rename(dst_root)
+                signature_path.write_text(signature, encoding="utf-8")
+            except Exception:
+                shutil.rmtree(tmp_root, ignore_errors=True)
+                raise
+            logger.info(
+                "Prepared task-scoped SkillsBench ontology for %s: %d package(s) at %s",
+                task.get("task_id"), len(sources), dst_root,
+            )
+            return str(dst_root)
+
+        # Legacy shared root (kept for backward compatibility when no task is known).
+        dst = cache_base / "skillsbench"
         src_ttl_count = sum(1 for _ in src.rglob("ontoskill.ttl"))
         dst_ttl_count = sum(1 for _ in dst.rglob("ontoskill.ttl")) if dst.exists() else 0
 
         if dst.is_dir() and src_ttl_count == dst_ttl_count:
-            return str(dst.parent)
+            return str(cache_base)
 
         if dst.exists():
             if "skillsbench" not in str(dst):
                 raise RuntimeError(f"Refusing to delete non-skillsbench path: {dst}")
-            shutil.rmtree(str(dst))
+            shutil.rmtree(dst)
         try:
-            shutil.copytree(str(src), str(dst))
+            cache_base.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(src, dst)
             logger.info(
                 "Refreshed SkillsBench ontology: %d TTLs (was %d) at %s",
-                src_ttl_count, dst_ttl_count, dst.parent,
+                src_ttl_count, dst_ttl_count, cache_base,
             )
-            return str(dst.parent)
+            return str(cache_base)
         except FileExistsError:
-            return str(dst.parent)
+            return str(cache_base)
         except Exception as exc:
             logger.warning("Failed to prepare SkillsBench ontology root: %s", exc)
             return None

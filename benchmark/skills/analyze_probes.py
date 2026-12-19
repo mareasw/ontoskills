@@ -215,7 +215,8 @@ def main() -> None:
             })
 
     # ------------------------------------------------------------------
-    # Re-run probes through OntoMCP (shared clean-suite corpus).
+    # Re-run probes through OntoMCP: legacy frozen replay plus task-isolated
+    # retrieval measurements.
     # ------------------------------------------------------------------
     variant_specs = {
         # The frozen 2026-12-17 study called skill_query with the then-default
@@ -273,32 +274,70 @@ def main() -> None:
         "graph_nodes_q_limit12", "graph_nodes_q_limit100",
     ]
 
-    compact_by_skill: dict[str, dict] = {}
     with tempfile.TemporaryDirectory(prefix="probe-analysis-") as tmp:
-        root = prepare_corpus(args.ttl_dir, tasks, Path(tmp))
-        cli = OntoMcpClient(args.ontomcp, root)
+        # 1) Historical replay on the legacy shared corpus (pinned scope=nodes).
+        #    This is kept separate so the frozen 2026-12-17 study remains
+        #    reproducible byte-for-byte at the matched-token level.
+        legacy_root = prepare_corpus(args.ttl_dir, tasks, Path(tmp) / "legacy-shared")
+        legacy_cli = OntoMcpClient(args.ontomcp, legacy_root)
         try:
-            # One compact context per skill ID (same call as frozen study).
             for p in probes:
-                sid = p["skill_id"]
-                if sid not in compact_by_skill:
-                    text = cli.tool("skill", {"q": sid, "budget": 6000})
-                    compact_by_skill[sid] = {"text": text}
-            for p in probes:
-                p["methods"] = {}
-                compact_text = compact_by_skill[p["skill_id"]]["text"]
-                p["methods"]["skill_compact"] = method_result(p["expected_tokens"], compact_text)
-                task_text = cli.tool("skill", {
-                    "q": p["skill_id"], "task": p["query"],
-                })
-                p["methods"]["skill_compact_task"] = method_result(p["expected_tokens"], task_text)
-                for name, (tool, build_args) in variant_specs.items():
-                    text = cli.tool(tool, build_args(p))
-                    p["methods"][name] = method_result(p["expected_tokens"], text)
+                legacy_result = method_result(
+                    p["expected_tokens"],
+                    legacy_cli.tool("skill_query", {
+                        "skill_id": p["skill_id"], "query": p["query"],
+                        "scope": "nodes", "budget": 3000,
+                    }),
+                )
+                p["legacy_shared_nodes_default"] = {
+                    "hit": legacy_result["hit"],
+                    "matched": legacy_result["matched"],
+                    "matched_tokens": legacy_result["matched_tokens"],
+                }
         finally:
-            cli.close()
+            legacy_cli.close()
+
+        # 2) Corrected retrieval measurements on task-scoped ontology roots.
+        #    Cross-task duplicate short IDs and colliding skill URIs cannot
+        #    leak into another task's OntoMCP store.
+        probes_by_task: dict[str, list[dict]] = collections.defaultdict(list)
+        for p in probes:
+            probes_by_task[p["task_id"]].append(p)
+        for tid in tasks:
+            task_probes = probes_by_task.get(tid, [])
+            if not task_probes:
+                continue
+            task_root = prepare_corpus(args.ttl_dir, [tid], Path(tmp) / f"task-{tid}")
+            cli = OntoMcpClient(args.ontomcp, task_root)
+            compact_cache: dict[str, str] = {}
+            try:
+                # One compact context per skill ID within this task.
+                for p in task_probes:
+                    sid = p["skill_id"]
+                    if sid not in compact_cache:
+                        compact_cache[sid] = cli.tool("skill", {"q": sid, "budget": 6000})
+                for p in task_probes:
+                    p["methods"] = {}
+                    compact_text = compact_cache[p["skill_id"]]
+                    p["methods"]["skill_compact"] = method_result(
+                        p["expected_tokens"], compact_text
+                    )
+                    task_text = cli.tool("skill", {
+                        "q": p["skill_id"], "task": p["query"],
+                    })
+                    p["methods"]["skill_compact_task"] = method_result(
+                        p["expected_tokens"], task_text
+                    )
+                    for name, (tool, build_args) in variant_specs.items():
+                        text = cli.tool(tool, build_args(p))
+                        p["methods"][name] = method_result(p["expected_tokens"], text)
+            finally:
+                cli.close()
 
         # Duplicate short-id isolation check (pptx ×2, xlsx ×4 in clean suite).
+        # Main measurements are already task-scoped; this re-prepares each
+        # duplicate task in a fresh directory and re-runs the two key calls to
+        # guard against any cross-task/root-sharing regression.
         by_id: dict[str, list[dict]] = collections.defaultdict(list)
         for p in probes:
             by_id[p["skill_id"]].append(p)
@@ -332,12 +371,13 @@ def main() -> None:
                 cli.close()
 
     # ------------------------------------------------------------------
-    # Verify frozen reproduction and classify.
+    # Verify frozen reproduction on the legacy shared corpus, then classify
+    # using the corrected task-isolated retrieval methods.
     # ------------------------------------------------------------------
     mismatches = [
         p for p in probes
-        if p["methods"]["nodes_default"]["matched"] != p["frozen_matched"]
-        or p["methods"]["nodes_default"]["hit"] != p["frozen_hit"]
+        if p["legacy_shared_nodes_default"]["matched"] != p["frozen_matched"]
+        or p["legacy_shared_nodes_default"]["hit"] != p["frozen_hit"]
     ]
 
     for p in probes:
@@ -573,7 +613,16 @@ def main() -> None:
     ]
 
     # Duplicate ID summary.
+    legacy_shared_replay = {
+        "corpus": "legacy-shared-root",
+        "method": "skill_query(scope='nodes', budget=3000)",
+        "hits": sum(
+            1 for p in probes if p["legacy_shared_nodes_default"]["hit"]
+        ),
+        "mismatches": len(mismatches),
+    }
     duplicate_summary = {
+        "corpus_mode": "task-isolated",
         "duplicate_skill_ids": duplicate_ids,
         "duplicate_tasks": duplicate_tasks,
         "probes_in_duplicate_tasks": sum(
@@ -595,14 +644,16 @@ def main() -> None:
         "method": (
             "Deterministic no-model follow-up of skill_probe_results.json: "
             "verifies source/TTL token and exact-evidence retention, replays "
-            "every probe through OntoMCP 1.4.0 with alternative retrieval "
-            "calls, and classifies all 273 frozen misses."
+            "the legacy frozen study on its shared corpus, measures retrieval "
+            "through OntoMCP on task-isolated clean-suite roots, and classifies "
+            "all 273 frozen misses."
         ),
         "summary": {
             "probes": len(probes),
             "frozen_hits": sum(1 for p in probes if p["frozen_hit"]),
             "frozen_misses": len(misses),
             "frozen_reproduced_mismatches": len(mismatches),
+            "legacy_shared_replay": legacy_shared_replay,
             "methods": summary_by_method,
             "recovery": recovery_counts,
             "evidence": evidence_summary,

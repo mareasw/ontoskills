@@ -100,8 +100,14 @@ shows the original 0.527 `skill_query` default-nodes recall is not TTL loss
 Blocco 1 retrieval fix is verified in [`PROBE_RETRIEVAL_FIX.md`](PROBE_RETRIEVAL_FIX.md)
 with new raw analysis [`probe_retrieval_fix_analysis.json`](probe_retrieval_fix_analysis.json):
 all 16 structural gaps are recovered (`skill` compact+task 573/577, live
-`skill_query` default 567/577, graph unchanged 545/577, union 577/577) while
-default budgets stay bounded. Raw artifacts:
+`skill_query` default 567/577, shared-root graph 545/577, union 577/577).
+The task-isolation follow-up ([`PROBE_ISOLATION_FIX.md`](PROBE_ISOLATION_FIX.md),
+[`probe_isolation_fix_analysis.json`](probe_isolation_fix_analysis.json))
+removes cross-task duplicate-skill-ID/store pollution: isolated retrieval is
+`skill` compact+task 573/577, live default 567/577, graph 541/577 (542 at
+limit 100), union 577/577, with 0/577 frozen replay mismatches and 0/56
+isolation differences. Those isolated figures are authoritative; the shared
+root graph count was inflated by duplicate-task TTL union. Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
 `benchmark/results/task-eval-2026-clean/` and
 `benchmark/results/task-eval-2026-clean-rerun/`.

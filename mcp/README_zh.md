@@ -199,6 +199,9 @@ cargo build --features embeddings
 
 当短 ID 有歧义时，运行时解析顺序：
 - `official > local > verified > community`
+- 然后按 `package_id`、技能 ID 字典序
+
+若多个包有意提供相同短 ID，请使用完全限定 ID。
 
 响应包含包元数据，如：
 - `qualified_id`

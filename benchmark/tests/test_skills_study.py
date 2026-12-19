@@ -41,7 +41,9 @@ from benchmark.tests.test_task_eval_analysis import (  # noqa: E402,F401
 from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
     test_acp_trial_accepts_mode_parameter,
     test_baseline_runner_uses_distinct_log_mode,
+    test_inject_mcp_into_container_uses_task_scoped_root,
     test_mcp_graph_nudge_points_at_graph_tools,
+    test_task_ontology_root_scopes_duplicate_short_skill_ids,
 )
 from benchmark.tests.test_task_eval_protocol import (  # noqa: E402,F401
     test_frozen_task_list_matches_hash_and_protocol,
@@ -86,3 +88,31 @@ def test_method_result_half_threshold_and_strict_hit():
     assert half["token_coverage"] == 0.5
     strict = method_result(tokens, " ".join(tokens))
     assert strict["hit"] is True and strict["strict_hit"] is True
+
+
+def test_prepare_task_corpus_isolates_duplicate_skill_ids(tmp_path):
+    from benchmark.skills.skill_probes import prepare_corpus, prepare_task_corpus
+
+    ttl_dir = tmp_path / "packages"
+    for task_id in ("task-a", "task-b"):
+        ttl = ttl_dir / task_id / "pptx" / "ontoskill.ttl"
+        ttl.parent.mkdir(parents=True)
+        ttl.write_text(f"MARKER_{task_id}", encoding="utf-8")
+
+    isolated_a = prepare_task_corpus(ttl_dir, "task-a", tmp_path / "work-a")
+    ttls_a = list(isolated_a.rglob("ontoskill.ttl"))
+    assert len(ttls_a) == 1
+    assert ttls_a[0].read_text(encoding="utf-8") == "MARKER_task-a"
+
+    isolated_b = prepare_task_corpus(ttl_dir, "task-b", tmp_path / "work-b")
+    ttls_b = list(isolated_b.rglob("ontoskill.ttl"))
+    assert len(ttls_b) == 1
+    assert ttls_b[0].read_text(encoding="utf-8") == "MARKER_task-b"
+
+    # Legacy shared-corpus preparation stays available for replaying the old
+    # pinned study; it intentionally contains both tasks.
+    legacy = prepare_corpus(ttl_dir, ["task-a", "task-b"], tmp_path / "legacy")
+    assert {p.read_text(encoding="utf-8") for p in legacy.rglob("ontoskill.ttl")} == {
+        "MARKER_task-a",
+        "MARKER_task-b",
+    }

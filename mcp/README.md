@@ -228,6 +228,9 @@ A compact (~2KB) JSON schema describing available classes, properties, and examp
 
 When a short id is ambiguous, runtime resolution follows:
 - `official > local > verified > community`
+- then `package_id`, then skill id in lexical order
+
+Use a qualified id when multiple packages intentionally provide the same short id.
 
 Responses include package metadata such as:
 - `qualified_id`
