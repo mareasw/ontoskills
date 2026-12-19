@@ -104,3 +104,33 @@ def test_filter_expected_subset():
         assert "nope" in str(exc)
     else:
         raise AssertionError("unknown task id was accepted")
+
+
+def test_failure_categories_preserved_and_summarized(tmp_path):
+    root = tmp_path / "out"
+    _write_arm(root, "acp+hints", [
+        {"task_id": "t1", "reward": 0.0, "build_ok": True,
+         "agent_timeout": True, "failure_category": "agent_timeout",
+         "error": "Agent timed out after 900s",
+         "metrics": {"total_tokens": 0, "turns": 0, "usage_missing": True}},
+        {"task_id": "t2", "reward": 0.0, "build_ok": False,
+         "failure_category": "provider_422_image",
+         "error": "APIStatusError: HTTP 422 input_image",
+         "metrics": {"total_tokens": 0, "turns": 0, "usage_missing": True}},
+        {"task_id": "t3", "reward": 1.0, "build_ok": True,
+         "failure_category": "none",
+         "metrics": {"total_tokens": 100, "turns": 2, "usage_missing": False}},
+    ])
+    data = load_arm(root, "acp+hints", ["t1", "t2", "t3"])
+    assert data["agent_timeouts"] == 1
+    assert data["provider_422"] == 1
+    assert data["failure_categories"] == {
+        "agent_timeout": 1,
+        "none": 1,
+        "provider_422_image": 1,
+    }
+    summary = arm_summary(data, ["t1", "t2", "t3"])
+    assert summary["passed"] == 1
+    assert summary["build_failures"] == 1
+    assert summary["agent_timeouts"] == 1
+    assert summary["provider_422"] == 1

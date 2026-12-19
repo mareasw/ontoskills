@@ -30,9 +30,11 @@ from benchmark.tests.test_state import (  # noqa: E402,F401
 from benchmark.tests.test_task_eval_metrics import (  # noqa: E402,F401
     TestAgentRunStartup,
     TestBuildTrialResultMetrics,
+    TestHarnessFailureSemantics,
     TestStartupFailureAndDenominator,
 )
 from benchmark.tests.test_task_eval_analysis import (  # noqa: E402,F401
+    test_failure_categories_preserved_and_summarized,
     test_filter_expected_subset,
     test_overlay_replaces_only_rerun_tasks,
     test_paired_metrics_and_state_fallback,
