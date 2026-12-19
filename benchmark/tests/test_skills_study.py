@@ -32,6 +32,7 @@ from benchmark.tests.test_task_eval_metrics import (  # noqa: E402,F401
     TestBuildTrialResultMetrics,
     TestHarnessFailureSemantics,
     TestStartupFailureAndDenominator,
+    test_run_agent_and_parse_marks_harbor_runtime_timeout,
 )
 from benchmark.tests.test_task_eval_analysis import (  # noqa: E402,F401
     test_failure_categories_preserved_and_summarized,

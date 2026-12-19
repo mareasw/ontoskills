@@ -292,3 +292,29 @@ class TestHarnessFailureSemantics:
         assert usage["tokens"] == {}
         assert usage["cost"] == 0.0
         assert usage["duration_sec"] >= 0.0
+
+
+def test_run_agent_and_parse_marks_harbor_runtime_timeout(tmp_path):
+    class _RuntimeTimeoutEnv:
+        calls = 0
+
+        async def exec(self, *args, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                return SimpleNamespace(stdout="WARMUP_DONE", stderr="")
+            raise RuntimeError("Command timed out after 600 seconds")
+
+    trial = SimpleNamespace(_env=_RuntimeTimeoutEnv())
+    task = {
+        "task_id": "t2",
+        "task_dir": str(tmp_path / "a" / "b" / "task"),
+        "agent_timeout_sec": 600,
+    }
+    usage = asyncio.run(_run_agent_and_parse(
+        trial, task, "do the task", "acp", OpencodeEngine(),
+    ))
+    assert usage["agent_timeout"] is True
+    assert usage["timeout_sec"] == 600
+    assert "timed out after 600" in usage["error"]
+    assert usage["tokens"] == {}
+    assert usage["cost"] == 0.0

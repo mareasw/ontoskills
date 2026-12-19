@@ -309,7 +309,12 @@ async def _run_agent_and_parse(
             user="agent",
             env=env,
         )
-    except TimeoutError as exc:
+    except Exception as exc:
+        if not (
+            isinstance(exc, TimeoutError)
+            or _classify_trial_error(str(exc)) == "timeout"
+        ):
+            raise
         duration_sec = time.perf_counter() - t_start
         error = f"Agent timed out after {task_timeout}s: {exc}"
         logger.error(
