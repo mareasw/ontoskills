@@ -104,9 +104,7 @@ all 16 structural gaps are recovered (`skill` compact+task 573/577, live
 default budgets stay bounded. Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
 `benchmark/results/task-eval-2026-clean/` and
-`benchmark/results/task-eval-2026-clean-rerun/`. The prioritized plan for the
-remaining blocks (duplicate-ID isolation, probe suite v2, harness timeout/422)
-is in [`NEXT_STEPS.md`](NEXT_STEPS.md).
+`benchmark/results/task-eval-2026-clean-rerun/`.
 
 ## Reproduce
 
