@@ -107,7 +107,13 @@ removes cross-task duplicate-skill-ID/store pollution: isolated retrieval is
 `skill` compact+task 573/577, live default 567/577, graph 541/577 (542 at
 limit 100), union 577/577, with 0/577 frozen replay mismatches and 0/56
 isolation differences. Those isolated figures are authoritative; the shared
-root graph count was inflated by duplicate-task TTL union. Raw artifacts:
+root graph count was inflated by duplicate-task TTL union. The pre-registered
+probe suite v2 is documented in [`PROBE_SUITE_V2.md`](PROBE_SUITE_V2.md) with
+[`probe_suite_v2.json`](probe_suite_v2.json) and
+[`probe_suite_v2_results.json`](probe_suite_v2_results.json): 528 standard and
+48 weak probes, 0 heading-derived constraints, 0/528 standard probes
+unrecovered (`skill` compact+task 525/528, live default 521/528, graph limit
+100 497/528). Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
 `benchmark/results/task-eval-2026-clean/` and
 `benchmark/results/task-eval-2026-clean-rerun/`.
