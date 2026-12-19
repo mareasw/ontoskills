@@ -116,3 +116,73 @@ def test_prepare_task_corpus_isolates_duplicate_skill_ids(tmp_path):
         "MARKER_task-a",
         "MARKER_task-b",
     }
+
+
+def test_probe_suite_v2_extraction_excludes_headings_and_code_fences():
+    from benchmark.skills.probe_suite_v2 import extract_probes_v2
+
+    src = (
+        "---\nname: demo\ndescription: Demo skill\n---\n\n"
+        "## Critical: must always avoid unsafe_default here\n\n"
+        "```python\n# must never run code_fence_guard()\n"
+        "demo_calculation = demo_helper(42)\n```\n\n"
+        "- Never hardcode demo_calculation values when verifying results.\n\n"
+        "Use `demo/module.py` to verify output.\n"
+    )
+    probes = extract_probes_v2(src)
+    assert probes
+    assert all(p["strength"] in {"standard", "weak"} for p in probes)
+    assert all(
+        p["strength"] == ("standard" if len(p["expected_tokens"]) >= 3 else "weak")
+        for p in probes
+    )
+    assert not any(
+        p["evidence"].lstrip().startswith("#")
+        for p in probes if p["kind"] == "constraint"
+    )
+    assert not any("unsafe_default" in p["evidence"] for p in probes if p["kind"] == "constraint")
+    assert not any("code_fence_guard" in p["evidence"] for p in probes if p["kind"] == "constraint")
+    constraints = [p for p in probes if p["kind"] == "constraint"]
+    assert constraints
+    assert any(p["evidence"].startswith("Never hardcode demo_calculation") for p in constraints)
+
+
+def test_probe_suite_v2_build_marks_duplicates_and_validates_ttl(tmp_path):
+    from benchmark.skills.probe_suite_v2 import build_suite
+
+    tasks_dir = tmp_path / "tasks"
+    ttl_dir = tmp_path / "packages"
+    source = (
+        "## Usage\n\n```python\ndemo_value = demo_convert(source_file)\n```\n\n"
+        "- Never skip demo_validation before writing generated artifacts.\n"
+    )
+    ttl = (
+        '@prefix oc: <https://ontoskills.sh/ontology#> .\n'
+        'oc:skill_demo a oc:Skill ;\n'
+        '  oc:hasSection _:s1 .\n'
+        '_:s1 a oc:Section ; oc:hasContent _:c1 .\n'
+        '_:c1 a oc:CodeExample ;\n'
+        '  oc:codeContent """demo_value = demo_convert(source_file)""" ;\n'
+        '  oc:tableMarkdown "Never skip demo_validation before writing generated artifacts." .\n'
+    )
+    for task_id in ("task-a", "task-b"):
+        skill_dir = tasks_dir / task_id / "environment" / "skills" / "demo"
+        skill_dir.mkdir(parents=True)
+        (skill_dir / "SKILL.md").write_text(source, encoding="utf-8")
+        ttl_path = ttl_dir / task_id / "demo" / "ontoskill.ttl"
+        ttl_path.parent.mkdir(parents=True)
+        ttl_path.write_text(ttl, encoding="utf-8")
+
+    suite = build_suite(tasks_dir, ttl_dir, ["task-a", "task-b"])
+    assert suite["summary"]["skills"] == 2
+    assert suite["summary"]["probes"] >= 4
+    assert suite["summary"]["heading_derived_constraints"] == 0
+    assert suite["summary"]["duplicate_groups"] >= 1
+    assert suite["summary"]["duplicate_instances"] >= 2
+    probes = [p for row in suite["rows"] for p in row["probes"]]
+    assert any(p["is_canonical"] for p in probes)
+    assert any(not p["is_canonical"] and p.get("duplicate_of") for p in probes)
+
+    # Deterministic byte-equivalent build.
+    suite2 = build_suite(tasks_dir, ttl_dir, ["task-a", "task-b"])
+    assert suite == suite2

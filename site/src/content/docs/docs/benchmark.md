@@ -107,4 +107,9 @@ cross-task duplicate-task TTL/store pollution: isolated retrieval reaches
 541/577 (542 at limit 100) and union 577/577, with 0/577 frozen replay
 mismatches and 0/56 isolation differences. The isolated figures are
 authoritative; the shared-root graph 545/577 was inflated by duplicate-task
-TTL union, and the frozen task-level outcome is unchanged.
+TTL union, and the frozen task-level outcome is unchanged. A separate
+pre-registered v2 probe suite (`PROBE_SUITE_V2.md`, `probe_suite_v2.json`,
+`probe_suite_v2_results.json`) separates 528 standard probes from 48 weak
+ones, has 0 heading-derived constraints, and leaves 0/528 standard probes
+unrecovered on task-isolated roots (compact+task 525/528, live default
+521/528, graph limit 100 497/528).
