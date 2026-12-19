@@ -162,3 +162,24 @@ def test_inject_mcp_into_container_uses_task_scoped_root(monkeypatch, tmp_path):
         for name in uploaded_tar_members
     )
     assert not any("task-b" in name for name in uploaded_tar_members)
+
+
+def test_taskwise_runner_passes_skillsbench_repo(monkeypatch, tmp_path):
+    import sys
+
+    import benchmark.run as benchmark_run
+
+    captured = {}
+
+    def fake_taskwise(output_dir, **kwargs):
+        captured.update(kwargs)
+        return {}
+
+    monkeypatch.setattr(sys, "argv", [
+        "run.py", "--mode", "taskwise", "--engine", "opencode", "--dry-run",
+        "--skillsbench-repo", "/tmp/custom-skillsbench",
+        "--output-dir", str(tmp_path / "out"),
+    ])
+    monkeypatch.setattr(benchmark_run, "_run_skillsbench_taskwise", fake_taskwise)
+    benchmark_run.main()
+    assert captured["skillsbench_repo"] == "/tmp/custom-skillsbench"

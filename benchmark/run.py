@@ -611,6 +611,7 @@ def main() -> None:
         skip_first=args.skip_first, max_attempts=args.attempts,
         only_tasks=args.only_tasks.split(",") if args.only_tasks else None,
         skip_tasks=set(args.skip_tasks.split(",")) if args.skip_tasks else None,
+        skillsbench_repo=args.skillsbench_repo,
         workers=args.workers, force_restart=args.force_restart,
         dry_run=args.dry_run, max_cost_usd=args.max_cost_usd,
         expected_task_ids=expected_task_ids,

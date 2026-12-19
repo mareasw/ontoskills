@@ -47,6 +47,7 @@ from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
     test_inject_mcp_into_container_uses_task_scoped_root,
     test_mcp_graph_nudge_points_at_graph_tools,
     test_task_ontology_root_scopes_duplicate_short_skill_ids,
+    test_taskwise_runner_passes_skillsbench_repo,
 )
 from benchmark.tests.test_task_eval_protocol import (  # noqa: E402,F401
     test_frozen_task_list_matches_hash_and_protocol,
