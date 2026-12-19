@@ -256,6 +256,15 @@ def prepare_corpus(ttl_dir: Path, task_ids: list[str], workdir: Path) -> Path:
     return workdir
 
 
+def prepare_task_corpus(ttl_dir: Path, task_id: str, workdir: Path) -> Path:
+    """Prepare an isolated ontology root containing only one task's packages.
+
+    Task-scoped roots avoid both duplicate short skill IDs and colliding skill
+    URIs from other tasks leaking into the same OntoMCP store.
+    """
+    return prepare_corpus(ttl_dir, [task_id], workdir)
+
+
 def lexical_attribution(query: str, metadata: list[dict]) -> list[str]:
     q_tokens = {t.lower() for t in TOKEN_RE.findall(query) if t.lower() not in STOPWORDS}
     scored = []
@@ -320,98 +329,114 @@ def main() -> None:
 
     rows: list[dict] = []
     with tempfile.TemporaryDirectory(prefix="skill-probes-") as tmp:
-        ontology_root = prepare_corpus(args.ttl_dir, task_ids, Path(tmp))
-        client = OntoMcpClient(args.ontomcp, ontology_root)
+        # Corpus-wide search stays available for attribution comparability.
+        # Per-skill compact/probe/graph calls use task-scoped ontology roots so
+        # duplicate short IDs and colliding skill URIs from other tasks cannot
+        # leak into the retrieved context.
+        shared_root = prepare_corpus(args.ttl_dir, task_ids, Path(tmp) / "shared")
+        shared_client = OntoMcpClient(args.ontomcp, shared_root)
         try:
-            for skill in skills:
-                text = skill["source_text"]
-                identifier = skill["id"]
-                probes = extract_probes(text)
-                anchors = extract_anchors(text)
-                headings = source_headings(text)
+            for task_id in task_ids:
+                task_skills = [s for s in skills if s["task_id"] == task_id]
+                if not task_skills:
+                    continue
+                task_root = prepare_task_corpus(
+                    args.ttl_dir, task_id, Path(tmp) / f"task-{task_id}"
+                )
+                client = OntoMcpClient(args.ontomcp, task_root)
+                try:
+                    for skill in task_skills:
+                        text = skill["source_text"]
+                        identifier = skill["id"]
+                        probes = extract_probes(text)
+                        anchors = extract_anchors(text)
+                        headings = source_headings(text)
 
-                compact = client.tool("skill", {"q": identifier, "budget": 6000})
-                resolved = compact.lstrip().startswith("## ") or compact.startswith("Search mode:")
-                anchor_hits = [check_anchor(token, compact) for token in anchors]
-                heading_hits = [
-                    any(h in line.lower() for line in compact.splitlines())
-                    for h in headings
-                ]
+                        compact = client.tool("skill", {"q": identifier, "budget": 6000})
+                        resolved = compact.lstrip().startswith("## ") or compact.startswith("Search mode:")
+                        anchor_hits = [check_anchor(token, compact) for token in anchors]
+                        heading_hits = [
+                            any(h in line.lower() for line in compact.splitlines())
+                            for h in headings
+                        ]
 
-                probe_rows = []
-                for probe in probes:
-                    # Pin the 2026-12-17 study's original default scope explicitly:
-                    # when this study was frozen `scope` defaulted to "nodes".
-                    # Pin it so the raw results stay reproducible after the
-                    # product default changed for query-bearing calls.
-                    response = client.tool("skill_query", {
-                        "skill_id": identifier,
-                        "query": probe["query"],
-                        "scope": "nodes",
-                        "budget": args.budget,
-                    })
-                    hit_count = sum(
-                        1 for token in probe["expected_tokens"]
-                        if check_anchor(token, response)
-                    )
-                    hit = hit_count >= max(1, (len(probe["expected_tokens"]) + 1) // 2)
-                    probe_rows.append({
-                        **probe,
-                        "hit": hit,
-                        "matched_tokens": hit_count,
-                        "response_chars": len(response),
-                    })
+                        probe_rows = []
+                        for probe in probes:
+                            # Pin the 2026-12-17 study's original default scope
+                            # explicitly: when this study was frozen `scope`
+                            # defaulted to "nodes". Pin it so the raw results
+                            # stay reproducible after the product default
+                            # changed for query-bearing calls.
+                            response = client.tool("skill_query", {
+                                "skill_id": identifier,
+                                "query": probe["query"],
+                                "scope": "nodes",
+                                "budget": args.budget,
+                            })
+                            hit_count = sum(
+                                1 for token in probe["expected_tokens"]
+                                if check_anchor(token, response)
+                            )
+                            hit = hit_count >= max(1, (len(probe["expected_tokens"]) + 1) // 2)
+                            probe_rows.append({
+                                **probe,
+                                "hit": hit,
+                                "matched_tokens": hit_count,
+                                "response_chars": len(response),
+                            })
 
-                # Attribution: description-based searches.
-                desc_query = skill["description"] or skill["name"]
-                skill_search = client.tool("skill", {"q": desc_query})
-                skill_ids = parse_skill_search_ids(skill_search)
-                graph_search = client.tool("graph", {
-                    "op": "nodes", "query": desc_query, "limit": 8,
-                })
-                raw_ranked = lexical_attribution(desc_query, metadata)
-                targets = {identifier, skill["name"], skill["skill_dir"]}
+                        # Attribution: description-based searches over the full corpus.
+                        desc_query = skill["description"] or skill["name"]
+                        skill_search = shared_client.tool("skill", {"q": desc_query})
+                        skill_ids = parse_skill_search_ids(skill_search)
+                        graph_search = shared_client.tool("graph", {
+                            "op": "nodes", "query": desc_query, "limit": 8,
+                        })
+                        raw_ranked = lexical_attribution(desc_query, metadata)
+                        targets = {identifier, skill["name"], skill["skill_dir"]}
 
-                def found_in(ids: list[str], limit: int) -> bool:
-                    return any(item in targets for item in ids[:limit])
+                        def found_in(ids: list[str], limit: int) -> bool:
+                            return any(item in targets for item in ids[:limit])
 
-                probe_hits = sum(1 for p in probe_rows if p["hit"])
-                probe_total = len(probe_rows)
-                row = {
-                    "task_id": skill["task_id"],
-                    "skill": skill["skill_dir"],
-                    "id": identifier,
-                    "source_chars": len(text),
-                    "ttl_chars": len(skill["ttl_text"]),
-                    "ttl_ok": skill["ttl_ok"],
-                    "resolved": resolved,
-                    "compact_chars": len(compact),
-                    "compact_ratio": round(len(compact) / max(len(text), 1), 4),
-                    "anchors_total": len(anchors),
-                    "anchor_recall": round(
-                        sum(anchor_hits) / len(anchor_hits), 4
-                    ) if anchor_hits else 1.0,
-                    "headings_total": len(headings),
-                    "heading_recall": round(
-                        sum(heading_hits) / len(heading_hits), 4
-                    ) if heading_hits else 1.0,
-                    "probe_total": probe_total,
-                    "probe_hits": probe_hits,
-                    "probe_recall": round(probe_hits / probe_total, 4)
-                    if probe_total else None,
-                    "probe_response_chars_mean": round(
-                        statistics.mean(p["response_chars"] for p in probe_rows), 1
-                    ) if probe_rows else 0.0,
-                    "attribution_raw_top1": found_in(raw_ranked, 1),
-                    "attribution_raw_top3": found_in(raw_ranked, 3),
-                    "attribution_mcp_skill_top1": found_in(skill_ids, 1),
-                    "attribution_mcp_skill_top3": found_in(skill_ids, 3),
-                    "attribution_mcp_graph_hit": identifier in graph_search,
-                    "probes": probe_rows,
-                }
-                rows.append(row)
+                        probe_hits = sum(1 for p in probe_rows if p["hit"])
+                        probe_total = len(probe_rows)
+                        row = {
+                            "task_id": skill["task_id"],
+                            "skill": skill["skill_dir"],
+                            "id": identifier,
+                            "source_chars": len(text),
+                            "ttl_chars": len(skill["ttl_text"]),
+                            "ttl_ok": skill["ttl_ok"],
+                            "resolved": resolved,
+                            "compact_chars": len(compact),
+                            "compact_ratio": round(len(compact) / max(len(text), 1), 4),
+                            "anchors_total": len(anchors),
+                            "anchor_recall": round(
+                                sum(anchor_hits) / len(anchor_hits), 4
+                            ) if anchor_hits else 1.0,
+                            "headings_total": len(headings),
+                            "heading_recall": round(
+                                sum(heading_hits) / len(heading_hits), 4
+                            ) if heading_hits else 1.0,
+                            "probe_total": probe_total,
+                            "probe_hits": probe_hits,
+                            "probe_recall": round(probe_hits / probe_total, 4)
+                            if probe_total else None,
+                            "probe_response_chars_mean": round(
+                                statistics.mean(p["response_chars"] for p in probe_rows), 1
+                            ) if probe_rows else 0.0,
+                            "attribution_raw_top1": found_in(raw_ranked, 1),
+                            "attribution_raw_top3": found_in(raw_ranked, 3),
+                            "attribution_mcp_skill_top1": found_in(skill_ids, 1),
+                            "attribution_mcp_skill_top3": found_in(skill_ids, 3),
+                            "attribution_mcp_graph_hit": identifier in graph_search,
+                            "probes": probe_rows,
+                        }
+                        rows.append(row)
+                finally:
+                    client.close()
         finally:
-            client.close()
+            shared_client.close()
 
     ranked = sorted(
         rows,

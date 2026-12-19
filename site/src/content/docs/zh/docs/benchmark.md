@@ -75,6 +75,9 @@ sidebar:
 `PROBE_FAILURE_ANALYSIS.md`；原始产物位于
 `benchmark/results/oracle-triage-2026-12-17/`、`task-eval-2026-clean/` 和
 `task-eval-2026-clean-rerun/`。随后的确定性检索修复（`PROBE_RETRIEVAL_FIX.md`、
-`probe_retrieval_fix_analysis.json`）补回了全部 16 个结构性缺口：带 task 的
-`skill` compact 573/577、实时 `skill_query` 默认 567/577、graph 保持 545/577，
-并集覆盖 577/577；已冻结的任务级结果不变。
+`probe_retrieval_fix_analysis.json`）在早期共享语料上补回了全部 16 个结构性缺口。
+任务隔离修正（`PROBE_ISOLATION_FIX.md`、`probe_isolation_fix_analysis.json`）
+消除了跨任务重复技能 ID/TTL 存储污染：隔离后的检索达到带 task 的 `skill` compact
+573/577、实时 `skill_query` 默认 567/577、graph 541/577（limit 100 时为 542），
+并集覆盖 577/577，冻结回放 0/577 不一致、隔离差异 0/56。隔离后的数字为准；
+共享语料下 graph 545/577 受重复任务 TTL 合并而偏高，已冻结的任务级结果不变。

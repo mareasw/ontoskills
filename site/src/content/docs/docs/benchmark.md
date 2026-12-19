@@ -100,6 +100,11 @@ Full reports: `benchmark/skills/CLEAN_RESULTS.md`, `SKILL_PROBES.md` and
 `benchmark/results/oracle-triage-2026-12-17/`, `task-eval-2026-clean/` and
 `task-eval-2026-clean-rerun/`. A subsequent deterministic retrieval fix
 (`PROBE_RETRIEVAL_FIX.md`, `probe_retrieval_fix_analysis.json`) recovered all
-16 structural gaps: `skill` compact+task 573/577, live `skill_query` default
-567/577, graph unchanged 545/577, union 577/577; the frozen task-level
-outcome is unchanged.
+16 structural gaps on the earlier shared corpus. A task-isolation correction
+(`PROBE_ISOLATION_FIX.md`, `probe_isolation_fix_analysis.json`) removed
+cross-task duplicate-task TTL/store pollution: isolated retrieval reaches
+`skill` compact+task 573/577, live `skill_query` default 567/577, graph
+541/577 (542 at limit 100) and union 577/577, with 0/577 frozen replay
+mismatches and 0/56 isolation differences. The isolated figures are
+authoritative; the shared-root graph 545/577 was inflated by duplicate-task
+TTL union, and the frozen task-level outcome is unchanged.
