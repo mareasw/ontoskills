@@ -1,0 +1,226 @@
+{
+  "scoring_method": "benchflow_trial",
+  "pass_rate": 0.5294117647058824,
+  "avg_reward": 0.6022794117647059,
+  "tasks_passed": 18,
+  "tasks_partial": 3,
+  "tasks_failed": 13,
+  "total_tasks": 34,
+  "missing_tasks": 0,
+  "per_task": [
+    {
+      "task_id": "adaptive-cruise-control",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "bike-rebalance",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "civ6-adjacency-optimizer",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "dapt-intrusion-detection",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "data-to-d3",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "dialogue-parser",
+      "reward": 0.833,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "earthquake-plate-calculation",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "econ-detrending-correlation",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "energy-unit-commitment",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "enterprise-information-search",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "exceltable-in-ppt",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "exoplanet-detection-period",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "glm-lake-mendota",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "hvac-control",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "jax-computing-basics",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "lab-unit-harmonization",
+      "reward": 0.833,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "lake-warming-attribution",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "manufacturing-codebook-normalization",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "manufacturing-fjsp-optimization",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "mars-clouds-clustering",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "offer-letter-generator",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "paratransit-routing",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "pdf-excel-diff",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "pptx-reference-formatting",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "protein-expression-analysis",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "python-scala-translation",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "radar-vital-signs",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "sec-financial-report",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "software-dependency-audit",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "spring-boot-jakarta-migration",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "taxonomy-tree-merge",
+      "reward": 0.8115,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "travel-planning",
+      "reward": 0.0,
+      "passed": false,
+      "missing": false
+    },
+    {
+      "task_id": "virtualhome-agent-planning",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    },
+    {
+      "task_id": "weighted-gdp-calc",
+      "reward": 1.0,
+      "passed": true,
+      "missing": false
+    }
+  ],
+  "attempt_usage": {
+    "attempts_total": 34,
+    "attempts_counted": 34,
+    "uncounted_attempts": 0,
+    "total_cost_usd": 0.0,
+    "counted_cost_usd": 0.0,
+    "total_tokens": 26426276,
+    "missing_usage_attempts": 2,
+    "missing_cost_attempts": 34
+  }
+}
