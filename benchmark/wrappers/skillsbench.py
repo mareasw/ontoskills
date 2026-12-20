@@ -174,12 +174,112 @@ def _mcp_graph_nudge(tool: str, names: str, snippet: str) -> str:
     )
 
 
+MCP_PREFETCH_TOTAL_CHARS = 3000
+MCP_PREFETCH_MIN_PER_SKILL = 512
+
+
+def _skill_prefetch_budgets(skill_ids: list[str], total_chars: int) -> list[int]:
+    """Split a total context budget across task skills with a per-skill floor."""
+    if not skill_ids:
+        return []
+    total = max(int(total_chars), MCP_PREFETCH_MIN_PER_SKILL * len(skill_ids))
+    base, remainder = divmod(total, len(skill_ids))
+    return [base + (1 if index < remainder else 0) for index in range(len(skill_ids))]
+
+
+def _format_skill_packet(skill_ids: list[str], contexts: list[str]) -> str:
+    """Render prefetched compact skill contexts without duplicate headers."""
+    parts: list[str] = []
+    seen: set[str] = set()
+    for skill_id, text in zip(skill_ids, contexts):
+        if skill_id in seen:
+            continue
+        seen.add(skill_id)
+        cleaned = (text or "").strip()
+        if not cleaned or cleaned.startswith("No results found"):
+            continue
+        if not cleaned.startswith("## "):
+            cleaned = f"## {skill_id}\n{cleaned}"
+        parts.append(cleaned)
+    return "\n\n".join(parts)
+
+
+def _prefetch_skill_packet(
+    task: dict,
+    ontology_root: Path,
+    *,
+    binary: str | None = None,
+    total_chars: int | None = None,
+) -> str:
+    """Render a compact task-conditioned packet through the local MCP server.
+
+    Runs on the host (the same ontomcp binary later injected into the task
+    container) so the ACP-MCP agent receives the relevant compiled skill
+    context up-front instead of spending turns discovering it.
+    """
+    skill_ids = list(task.get("mcp_skill_ids") or task.get("skill_ids") or [])
+    if not skill_ids or not ontology_root:
+        return ""
+    binary_path = binary or os.environ.get("ONTOMCP_BIN_PATH")
+    if not binary_path:
+        try:
+            from benchmark.config import ONTOMCP_BIN_PATH as configured
+            binary_path = configured
+        except Exception:
+            binary_path = os.path.expanduser("~/.ontoskills/bin/ontomcp")
+    if not Path(binary_path).exists():
+        logger.warning("MCP prefetch binary not found: %s", binary_path)
+        return ""
+
+    from benchmark.skills.skill_probes import OntoMcpClient
+
+    total = MCP_PREFETCH_TOTAL_CHARS if total_chars is None else int(total_chars)
+    budgets = _skill_prefetch_budgets(skill_ids, total)
+    contexts: list[str] = []
+    client = None
+    try:
+        client = OntoMcpClient(str(binary_path), Path(ontology_root))
+        for skill_id, budget in zip(skill_ids, budgets):
+            contexts.append(client.tool("skill", {
+                "q": skill_id,
+                "task": task.get("instruction", ""),
+                "budget": budget,
+            }))
+    except Exception as exc:
+        logger.warning("MCP prefetch failed for %s: %s", task.get("task_id"), exc)
+        return ""
+    finally:
+        if client is not None:
+            try:
+                client.close()
+            except Exception:
+                pass
+    packet = _format_skill_packet(skill_ids, contexts)
+    logger.info(
+        "MCP prefetch prepared for %s: %d skill(s), %d chars",
+        task.get("task_id"), len(skill_ids), len(packet),
+    )
+    return packet
+
+
+def _mcp_prefetch_nudge(tool: str, names: str) -> str:
+    """Minimal nudge when the compact skill packet is already prefetched."""
+    prefix = tool[: -len("skill")] if tool.endswith("skill") else f"{tool.rsplit('.', 1)[0]}."
+    skill_query = f"{prefix}skill_query"
+    return (
+        f"Compiled skill context for {names} is prefetched below. Use it directly; "
+        f"call {skill_query} or the graph tools only if a specific detail is missing. "
+        f"Do not load the same skill context again."
+    )
+
+
 def _build_agent_instruction(
     task: dict,
     skill_nudge: str,
     engine: AgentEngine,
     *,
     mcp: bool = False,
+    prefetched_skill_context: str | None = None,
 ) -> str:
     """Build the instruction prompt for the agent CLI with optional skill nudge."""
     task_path = Path(task["task_dir"])
@@ -196,16 +296,22 @@ def _build_agent_instruction(
     )
     if skill_nudge and skill_ids:
         names = ", ".join(skill_ids)
-        if mcp:
+        if mcp and prefetched_skill_context:
+            nudge = _mcp_prefetch_nudge(engine.mcp_tool_name, names)
+            instruction = (
+                nudge + "\n\n" + prefetched_skill_context.strip() + "\n\n" + instruction
+            )
+        elif mcp:
             snippet = skill_ids[0]
             nudge = _mcp_graph_nudge(engine.mcp_tool_name, names, snippet)
+            instruction = nudge + "\n\n" + instruction
         else:
             nudge = (
                 f"Skills available at {engine.skills_path}: {names}. "
                 f"Read them with the Read tool before starting. "
                 f"The skill knowledge is accurate — apply it directly."
             )
-        instruction = nudge + "\n\n" + instruction
+            instruction = nudge + "\n\n" + instruction
 
     instruction += "\n\nImplement the complete solution by writing the required output files."
     return instruction
@@ -963,7 +1069,28 @@ class SkillsBenchWrapper:
         task_id = task["task_id"]
         jobs_dir = task_path.parent.parent / ".benchflow_jobs"
 
-        instruction = _build_agent_instruction(task, skill_nudge, self._engine, mcp=True)
+        prefetched_context = ""
+        prefetch_enabled = os.environ.get("BENCHMARK_MCP_PREFETCH", "1") != "0"
+        ontology_root = None
+        if prefetch_enabled and (task.get("mcp_skill_ids") or task.get("skill_ids")):
+            ontology_root = self._prepare_skillsbench_ontology_root(task)
+            if ontology_root:
+                prefetch_chars = None
+                raw_chars = os.environ.get("BENCHMARK_MCP_PREFETCH_CHARS")
+                if raw_chars:
+                    try:
+                        prefetch_chars = int(raw_chars)
+                    except ValueError:
+                        logger.warning(
+                            "Ignoring invalid BENCHMARK_MCP_PREFETCH_CHARS=%r", raw_chars,
+                        )
+                prefetched_context = _prefetch_skill_packet(
+                    task, Path(ontology_root), total_chars=prefetch_chars,
+                )
+        instruction = _build_agent_instruction(
+            task, skill_nudge, self._engine, mcp=True,
+            prefetched_skill_context=prefetched_context or None,
+        )
         agent_env = self._build_agent_env("")  # disable BenchFlow's skill_nudge
 
         config = TrialConfig.from_legacy(
@@ -1019,7 +1146,7 @@ class SkillsBenchWrapper:
                     logger.warning("MCP cleanup failed for %s: %s", task_id, cleanup_exc)
             duration_sec = time.perf_counter() - t0
 
-        return _build_trial_result(
+        result = _build_trial_result(
             trial, task_id, error,
             tool_calls=tool_calls, duration_sec=duration_sec,
             tokens=usage.get("tokens"),
@@ -1028,6 +1155,8 @@ class SkillsBenchWrapper:
             agent_duration_sec=usage.get("duration_sec"),
             agent_timeout=bool(usage.get("agent_timeout", False)),
         )
+        result["mcp_prefetch_chars"] = len(prefetched_context)
+        return result
 
     async def _handle_attempt_result(
         self,

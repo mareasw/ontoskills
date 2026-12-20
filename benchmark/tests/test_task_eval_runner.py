@@ -12,7 +12,10 @@ from benchmark.run import _baseline_runner
 from benchmark.wrappers.skillsbench import (
     SkillsBenchWrapper,
     _build_agent_instruction,
+    _format_skill_packet,
+    _prefetch_skill_packet,
     _run_agent_and_parse,
+    _skill_prefetch_budgets,
 )
 
 
@@ -250,3 +253,81 @@ def test_run_agent_and_parse_writes_logs_to_task_log_dir(tmp_path):
     ))
     assert (log_dir / "agent_t1_acp_stdout.json").read_text(encoding="utf-8") == "not json"
     assert (log_dir / "agent_t1_acp_stderr.txt").is_file()
+
+
+def test_skill_prefetch_budget_formatting_and_nudge():
+    assert _skill_prefetch_budgets([], 3000) == []
+    assert _skill_prefetch_budgets(["a"], 3000) == [3000]
+    assert _skill_prefetch_budgets(["a", "b", "c", "d", "e"], 3000) == [600] * 5
+    assert _skill_prefetch_budgets(["a", "b", "c", "d", "e"], 1000) == [512] * 5
+
+    packet = _format_skill_packet(
+        ["a", "a", "b", "c"],
+        ["## a\nrule a", "ignored", "No results found.", "rule c"],
+    )
+    assert packet == "## a\nrule a\n\n## c\nrule c"
+
+    from benchmark.wrappers.skillsbench import _mcp_prefetch_nudge
+
+    nudge = _mcp_prefetch_nudge("tools.onto.skill", "a, b")
+    assert "prefetched below" in nudge
+    assert "tools.onto.skill_query" in nudge
+    assert "Do not load the same skill context again" in nudge
+
+
+def test_prefetch_skill_packet_uses_compiled_ids_and_task_instruction(monkeypatch, tmp_path):
+    import benchmark.skills.skill_probes as skill_probes
+
+    binary = tmp_path / "ontomcp"
+    binary.write_text("fake", encoding="utf-8")
+    calls = []
+
+    class _FakeClient:
+        def __init__(self, binary_path, ontology_root):
+            calls.append(("init", str(binary_path), str(ontology_root)))
+
+        def tool(self, name, arguments):
+            calls.append((name, dict(arguments)))
+            return f"## {arguments['q']}\ncontext for {arguments['q']}"
+
+        def close(self):
+            calls.append(("close",))
+
+    monkeypatch.setattr(skill_probes, "OntoMcpClient", _FakeClient)
+    task = {
+        "task_id": "t1",
+        "instruction": "solve the real task",
+        "skill_ids": ["d3-visualization"],
+        "mcp_skill_ids": ["d3js-visualization"],
+    }
+    packet = _prefetch_skill_packet(
+        task, tmp_path / "root", binary=str(binary), total_chars=1200,
+    )
+    assert packet == "## d3js-visualization\ncontext for d3js-visualization"
+    assert ("skill", {
+        "q": "d3js-visualization",
+        "task": "solve the real task",
+        "budget": 1200,
+    }) in calls
+    assert calls[-1] == ("close",)
+
+
+def test_agent_instruction_uses_prefetched_skill_packet(tmp_path):
+    task_dir = tmp_path / "task"
+    task_dir.mkdir()
+    (task_dir / "instruction.md").write_text("Do the task.", encoding="utf-8")
+    task = {
+        "task_id": "t1",
+        "instruction": "Do the task.",
+        "task_dir": str(task_dir),
+        "skill_ids": ["demo"],
+    }
+    fake_engine = SimpleNamespace(mcp_tool_name="tools.onto.skill", skills_path="/skills")
+    instruction = _build_agent_instruction(
+        task, "name", fake_engine, mcp=True,
+        prefetched_skill_context="## demo\nrule_token always check",
+    )
+    assert instruction.startswith("Compiled skill context for")
+    assert "## demo\nrule_token always check" in instruction
+    assert "Prefer the compiled graph" not in instruction
+    assert "Do the task." in instruction
