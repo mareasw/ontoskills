@@ -7,8 +7,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import benchmark.config as benchmark_config
+from benchmark.engines.opencode import OpencodeEngine
 from benchmark.run import _baseline_runner
-from benchmark.wrappers.skillsbench import SkillsBenchWrapper
+from benchmark.wrappers.skillsbench import (
+    SkillsBenchWrapper,
+    _build_agent_instruction,
+    _run_agent_and_parse,
+)
 
 
 class _FakeWrapper:
@@ -183,3 +188,65 @@ def test_taskwise_runner_passes_skillsbench_repo(monkeypatch, tmp_path):
     monkeypatch.setattr(benchmark_run, "_run_skillsbench_taskwise", fake_taskwise)
     benchmark_run.main()
     assert captured["skillsbench_repo"] == "/tmp/custom-skillsbench"
+
+
+def test_load_tasks_maps_mcp_skill_ids_from_compiled_identifier(tmp_path):
+    repo = tmp_path / "repo"
+    task_dir = repo / "tasks" / "task-a"
+    skill_dir = task_dir / "environment" / "skills" / "d3-visualization"
+    skill_dir.mkdir(parents=True)
+    (skill_dir / "SKILL.md").write_text(
+        "---\nname: d3js-visualization\n---\n# Demo\n", encoding="utf-8",
+    )
+    (task_dir / "instruction.md").write_text("Solve the task.", encoding="utf-8")
+    (task_dir / "task.toml").write_text(
+        '[metadata]\ndifficulty = "easy"\ncategory = "test"\n'
+        '[agent]\ntimeout_sec = 60.0\n',
+        encoding="utf-8",
+    )
+    ttl = tmp_path / "packages" / "skillsbench" / "task-a" / "d3-visualization" / "ontoskill.ttl"
+    ttl.parent.mkdir(parents=True)
+    ttl.write_text(
+        '@prefix oc: <https://ontoskills.sh/ontology#> .\n'
+        '@prefix dcterms: <http://purl.org/dc/terms/> .\n'
+        'oc:skill_demo a oc:Skill ; dcterms:identifier "d3js-visualization" ; oc:nature "demo" .\n',
+        encoding="utf-8",
+    )
+    wrapper = SkillsBenchWrapper.__new__(SkillsBenchWrapper)
+    wrapper.repo_path = repo
+    wrapper.tasks_dir = repo / "tasks"
+    tasks = wrapper.load_tasks(
+        packages_root=str(tmp_path / "packages"), shuffle=False, only_tasks=["task-a"],
+    )
+    assert len(tasks) == 1
+    task = tasks[0]
+    assert task["skill_ids"] == ["d3-visualization"]
+    assert task["mcp_skill_ids"] == ["d3js-visualization"]
+
+    fake_engine = SimpleNamespace(mcp_tool_name="tools.onto.skill", skills_path="/skills")
+    mcp_instruction = _build_agent_instruction(task, "name", fake_engine, mcp=True)
+    assert "Skills available via MCP: d3js-visualization" in mcp_instruction
+    assert '"skill_id":"d3js-visualization"' in mcp_instruction
+
+    traditional = _build_agent_instruction(task, "name", fake_engine, mcp=False)
+    assert "Skills available at /skills: d3-visualization" in traditional
+
+
+def test_run_agent_and_parse_writes_logs_to_task_log_dir(tmp_path):
+    class _Env:
+        async def exec(self, *args, **kwargs):
+            return SimpleNamespace(stdout="not json", stderr="")
+
+    log_dir = tmp_path / "agent-logs"
+    trial = SimpleNamespace(_env=_Env())
+    task = {
+        "task_id": "t1",
+        "task_dir": str(tmp_path / "a" / "b" / "task"),
+        "agent_timeout_sec": 10,
+        "agent_log_dir": str(log_dir),
+    }
+    asyncio.run(_run_agent_and_parse(
+        trial, task, "do the task", "acp", OpencodeEngine(),
+    ))
+    assert (log_dir / "agent_t1_acp_stdout.json").read_text(encoding="utf-8") == "not json"
+    assert (log_dir / "agent_t1_acp_stderr.txt").is_file()

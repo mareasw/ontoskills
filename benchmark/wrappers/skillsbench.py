@@ -189,10 +189,15 @@ def _build_agent_instruction(
     except OSError:
         instruction = ""
 
-    if skill_nudge and task.get("skill_ids"):
-        names = ", ".join(task["skill_ids"])
+    skill_ids = (
+        (task.get("mcp_skill_ids") or task.get("skill_ids", []))
+        if mcp
+        else task.get("skill_ids", [])
+    )
+    if skill_nudge and skill_ids:
+        names = ", ".join(skill_ids)
         if mcp:
-            snippet = task["skill_ids"][0]
+            snippet = skill_ids[0]
             nudge = _mcp_graph_nudge(engine.mcp_tool_name, names, snippet)
         else:
             nudge = (
@@ -322,7 +327,7 @@ async def _run_agent_and_parse(
             engine.name, task["task_id"], mode, error,
         )
         _save_agent_logs(
-            Path(task["task_dir"]).parent.parent / ".benchflow_jobs",
+            _task_agent_log_dir(task),
             "", error, task["task_id"], mode=mode,
         )
         return {
@@ -348,7 +353,7 @@ async def _run_agent_and_parse(
         stdout[:200],
     )
     _save_agent_logs(
-        Path(task["task_dir"]).parent.parent / ".benchflow_jobs",
+        _task_agent_log_dir(task),
         stdout, stderr, task["task_id"], mode=mode,
     )
     startup_error = _agent_startup_error(stdout, stderr, parsed)
@@ -510,6 +515,13 @@ def _log_tool_usage(stdout: str) -> dict[str, int]:
     return counts
 
 
+def _task_agent_log_dir(task: dict) -> Path:
+    configured = task.get("agent_log_dir")
+    if configured:
+        return Path(configured)
+    return Path(task["task_dir"]).parent.parent / ".benchflow_jobs"
+
+
 def _save_agent_logs(trial_dir: Path, stdout: str, stderr: str, task_id: str, mode: str = "") -> None:
     """Save agent stdout/stderr to trial directory for later analysis."""
     try:
@@ -569,6 +581,27 @@ def _is_rate_limit_error(e) -> bool:
     return _classify_trial_error(e) == "rate_limit"
 
 
+def _compiled_skill_identifier(
+    packages_root: Path | None,
+    task_id: str,
+    skill_dir_name: str,
+) -> str | None:
+    """Return the compiled TTL identifier for a task skill directory."""
+    if packages_root is None:
+        return None
+    ttl_path = (
+        packages_root / "skillsbench" / task_id / skill_dir_name / "ontoskill.ttl"
+    )
+    if not ttl_path.is_file():
+        return None
+    try:
+        text = ttl_path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    match = re.search(r'dcterms:identifier\s+"([^"]+)"', text)
+    return match.group(1) if match else None
+
+
 def _load_task_toml(toml_path: Path) -> dict:
     """Load task.toml using stdlib tomllib (Python 3.11+)."""
     try:
@@ -599,7 +632,11 @@ class SkillsBenchWrapper:
     # Task loading (from local repo clone)
     # ------------------------------------------------------------------
 
-    def _load_task_from_repo(self, task_id: str) -> dict | None:
+    def _load_task_from_repo(
+        self,
+        task_id: str,
+        packages_root: Path | None = None,
+    ) -> dict | None:
         """Load a single task from the local repo clone."""
         task_dir = self.tasks_dir / task_id
         if not task_dir.is_dir():
@@ -616,6 +653,7 @@ class SkillsBenchWrapper:
         dockerfile = dockerfile_path.read_text(encoding="utf-8") if dockerfile_path.exists() else ""
 
         skill_ids: list[str] = []
+        mcp_skill_ids: list[str] = []
         skills_content: dict[str, str] = {}
         skills_dir = task_dir / "environment" / "skills"
         if skills_dir.is_dir():
@@ -624,6 +662,12 @@ class SkillsBenchWrapper:
                     skill_md = skill_dir / "SKILL.md"
                     if skill_md.exists():
                         skill_ids.append(skill_dir.name)
+                        mcp_skill_ids.append(
+                            _compiled_skill_identifier(
+                                packages_root, task_id, skill_dir.name,
+                            )
+                            or skill_dir.name
+                        )
                         skills_content[skill_dir.name] = skill_md.read_text(encoding="utf-8")
 
         agent_meta = metadata.get("agent", {})
@@ -636,6 +680,7 @@ class SkillsBenchWrapper:
             "instruction": instruction,
             "dockerfile": dockerfile,
             "skill_ids": skill_ids,
+            "mcp_skill_ids": mcp_skill_ids,
             "skills_content": skills_content,
             "task_dir": str(task_dir),
             "agent_timeout_sec": int(float(agent_meta.get("timeout_sec", 900))),
@@ -677,7 +722,7 @@ class SkillsBenchWrapper:
                 continue
             if task_id in skip:
                 continue
-            task = self._load_task_from_repo(task_id)
+            task = self._load_task_from_repo(task_id, packages_root=pkg_root)
             if not task or not task["skill_ids"]:
                 continue
 
@@ -1291,6 +1336,7 @@ class SkillsBenchWrapper:
     ) -> dict:
         """Run a single SkillsBench task via API agent, verify with BenchFlow Trial."""
         skill_ids = task.get("skill_ids", [])
+        mcp_skill_ids = task.get("mcp_skill_ids") or skill_ids
         is_ontoskills = (
             mcp_client is not None and hasattr(agent, "prefetch_skills_by_ids")
         )
@@ -1298,10 +1344,12 @@ class SkillsBenchWrapper:
         prompt = self._build_code_gen_prompt(task, skill_hints=skill_hints)
 
         prefetch_latency_ms = 0.0
-        if is_ontoskills and skill_ids and mcp_client._proc is not None:
+        if is_ontoskills and mcp_skill_ids and mcp_client._proc is not None:
             try:
                 t_pre_start = time.perf_counter()
-                prefetched = agent.prefetch_skills_by_ids(skill_ids, query=task["instruction"])
+                prefetched = agent.prefetch_skills_by_ids(
+                    mcp_skill_ids, query=task["instruction"],
+                )
                 prefetch_latency_ms = (time.perf_counter() - t_pre_start) * 1000
                 if prefetched and hasattr(agent, "_prefetched_knowledge"):
                     agent._prefetched_knowledge = prefetched
