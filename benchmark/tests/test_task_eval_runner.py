@@ -13,6 +13,7 @@ from benchmark.wrappers.skillsbench import (
     SkillsBenchWrapper,
     _build_agent_instruction,
     _format_skill_packet,
+    _mcp_prefetch_enabled,
     _prefetch_skill_packet,
     _run_agent_and_parse,
     _skill_prefetch_budgets,
@@ -331,3 +332,12 @@ def test_agent_instruction_uses_prefetched_skill_packet(tmp_path):
     assert "## demo\nrule_token always check" in instruction
     assert "Prefer the compiled graph" not in instruction
     assert "Do the task." in instruction
+
+
+def test_mcp_prefetch_is_opt_in(monkeypatch):
+    monkeypatch.delenv("BENCHMARK_MCP_PREFETCH", raising=False)
+    assert _mcp_prefetch_enabled() is False
+    monkeypatch.setenv("BENCHMARK_MCP_PREFETCH", "0")
+    assert _mcp_prefetch_enabled() is False
+    monkeypatch.setenv("BENCHMARK_MCP_PREFETCH", "1")
+    assert _mcp_prefetch_enabled() is True
