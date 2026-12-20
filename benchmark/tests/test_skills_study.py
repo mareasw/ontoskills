@@ -48,6 +48,9 @@ from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
     test_load_tasks_maps_mcp_skill_ids_from_compiled_identifier,
     test_mcp_graph_nudge_points_at_graph_tools,
     test_run_agent_and_parse_writes_logs_to_task_log_dir,
+    test_agent_instruction_uses_prefetched_skill_packet,
+    test_prefetch_skill_packet_uses_compiled_ids_and_task_instruction,
+    test_skill_prefetch_budget_formatting_and_nudge,
     test_task_ontology_root_scopes_duplicate_short_skill_ids,
     test_taskwise_runner_passes_skillsbench_repo,
 )
