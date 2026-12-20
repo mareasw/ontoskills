@@ -113,7 +113,13 @@ probe suite v2 is documented in [`PROBE_SUITE_V2.md`](PROBE_SUITE_V2.md) with
 [`probe_suite_v2_results.json`](probe_suite_v2_results.json): 528 standard and
 48 weak probes, 0 heading-derived constraints, 0/528 standard probes
 unrecovered (`skill` compact+task 525/528, live default 521/528, graph limit
-100 497/528). Raw artifacts:
+100 497/528). The follow-up pre-registered clean-suite v2 run
+([`CLEAN_V2_RESULTS.md`](CLEAN_V2_RESULTS.md), raw results in
+`benchmark/results/task-eval-2026-clean-v2/`) failed its >10 % operational
+guard in the MCP arm (4/34 timeouts) and is non-confirmatory/unpublishable;
+exploratory pass 22/34 vs traditional 24/34 (diff -0.059, 95 % CI [-0.235,
++0.088]) and MCP token/turn ratios 1.272/1.218 fail all improvement
+conditions. Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
 `benchmark/results/task-eval-2026-clean/` and
 `benchmark/results/task-eval-2026-clean-rerun/`.

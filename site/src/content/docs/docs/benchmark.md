@@ -112,4 +112,12 @@ pre-registered v2 probe suite (`PROBE_SUITE_V2.md`, `probe_suite_v2.json`,
 `probe_suite_v2_results.json`) separates 528 standard probes from 48 weak
 ones, has 0 heading-derived constraints, and leaves 0/528 standard probes
 unrecovered on task-isolated roots (compact+task 525/528, live default
-521/528, graph limit 100 497/528).
+521/528, graph limit 100 497/528). A pre-registered clean-suite v2 task-level run
+(`CLEAN_V2_RESULTS.md`) with the fixed retrieval/wrapper/harness and a
+pre-registered timeout extension failed its >10 % operational guard in the MCP
+arm (4/34 agent timeouts, 11.8 %), so it is non-confirmatory and not
+publishable as a pass-rate comparison. Exploratorily, passes were baseline
+18/34, traditional 24/34, MCP 22/34; the MCP-vs-traditional paired difference
+was -0.059 (95 % CI [-0.235, +0.088], McNemar p=0.727) with token sum ratio
+1.272 and turns ratio 1.218, failing non-inferiority and all improvement
+conditions; no MCP claim is made.
