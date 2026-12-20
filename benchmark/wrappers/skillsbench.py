@@ -178,6 +178,13 @@ MCP_PREFETCH_TOTAL_CHARS = 3000
 MCP_PREFETCH_MIN_PER_SKILL = 512
 
 
+def _mcp_prefetch_enabled() -> bool:
+    """Prefetch is opt-in until the offline/A-B calibration is complete."""
+    return os.environ.get("BENCHMARK_MCP_PREFETCH", "0").strip().lower() in {
+        "1", "true", "yes", "on",
+    }
+
+
 def _skill_prefetch_budgets(skill_ids: list[str], total_chars: int) -> list[int]:
     """Split a total context budget across task skills with a per-skill floor."""
     if not skill_ids:
@@ -1070,7 +1077,7 @@ class SkillsBenchWrapper:
         jobs_dir = task_path.parent.parent / ".benchflow_jobs"
 
         prefetched_context = ""
-        prefetch_enabled = os.environ.get("BENCHMARK_MCP_PREFETCH", "1") != "0"
+        prefetch_enabled = _mcp_prefetch_enabled()
         ontology_root = None
         if prefetch_enabled and (task.get("mcp_skill_ids") or task.get("skill_ids")):
             ontology_root = self._prepare_skillsbench_ontology_root(task)
