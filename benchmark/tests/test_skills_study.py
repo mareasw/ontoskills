@@ -45,7 +45,9 @@ from benchmark.tests.test_task_eval_runner import (  # noqa: E402,F401
     test_acp_trial_accepts_mode_parameter,
     test_baseline_runner_uses_distinct_log_mode,
     test_inject_mcp_into_container_uses_task_scoped_root,
+    test_load_tasks_maps_mcp_skill_ids_from_compiled_identifier,
     test_mcp_graph_nudge_points_at_graph_tools,
+    test_run_agent_and_parse_writes_logs_to_task_log_dir,
     test_task_ontology_root_scopes_duplicate_short_skill_ids,
     test_taskwise_runner_passes_skillsbench_repo,
 )

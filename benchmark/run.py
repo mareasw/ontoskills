@@ -202,6 +202,9 @@ def _run_skillsbench(
         logger.error("No tasks to run.")
         return {}
 
+    for task in tasks:
+        task["agent_log_dir"] = str(output_dir / "agent_logs")
+
     if expected_task_ids is not None:
         loaded_ids = {t["task_id"] for t in tasks}
         missing_frozen = [tid for tid in expected_task_ids if tid not in loaded_ids]
