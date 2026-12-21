@@ -16,7 +16,7 @@ Check:
 - Your machine can download GitHub release assets
 - No proxy or firewall is blocking `github.com` and `api.github.com`
 
-**Error: "Failed to fetch release metadata"**
+**Error: "Failed to fetch releases"**
 
 Network connectivity issue. Check your internet connection and try again. If behind a corporate proxy:
 
@@ -25,14 +25,16 @@ export HTTPS_PROXY=http://proxy.example.com:8080
 npx ontoskills install mcp
 ```
 
-**Error: "Release does not contain asset"**
+**Error: "No published release contains ontomcp-<platform>-<arch>.tar.gz"**
 
-The platform may not be supported. Check available platforms:
+No published release carries a binary for this platform, or the platform is not supported. Supported combinations are linux/darwin on x64 or arm64:
 
 ```bash
-# Supported: darwin-arm64, darwin-x64, linux-arm64, linux-x64
 uname -m && uname -s
+npx ontoskills doctor
 ```
+
+`doctor` prints the installed component versions and the newest release that has a binary or wheel for each component.
 
 ### `ontoskills install core` fails
 
