@@ -66,7 +66,7 @@ obra/superpowers/test-driven-development - Use when implementing any feature or 
 Installed skill obra/superpowers/test-driven-development
 ```
 
-> **注意：** 安装 ID 支持三个层级：`author/package/skill`、`author/package` 或仅 `skill`。CLI 会自动找到最匹配的项。使用 `npx ontoskills search <query>` 可以查看更多匹配结果。
+> **注意：** `author/package/skill` 安装单个技能（含依赖），`author/package` 安装该包中的全部技能。单段目标解析作者或包的短名（例如 `obra` 或 `superpowers`），而不是裸技能名；请用 `npx ontoskills search <query>` 查找完整 ID。
 
 ---
 

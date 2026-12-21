@@ -30,9 +30,9 @@ Requirements:
 - **Python** 3.10+
 - **OpenAI-compatible API key** (set `OPENAI_API_KEY` env var)
 
-> **Optional:** Install `ontocore[embeddings]` to enable per-skill embedding generation for semantic search (recommended for large skill catalogs):
+> **Optional:** Enable per-skill embedding generation for semantic search by installing the `embeddings` extra into the managed compiler environment (or run `npx ontoskills install core --with-embeddings`):
 > ```bash
-> pip install ontocore[embeddings]
+> ~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 > ```
 
 ---

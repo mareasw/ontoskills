@@ -30,9 +30,9 @@ npx ontoskills install core
 - **Python** 3.10+
 - **OpenAI-compatible API key**（设置 `OPENAI_API_KEY` 环境变量）
 
-> **可选：** 安装 `ontocore[embeddings]` 以启用每技能嵌入生成，用于语义搜索（大型技能目录推荐）：
+> **可选：** 在托管编译器环境中安装 `embeddings` extra 以启用每技能嵌入生成（或运行 `npx ontoskills install core --with-embeddings`）：
 > ```bash
-> pip install ontocore[embeddings]
+> ~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 > ```
 
 ---

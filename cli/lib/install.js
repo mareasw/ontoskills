@@ -87,6 +87,14 @@ async function installSkill(qualifiedId, options = {}) {
     }
     const sourceRef = resolveChildRefForInstall(manifestRef, skill.path);
     await copyRefToFile(sourceRef, path.join(installRoot, skill.path));
+    const skillDir = skill.path.replace(/\/ontoskill\.ttl$/, "");
+    for (const mod of manifest.modules || []) {
+      if (mod === skill.path || !mod.startsWith(`${skillDir}/`)) {
+        continue;
+      }
+      const modRef = resolveChildRefForInstall(manifestRef, mod);
+      await copyRefToFile(modRef, path.join(installRoot, mod));
+    }
 
     // Download per-skill intents.json (embedding file)
     if (withEmbeddings && manifest.embedding_files) {
@@ -106,28 +114,27 @@ async function installSkill(qualifiedId, options = {}) {
 
   const lock = await loadRegistryLock();
   const existing = lock.packages[manifest.package_id];
-  const existingSkillMap = new Map(((existing && existing.skills) || []).map((skill) => [skill.skill_id, skill]));
+  const mergedSkills = new Map(((existing && existing.skills) || []).map((skill) => [skill.skill_id, skill]));
+  for (const id of [...selectedIds].sort()) {
+    const skill = skillMap.get(id);
+    const previous = mergedSkills.get(id);
+    mergedSkills.set(id, {
+      skill_id: id,
+      module_path: path.resolve(path.join(installRoot, skill.path)),
+      aliases: skill.aliases || [],
+      enabled: previous ? previous.enabled : true,
+      default_enabled: true,
+    });
+  }
   lock.packages[manifest.package_id] = {
     package_id: manifest.package_id,
     version: manifest.version,
     trust_tier: defaultTrustTier(manifest, entry),
-    source: manifest.source || manifestRef,
+    source: manifest.source || manifestRef || (existing && existing.source),
     installed_at: new Date().toISOString(),
     install_root: installRoot,
     manifest_path: path.join(installRoot, "package.json"),
-    skills: [...selectedIds]
-      .sort()
-      .map((id) => {
-        const skill = skillMap.get(id);
-        const previous = existingSkillMap.get(id);
-        return {
-          skill_id: id,
-          module_path: path.resolve(path.join(installRoot, skill.path)),
-          aliases: skill.aliases || [],
-          enabled: previous ? previous.enabled : true,
-          default_enabled: true
-        };
-      })
+    skills: [...mergedSkills.values()].sort((a, b) => a.skill_id.localeCompare(b.skill_id)),
   };
   await saveRegistryLock(lock);
   await rebuildIndexes();
@@ -216,6 +223,7 @@ async function installPackage(packageId, options = {}) {
   const { manifestRef, manifest } = await loadPackageManifest(match);
   const installRoot = path.join(ONTOLOGY_AUTHOR_DIR, manifest.package_id);
   await fsp.mkdir(installRoot, { recursive: true });
+  const existingPackage = (await loadRegistryLock()).packages[manifest.package_id];
 
   // Copy all skill modules
   const modules = new Set([...(manifest.modules || []), ...(manifest.skills || []).map((s) => s.path)]);
@@ -239,19 +247,28 @@ async function installPackage(packageId, options = {}) {
     await downloadEmbeddingModel(manifestRef);
   }
 
+  const existingSkills = new Map(
+    ((existingPackage && existingPackage.skills) || []).map((skill) => [skill.skill_id, skill])
+  );
   const lock = await loadRegistryLock();
   lock.packages[manifest.package_id] = {
     package_id: manifest.package_id,
     version: manifest.version,
-    trust_tier: manifest.trust_tier || defaultTrustTier(),
+    trust_tier: defaultTrustTier(manifest, match),
+    source: manifest.source || manifestRef || (existingPackage && existingPackage.source),
     installed_at: new Date().toISOString(),
-    skills: (manifest.skills || []).map((skill) => ({
-      skill_id: skill.id,
-      module_path: path.join(installRoot, skill.path),
-      aliases: skill.aliases || [],
-      enabled: skill.default_enabled !== false,
-      default_enabled: skill.default_enabled !== false,
-    })),
+    install_root: installRoot,
+    manifest_path: path.join(installRoot, "package.json"),
+    skills: (manifest.skills || []).map((skill) => {
+      const previous = existingSkills.get(skill.id);
+      return {
+        skill_id: skill.id,
+        module_path: path.resolve(path.join(installRoot, skill.path)),
+        aliases: skill.aliases || [],
+        enabled: previous ? previous.enabled : skill.default_enabled !== false,
+        default_enabled: skill.default_enabled !== false,
+      };
+    }),
   };
   await saveRegistryLock(lock);
   await rebuildIndexes();
@@ -299,7 +316,36 @@ function resolveChildRefForInstall(baseRef, childPath) {
   return path.resolve(path.dirname(baseRef), childPath);
 }
 
+function isManagedAuthorPath(targetPath) {
+  if (!targetPath) {
+    return false;
+  }
+  const root = path.resolve(ONTOLOGY_AUTHOR_DIR);
+  const resolved = path.resolve(targetPath);
+  return resolved === root || resolved.startsWith(`${root}${path.sep}`);
+}
+
+async function removePackageDirectory(pkg) {
+  if (pkg.package_id === "local") {
+    return;
+  }
+  if (isManagedAuthorPath(pkg.install_root)) {
+    await fsp.rm(pkg.install_root, { recursive: true, force: true });
+  }
+}
+
 async function enableSkill(qualifiedId, enabled) {
+  const lock = await loadRegistryLock();
+  if (lock.packages[qualifiedId]) {
+    for (const skill of lock.packages[qualifiedId].skills) {
+      skill.enabled = enabled;
+    }
+    await saveRegistryLock(lock);
+    await rebuildIndexes();
+    log(`${enabled ? "Enabled" : "Disabled"} ${qualifiedId}`);
+    return;
+  }
+
   let packageId, skillId;
   const segments = qualifiedId.split("/");
   if (segments.length === 1) {
@@ -315,7 +361,6 @@ async function enableSkill(qualifiedId, enabled) {
     packageId = segments[0];
     skillId = segments[1];
   }
-  const lock = await loadRegistryLock();
   const pkg = lock.packages[packageId];
   if (!pkg) {
     fail(`Package not installed: ${packageId}`);
@@ -348,7 +393,21 @@ async function enableSkill(qualifiedId, enabled) {
 
 async function removeInstalled(target) {
   const lock = await loadRegistryLock();
-  if (target.includes("/")) {
+  const removeWholePackage = async (packageId) => {
+    const pkg = lock.packages[packageId];
+    if (pkg.package_id === "local") {
+      for (const skill of pkg.skills) {
+        await fsp.rm(skill.module_path, { force: true });
+      }
+    } else {
+      await removePackageDirectory(pkg);
+    }
+    delete lock.packages[packageId];
+  };
+
+  if (lock.packages[target]) {
+    await removeWholePackage(target);
+  } else if (target.includes("/")) {
     const segments = target.split("/");
     let packageId, skillId;
     if (segments[0] === "local") {
@@ -358,25 +417,34 @@ async function removeInstalled(target) {
       packageId = segments.slice(0, 2).join("/");
       skillId = segments.slice(2).join("/");
     } else {
-      packageId = segments[0];
-      skillId = segments[1];
+      fail(`Package not installed: ${target}`);
     }
     const pkg = lock.packages[packageId];
     if (!pkg) {
       fail(`Package not installed: ${packageId}`);
     }
-    pkg.skills = pkg.skills.filter((skill) => skill.skill_id !== skillId);
+    const skill = pkg.skills.find((candidate) => candidate.skill_id === skillId);
+    if (skill) {
+      if (packageId === "local") {
+        await fsp.rm(skill.module_path, { force: true });
+      }
+      pkg.skills = pkg.skills.filter((candidate) => candidate.skill_id !== skillId);
+    }
     if (!pkg.skills.length) {
-      await fsp.rm(pkg.install_root, { recursive: true, force: true });
+      await removePackageDirectory(pkg);
       delete lock.packages[packageId];
     }
   } else {
-    const pkg = lock.packages[target];
-    if (!pkg) {
+    const localPkg = lock.packages.local;
+    const localSkill = localPkg && localPkg.skills.find((skill) => skill.skill_id === target);
+    if (!localSkill) {
       fail(`Package not installed: ${target}`);
     }
-    await fsp.rm(pkg.install_root, { recursive: true, force: true });
-    delete lock.packages[target];
+    await fsp.rm(localSkill.module_path, { force: true });
+    localPkg.skills = localPkg.skills.filter((skill) => skill.skill_id !== target);
+    if (!localPkg.skills.length) {
+      delete lock.packages.local;
+    }
   }
   await saveRegistryLock(lock);
   await rebuildIndexes();
@@ -535,7 +603,7 @@ function buildOntocoreWrapperScript({ homeRoot, skillsDir, venvDir }) {
   return script;
 }
 
-async function installCore() {
+async function installCore(options = {}) {
   await ensureLayout();
   const selected = await fetchReleaseWithAsset(DEFAULT_REPOSITORY, isCoreWheelAsset);
   if (!selected) {
@@ -549,7 +617,7 @@ async function installCore() {
   runCommand(python, ["-m", "venv", venvDir]);
   const pip = path.join(venvDir, "bin", "pip");
   runCommand(pip, ["install", "--upgrade", "pip"]);
-  runCommand(pip, ["install", wheelPath]);
+  runCommand(pip, ["install", options.withEmbeddings ? `${wheelPath}[embeddings]` : wheelPath]);
 
   const wrapperPath = path.join(BIN_DIR, "ontocore");
   const script = buildOntocoreWrapperScript({ homeRoot: HOME_ROOT, skillsDir: SKILLS_DIR, venvDir });
@@ -583,6 +651,7 @@ async function updateTarget(target) {
   if (target === "core" || target === "ontocore") {
     return installCore();
   }
+  const lock = await loadRegistryLock();
   if (target === "all") {
     if (releases.mcp) {
       await installMcp();
@@ -590,24 +659,19 @@ async function updateTarget(target) {
     if (releases.core) {
       await installCore();
     }
-    const lock = await loadRegistryLock();
     for (const pkg of Object.values(lock.packages)) {
       if (pkg.package_id === "local") {
         continue;
       }
-      for (const skill of pkg.skills) {
-        await installSkill(`${pkg.package_id}/${skill.skill_id}`);
-      }
+      await installPackage(pkg.package_id);
     }
     return;
   }
-  const lock = await loadRegistryLock();
   if (target in lock.packages) {
-    const pkg = lock.packages[target];
-    for (const skill of pkg.skills) {
-      await installSkill(`${pkg.package_id}/${skill.skill_id}`);
+    if (lock.packages[target].package_id === "local") {
+      fail("Local packages are not updated from the registry; use import-source or compile");
     }
-    return;
+    return installPackage(target);
   }
   await installSkill(target);
 }

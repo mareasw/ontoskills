@@ -85,7 +85,7 @@ Find skills by name or natural language query, or load a compact, execution-orie
 
 **When `q` matches a known skill ID** → returns `view: "compact"` by default: `skill` metadata, `package` (`root` plus a file manifest with scripts/config/data), a bounded `context`, `chars`, `truncated`, inclusion counts, and `omitted` material available through `skill_query`. Pass `view: "full"` to get the complete legacy object (payload, all knowledge nodes, sections).
 
-**When `q` doesn't match a skill ID** → falls back to search mode using **BM25** keyword ranking (always available). For large catalogs compiled with `--features embeddings`, semantic fallback is used when BM25 confidence is low:
+**When `q` doesn't match a skill ID** → falls back to search mode using **BM25** keyword ranking (always available). When the binary is compiled with `--features embeddings` and an embedding engine is loaded, semantic search is preferred; BM25 is the fallback when semantic results are empty:
 
 ```json
 {

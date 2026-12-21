@@ -63,7 +63,7 @@ ontocore ingest ./documents -o kb --estimate
 
 ```bash
 ontocore ingest ./documents -o kb              # 编译（付费，每个分块一次模型调用）
-ontocore ingest ./documents -o kb --semantic   # 可选的本地向量，仍然不联网
+ontocore ingest ./documents -o kb --semantic   # 可选的本地向量；需要 embeddings extra 和已缓存的 MiniLM 模型，不联网
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore view --kb kb                          # 自包含的只读 HTML 视图
 ```

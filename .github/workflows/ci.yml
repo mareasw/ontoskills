@@ -155,6 +155,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Entrypoint is executable
+        run: test -x cli/ontoskills.js
+
       - name: Test
         run: node --test cli/tests/*.test.js
 
