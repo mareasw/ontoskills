@@ -56,6 +56,12 @@ questions such as:
 
 `examples/demo-kb/questions.txt` contains the set used by `view`. For the
 end-to-end walkthrough, see the [policy and compliance use case](/use-cases/policy-compliance/).
+A separate pre-registered 40-question holdout (20 dev / 20 test) passes its
+test gate on the tracked six-document demo KB (20/20 hit@12, recall 1.000) and
+on the full 14-document KB (19/20 hit@12, recall 0.950); see
+`benchmark/docbench/holdout-2026-12/`. The earlier 20-question gate remains in
+the record as a separate failed gate.
+
 The same pipeline on the full 14-document corpus (10 PDF, 3 DOCX, 1 HTML; 556
 PDF pages) with `deepseek-v4.1-flash`: the paid extraction run produced 5,680
 claims with **5,630 `ok` (99.1%) / 23 `weak` / 27 `no`**, priced at **$1.27**
