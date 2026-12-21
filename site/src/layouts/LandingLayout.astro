@@ -4,7 +4,6 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 
 import { ViewTransitions } from 'astro:transitions';
-import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 
 interface Props {
@@ -16,7 +15,7 @@ interface Props {
 
 const {
   title = 'OntoSkills — deterministic knowledge for AI agents, from skills and documents',
-  description = 'Compile skills and documents into validated OWL 2 ontologies and cited claims, and query them deterministically through a local Rust MCP runtime. No model call at query time.',
+  description = 'Compile skills and documents into validated OWL 2 ontologies and cited claims, and query them deterministically through a local Rust MCP runtime. No generative model call at query time.',
   lang = 'en',
   noTransitions = false
 } = Astro.props;
@@ -28,7 +27,7 @@ const jsonLd = {
   "description": "Deterministic knowledge for AI agents: skills compile to OWL 2 ontologies, document folders to cited claims, served through a local Rust MCP runtime with no generative model call at query time.",
   "url": "https://ontoskills.sh",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Any",
+  "operatingSystem": "Linux, macOS (x64, arm64)",
   "programmingLanguage": ["Rust", "Python", "TypeScript"],
   "keywords": ["AI agents", "MCP", "ontology", "SPARQL", "Rust", "deterministic", "OWL 2", "Model Context Protocol", "agent skills", "document knowledge base", "cited claims"],
   "offers": {
@@ -46,7 +45,7 @@ const jsonLd = {
     "Document folders compiled to cited claims",
     "Verbatim quote and locator on every claim",
     "Local Rust MCP runtime",
-    "No model call at query time",
+    "No generative model call at query time",
     "Official skill store"
   ]
 };
@@ -67,7 +66,6 @@ const jsonLd = {
     <meta name="twitter:image" content="https://ontoskills.sh/og-image.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.origin + Astro.url.pathname} />
-    <link rel="canonical" href={Astro.url.origin + Astro.url.pathname} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
     {!noTransitions && <ViewTransitions />}
@@ -75,6 +73,5 @@ const jsonLd = {
   </head>
   <body class="min-h-screen bg-bg-primary">
     <slot />
-    <Analytics />
   </body>
 </html>

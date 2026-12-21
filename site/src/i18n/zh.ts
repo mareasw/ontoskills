@@ -157,7 +157,7 @@ export default {
     pricing: '价格与试点',
     contact: '联系',
     privacy: '隐私',
-    copyright: '© 2026 OntoSkills. 保留所有权利。',
+    copyright: '© 2026 Marea Software。OntoSkills 采用 MIT 许可。',
   },
   howItWorks: {
     title: '工作原理',

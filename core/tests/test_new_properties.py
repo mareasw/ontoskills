@@ -6,7 +6,7 @@ import pytest
 from rdflib import Graph, Namespace, RDF, XSD
 
 OC = Namespace("https://ontoskills.sh/ontology#")
-CORE_TTL_PATH = "site/public/ontology/core.ttl"
+CORE_TTL_PATH = Path(__file__).resolve().parents[2] / "site" / "public" / "ontology" / "core.ttl"
 # The shapes ship inside the package, because a wheel without them installs a
 # validator that cannot open its own constitution.
 SHACL_TTL_PATH = Path(__file__).resolve().parents[1] / "src" / "specs" / "ontoskills.shacl.ttl"

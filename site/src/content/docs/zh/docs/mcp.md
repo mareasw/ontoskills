@@ -95,7 +95,7 @@ OntoMCP 暴露七个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
     {
       "skill_id": "pdf",
       "qualified_id": "obra/superpowers/test-driven-development",
-      "trust_tier": "core",
+      "trust_tier": "official",
       "score": 0.92,
       "matched_by": "intent",
       "intents": ["create_pdf", "export_to_pdf"]

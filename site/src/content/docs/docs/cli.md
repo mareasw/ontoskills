@@ -266,9 +266,9 @@ ontocore view --kb kb
 Run structural lint checks on a compiled TTL file.
 
 ```bash
-ontocore lint ontoskills/index.ttl
-ontocore lint ontoskills/index.ttl --errors-only
-ontocore lint ontoskills/index.ttl --json
+ontocore lint ontoskills/author/<author>/<package>/<skill>/ontoskill.ttl
+ontocore lint ontoskills/author/<author>/<package>/<skill>/ontoskill.ttl --errors-only
+ontocore lint ontoskills/author/<author>/<package>/<skill>/ontoskill.ttl --json
 ```
 
 Checks for dead states, circular dependencies, duplicate intents, unreachable skills, and workflow cycles.

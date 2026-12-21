@@ -196,8 +196,8 @@ def _compile_all(docs, rows: list[dict], options: CompileOptions):
               help="Knowledge-base directory to write (default: ./kb)")
 @click.option("-m", "--manifest", "manifest_file", type=click.Path(exists=True, dir_okay=False, path_type=Path),
               default=None, help="Corpus manifest (default: <source>/manifest.json)")
-@click.option("--model", default=None, help="Model id (default: OPENAI_MODEL)")
-@click.option("--base-url", default=None, help="OpenAI-compatible base URL (default: OPENAI_BASE_URL)")
+@click.option("--model", default=None, help="Model id (default: OPENAI_MODEL or gpt-4o-mini)")
+@click.option("--base-url", default=None, help="OpenAI-compatible base URL (default: OPENAI_BASE_URL or https://api.openai.com/v1)")
 @click.option("--estimate", is_flag=True, help="Print the token/cost estimate and stop")
 @click.option("--dry-run", is_flag=True, help="Extract and segment, print the plan, write nothing")
 @click.option("--chunk-size", default=15, show_default=True, type=int, help="Spans per model call")
@@ -237,8 +237,8 @@ def ingest_cmd(source, out_dir, manifest_file, model, base_url, estimate, dry_ru
             if line.strip() and not line.startswith("#")
         )
 
-    model = model or os.environ.get("OPENAI_MODEL", "")
-    base_url = base_url or os.environ.get("OPENAI_BASE_URL", "")
+    model = model or os.environ.get("OPENAI_MODEL") or "gpt-4o-mini"
+    base_url = base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
     api_key = os.environ.get("OPENAI_API_KEY", "")
 
     try:

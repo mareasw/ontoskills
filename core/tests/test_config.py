@@ -3,6 +3,20 @@ import os
 from unittest.mock import patch
 
 
+def test_compiler_version_matches_pyproject():
+    """Runtime version constants must match the package version."""
+    from pathlib import Path
+    import tomllib
+
+    root = Path(__file__).resolve().parents[1]
+    with (root / "pyproject.toml").open("rb") as handle:
+        version = tomllib.load(handle)["project"]["version"]
+    from compiler import config, __version__
+
+    assert config.COMPILER_VERSION == version
+    assert __version__ == version
+
+
 def test_default_base_uri():
     """Verify default BASE_URI when environment variable is not set."""
     # Ensure the env var is not set

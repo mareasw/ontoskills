@@ -157,7 +157,7 @@ export default {
     pricing: 'Pricing and pilot',
     contact: 'Contact',
     privacy: 'Privacy',
-    copyright: '© 2026 OntoSkills. All rights reserved.',
+    copyright: '© 2026 Marea Software. OntoSkills is MIT-licensed.',
   },
   howItWorks: {
     title: 'How it works',
