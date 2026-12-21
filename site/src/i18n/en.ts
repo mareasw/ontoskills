@@ -83,7 +83,7 @@ export default {
       {
         name: 'OntoMCP',
         description: 'The runtime. Local MCP server that answers from compiled knowledge, with no model call at query time.',
-        features: ['skill + skill_query + three document tools', 'SPARQL over an in-memory graph', 'Rust, no network at query time'],
+        features: ['skill, skill_query, graph, graph_query + three document tools', 'SPARQL over an in-memory graph', 'Rust, no network at query time'],
         link: '/docs/mcp/',
       },
     ],
@@ -97,7 +97,7 @@ export default {
         label: 'Shipped',
         items: [
           'OntoCore: SKILL.md → OWL 2 ontology; document folders → cited claims',
-          'OntoMCP: five tools, skill, skill_query, documents_ask, documents_claim and documents_query',
+          'OntoMCP: seven tools, skill, skill_query, graph, graph_query, documents_ask, documents_claim and documents_query',
           'OntoStore: versioned compiled skills',
         ],
       },

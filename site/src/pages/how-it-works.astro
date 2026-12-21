@@ -85,9 +85,9 @@ oc:tdd-workflow a oc:Skill ;
     title: 'OntoMCP',
     subtitle: 'The Runtime',
     filename: 'mcp-query',
-    description: 'OntoMCP is the local Rust MCP runtime. It loads compiled ontologies and document knowledge bases and answers through five tools: skill, skill_query, documents_ask, documents_claim and documents_query. No model is called and nothing leaves the machine.',
+    description: 'OntoMCP is the local Rust MCP runtime. It loads compiled ontologies and document knowledge bases and answers through seven tools: skill, skill_query, graph, graph_query, documents_ask, documents_claim and documents_query. No model is called and nothing leaves the machine.',
     bullets: [
-      'skill + skill_query + three document tools',
+      'skill, skill_query, graph, graph_query + three document tools',
       'SPARQL over an in-memory graph',
       'No model call, no network',
       'Same answer every time'
@@ -97,6 +97,9 @@ skill({ q: "create a pdf" })
 
 # Filter knowledge nodes without loading the full skill
 skill_query({ skill_id: "pdf", kind: "NormativeRule", limit: 5 })
+
+# Traverse the compiled skill graph
+graph({ op: "nodes", skill: "pdf", type: "knowledge_node", query: "tables across pages", limit: 5 })
 
 # Ask a compiled knowledge base
 documents_ask({

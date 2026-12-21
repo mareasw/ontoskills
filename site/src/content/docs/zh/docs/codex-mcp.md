@@ -45,7 +45,7 @@ Codex 全局设置使用与其他客户端相同的本地 `stdio` 命令：
 
 - 将 `ontomcp` 作为本地 `stdio` 子进程启动
 - 将其指向 `~/.ontoskills/ontologies` 中的托管本体主目录
-- 让客户端调用四个公共工具（含可选的语义搜索）
+- 让客户端调用七个公共工具（`skill`、`skill_query`、`graph`、`graph_query`、`documents_ask`、`documents_claim`、`documents_query`）
 
 要注册的稳定可执行文件是：
 

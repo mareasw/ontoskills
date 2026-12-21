@@ -85,9 +85,9 @@ oc:tdd-workflow a oc:Skill ;
     title: 'OntoMCP',
     subtitle: '运行时',
     filename: 'mcp-query',
-    description: 'OntoMCP 是基于 Rust 的本地 MCP 运行时。它加载已编译的本体与文档知识库，通过五个工具作答：skill、skill_query、documents_ask、documents_claim 和 documents_query。不调用模型，数据不离开本机。',
+    description: 'OntoMCP 是基于 Rust 的本地 MCP 运行时。它加载已编译的本体与文档知识库，通过七个工具作答：skill、skill_query、graph、graph_query、documents_ask、documents_claim 和 documents_query。不调用模型，数据不离开本机。',
     bullets: [
-      'skill + skill_query + 三个文档工具',
+      'skill、skill_query、graph、graph_query + 三个文档工具',
       '内存图上的 SPARQL 查询',
       '不调用模型，不联网',
       '每次得到相同的答案'
@@ -97,6 +97,9 @@ skill({ q: "create a pdf" })
 
 # 不加载完整技能即可过滤知识节点
 skill_query({ skill_id: "pdf", kind: "NormativeRule", limit: 5 })
+
+# 遍历编译后的技能图
+graph({ op: "nodes", skill: "pdf", type: "knowledge_node", query: "tables across pages", limit: 5 })
 
 # 询问编译后的知识库
 documents_ask({
