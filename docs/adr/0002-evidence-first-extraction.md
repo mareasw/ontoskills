@@ -179,7 +179,7 @@ NARA text in the public demo.
 | 0 | Replay the deterministic verifier on the 397-claim accepted artifact; no model calls | **Met, 2026-11-11**: 388/397 = 97.73% agreement, 0 `no` (no false rejection), D5 97.36% / D6 100%; `D5-0006` survives the drop guard (`PREFLIGHT.md` §10.7(g)(ii), §10.7(h)). Tool: `benchmark/docbench/verify_deterministic.py`; measurement: `benchmark/docbench/gold/audit.phase0.md` | $0 |
 | 1 | Evidence-first prompt + token attestation on D5 and D6 | **Met, 2026-11-11**: compile-only first pass, D5 296/315 = 93.97%, D6 48/49 = 97.96%, 0 facts absent, 10/10 recall with all three named claims, $0.145 (`PREFLIGHT.md` §10.8, `gold/audit.phase1.md`) | $0.145 |
 | 2 | CLI `ingest` + web claim view + public multi-document corpus | The demo ingests a folder and all three cross-document questions answer with citations from ≥ 2 documents. **Engineering complete, 2026-11-11**; the paid run on the 14-document corpus is pending approval (`docs/phase2-plan.md`) | engineering only |
-| 3 | Five design-partner documents (memo: `docs/market/beachhead-2026-11.md`) | A consultant uses the pack in a real engagement | pilot |
+| 3 | Five design-partner documents (internal beachhead memo, not published) | A consultant uses the pack in a real engagement | pilot |
 
 Phase 0 is a precondition: if the deterministic verifier cannot reproduce the
 census on data we already have, the architecture is wrong and we do not spend on
