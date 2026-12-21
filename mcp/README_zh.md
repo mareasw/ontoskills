@@ -134,9 +134,9 @@ OntoMCP 提供两种搜索引擎用于技能发现：
 
 ```json
 {
-  "name": "search",
+  "name": "skill",
   "arguments": {
-    "query": "创建 PDF 文档",
+    "q": "创建 PDF 文档",
     "top_k": 5
   }
 }
@@ -218,19 +218,13 @@ cargo build --features embeddings
 
 首选运行时来源：
 
-- `~/.ontoskills/ontologies/system/index.enabled.ttl` — 产品 CLI 生成的仅启用清单
+未指定覆盖时的根本体发现顺序：
 
-后备来源：
+1. 从当前目录向上查找 `ontoskills/`；
+2. `~/.ontoskills/ontologies`；
+3. 旧版 `~/.ontoskills/ontoskills`。
 
-- `core.ttl` — 核心TBox 本体（含状态定义）
-- `index.ttl` — 包含 `owl:imports` 的清单
-- `*/ontoskill.ttl` — 单独的技能模块
-
-**自动发现**：从当前目录向上查找 `ontoskills/`。
-
-如果本地未找到，OntoMCP 回退到：
-
-- `~/.ontoskills/ontologies`
+在选定的根内，OntoMCP 优先加载 `system/index.enabled.ttl`（CLI 生成的仅启用清单），否则加载 `system/index.ttl`，再否则遍历根下所有 `.ttl` 文件（核心 TBox 与技能模块）。CLI 生成的配置会显式传入 `--ontology-root`。
 
 **覆盖**：
 ```bash

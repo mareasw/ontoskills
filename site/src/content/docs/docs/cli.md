@@ -353,8 +353,7 @@ npx ontoskills uninstall --all
 ├── core/                  # Compiler runtime (if installed)
 ├── ontologies/            # Compiled ontology packages
 │   ├── core.ttl
-│   ├── index.ttl
-│   ├── system/            # System-level files
+│   │   ├── system/            # System-level files
 │   │   ├── index.enabled.ttl  # Enabled skills manifest
 │   │   └── embeddings/        # Semantic search artifacts
 │   │       ├── model.onnx     # ONNX embedding model (~90MB)

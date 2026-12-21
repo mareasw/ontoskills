@@ -150,10 +150,10 @@ Use when the user wants a friendly greeting.
 ontocore compile my-first-skill -i ./skills
 ```
 
-**预期输出：**
+**预期输出（节选）：**
 ```text
-✓ Compiled my-first-skill
-  Nature: A simple demonstration skill
+Compiled 1 skill(s)
+  Nature: A simple demonstration skill...
   Intents: greet_user
 ```
 

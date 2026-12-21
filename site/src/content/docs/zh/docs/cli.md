@@ -334,8 +334,7 @@ npx ontoskills uninstall --all
 ├── core/                  # 编译器运行时（如果已安装）
 ├── ontologies/            # 已编译的本体包
 │   ├── core.ttl
-│   ├── index.ttl
-│   ├── system/            # 系统级文件
+│   │   ├── system/            # 系统级文件
 │   │   ├── index.enabled.ttl  # 已启用技能清单
 │   │   └── embeddings/        # 语义搜索产物
 │   │       ├── model.onnx     # ONNX 嵌入模型 (~90MB)

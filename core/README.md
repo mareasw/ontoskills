@@ -63,7 +63,8 @@ pip install ontocore
 
 ### 1. Initialize the Environment
 
-Create the necessary folder structure (`.ontoskills/`) in your project:
+Create the core ontology and the default output folder (`ontoskills/`, or the
+path in `ONTOSKILLS_ONTOLOGY_ROOT` / `ONTOSKILLS_OUTPUT_DIR`) in your project:
 
 ```bash
 ontocore init-core
@@ -91,7 +92,7 @@ Assuming you have `SKILL.md` files in a `skills/` directory, run the compiler:
 ```bash
 ontocore compile
 ```
-This will read the markdown files, extract knowledge, validate it via SHACL, and generate `.ttl` ontology files in the `.ontoskills/` output directory.
+This will read the markdown files, extract knowledge, validate it via SHACL, and generate `.ttl` ontology files plus package manifests (`index.json`, per-package `package.json`) in the `ontoskills/` output directory.
 
 ### 4. Query the Knowledge Graph
 
@@ -118,11 +119,11 @@ The package provides the `ontocore` command-line tool. Here are the main command
 - `ontocore view --kb <kb>`: Render or re-render the read-only HTML view of a knowledge base.
 
 ### Registry & Packages
-- `ontocore install-package <path>`: Install a `.tar.gz` skill package.
+- `ontocore install-package <dir>`: Install a compiled package directory containing `package.json` and its modules.
 - `ontocore import-source-repo <url>`: Import skills directly from a remote Git repository.
-- `ontocore install`: Download and install all dependencies declared in the lockfile.
-- `ontocore enable <skill_id>`: Enable an installed skill.
-- `ontocore disable <skill_id>`: Disable an installed skill.
+- `ontocore install <package_ref>`: Install a package from the configured registry (optionally `--with-embeddings`).
+- `ontocore enable <package_id> [skill_ids...]`: Enable all skills in a package, or the listed skill ids.
+- `ontocore disable <package_id> [skill_ids...]`: Disable all skills in a package, or the listed skill ids.
 - `ontocore list-installed`: Show all installed packages and their status.
 - `ontocore rebuild-index`: Rebuild the registry index manually.
 

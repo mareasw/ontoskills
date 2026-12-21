@@ -201,7 +201,7 @@ oc:kn_e5f6g7h8
 ```
 ontoskills/
 ├── core.ttl      # 核心 TBox（共享）
-├── index.ttl                # 带 owl:imports 的清单
+├── index.json               # compile 写入的根包索引
 ├── pdf/
 │   └── ontoskill.ttl        # PDF 技能模块
 ├── markdown/

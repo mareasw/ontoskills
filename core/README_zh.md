@@ -62,7 +62,7 @@ pip install ontocore
 
 ### 1. 初始化环境
 
-在项目中创建必要的文件夹结构（`.ontoskills/`）：
+在项目中创建核心本体和默认输出目录（`ontoskills/`，或 `ONTOSKILLS_ONTOLOGY_ROOT` / `ONTOSKILLS_OUTPUT_DIR` 指定的路径）：
 
 ```bash
 ontocore init-core
@@ -89,7 +89,7 @@ export OPENAI_MODEL="your-model-id"
 ```bash
 ontocore compile
 ```
-这将读取 Markdown 文件、提取知识、通过 SHACL 验证，并在 `.ontoskills/` 输出目录中生成 `.ttl` 本体文件。
+这将读取 Markdown 文件、提取知识、通过 SHACL 验证，并在 `ontoskills/` 输出目录中生成 `.ttl` 本体文件以及包清单（`index.json`、每包 `package.json`）。
 
 ### 4. 查询知识图谱
 
@@ -109,15 +109,18 @@ ontocore query "SELECT ?skill WHERE { ?skill oc:resolvesIntent 'create_pdf' }"
 - `ontocore compile`：将本地技能编译为验证过的 OWL 2 本体。
 - `ontocore query <sparql_query>`：对编译后的域图执行 SPARQL 查询。
 - `ontocore security-audit`：对知识图谱运行安全检查以发现问题。
-- `ontocore init-core`：在当前目录初始化空的 OntoSkills 注册表。
+- `ontocore init-core`：初始化核心本体与注册表。
 - `ontocore list-skills`：列出域图中所有成功编译的技能。
+- `ontocore ingest <folder> -o <kb>`：把文档目录编译为知识库（声明、校验结论、`graph.ttl`、`evidence.csv`、`view.html`）。
+- `ontocore ask "<question>" --kb <kb>`：从声明集回答并给出引用，不调用生成式模型。
+- `ontocore view --kb <kb>`：生成或重新生成只读 HTML 视图。
 
 ### 注册表与包
-- `ontocore install-package <path>`：安装 `.tar.gz` 技能包。
+- `ontocore install-package <dir>`：安装包含 `package.json` 与模块的已编译包目录。
 - `ontocore import-source-repo <url>`：从远程 Git 仓库直接导入技能。
-- `ontocore install`：下载并安装 lockfile 中声明的所有依赖。
-- `ontocore enable <skill_id>`：启用已安装的技能。
-- `ontocore disable <skill_id>`：禁用已安装的技能。
+- `ontocore install <package_ref>`：从已配置的注册表安装包（可选 `--with-embeddings`）。
+- `ontocore enable <package_id> [skill_ids...]`：启用包内全部技能或指定技能。
+- `ontocore disable <package_id> [skill_ids...]`：禁用包内全部技能或指定技能。
 - `ontocore list-installed`：显示所有已安装包及其状态。
 - `ontocore rebuild-index`：手动重建注册表索引。
 
