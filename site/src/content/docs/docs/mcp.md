@@ -95,7 +95,7 @@ Find skills by name or natural language query, or load a compact, execution-orie
     {
       "skill_id": "pdf",
       "qualified_id": "obra/superpowers/test-driven-development",
-      "trust_tier": "core",
+      "trust_tier": "official",
       "score": 0.92,
       "matched_by": "intent",
       "intents": ["create_pdf", "export_to_pdf"]
@@ -117,7 +117,7 @@ After (1 tool):
 ```
 
 1. Agent receives a user request
-2. Calls `mcp__onto__skill(q: user request)` — if the query is a skill ID, returns full context immediately; otherwise returns BM20-ranked search results
+2. Calls `mcp__onto__skill(q: user request)` — if the query is a skill ID, returns full context immediately; otherwise returns BM25-ranked search results
 3. Agent now has everything needed — payload, dependencies, knowledge nodes, code examples — in a single response
 
 No round-trips between search and context retrieval. When you only need a subset of a skill's knowledge (for example security guardrails or rules applicable to a context), use `skill_query` instead of loading the full skill context.

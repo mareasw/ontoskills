@@ -164,4 +164,4 @@ HTML、Markdown 与纯文本不需要外部转换器。
 
 MIT 许可证 — 详情见 [LICENSE](LICENSE)。
 
-*© 2026 [mareasw/ontoskills](https://github.com/mareasw/ontoskills)*
+*© 2026 [Marea Software](https://ontoskills.sh)*

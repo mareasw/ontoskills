@@ -142,7 +142,7 @@ ontoskills/
 }
 ```
 
-如果使用 `pip install ontocore[embeddings]` 编译且技能没有声明任何意图，编译将**警告**并跳过嵌入生成。BM25 搜索仍然可以基于技能描述和别名进行匹配。
+如果使用 `~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'` 编译且技能没有声明任何意图，编译将**警告**并跳过嵌入生成。BM25 搜索仍然可以基于技能描述和别名进行匹配。
 
 ---
 
@@ -159,7 +159,7 @@ ontocore compile -i skills/ -o ontoskills/
 如需同时生成语义嵌入（`intents.json`），安装嵌入依赖：
 
 ```bash
-pip install ontocore[embeddings]
+~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 ```
 
 ### 导出 ONNX 模型（一次性）
@@ -326,7 +326,7 @@ mcp/
 # pyproject.toml — 默认依赖（无需 sentence-transformers）
 
 # pyproject.toml — 可选嵌入依赖（用于语义搜索）
-# pip install ontocore[embeddings]
+# ~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 sentence-transformers>=2.2.0
 optimum>=1.12.0
 onnx>=1.15.0

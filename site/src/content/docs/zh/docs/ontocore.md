@@ -52,7 +52,7 @@ SKILL.md → [提取] → [安全检查] → [序列化] → [SHACL] → [嵌入
 | **嵌入** | 生成每技能意图嵌入（384 维，L2 归一化）|
 | **写入** | 带备份的原子写入 |
 
-如果任何阶段失败，技能**不会被写入**。SHACL 守门员强制执行宪法规则。嵌入阶段是可选的 — 通过 `pip install ontocore[embeddings]` 安装以生成每技能语义搜索向量。未安装时，嵌入生成会被跳过并显示警告。
+如果任何阶段失败，技能**不会被写入**。SHACL 守门员强制执行宪法规则。嵌入阶段是可选的 — 通过 `~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'` 安装以生成每技能语义搜索向量。未安装时，嵌入生成会被跳过并显示警告。
 
 ### 内容提取
 
@@ -196,13 +196,16 @@ ontocore security-audit
 
 ```text
 ontoskills/
-├── core.ttl      # 核心 TBox（共享类/属性）
-├── index.ttl                # 带 owl:imports 的清单
+├── core.ttl                 # 核心 TBox（共享类/属性）
+├── index.json               # compile 写入的根包索引
+├── packages/<author>/<package>/
+│   └── package.json         # compile 写入的每包清单
 ├── system/
-│   └── index.enabled.ttl    # 为 MCP 启用的技能
-└── <skill-path>/
-    ├── ontoskill.ttl        # 单个技能模块
-    └── intents.json         # 预计算的意图嵌入（可选）
+│   └── index.enabled.ttl    # 为 MCP 启用的技能（由 CLI 写入）
+└── author/<author>/<package>/
+    └── <skill>/
+        ├── ontoskill.ttl    # 单个技能模块
+        └── intents.json     # 预计算的意图嵌入（可选）
 ```
 
 ### 核心本体
@@ -211,7 +214,7 @@ ontoskills/
 
 - **在线服务**于 `https://ontoskills.sh/ontology/core.ttl`
 - **由 `ontoskills install mcp` 自动下载**到 `~/.ontoskills/ontologies/core.ttl`
-- 在开发时由 `ontocore init-core` 或 `ontocore compile` **本地重新生成**
+- 在开发时由 `ontocore init-core` **本地重新生成**
 
 已编译的技能模块通过 `owl:imports <https://ontoskills.sh/ontology/core.ttl>` 引用核心本体。MCP 将此解析为本体根目录中的本地副本。
 
@@ -222,12 +225,9 @@ ontoskills/
 - 知识节点类：`oc:Heuristic`、`oc:AntiPattern` 等
 - 前置条件/后置条件的状态类
 
-### 索引
+### 清单
 
-`index.ttl` 是一个清单，它：
-- 列出所有已编译的技能
-- 通过 `owl:imports <https://ontoskills.sh/ontology/core.ttl>` 引用核心本体
-- 被 OntoMCP 用于发现可用技能
+`compile` 在输出根目录写入 `index.json`，并为每个包写入 `package.json`，列出已编译技能及其模块路径。CLI 另外写入 `system/index.enabled.ttl`，这是 OntoMCP 通过核心本体的 `owl:imports` 图读取的启用技能索引。
 
 ---
 

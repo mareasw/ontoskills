@@ -371,8 +371,8 @@ def test_ingest_keeps_going_when_one_document_fails(tmp_path, monkeypatch):
     assert "The Supplier shall notify" in claims[0]["evidence"][0]["quote"]
 
 
-def test_ingest_refuses_to_start_without_a_base_url(tmp_path, monkeypatch):
-    """A misconfigured gateway must fail once, before any document is compiled."""
+def test_ingest_uses_openai_defaults_when_env_is_unset(tmp_path, monkeypatch):
+    """Unset OPENAI_MODEL / OPENAI_BASE_URL fall back to the documented defaults."""
     corpus = tmp_path / "corpus"
     corpus.mkdir()
     (corpus / "contract.txt").write_text(
@@ -386,18 +386,19 @@ def test_ingest_refuses_to_start_without_a_base_url(tmp_path, monkeypatch):
         return "[]", {"input_tokens": 1, "output_tokens": 1}, "stop"
 
     monkeypatch.setattr("compiler.documents.compile.chat", fake_chat)
-    monkeypatch.setenv("OPENAI_MODEL", "stub")
+    monkeypatch.delenv("OPENAI_MODEL", raising=False)
     monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
     # Away from the repository, so load_env() cannot find a .env that would
-    # put the base URL back.
+    # provide model or endpoint values.
     monkeypatch.chdir(tmp_path)
 
     result = CliRunner().invoke(
         cli, ["ingest", str(corpus), "-o", str(tmp_path / "kb"), "--no-conflicts"]
     )
-    assert result.exit_code != 0
-    assert "no base URL" in result.output
-    assert calls == []
+    assert result.exit_code == 0, result.output
+    assert calls
+    assert calls[0][0] == "https://api.openai.com/v1"
+    assert calls[0][2] == "gpt-4o-mini"
 
 
 def test_ingest_reports_a_truncated_reply_and_fails_the_run(tmp_path, monkeypatch):

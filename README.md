@@ -218,4 +218,4 @@ corpus manifest, licences and sources. Measured extraction results are in
 
 MIT License — see [LICENSE](LICENSE) for details.
 
-*© 2026 [MareaSW](https://ontoskills.sh)*
+*© 2026 [Marea Software](https://ontoskills.sh)*

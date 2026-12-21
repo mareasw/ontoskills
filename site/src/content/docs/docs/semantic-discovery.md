@@ -150,7 +150,7 @@ ontocore compile -i skills/ -o ontoskills/
 This produces `ontoskill.ttl` per skill. By default, no embedding dependencies are required. To generate per-skill embeddings, install the embeddings extra:
 
 ```bash
-pip install ontocore[embeddings]
+~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 ```
 
 ### Export ONNX model (one-time)

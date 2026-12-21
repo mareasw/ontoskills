@@ -11,8 +11,7 @@ from compiler.env import load_local_env
 
 load_local_env()
 
-# Compiler version (must match pyproject.toml)
-COMPILER_VERSION = "0.11.0"
+from compiler import __version__ as COMPILER_VERSION  # noqa: E402
 
 
 # Project root (parent of core/ directory where this file lives)

@@ -5,26 +5,30 @@ description: Use OntoSkills MCP tools to discover and apply structured skill kno
 
 ## Tools
 
-- **prefetch_knowledge** — One call: search + fetch context + compact. **Use this first.**
-- **search** — Find skills by keyword, alias, or structured filters.
-- **get_skill_context** — Full skill context with knowledge nodes (procedures, constraints, anti-patterns).
-- **evaluate_execution_plan** — Validate a multi-skill plan against state chains.
-- **query_epistemic_rules** — Cross-skill knowledge rules filtered by kind/severity.
+- **skill** — Find or load a skill (`q`). Exact skill IDs return a compact, execution-oriented context (`budget`, optional `task`, `view: "full"` for the legacy object).
+- **skill_query** — Filter knowledge nodes and sections of one skill (`skill_id`, `query`, `scope`, filters, `budget`).
+- **graph** — Read-only node/edge view of the compiled skill ontology (`nodes`, `node`, `edges`, `neighbors`) for programmatic traversal.
+- **graph_query** — Read-only SPARQL `SELECT`/`ASK` over the compiled skill ontology.
+- **documents_ask** — Ask a compiled document knowledge base for cited claims with verbatim quotes and locators.
+- **documents_claim** — Open one claim by id with every evidence item and verifier verdict.
+- **documents_query** — Read-only SPARQL `SELECT`/`ASK` over a document graph.
 
-Responses are compact by default. Use `format: "raw"` for full JSON.
+Responses are compact by default; pass `format: "raw"` for verbose text. `structuredContent` is always available for code-mode clients.
 
 ## Workflow
 
-1. Call `prefetch_knowledge` with a query describing the task goal.
-2. Read the returned knowledge nodes — they contain procedures, constraints, and anti-patterns.
-3. For multi-skill plans: call `evaluate_execution_plan` to validate state chains.
-4. Write code following the knowledge nodes.
+1. Call `skill({ q: "<skill id or task>" })` to load the relevant skill context.
+2. Use `skill_query` to filter nodes or sections without loading the full skill.
+3. For programmatic exploration, list nodes with `graph({ op: "nodes", ... })`, then open/traverse only the ids needed.
+4. For document knowledge bases, call `documents_ask` and follow citations with `documents_claim` / `documents_query`.
+5. Write code following the returned knowledge nodes.
 
 ## Critical rules
 
-- **Always prefetch first** — don't guess skill names.
+- **Do not guess skill IDs** — search or query first.
 - **CRITICAL/HIGH severity nodes are hard constraints** — never skip them.
-- **Check requiresState** — skills fail without their preconditions.
+- **Check requiresState** — skills can depend on preconditions.
+- **Cite document claims** — keep the claim id, quote and locator with any answer drawn from `documents_ask`.
 
 ## State semantics
 

@@ -168,7 +168,7 @@ ontocore compile my-skill -i ./skills -v
 嵌入生成是可选的。未安装 `ontocore[embeddings]` 时编译器会跳过并显示警告。要启用语义搜索向量：
 
 ```bash
-pip install ontocore[embeddings]
+~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 ```
 
 ### "Skill has no declared intents"

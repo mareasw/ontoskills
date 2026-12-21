@@ -196,13 +196,16 @@ After compilation:
 
 ```text
 ontoskills/
-├── core.ttl      # Core TBox (shared classes/properties)
-├── index.ttl                # Manifest with owl:imports
+├── core.ttl                 # Core TBox (shared classes/properties)
+├── index.json               # Root package index written by compile
+├── packages/<author>/<package>/
+│   └── package.json         # Per-package manifest written by compile
 ├── system/
-│   └── index.enabled.ttl    # Skills enabled for MCP
-└── <skill-path>/
-    ├── ontoskill.ttl        # Individual skill module
-    └── intents.json         # Pre-computed intent embeddings (optional)
+│   └── index.enabled.ttl    # Skills enabled for MCP (written by the CLI)
+└── author/<author>/<package>/
+    └── <skill>/
+        ├── ontoskill.ttl    # Individual skill module
+        └── intents.json     # Pre-computed intent embeddings (optional)
 ```
 
 ### The core ontology
@@ -211,7 +214,7 @@ The core ontology (`core.ttl`) is the shared TBox that all skill modules referen
 
 - **Served online** at `https://ontoskills.sh/ontology/core.ttl`
 - **Downloaded automatically** by `ontoskills install mcp` into `~/.ontoskills/ontologies/core.ttl`
-- **Regenerated locally** by `ontocore init-core` or `ontocore compile` when developing
+- **Regenerated locally** by `ontocore init-core` when developing
 
 Compiled skill modules reference the core via `owl:imports <https://ontoskills.sh/ontology/core.ttl>`. The MCP resolves this to the local copy in your ontology root.
 
@@ -222,12 +225,9 @@ Compiled skill modules reference the core via `owl:imports <https://ontoskills.s
 - Knowledge node classes: `oc:Heuristic`, `oc:AntiPattern`, etc.
 - State classes for preconditions/postconditions
 
-### The index
+### The manifests
 
-`index.ttl` is a manifest that:
-- Lists all compiled skills
-- References the core ontology via `owl:imports <https://ontoskills.sh/ontology/core.ttl>`
-- Used by OntoMCP to discover available skills
+`compile` writes `index.json` at the output root and a `package.json` per package, listing the compiled skills and their module paths. The CLI separately writes `system/index.enabled.ttl`, the enabled-skills index consumed by OntoMCP (via the core ontology's `owl:imports` graph).
 
 ---
 

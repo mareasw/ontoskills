@@ -225,7 +225,7 @@ ontoskills/
 编译期间，OntoCore 可以为技能描述和意图生成向量嵌入（**可选步骤**），用于语义搜索（`search` 工具的语义模式）。嵌入生成需要安装 `ontocore[embeddings]` 额外包：
 
 ```bash
-pip install ontocore[embeddings]
+~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 ```
 
 如果未安装，编译将跳过嵌入生成并显示警告。BM25 关键词搜索在 MCP 运行时始终可用。
