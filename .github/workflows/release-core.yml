@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v5
         with:
@@ -25,6 +25,15 @@ jobs:
         run: |
           VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('core/pyproject.toml', 'rb'))['project']['version'])")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check release tag against core version
+        id: release
+        run: |
+          if [ "${{ github.event_name }}" = "release" ] && [ "${{ github.event.release.tag_name }}" = "v${{ steps.version.outputs.version }}" ]; then
+            echo "matches=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "matches=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build wheel
         working-directory: core
@@ -39,13 +48,13 @@ jobs:
           path: core/dist/*
 
       - name: Upload release asset
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && steps.release.outputs.matches == 'true'
         uses: softprops/action-gh-release@v2
         with:
           files: core/dist/*
 
       - name: Publish to PyPI
-        if: github.event_name == 'release' && github.event.release.tag_name == format('v{0}', steps.version.outputs.version)
+        if: github.event_name == 'release' && steps.release.outputs.matches == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: core/dist/

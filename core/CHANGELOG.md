@@ -4,6 +4,16 @@ All notable changes to OntoCore (Python package) will be documented in this file
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] - 2026-12-21
+
+### Fixed
+
+- `COMPILER_VERSION` now comes from `compiler.__version__` instead of the stale
+  `0.11.0` written into compiled package manifests.
+- `ontocore ingest` uses the documented defaults (`gpt-4o-mini` and
+  `https://api.openai.com/v1`) when `OPENAI_MODEL` / `OPENAI_BASE_URL` are unset.
+- `test_new_properties.py` resolves the core TTL from the repository root.
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

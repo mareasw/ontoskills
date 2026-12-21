@@ -12,7 +12,27 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check release tag against MCP version
+        id: check
+        run: |
+          VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('mcp/Cargo.toml', 'rb'))['package']['version'])")
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.release.tag_name }}" = "v$VERSION" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping OntoMCP release: tag ${{ github.event.release.tag_name }} does not match mcp version v$VERSION"
+          fi
+
   build:
+    needs: guard
+    if: needs.guard.outputs.should_run == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -40,7 +60,7 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Build
-        run: cargo build --release --manifest-path mcp/Cargo.toml --target ${{ matrix.target }}
+        run: cargo build --release --locked --manifest-path mcp/Cargo.toml --target ${{ matrix.target }}
 
       - name: Package
         run: |
