@@ -50,7 +50,7 @@ Semantic search is only needed for **large skill catalogs** where keyword matchi
 
 - Compile time: `ontocore[embeddings]` (Python extra)
 - Rust MCP build: `--features embeddings`
-- Falls back from BM25 when semantic confidence is low
+- When compiled with `--features embeddings` and embeddings are loaded, semantic search is preferred; BM25 is the fallback when semantic results are empty
 
 Embeddings are **pre-computed per-skill at compile time** and downloaded optionally at install time. The MCP server scans per-skill `intents.json` files across the ontology tree at startup, performing ONNX inference only for the query.
 
@@ -100,7 +100,7 @@ Embeddings are **pre-computed per-skill at compile time** and downloaded optiona
 │    mcp__onto__skill(q: str, top_k: int) → SkillContext | SearchResults │
 │       │                                                          │
 │       ├── If q matches a skill_id → returns full skill context  │
-│       ├── Otherwise → BM25 search (or semantic if features enabled)
+│       ├── Otherwise → semantic if embeddings loaded, else BM25; BM25 fallback if semantic is empty
 │       │    across intents, aliases, and nature descriptions      │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
