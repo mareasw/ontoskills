@@ -312,17 +312,21 @@ npx ontoskills rebuild-index
 
 ### `doctor`
 
-Diagnose installation issues.
+Diagnose installation issues. Exits non-zero when an installed component is broken.
 
 ```bash
 npx ontoskills doctor
 ```
 
 Checks:
-- MCP binary exists and is executable
-- Core ontology is valid
-- Environment variables are set
-- Index is consistent
+- platform and the expected prebuilt OntoMCP asset;
+- `ontomcp` binary present and executable;
+- `ontocore` wrapper present, executable and answering `--version`;
+- core ontology present and non-empty when a component is installed;
+- Python availability;
+- whether `OPENAI_API_KEY` is set (presence only, never the value);
+- `ONTOSKILLS_KB_ROOT` validity when set (`claims.jsonl` present);
+- installed component versions against the newest release carrying each asset.
 
 ---
 

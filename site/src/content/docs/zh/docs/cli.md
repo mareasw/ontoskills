@@ -293,17 +293,21 @@ npx ontoskills rebuild-index
 
 ### `doctor`
 
-诊断安装问题。
+诊断安装问题。如果已安装的组件损坏，命令以非零状态码退出。
 
 ```bash
 npx ontoskills doctor
 ```
 
 检查：
-- MCP 二进制文件存在且可执行
-- 核心本体有效
-- 环境变量已设置
-- 索引一致
+- 平台及预期的预编译 OntoMCP 资产；
+- `ontomcp` 二进制文件存在且可执行；
+- `ontocore` wrapper 存在、可执行并能响应 `--version`；
+- 已安装组件时核心本体的存在且非空；
+- Python 是否可用；
+- 是否设置了 `OPENAI_API_KEY`（仅检查是否存在，不显示值）；
+- 设置 `ONTOSKILLS_KB_ROOT` 时是否有效（存在 `claims.jsonl`）；
+- 已安装组件版本与包含相应资产的最新发布版本。
 
 ---
 

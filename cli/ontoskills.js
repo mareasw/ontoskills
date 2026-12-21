@@ -41,20 +41,142 @@ async function listInstalled() {
   }
 }
 
-async function doctor() {
-  const { HOME_ROOT, BIN_DIR, ONTOLOGY_DIR, STATE_DIR } = require("./lib/paths");
+function isExecutableFile(filePath) {
+  const fs = require("fs");
+  try {
+    return fs.statSync(filePath).isFile() && (fs.accessSync(filePath, fs.constants.X_OK), true);
+  } catch (_error) {
+    return false;
+  }
+}
+
+function isNonEmptyFile(filePath) {
+  const fs = require("fs");
+  try {
+    const stat = fs.statSync(filePath);
+    return stat.isFile() && stat.size > 0;
+  } catch (_error) {
+    return false;
+  }
+}
+
+function findPythonInfo() {
+  const { spawnSync } = require("child_process");
+  for (const candidate of [process.env.PYTHON, "python3"].filter(Boolean)) {
+    const result = spawnSync(candidate, ["--version"], { encoding: "utf-8", timeout: 10000 });
+    if (!result.error && result.status === 0) {
+      const output = `${result.stdout || ""}${result.stderr || ""}`.trim().split("\n")[0];
+      return { command: candidate, version: output };
+    }
+  }
+  return null;
+}
+
+async function doctor(logFn = log) {
+  const path = require("path");
+  const { spawnSync } = require("child_process");
+  const {
+    HOME_ROOT,
+    BIN_DIR,
+    ONTOLOGY_DIR,
+    STATE_DIR,
+    CORE_ONTOLOGY_PATH,
+  } = require("./lib/paths");
   await ensureLayout();
   const releaseLock = await loadReleaseLock();
   const registryLock = await loadRegistryLock();
-  log(`home: ${HOME_ROOT}`);
-  log(`bin: ${BIN_DIR}`);
-  log(`ontologies: ${ONTOLOGY_DIR}`);
-  log(`state: ${STATE_DIR}`);
-  log(`mcp: ${releaseLock.mcp ? releaseLock.mcp.version : "not installed"}`);
-  log(`core: ${releaseLock.core ? releaseLock.core.version : "not installed"}`);
-  log(`packages: ${Object.keys(registryLock.packages).join(", ") || "(none)"}`);
+  const errors = [];
 
+  logFn(`home: ${HOME_ROOT}`);
+  logFn(`bin: ${BIN_DIR}`);
+  logFn(`ontologies: ${ONTOLOGY_DIR}`);
+  logFn(`state: ${STATE_DIR}`);
   const mcpAssetName = mcpAssetNameFor(process.platform, process.arch);
+  logFn(`platform: ${process.platform}/${process.arch} (${mcpAssetName || "no prebuilt OntoMCP binary"})`);
+  if (!mcpAssetName) {
+    errors.push(`unsupported platform ${process.platform}/${process.arch}: no prebuilt OntoMCP binary`);
+  }
+  logFn(`mcp: ${releaseLock.mcp ? releaseLock.mcp.version : "not installed"}`);
+  logFn(`core: ${releaseLock.core ? releaseLock.core.version : "not installed"}`);
+  logFn(`packages: ${Object.keys(registryLock.packages).join(", ") || "(none)"}`);
+
+  const mcpBinary = path.join(BIN_DIR, "ontomcp");
+  const mcpPresent = isNonEmptyFile(mcpBinary);
+  if (!mcpPresent) {
+    if (releaseLock.mcp) {
+      logFn(`mcp binary: MISSING (${mcpBinary})`);
+      errors.push(`ontomcp binary missing at ${mcpBinary} (run: ontoskills install mcp)`);
+    } else {
+      logFn("mcp binary: not installed");
+    }
+  } else if (!isExecutableFile(mcpBinary)) {
+    logFn(`mcp binary: NOT EXECUTABLE (${mcpBinary})`);
+    errors.push(`ontomcp binary is not executable at ${mcpBinary} (run: ontoskills install mcp)`);
+  } else {
+    logFn(`mcp binary: ok (${mcpBinary})`);
+  }
+
+  const coreWrapper = path.join(BIN_DIR, "ontocore");
+  const coreWrapperPresent = isNonEmptyFile(coreWrapper);
+  if (!coreWrapperPresent) {
+    if (releaseLock.core) {
+      logFn(`core wrapper: MISSING (${coreWrapper})`);
+      errors.push(`ontocore wrapper missing at ${coreWrapper} (run: ontoskills install core)`);
+    } else {
+      logFn("core wrapper: not installed");
+    }
+  } else if (!isExecutableFile(coreWrapper)) {
+    logFn(`core wrapper: NOT EXECUTABLE (${coreWrapper})`);
+    errors.push(`ontocore wrapper is not executable at ${coreWrapper} (run: ontoskills install core)`);
+  } else {
+    const result = spawnSync(coreWrapper, ["--version"], { encoding: "utf-8", timeout: 15000 });
+    const firstLine = `${result.stdout || ""}${result.stderr || ""}`.trim().split("\n")[0] || "";
+    if (result.error || result.status !== 0) {
+      const detail = firstLine || (result.error ? String(result.error.message || result.error) : `exit ${result.status}`);
+      logFn(`core wrapper: FAILED (${detail})`);
+      errors.push(`ontocore wrapper failed: ${detail} (run: ontoskills update core)`);
+    } else {
+      logFn(`core wrapper: ok (${firstLine})`);
+    }
+  }
+
+  if (isNonEmptyFile(CORE_ONTOLOGY_PATH)) {
+    logFn(`core ontology: ok (${CORE_ONTOLOGY_PATH})`);
+  } else if (releaseLock.mcp || releaseLock.core) {
+    logFn(`core ontology: MISSING (${CORE_ONTOLOGY_PATH})`);
+    errors.push(`core ontology missing at ${CORE_ONTOLOGY_PATH} (run: ontoskills install mcp to download it)`);
+  } else {
+    logFn("core ontology: not installed");
+  }
+
+  const pythonInfo = findPythonInfo();
+  if (pythonInfo) {
+    logFn(`python: ${pythonInfo.command} (${pythonInfo.version})`);
+  } else {
+    logFn("python: not found (required for: ontoskills install core)");
+    if (releaseLock.core) {
+      errors.push("python3 not found: run ontoskills update core with Python 3.10+ available");
+    }
+  }
+
+  logFn(
+    `openai: ${
+      process.env.OPENAI_API_KEY
+        ? "OPENAI_API_KEY set"
+        : "OPENAI_API_KEY not set (only needed for ingest/compile)"
+    }`
+  );
+
+  if (process.env.ONTOSKILLS_KB_ROOT) {
+    const kbRoot = process.env.ONTOSKILLS_KB_ROOT;
+    if (isNonEmptyFile(path.join(kbRoot, "claims.jsonl"))) {
+      logFn(`kb root: ok (${kbRoot})`);
+    } else {
+      logFn(`kb root: INVALID (${kbRoot}: claims.jsonl not found)`);
+      errors.push(`ONTOSKILLS_KB_ROOT=${kbRoot} does not contain claims.jsonl`);
+    }
+  }
+
   const releaseChecks = [
     {
       name: "core",
@@ -76,23 +198,23 @@ async function doctor() {
   ];
   for (const check of releaseChecks) {
     if (!check.matcher) {
-      log(`update check skipped for ${check.name} (no prebuilt asset for ${check.assetDescription})`);
+      logFn(`update check skipped for ${check.name} (no prebuilt asset for ${check.assetDescription})`);
       continue;
     }
     try {
       const selected = await fetchReleaseWithAsset(DEFAULT_REPOSITORY, check.matcher);
       if (!selected) {
-        log(`update check: no published release contains ${check.assetDescription}`);
+        logFn(`update check: no published release contains ${check.assetDescription}`);
         continue;
       }
       const latestVersion = check.versionOf(selected);
       if (!check.installed) {
-        log(`available: ${check.name} ${latestVersion} (not installed)`);
+        logFn(`available: ${check.name} ${latestVersion} (not installed)`);
       } else if (normalizeReleaseVersion(check.installed.version) !== normalizeReleaseVersion(latestVersion)) {
-        log(`update available: ${check.name} ${check.installed.version} -> ${latestVersion}`);
+        logFn(`update available: ${check.name} ${check.installed.version} -> ${latestVersion}`);
       }
     } catch (_error) {
-      log(`update check skipped for ${check.name} (release metadata unavailable)`);
+      logFn(`update check skipped for ${check.name} (release metadata unavailable)`);
     }
   }
 
@@ -103,12 +225,17 @@ async function doctor() {
     try {
       const latest = await registryPackageVersion(pkg.package_id);
       if (latest && latest !== pkg.version) {
-        log(`update available: ${pkg.package_id} ${pkg.version} -> ${latest}`);
+        logFn(`update available: ${pkg.package_id} ${pkg.version} -> ${latest}`);
       }
     } catch (_error) {
-      log(`update check skipped for package ${pkg.package_id}`);
+      logFn(`update check skipped for package ${pkg.package_id}`);
     }
   }
+
+  for (const error of errors) {
+    logFn(`error: ${error}`);
+  }
+  return errors;
 }
 
 async function uninstallAll() {
@@ -215,7 +342,11 @@ async function main() {
   }
 
   if (command === "doctor") {
-    return doctor();
+    const errors = await doctor();
+    if (errors && errors.length > 0) {
+      process.exitCode = 1;
+    }
+    return;
   }
 
   if (command === "list-installed") {
