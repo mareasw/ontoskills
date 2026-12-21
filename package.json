@@ -3,6 +3,14 @@
   "version": "1.5.0",
   "description": "User-facing CLI for installing OntoMCP, OntoCore, and remote OntoSkills",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mareasw/ontoskills.git"
+  },
+  "homepage": "https://ontoskills.sh",
+  "bugs": {
+    "url": "https://github.com/mareasw/ontoskills/issues"
+  },
   "bin": {
     "ontoskills": "cli/ontoskills.js"
   },
