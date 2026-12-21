@@ -4,6 +4,13 @@ All notable changes to ontomcp (Rust MCP Server) will be documented in this file
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] - 2026-12-21
+
+### Changed
+
+- Version alignment with OntoCore and the CLI; no MCP protocol or behavior
+  change from 1.5.0.
+
 ## [1.5.0] - 2026-12-21
 
 ### Changed

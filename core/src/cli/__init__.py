@@ -16,7 +16,7 @@ try:
     from importlib.metadata import version
     __version__ = version("ontocore")
 except Exception:
-    __version__ = "1.5.0"  # Fallback during development
+    __version__ = "1.5.1"  # Fallback during development
 
 # Configure logging
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

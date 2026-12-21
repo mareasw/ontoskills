@@ -1,6 +1,6 @@
 [package]
 name = "ontomcp"
-version = "1.5.0"
+version = "1.5.1"
 edition = "2024"
 description = "Local MCP server for OntoSkills: compiled skill ontologies and document knowledge bases"
 license = "MIT"

@@ -13,7 +13,8 @@ Earlier releases used independent component versions.
 
 | OntoCore | OntoMCP | Ontology Format | Status     |
 |----------|---------|-----------------|------------|
-| 1.5.0    | 1.5.0   | 1.0             | Current    |
+| 1.5.1    | 1.5.1   | 1.0             | Current    |
+| 1.5.0    | 1.5.0   | 1.0             | Compatible |
 | 1.2.0    | 1.4.0   | 1.0             | Compatible |
 | 1.1.0    | 1.2.0   | 1.0             | Compatible |
 | 1.0.0    | 1.0.0   | 1.0             | Compatible |
@@ -27,6 +28,12 @@ Earlier releases used independent component versions.
 ## Breaking Changes
 
 When the ontology format changes, both packages must be updated together. Check this table before upgrading if you use both.
+
+### 1.5.1
+- **CLI safety fixes**: executable entrypoint in git; safe package update/removal (local skills no longer delete the ontology root); package metadata and auxiliary skill modules preserved; MCP server key `onto` with explicit `--ontology-root`; registry source errors skipped; `install core --with-embeddings` supported; `doctor` reports `pdftotext`/`soffice`.
+- **OntoCore fixes**: manifest version now 1.5.1, `ingest` uses documented OpenAI defaults, test path fix.
+- **Site/docs**: privacy notice matches static site (no analytics script), metadata/OS/copyright aligned, benchmark claims and errata published.
+- **Ontology format**: unchanged (still 1.0). No recompilation needed.
 
 ### 1.5.0
 - **Unified release version**: OntoCore, OntoMCP and the CLI are all 1.5.0.
