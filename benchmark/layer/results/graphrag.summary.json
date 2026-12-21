@@ -1,0 +1,13 @@
+{
+ "system": "graphrag",
+ "method": "local",
+ "questions": 200,
+ "asked": 200,
+ "resumed": 0,
+ "retried": 0,
+ "unreadable_lines": 0,
+ "refused": 35,
+ "errors": 0,
+ "median_seconds": 23.814,
+ "out": "/tmp/opencode/layer/runs/graphrag.answers.jsonl"
+}

@@ -89,8 +89,9 @@ it is in §7.0 and [ERRATA](../ERRATA.md).
   (characters / 4.0); provider tokens are reported only for the rival systems.
 * **Are not:** a claim about retrieval over an open corpus — the slice is the gold
   documents of the questions, so no retrieval metric is reported (§2 of `LAYER.md`)
-  — nor about other models, languages or domains. `benchmark/layer/runs/` is not
-  versioned; reproducing the numbers requires rerunning the pinned pipeline.
+  — nor about other models, languages or domains. Score/build summaries are in
+  `benchmark/layer/results/`; raw answer texts, meter logs and indexes are not
+  versioned, so a full replay requires the original workspace or a rerun.
 * **The metric is lexical:** a gold fact scores when its content tokens appear in
   the returned text, so it rewards verbatim text over abstraction. The `support`
   column makes that stricter; both are printed wherever either is. The layer never

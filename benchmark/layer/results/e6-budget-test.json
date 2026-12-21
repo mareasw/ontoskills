@@ -1,0 +1,62 @@
+{
+ "half": "test",
+ "questions": 96,
+ "seed": 20261118,
+ "rows": [
+  {
+   "budget": 5000,
+   "questions": 96,
+   "coverage": 74.21,
+   "characters_median": 4977,
+   "floor_coverage": 71.44,
+   "floor_characters_median": 4800,
+   "paired_diff": 2.77,
+   "ci_low": 0.32,
+   "ci_high": 5.27
+  },
+  {
+   "budget": 10000,
+   "questions": 96,
+   "coverage": 79.54,
+   "characters_median": 9960,
+   "floor_coverage": 79.35,
+   "floor_characters_median": 8900,
+   "paired_diff": 0.19,
+   "ci_low": -2.01,
+   "ci_high": 2.34
+  },
+  {
+   "budget": 14830,
+   "questions": 96,
+   "coverage": 81.88,
+   "characters_median": 14804,
+   "floor_coverage": 84.08,
+   "floor_characters_median": 13286,
+   "paired_diff": -2.2,
+   "ci_low": -4.03,
+   "ci_high": -0.4
+  },
+  {
+   "budget": 20000,
+   "questions": 96,
+   "coverage": 83.8,
+   "characters_median": 19958,
+   "floor_coverage": 87.16,
+   "floor_characters_median": 18177,
+   "paired_diff": -3.36,
+   "ci_low": -4.83,
+   "ci_high": -1.9
+  },
+  {
+   "budget": 45000,
+   "questions": 96,
+   "coverage": 87.52,
+   "characters_median": 44894,
+   "floor_coverage": 92.17,
+   "floor_characters_median": 42614,
+   "paired_diff": -4.65,
+   "ci_low": -5.77,
+   "ci_high": -3.51
+  }
+ ]
+}

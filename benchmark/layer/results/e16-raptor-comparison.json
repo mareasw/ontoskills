@@ -1,0 +1,173 @@
+{
+ "seed": 20261118,
+ "rows": [
+  {
+   "budget": 2000,
+   "raptor": 57.97,
+   "comparisons": {
+    "ours-statement": {
+     "n": 192,
+     "other": 63.78,
+     "delta": -5.82,
+     "ci": [
+      -8.32,
+      -3.29
+     ]
+    },
+    "ours-quote": {
+     "n": 192,
+     "other": 56.07,
+     "delta": 1.89,
+     "ci": [
+      -0.99,
+      4.67
+     ]
+    },
+    "sentences": {
+     "n": 192,
+     "other": 57.49,
+     "delta": 0.48,
+     "ci": [
+      -2.16,
+      3.11
+     ]
+    },
+    "floor": {
+     "n": 192,
+     "other": 70.95,
+     "delta": -12.98,
+     "ci": [
+      -15.43,
+      -10.38
+     ]
+    }
+   }
+  },
+  {
+   "budget": 5000,
+   "raptor": 73.91,
+   "comparisons": {
+    "ours-statement": {
+     "n": 192,
+     "other": 74.81,
+     "delta": -0.91,
+     "ci": [
+      -2.62,
+      0.82
+     ]
+    },
+    "ours-quote": {
+     "n": 192,
+     "other": 72.01,
+     "delta": 1.89,
+     "ci": [
+      -0.09,
+      3.85
+     ]
+    },
+    "sentences": {
+     "n": 192,
+     "other": 74.45,
+     "delta": -0.55,
+     "ci": [
+      -2.23,
+      1.11
+     ]
+    },
+    "floor": {
+     "n": 192,
+     "other": 71.07,
+     "delta": 2.83,
+     "ci": [
+      0.94,
+      4.77
+     ]
+    }
+   }
+  },
+  {
+   "budget": 10000,
+   "raptor": 82.14,
+   "comparisons": {
+    "ours-statement": {
+     "n": 192,
+     "other": 81.23,
+     "delta": 0.91,
+     "ci": [
+      -0.55,
+      2.44
+     ]
+    },
+    "ours-quote": {
+     "n": 192,
+     "other": 78.78,
+     "delta": 3.36,
+     "ci": [
+      1.91,
+      4.87
+     ]
+    },
+    "sentences": {
+     "n": 192,
+     "other": 82.43,
+     "delta": -0.29,
+     "ci": [
+      -1.53,
+      0.97
+     ]
+    },
+    "floor": {
+     "n": 192,
+     "other": 79.04,
+     "delta": 3.1,
+     "ci": [
+      1.7,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "budget": 14830,
+   "raptor": 85.51,
+   "comparisons": {
+    "ours-statement": {
+     "n": 192,
+     "other": 84.3,
+     "delta": 1.21,
+     "ci": [
+      -0.14,
+      2.57
+     ]
+    },
+    "ours-quote": {
+     "n": 192,
+     "other": 81.78,
+     "delta": 3.74,
+     "ci": [
+      2.36,
+      5.19
+     ]
+    },
+    "sentences": {
+     "n": 192,
+     "other": 86.37,
+     "delta": -0.86,
+     "ci": [
+      -1.92,
+      0.19
+     ]
+    },
+    "floor": {
+     "n": 192,
+     "other": 83.74,
+     "delta": 1.77,
+     "ci": [
+      0.54,
+      3.03
+     ]
+    }
+   }
+  }
+ ]
+}

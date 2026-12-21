@@ -1,0 +1,40 @@
+{
+ "label": "corpus",
+ "model": "deepseek-v4.1-flash",
+ "prompt_hash": "b4a1d4af70e4604939f201b276db24bedfc1975f8ef03e1e2104b055a77e6bbb",
+ "documents": 279,
+ "claims": 9295,
+ "verifier": {
+  "ok": 9104,
+  "weak": 108,
+  "no": 83
+ },
+ "truncated_calls": 0,
+ "truncated_enrichment": {
+  "conflicts": 5,
+  "localisation": 0
+ },
+ "wall_clock_s": 7930.0,
+ "calls": 880,
+ "prompt_tokens": 1418617,
+ "completion_tokens": 6497798,
+ "usd": 4.1115,
+ "fresh": {
+  "prompt_tokens": 1346942,
+  "completion_tokens": 6167118,
+  "usd": 3.9023
+ },
+ "replayed": {
+  "prompt_tokens": 71675,
+  "completion_tokens": 330680,
+  "usd": 0.2092
+ },
+ "artifact_bytes": 52189581,
+ "artifact_files": 288,
+ "excluded": [
+  "cache"
+ ],
+ "excluded_not_found": [],
+ "wall_clock_note": "supplied on the command line, all attempts included",
+ "artifact_note": "graph.ttl was regenerated after the build from the same claims.jsonl (digest unchanged), using the document vocabulary of core/src/specs/documents.ttl: 196,814 triples, no model call, +2,741,525 bytes, same 288 files"
+}

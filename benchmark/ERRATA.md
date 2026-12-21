@@ -23,9 +23,12 @@ disagreement is stated rather than hidden.
 The public pages use the strict reading (**78.4% on 152 answered**) for
 GraphRAG's quality and say so when quoting the earlier 77.3%/162 reading. The
 E6 budget-match point was computed at 77.3% on 162 and is labelled as that
-matched point, not as 78.4%. The two readings have not been reconciled into a
-single score file in this repository; treat the refusal count as
-classifier-dependent.
+matched point, not as 78.4%. The underlying score files are now published in
+`benchmark/layer/results/`: `graphrag.summary.json` records the original raw
+flag (`refused: 35`), while `graphrag.score.json` and
+`graphrag.strict.score.json` record the text-refusal recheck (45 refusals in
+total = 40/192 answerable + 5/8 unanswerable). The strict reading is canonical
+for public accuracy; the earlier flag explains the 162-answer denominator.
 
 ### 2. Cost per question mixes marginal and amortised cost
 
@@ -88,10 +91,10 @@ not imply a single-shot test evaluation.
 
 ### 7. Raw run artifacts
 
-`benchmark/layer/runs/` (meter logs, build records, score files) is not
-versioned in this repository. The summaries in `LAYER.md` and
-`E6-PROTOCOL.md` are therefore the published evidence; reproducing the layer
-numbers requires rerunning the pinned pipeline.
+Score/build summaries are versioned in `benchmark/layer/results/` (with
+`SHA256SUMS` and a file-by-file README). Full raw answer texts, meter logs,
+competitor indexes and the 7,250-character curve point are not versioned; those
+still require the original run workspace or a rerun of the pinned pipeline.
 
 ## DocBench / demo corpus (`benchmark/docbench/RESULTS.md`)
 
