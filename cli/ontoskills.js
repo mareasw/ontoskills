@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 const { log, fail, ensureLayout } = require("./lib/paths");
-const { rebuildIndexes, registryPackageVersion, loadRegistryLock, loadReleaseLock, fetchLatestRelease, searchRegistry, registryAddSource, registryList } = require("./lib/registry");
-const { installSkill, installPackage, installSingleTarget, enableSkill, removeInstalled, installCore, installMcp, updateTarget, importSource } = require("./lib/install");
+const { rebuildIndexes, registryPackageVersion, loadRegistryLock, loadReleaseLock, searchRegistry, registryAddSource, registryList } = require("./lib/registry");
+const { installSkill, installPackage, installSingleTarget, enableSkill, removeInstalled, installCore, installMcp, updateTarget, importSource, fetchReleaseWithAsset, isCoreWheelAsset, coreWheelVersion, normalizeReleaseVersion, mcpAssetNameFor } = require("./lib/install");
+const { DEFAULT_REPOSITORY } = require("./lib/paths");
 const mcpConfig = require("./lib/mcp-config");
 const { installMcpBootstrap } = mcpConfig;
 
@@ -41,7 +42,7 @@ async function listInstalled() {
 }
 
 async function doctor() {
-  const { HOME_ROOT, BIN_DIR, ONTOLOGY_DIR, STATE_DIR, DEFAULT_REPOSITORY } = require("./lib/paths");
+  const { HOME_ROOT, BIN_DIR, ONTOLOGY_DIR, STATE_DIR } = require("./lib/paths");
   await ensureLayout();
   const releaseLock = await loadReleaseLock();
   const registryLock = await loadRegistryLock();
@@ -53,16 +54,46 @@ async function doctor() {
   log(`core: ${releaseLock.core ? releaseLock.core.version : "not installed"}`);
   log(`packages: ${Object.keys(registryLock.packages).join(", ") || "(none)"}`);
 
-  try {
-    const release = await fetchLatestRelease(DEFAULT_REPOSITORY);
-    if (releaseLock.mcp && releaseLock.mcp.version !== release.tag_name) {
-      log(`update available: mcp ${releaseLock.mcp.version} -> ${release.tag_name}`);
+  const mcpAssetName = mcpAssetNameFor(process.platform, process.arch);
+  const releaseChecks = [
+    {
+      name: "core",
+      installed: releaseLock.core,
+      assetDescription: "ontocore wheel",
+      matcher: isCoreWheelAsset,
+      versionOf: (selected) => {
+        const wheelVersion = coreWheelVersion(selected.asset);
+        return wheelVersion ? `v${wheelVersion}` : selected.release.tag_name;
+      },
+    },
+    {
+      name: "mcp",
+      installed: releaseLock.mcp,
+      assetDescription: mcpAssetName || `platform ${process.platform}/${process.arch}`,
+      matcher: mcpAssetName ? (asset) => asset.name === mcpAssetName : null,
+      versionOf: (selected) => selected.release.tag_name,
+    },
+  ];
+  for (const check of releaseChecks) {
+    if (!check.matcher) {
+      log(`update check skipped for ${check.name} (no prebuilt asset for ${check.assetDescription})`);
+      continue;
     }
-    if (releaseLock.core && releaseLock.core.version !== release.tag_name) {
-      log(`update available: core ${releaseLock.core.version} -> ${release.tag_name}`);
+    try {
+      const selected = await fetchReleaseWithAsset(DEFAULT_REPOSITORY, check.matcher);
+      if (!selected) {
+        log(`update check: no published release contains ${check.assetDescription}`);
+        continue;
+      }
+      const latestVersion = check.versionOf(selected);
+      if (!check.installed) {
+        log(`available: ${check.name} ${latestVersion} (not installed)`);
+      } else if (normalizeReleaseVersion(check.installed.version) !== normalizeReleaseVersion(latestVersion)) {
+        log(`update available: ${check.name} ${check.installed.version} -> ${latestVersion}`);
+      }
+    } catch (_error) {
+      log(`update check skipped for ${check.name} (release metadata unavailable)`);
     }
-  } catch (_error) {
-    log("update check: skipped (release metadata unavailable)");
   }
 
   for (const pkg of Object.values(registryLock.packages)) {
@@ -204,4 +235,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { ...mcpConfig, main };
+module.exports = { ...mcpConfig, main, doctor };

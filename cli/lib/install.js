@@ -386,7 +386,7 @@ async function removeInstalled(target) {
 
 // --- MCP binary install ---
 
-function platformAssetName() {
+function mcpAssetNameFor(platform = process.platform, arch = process.arch) {
   const platformMap = {
     darwin: "darwin",
     linux: "linux"
@@ -395,25 +395,71 @@ function platformAssetName() {
     arm64: "arm64",
     x64: "x64"
   };
-  const platform = platformMap[process.platform];
-  const arch = archMap[process.arch];
-  if (!platform || !arch) {
-    fail(`Unsupported platform: ${process.platform}/${process.arch}`);
+  const mappedPlatform = platformMap[platform];
+  const mappedArch = archMap[arch];
+  if (!mappedPlatform || !mappedArch) {
+    return null;
   }
-  return `ontomcp-${platform}-${arch}.tar.gz`;
+  return `ontomcp-${mappedPlatform}-${mappedArch}.tar.gz`;
 }
 
-async function fetchLatestRelease(repo) {
-  const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+function platformAssetName() {
+  const assetName = mcpAssetNameFor(process.platform, process.arch);
+  if (!assetName) {
+    fail(
+      `Unsupported platform: ${process.platform}/${process.arch}. ` +
+        "Prebuilt OntoMCP binaries are available for linux and darwin on x64 and arm64."
+    );
+  }
+  return assetName;
+}
+
+function isCoreWheelAsset(asset) {
+  return asset.name.startsWith("ontocore-") && asset.name.endsWith(".whl");
+}
+
+function coreWheelVersion(asset) {
+  const match = /^ontocore-([^-]+)-/.exec(asset.name || "");
+  return match ? match[1] : null;
+}
+
+function normalizeReleaseVersion(value) {
+  return String(value || "").replace(/^v/, "");
+}
+
+function selectReleaseWithAsset(releases, assetMatcher) {
+  for (const release of releases || []) {
+    if (release.draft || release.prerelease) {
+      continue;
+    }
+    const asset = (release.assets || []).find(assetMatcher);
+    if (asset) {
+      return { release, asset };
+    }
+  }
+  return null;
+}
+
+async function fetchReleases(repo) {
+  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
     headers: {
       "User-Agent": "ontoskills",
       Accept: "application/vnd.github+json"
     }
   });
   if (!response.ok) {
-    fail(`Failed to fetch release metadata for ${repo}: ${response.status} ${response.statusText}`);
+    fail(`Failed to fetch releases for ${repo}: ${response.status} ${response.statusText}`);
   }
-  return response.json();
+  const releases = await response.json();
+  if (!Array.isArray(releases)) {
+    return [];
+  }
+  return releases.filter((release) => !release.draft && !release.prerelease);
+}
+
+async function fetchReleaseWithAsset(repo, assetMatcher) {
+  const releases = await fetchReleases(repo);
+  return selectReleaseWithAsset(releases, assetMatcher);
 }
 
 async function downloadFile(url, destination) {
@@ -428,12 +474,15 @@ async function downloadFile(url, destination) {
 
 async function installMcp() {
   await ensureLayout();
-  const release = await fetchLatestRelease(DEFAULT_REPOSITORY);
   const assetName = platformAssetName();
-  const asset = (release.assets || []).find((candidate) => candidate.name === assetName);
-  if (!asset) {
-    fail(`Release ${release.tag_name} does not contain asset ${assetName}`);
+  const selected = await fetchReleaseWithAsset(
+    DEFAULT_REPOSITORY,
+    (candidate) => candidate.name === assetName
+  );
+  if (!selected) {
+    fail(`No published release contains ${assetName} for ${process.platform}/${process.arch}`);
   }
+  const { release, asset } = selected;
   const archivePath = path.join(CACHE_DIR, asset.name);
   const extractDir = path.join(CACHE_DIR, `mcp-${release.tag_name}`);
   await fsp.rm(extractDir, { recursive: true, force: true });
@@ -488,15 +537,11 @@ function buildOntocoreWrapperScript({ homeRoot, skillsDir, venvDir }) {
 
 async function installCore() {
   await ensureLayout();
-  const release = await fetchLatestRelease(DEFAULT_REPOSITORY);
-  const wheel = (release.assets || []).find(
-    (asset) =>
-      asset.name.startsWith("ontocore-") &&
-      asset.name.endsWith(".whl")
-  );
-  if (!wheel) {
-    fail(`Release ${release.tag_name} does not contain an ontocore wheel`);
+  const selected = await fetchReleaseWithAsset(DEFAULT_REPOSITORY, isCoreWheelAsset);
+  if (!selected) {
+    fail("No published release contains an ontocore wheel (*.whl)");
   }
+  const { release, asset: wheel } = selected;
   const python = findPython();
   const wheelPath = path.join(CACHE_DIR, wheel.name);
   await downloadFile(wheel.browser_download_url, wheelPath);
@@ -512,13 +557,20 @@ async function installCore() {
   await fsp.chmod(wrapperPath, 0o755);
 
   const releases = await loadReleaseLock();
+  const wheelVersion = coreWheelVersion(wheel);
+  const version = wheelVersion ? `v${wheelVersion}` : release.tag_name;
   releases.core = {
-    version: release.tag_name,
+    version,
+    release: release.tag_name,
     asset: wheel.name,
     installed_at: new Date().toISOString()
   };
   await saveReleaseLock(releases);
-  log(`Installed ontocore ${release.tag_name}`);
+  log(
+    release.tag_name === version
+      ? `Installed ontocore ${version}`
+      : `Installed ontocore ${version} from release ${release.tag_name}`
+  );
 }
 
 // --- Update ---
@@ -661,7 +713,14 @@ module.exports = {
   installCore,
   updateTarget,
   importSource,
-  fetchLatestRelease,
+  fetchReleaseWithAsset,
+  fetchReleases,
+  selectReleaseWithAsset,
+  isCoreWheelAsset,
+  coreWheelVersion,
+  normalizeReleaseVersion,
+  mcpAssetNameFor,
+  platformAssetName,
   downloadFile,
   registryPackageVersion,
 };
