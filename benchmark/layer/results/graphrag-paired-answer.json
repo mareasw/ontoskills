@@ -1,0 +1,83 @@
+[
+ {
+  "kind": "mean",
+  "system": "graphrag",
+  "metric": "coverage",
+  "n": 152,
+  "mean": 0.784442369616407,
+  "low": 0.7635820275609034,
+  "high": 0.8051028647952577
+ },
+ {
+  "kind": "mean",
+  "system": "ontoskills",
+  "metric": "coverage",
+  "n": 192,
+  "mean": 0.7346792600625113,
+  "low": 0.7147707346901016,
+  "high": 0.7542874573588406
+ },
+ {
+  "kind": "paired",
+  "system": "graphrag - ontoskills",
+  "metric": "coverage",
+  "n": 152,
+  "mean": 0.05176553755141387,
+  "low": 0.030383194814967724,
+  "high": 0.07326056731068765
+ },
+ {
+  "kind": "mean",
+  "system": "graphrag",
+  "metric": "support",
+  "n": 152,
+  "mean": 0.784442369616407,
+  "low": 0.7635820275609034,
+  "high": 0.8051028647952577
+ },
+ {
+  "kind": "mean",
+  "system": "ontoskills",
+  "metric": "support",
+  "n": 192,
+  "mean": 0.7346792600625113,
+  "low": 0.7147707346901016,
+  "high": 0.7542874573588406
+ },
+ {
+  "kind": "paired",
+  "system": "graphrag - ontoskills",
+  "metric": "support",
+  "n": 152,
+  "mean": 0.05176553755141387,
+  "low": 0.030383194814967724,
+  "high": 0.07326056731068765
+ },
+ {
+  "kind": "mean",
+  "system": "graphrag",
+  "metric": "numeric",
+  "n": 152,
+  "mean": 0.9000676406926407,
+  "low": 0.8624686716791979,
+  "high": 0.933056362497152
+ },
+ {
+  "kind": "mean",
+  "system": "ontoskills",
+  "metric": "numeric",
+  "n": 192,
+  "mean": 0.8227523272445147,
+  "low": 0.7806557953042328,
+  "high": 0.8632242757242757
+ },
+ {
+  "kind": "paired",
+  "system": "graphrag - ontoskills",
+  "metric": "numeric",
+  "n": 152,
+  "mean": 0.08731464076858814,
+  "low": 0.04096177944862155,
+  "high": 0.13576649958228906
+ }
+]

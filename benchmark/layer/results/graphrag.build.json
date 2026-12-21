@@ -1,0 +1,35 @@
+{
+ "label": "graphrag",
+ "model": null,
+ "prompt_hash": null,
+ "documents": null,
+ "claims": null,
+ "verifier": null,
+ "truncated_calls": null,
+ "truncated_enrichment": null,
+ "wall_clock_s": 76756.0,
+ "calls": null,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "usd": 0.0,
+ "fresh": {
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "usd": 0.0
+ },
+ "replayed": {
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "usd": 0.0
+ },
+ "artifact_bytes": 43906965,
+ "artifact_files": 130,
+ "excluded": [
+  "cache",
+  "logs",
+  "input",
+  "prompts"
+ ],
+ "excluded_not_found": [],
+ "wall_clock_note": "supplied on the command line, all attempts included"
+}
