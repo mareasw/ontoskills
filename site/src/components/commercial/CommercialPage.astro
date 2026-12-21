@@ -33,7 +33,7 @@ const copy = zh
               'OntoCore 编译器与 OntoMCP 运行时',
               '文档声明图：逐字引文与定位信息',
               '确定性校验器与只读 MCP 工具',
-              '演示知识库：6 份文档，528 条已校验声明',
+              '演示知识库：6 份文档，528 条声明（演示子集重算 ok）',
             ],
             cta: '阅读文档',
             href: docs('getting-started'),
@@ -55,7 +55,7 @@ const copy = zh
         pricingNote: '我们暂时不公布按席位价格：首批试点按项目单独确定范围。试点不构成法律意见或合规认证。',
         honestyTitle: '购买前先看边界',
         honesty:
-          '文档引擎的度量是公开的：在 14 份文档的演示语料上，5,680 条声明中 99.8 % 通过确定性校验器；在 20 题演示检索集上命中 16/20，低于预注册的 18/20 门槛。我们会在你购买前说明限制。',
+          '文档引擎的度量是公开的：14 份文档的演示语料付费运行得到 5,680 条声明（99.1% ok），三项结构性修复并缓存回放后为 5,670 ok（99.8%，10 weak，0 no）；20 题演示检索集上预注册测量 16/20、召回 0.592（未达 18/20 与 0.60），2026-12-15 复测 16/20、召回 0.658（hit@12 仍未达 18/20）。我们会在你购买前说明限制。',
         honestyLinks: [
           { label: '文档知识库指南', href: docs('documents') },
           { label: '基准与限制', href: page('benchmark') },
@@ -138,7 +138,7 @@ const copy = zh
               'OntoCore compiler and OntoMCP runtime',
               'Document claim graph with verbatim quotes and locators',
               'Deterministic verifier and read-only MCP tools',
-              'Demo knowledge base: 6 documents, 528 verified claims',
+              'Demo knowledge base: 6 documents, 528 claims (demo subset recomputed ok)',
             ],
             cta: 'Read the docs',
             href: docs('getting-started'),
@@ -160,7 +160,7 @@ const copy = zh
         pricingNote: 'We do not publish per-seat prices yet: the first pilots are scoped individually. A pilot is not a legal opinion or a compliance certification.',
         honestyTitle: 'Limits before you buy',
         honesty:
-          'The document engine is measured in public: on the 14-document demo corpus, 99.8 % of 5,680 claims pass the deterministic verifier; on the 20-question demo retrieval set it hits 16/20, below its pre-registered 18/20 gate. We state the limits before you buy.',
+          'The document engine is measured in public: the paid run on the 14-document demo corpus produced 5,680 claims (99.1% ok); after three structural repairs and a cache replay it is 5,670 ok (99.8%, 10 weak, 0 no). On the 20-question demo retrieval set the pre-registered run gave 16/20 and recall 0.592 (below the 18/20 and 0.60 gate); re-measured 2026-12-15 it is 16/20 and recall 0.658, still missing hit@12. We state the limits before you buy.',
         honestyLinks: [
           { label: 'Document knowledge base guide', href: docs('documents') },
           { label: 'Benchmark and limits', href: page('benchmark') },

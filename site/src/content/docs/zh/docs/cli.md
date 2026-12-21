@@ -245,7 +245,7 @@ ontocore ingest ./documents -o kb --semantic   # 加本地向量以做混合检�
 
 ### `ask <question>`
 
-从编译后的知识库回答问题，带引用；查询时不调用模型。
+从编译后的知识库回答问题，带引用；查询时不调用生成式模型。
 
 ```bash
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb

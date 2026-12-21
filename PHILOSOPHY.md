@@ -33,7 +33,7 @@ flowchart LR
 
 The key insight: **Skills are compiled artifacts, not interpreted documents.**
 
-The same paradigm covers **folders of documents**: `ontocore ingest` compiles them into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator, checked by a deterministic verifier; `documents_ask`, `documents_claim` and `documents_query` serve it over the same MCP runtime, with no model call at query time. Where skills compile into OWL 2 ontology nodes, documents compile into cited claims.
+The same paradigm covers **folders of documents**: `ontocore ingest` compiles them into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator, checked by a deterministic verifier; `documents_ask`, `documents_claim` and `documents_query` serve it over the same MCP runtime, with no generative model call at query time. Where skills compile into OWL 2 ontology nodes, documents compile into cited claims.
 
 ---
 
@@ -121,14 +121,17 @@ A 7B model can barely load a **single skill ecosystem** before running out of co
 
 For enterprises running agents at scale, token consumption directly impacts the bottom line:
 
-| Scenario | Tokens | Cost per 1M queries (Opus 4.6) | Cost per 1M queries (Sonnet 4.6) |
-|----------|--------|-------------------------------|--------------------------------|
-| Load all 50 skills | ~300K | $2,500 | $1,500 |
-| SPARQL query to ontology | ~1.5K | $17.50 | $10.50 |
+| Scenario | Input tokens per query | Cost per 1,000 queries (Opus 4.6) | Cost per 1,000 queries (Sonnet 4.6) |
+|----------|------------------------|-----------------------------------|--------------------------------------|
+| Load all 50 skills | ~300K | $1,500 | $900 |
+| SPARQL query to ontology | ~1.5K | $7.50 | $4.50 |
 
-*Pricing: Opus 4.6 ($5/MTok input, $25/MTok output), Sonnet 4.6 ($3/MTok input, $15/MTok output)*
+*Input-only estimate at Opus 4.6 ($5/MTok input) and Sonnet 4.6 ($3/MTok input); excludes
+output tokens and the one-time compilation cost. This is an illustrative calculation, not a
+measured benchmark.*
 
-The ontology approach reduces costs by **~150x** for Sonnet.
+At the declared input prices the ontology path uses **~200× fewer input tokens** (~300K →
+~1.5K per query). The actual saving depends on query volume, output size and compilation cost.
 
 ### The Retry Problem
 

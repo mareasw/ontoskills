@@ -8,27 +8,46 @@ sidebar:
 ## Document-layer pilot
 
 The measured comparison is the document-layer pilot: 279 documents from
-EnterpriseRAG-Bench, 192 questions (96 dev / 96 test), one model
-(`deepseek-v4.1-flash`) and one encoder (`e5-large-v2`), with a protocol fixed
-before each run. The metric is the share of the gold answer facts present in
-the returned text.
+EnterpriseRAG-Bench, 200 selected questions of which 192 have a gold fact
+(96 dev / 96 test), one model (`deepseek-v4.1-flash`), and one encoder
+(`e5-large-v2`) for the embedding-based rivals (the shipped lexical ranker uses
+no encoder), with a protocol fixed before each run. The metric is the share of
+the gold answer facts present in the returned text.
 
-### The claim at equal accuracy
+### The claim: cost at matched budgets
 
-| reference | its accuracy | its cost per question | build | this layer at that accuracy |
+GraphRAG and Nano-GraphRAG are compared at equal accuracy. RAPTOR and a
+sentence-BM25 floor are compared along equal character-budget curves.
+
+| reference | its accuracy | query cost (marginal) | build | this layer at matched budget |
 |---|---:|---|---|---|
-| GraphRAG 3.3.0 | 77.3 % on 162 answers | 12 227 prompt tokens (11 807 paid), $0.06025 | $11.09 | 7 250 characters, 1 800 context tokens, 0 paid tokens |
-| Nano-GraphRAG 0.0.8.2 (`local`) | 80.94 % on 170 answers | 16 970 prompt tokens, $0.00268 | $0.8929 | 10 000 characters, 2 500 context tokens, 0 paid tokens |
+| GraphRAG 3.3.0 | 78.4 % on 152 answered (strict refusal reading; earlier 77.3 % on 162, see `benchmark/ERRATA.md`) | 12 227 prompt tokens (11 807 paid), $0.0025/q ($0.06025/q amortised over 192) | $11.09 | 7 250 characters, ≈1 800 estimated context tokens (matched at the earlier 77.3 % reading), 0 paid tokens |
+| Nano-GraphRAG 0.0.8.2 (`local`) | 80.94 % on 170 answers | 16 970 prompt tokens, $0.00268/q | $0.8929 | 10 000 characters, ≈2 500 estimated context tokens, 0 paid tokens |
+
+Context tokens for this layer are **estimates** at the pilot's declared
+4.0 characters/token proxy; rival token counts are provider-metered. Dollar
+figures are normalised at the declared $0.15/M input and $0.60/M output table
+(the gateway reports `cost: 0`; this is not an invoice). The context is about
+**6.8×** smaller against provider-metered prompt tokens.
 
 What the layer does not win: Nano-GraphRAG builds cheaper (the difference
-breaks even at 1 201 questions); RAPTOR is ahead on the point estimate at
-10 000 and 14 830 characters and its retrieval-path build costs 30× less;
-a sentence BM25 floor wins by 1.2 points at 10 000 characters and 2.1 at
-14 830; GraphRAG answers are denser per token returned.
+breaks even at 1 201 questions); the sentence-BM25 floor is level at 5 000 and
+10 000 characters (10 000: −1.20 pp, 95 % CI [−2.8; +0.3]) and wins
+significantly at 14 830 by 2.1 pp ([−3.4; −0.8]); RAPTOR is tied at 5 000 and
+ahead on the point estimate at 10 000 (+0.91 [−0.5; +2.4]) and 14 830 (+1.21
+[−0.1; +2.6]) with intervals including zero, and its retrieval-path build costs
+about 30× less; GraphRAG answers are denser per token returned.
 
-Limits: 192 questions, the corpus is the gold documents of the questions, the
-metric is lexical, our side was tuned on dev while the rivals ran their
-defaults, and the pilot uses one model, one language and one run per system.
+Limits: 192 questions with a gold fact out of 200 selected (8 unanswerable);
+this layer never abstains (0 % on the 8 unanswerable), while GraphRAG's strict
+reading declines 40/192 answerable questions (20.8 % false refusal, 62.5 %
+abstention on unanswerable), so accuracy denominators differ; the corpus is the
+gold documents of the questions; the metric is lexical; our side was tuned on
+dev while the rivals ran their defaults; one model, one language and one run per
+system; `E6-PROTOCOL.md` records repeated reads of the test half; the
+7 250-character point is not preserved in a published budget table; raw layer
+runs are not versioned. The inconsistencies found in the reports are recorded
+in `benchmark/ERRATA.md`.
 
 The full report is the [benchmark page](/benchmark/); the protocol and tables
 are in `benchmark/layer/`. The tools are described in the
@@ -36,7 +55,7 @@ are in `benchmark/layer/`. The tools are described in the
 
 ## Skill compilation study
 
-A deterministic study with no model calls covers 408 public skills matched to 840
+A deterministic study with no generative model calls covers 408 public skills matched to 840
 compiled ontology modules:
 
 - parser line coverage averages 99.99 % (minimum 98.04 %; 406 of 408 skills at 100 %);
@@ -56,12 +75,13 @@ then 9/25, 14/24, 14/24), so no task-accuracy claim is made. See the
 
 A pre-registered three-arm evaluation ran in December 2026 under
 `benchmark/skills/TASK_EVAL.md` and its compact-view follow-up
-`benchmark/skills/COMPACT_EVAL.md`. The combined baseline was 12/30 baseline,
-16/30 traditional `SKILL.md` (`acp+hints`) and 17/30 pre-compact MCP
+`benchmark/skills/COMPACT_EVAL.md`. The combined baseline (original run plus the
+Amendment 5 re-run overlay, not a single run) was 12/30 baseline, 16/30
+traditional `SKILL.md` (`acp+hints`) and 17/30 pre-compact MCP
 (`acp-mcp+hints`); paired MCP vs traditional +0.033 (95 % CI [-0.133, +0.200]).
 The compact-view candidate (OntoMCP 1.3.0) was 14/30 / 19/30 / 17/30; its paired
 MCP-vs-traditional pass difference was -0.067 (95 % CI [-0.200, +0.067]) with
-**1.66× tokens** and 1.18× turns. It fails both pre-registered conditions
+**1.66× tokens on 28 shared valid tasks** and 1.18× turns on 30 tasks. It fails both pre-registered conditions
 (non-inferiority at the -0.10 bound and token/turn reduction), so no
 task-success or efficiency claim is made. The 30-task benchmark also has
 disclosed verifier, provider-422 and timeout defects and material run-to-run
@@ -89,7 +109,7 @@ the combined run + timeout re-run (MCP vs traditional -0.029, 95 % CI
 recorded as `build_ok=false`, the run is **not publishable as a pass-rate or
 efficiency comparison** and no primary claim is made; the decision rule also
 fails pass non-inferiority and median tokens. Deterministic per-skill probes
-(no model calls) resolved 84/84 skills (median compact ratio 0.901, anchor
+(no generative model calls) resolved 84/84 skills (median compact ratio 0.901, anchor
 recall median 0.959, attribution 83/84 skill search and 84/84 graph). The
 original 0.527 probe recall used `skill_query(scope="nodes")` default; the
 follow-up analysis shows all 577/577 normalized evidence strings are preserved

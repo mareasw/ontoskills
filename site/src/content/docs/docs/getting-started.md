@@ -107,7 +107,7 @@ refactor code safely
 write verified production code
 ```
 
-You queried a compiled ontology. The result is deterministic: the same query returns the same rows every time, with no model call.
+You queried a compiled ontology. The result is deterministic: the same query returns the same rows every time, with no generative model call.
 
 ---
 

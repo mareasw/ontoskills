@@ -20,18 +20,23 @@ started and not finished.
 ## Measured
 
 - **Document layer**: on a 279-document slice of EnterpriseRAG-Bench and 192
-  questions, compared at equal context size with GraphRAG, Nano-GraphRAG, RAPTOR
-  and a BM25 floor. The claim, the envelope it holds in and the rows that beat it
-  are in `benchmark/layer/README.md`.
-- **Document extraction**: on the 14-document demo corpus, 5 680 claims, 99.8 %
-  `ok` at the verifier, $1.27 — `benchmark/docbench/RESULTS.md`.
+  questions with a gold fact (200 selected), compared at equal accuracy against
+  GraphRAG and Nano-GraphRAG and along equal character-budget curves against
+  RAPTOR and a sentence-BM25 floor. The claim, the envelope it holds in, the
+  rows that beat it and the report errata (`benchmark/ERRATA.md`) are referenced
+  from `benchmark/layer/README.md`.
+- **Document extraction**: on the 14-document demo corpus the paid run produced
+  5 680 claims (5 630 `ok`, 99.1%; 23 `weak`, 27 `no`) at $1.27 normalised;
+  after structural repairs and a deterministic cache replay ($0, 0 API calls)
+  it is 5 670 `ok` (99.8%), 10 `weak`, 0 `no` — `benchmark/docbench/RESULTS.md`.
 
 ## In progress
 
-- **Document retrieval**: on the 20-question demo gold set the current ranker
-  gives 16/20 hits and recall 0.658 (bar: 18/20 and 0.60), re-measured on
-  2026-12-15; the hit-rate bar is still missed. The diagnosis is in
-  `benchmark/docbench/RESULTS.md`.
+- **Document retrieval**: on the 20-question demo gold set the pre-registered
+  2026-11-12 run gave BM25 13/20 and recall 0.467, hybrid 16/20 and 0.592 (both
+  bars failed); re-measured on the current ranker on 2026-12-15 it gives BM25
+  14/20 and 0.517, hybrid 16/20 and 0.658 (recall passes, hit@12 still misses
+  18/20). The diagnosis is in `benchmark/docbench/RESULTS.md`.
 - **OntoStore**: version management, team collaboration, community contributions.
 
 ## Planned

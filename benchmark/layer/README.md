@@ -31,18 +31,28 @@ it consumes and the dollars it costs.
 * **GraphRAG / Nano-GraphRAG** have a model build a graph of entities and
   relations; each question sends graph context to a model that writes an answer.
 
-**The result that matters:** at equal accuracy, how much does a question cost?
+**The result that matters:** at equal accuracy against GraphRAG and
+Nano-GraphRAG, how much does a question cost?
 
-| to match the accuracy of… | they spend, per question | we spend | to build the index |
+| to match the accuracy of… | their query cost | their build | we spend (matched budget) |
 |---|---|---|---|
-| **GraphRAG** (77 % of the facts) | 12 227 tokens sent to a model, 0,06 $ | **1 800 tokens of text, 0 $** | 4,11 $ against 11,09 $ |
-| **Nano-GraphRAG** (81 %) | 16 970 tokens, 0,0027 $ | **2 500 tokens, 0 $** | 4,11 $ against **0,89 $** |
+| **GraphRAG** (78.4 % on 152 answered; see [ERRATA](../ERRATA.md)) | 12 227 prompt tokens (11 807 paid), $0.0025 marginal; $0.06025 amortised over 192 questions | $11.09 | **7 250 characters (≈1 800 estimated context tokens at 4.0 chars/token), $0 paid tokens** |
+| **Nano-GraphRAG** (80.94 % on 170 answered) | 16 970 prompt tokens, $0.00268 marginal | **$0.8929** | **10 000 characters (≈2 500 estimated tokens), $0 paid tokens** |
 
-We read about **7× less context and pay nothing per question**. What we do not
-win: Nano-GraphRAG is cheaper to build (the difference breaks even at about 1 200
-questions); RAPTOR and raw-sentence BM25 find more facts once the context budget is
-wide (over 10 000 characters); GraphRAG's generated answers are shorter. Every one
-of these is a row in `LAYER.md` §7.0, next to the claim, not below it.
+We read about **6.8× less estimated context** (characters/4.0 against
+provider-metered prompt tokens) and pay **no API tokens per question**; the
+returned context still occupies tokens, and the optional semantic mode runs a
+local MiniLM encoder. Dollar figures are normalised at the declared
+`$0.15/$0.60` per-million-token table, not invoices (the gateway reports
+`cost: 0`). What we do not win: Nano-GraphRAG is cheaper to build (the
+difference breaks even at about 1 201 questions); the sentence-BM25 floor is
+level at 5 000 and 10 000 characters and wins significantly at 14 830; RAPTOR is
+ahead on the point estimate at 10 000 and 14 830 characters (intervals include
+zero) and builds its retrieval path for about 30× less; GraphRAG's generated
+answers are shorter. The strict refusal reading and the earlier 77.3%/162
+reading disagree (see [ERRATA](../ERRATA.md)); this layer never abstains, and
+the 8 unanswerable questions are part of the 200-question selection. Every one of
+these is a row in `LAYER.md` §7.0, next to the claim, not below it.
 
 ## Read in this order
 
@@ -55,32 +65,46 @@ of these is a row in `LAYER.md` §7.0, next to the claim, not below it.
 ## The claim, as it stands
 
 Cost at equal accuracy, against two members of the same family — the rest of
-`LAYER.md` §7.0 carries the table and the four rows that beat it:
+`LAYER.md` §7.0 carries the table and the four rows that beat it. GraphRAG's
+strict refusal reading is 78.4% on 152 answered (40 declined); the earlier
+ASCII reading was 77.3% on 162 (30 declined), and the E6 match point is labelled
+at that earlier reading. See [ERRATA](../ERRATA.md).
 
-| reference | its accuracy | its cost | this layer at that accuracy |
-|---|---:|---|---|
-| GraphRAG 3.3.0 | 77,3 % on 162 answers | 12 227 prompt tokens, 11 807 paid; 0,06025 $/q; 11,09 $ build | **7 250 characters — a median of 1 800 context tokens, 0 paid tokens** |
-| Nano-GraphRAG 0.0.8.2, `local` | 80,94 % on 170 answers | 16 970 prompt tokens, 0,00268 $/q; 0,8929 $ build | **10 000 characters — 2 500 context tokens, 0 paid tokens** |
+| reference | its accuracy | its query cost | its build | this layer at that accuracy |
+|---|---:|---|---|---|
+| GraphRAG 3.3.0 | 78.4% on 152 answered (77.3% on 162 earlier; see ERRATA) | 12 227 prompt tokens, 11 807 paid; $0.0025/q marginal, $0.06025/q amortised over 192 | $11.09 | **7 250 characters — ≈1 800 estimated context tokens, 0 paid tokens** |
+| Nano-GraphRAG 0.0.8.2, `local` | 80.94% on 170 answers | 16 970 prompt tokens, $0.00268/q marginal | $0.8929 | **10 000 characters — ≈2 500 estimated context tokens, 0 paid tokens** |
 
 What the layer does not win: build cost against Nano-GraphRAG (breakeven at 1 201
 questions), the wide-budget curves against RAPTOR and the sentence floor, and the
-density of a generated answer against GraphRAG. All of it is in §7.0.
+density of a generated answer against GraphRAG. It never abstains (0% on the 8
+unanswerable questions), while GraphRAG's strict reading declines 40/192. All of
+it is in §7.0 and [ERRATA](../ERRATA.md).
 
 ## What the numbers are and are not
 
 * **Are:** the answer to the question above, on one corpus, one language, one
-  model, 192 questions (96 dev / 96 test), with paired bootstrap intervals.
+  model, 200 selected questions of which 192 have a gold fact (96 dev / 96 test),
+  with paired bootstrap intervals. Our tables use **estimated context tokens**
+  (characters / 4.0); provider tokens are reported only for the rival systems.
 * **Are not:** a claim about retrieval over an open corpus — the slice is the gold
   documents of the questions, so no retrieval metric is reported (§2 of `LAYER.md`)
-  — nor about other models, languages or domains.
+  — nor about other models, languages or domains. `benchmark/layer/runs/` is not
+  versioned; reproducing the numbers requires rerunning the pinned pipeline.
 * **The metric is lexical:** a gold fact scores when its content tokens appear in
   the returned text, so it rewards verbatim text over abstraction. The `support`
-  column makes that stricter; both are printed wherever either is.
+  column makes that stricter; both are printed wherever either is. The layer never
+  abstains: 0% on the 8 unanswerable questions; GraphRAG's refusal rate is
+  classifier-dependent (see [ERRATA](../ERRATA.md)).
 * **Intervals are wide:** with 192 questions a paired difference needs roughly
   3 points to clear zero.
 * **Ours was tuned on dev, theirs ran defaults.** The claim layer is the result of
   the experiments in `RANKER.md`; GraphRAG, Nano-GraphRAG and RAPTOR ran their own
-  configurations with the pilot's model and pinned embeddings.
+  configurations with the pilot's model and pinned embeddings. `E6-PROTOCOL.md`
+  records that the test half was read for the frozen ranker and the budget curve
+  before the published comparison; it was not a single-shot test.
+* **Dollars are normalised, not billed:** all prices use the declared
+  `$0.15/M` input and `$0.60/M` output table; the gateway reports `cost: 0`.
 
 ## Reproduce
 

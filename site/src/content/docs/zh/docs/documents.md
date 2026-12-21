@@ -1,11 +1,11 @@
 ---
 title: 文档知识库
-description: 把一个文档目录编译为带引用的声明，查询时不调用模型
+description: 把一个文档目录编译为带引用的声明，查询时不调用生成式模型或付费 API
 sidebar:
   order: 5.5
 ---
 
-OntoCore 把**一个文档目录**（PDF、DOCX/ODT、HTML、Markdown 与纯文本）编译为知识库：每条陈述都是原子声明，带逐字引文和定位信息。查询直接在这些声明上回答并给出引用——**查询时不调用任何模型**。
+OntoCore 把**一个文档目录**（PDF、DOCX/ODT、HTML、Markdown 与纯文本）编译为知识库：每条陈述都是原子声明，带逐字引文和定位信息。查询直接在这些声明上回答并给出引用——**查询时不调用生成式模型或付费 API**（可选的 `--semantic` 模式在本地运行 MiniLM 编码器）。
 
 ## 无需 API key 立即试用
 
@@ -22,7 +22,7 @@ ontocore ask "What counts as a voucher in accounting records?" --kb examples/dem
 ontocore view --kb examples/demo-kb --questions-file examples/demo-kb/questions.txt
 ```
 
-`ask` 是确定性的，不调用模型。`-n 1` 把答案限制为一条引用；完整输出如下：
+`ask` 是确定性的，不调用生成式模型。`-n 1` 把答案限制为一条引用；完整输出如下：
 
 ```text
 Question: What counts as a voucher in accounting records?
@@ -48,8 +48,11 @@ note: this answer cites one document; the demo's exit criterion is at least two 
 - *What counts as a voucher in accounting records?*
 
 `examples/demo-kb/questions.txt` 是 `view` 使用的问题集合。端到端走查见[政策与合规用例](/zh/use-cases/policy-compliance/)。
-同一流水线在完整的 14 文档语料上得到 556 页的 5,680 条声明，
-确定性校验器 99.8 % `ok`，花费 **$1.27**（`deepseek-v4.1-flash`，一次运行；见 `benchmark/docbench/RESULTS.md`）。
+同一流水线在完整的 14 文档语料（10 PDF、3 DOCX、1 HTML；556 个 PDF 页）上使用
+`deepseek-v4.1-flash`：付费抽取运行得到 5,680 条声明，其中 **5,630 条 `ok`（99.1%）/ 23 `weak` / 27 `no`**，
+按声明的 $0.15/M 输入、$0.60/M 输出价格表计为 **$1.27**（不是账单）。经过三项结构性修复并从回复缓存做确定性
+回放（$0、0 次 API 调用）后为 **5,670 条 `ok`（99.8%）/ 10 `weak` / 0 `no`**；原先 27 条 `no` 中有 13 条
+是结构性引用（如 `Clause 8.2`），改记为 `note`。完整拆分见 `benchmark/docbench/RESULTS.md`。
 在为新语料付费之前，先运行下界估算——它不调用任何 API：
 
 ```bash
@@ -65,7 +68,9 @@ ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore view --kb kb                          # 自包含的只读 HTML 视图
 ```
 
-编译需要 OpenAI 兼容模型：设置 `OPENAI_API_KEY`（可选 `OPENAI_BASE_URL`、`OPENAI_MODEL`）。查询生成的知识库不需要。
+编译需要 OpenAI 兼容模型：设置 `OPENAI_API_KEY`（可选 `OPENAI_BASE_URL`、`OPENAI_MODEL`）。
+PDF 抽取需要 `pdftotext`（Debian/Ubuntu 的 poppler-utils，macOS 的 poppler），DOCX/ODT 抽取需要
+无头 `soffice`（LibreOffice）；HTML、Markdown 和纯文本不需要外部转换器。查询生成的知识库不调用生成式模型或付费 API。
 
 ## `ingest` 产出的文件
 
@@ -136,4 +141,8 @@ Documents answering: 1 (TNA_ACCOUNTING)
 
 ## 已测量的适用范围
 
-在 EnterpriseRAG-Bench 的 279 个文档切片和 192 个问题上，本层与 GraphRAG、Nano-GraphRAG、RAPTOR 和 BM25 floor 在相同上下文大小下做了比较。比较结果、结论、成立范围以及胜出的行见仓库中的 `benchmark/layer/README.md`。
+在 EnterpriseRAG-Bench 的 279 个文档切片、192 个有 gold fact 的问题（共入选 200 个）上，本层对 GraphRAG 和
+Nano-GraphRAG 做同等准确率比较，对 RAPTOR 和句子级 BM25 floor 做相同字符预算曲线比较。比较使用约少 6.8 倍的
+**估算**上下文（字符数/4.0 对比供应商计量的提示令牌），查询时付费令牌为 0；美元数字按声明的价格表归一化。
+结论、胜出的行、GraphRAG 严格读数与早期读数的差异（152 个回答上 78.4% 对比 162 个回答上 77.3%）以及报告
+不一致见仓库中的 `benchmark/layer/README.md` 和 `benchmark/ERRATA.md`。

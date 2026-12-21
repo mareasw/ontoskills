@@ -15,6 +15,13 @@ Nothing here is scored against a model's opinion. Every number is either a token
 count from the provider, a byte count, a wall clock, or a lexical recall against
 gold facts written by the dataset's authors.
 
+> **Corrections (2026-12-21):** see [`../ERRATA.md`](../ERRATA.md) for the
+> GraphRAG strict-vs-earlier refusal reading (78.4%/152 vs 77.3%/162), the
+> equal-accuracy scope (GraphRAG and Nano-GraphRAG only), the character-budget
+> curves for RAPTOR and the BM25 floor, estimated vs provider tokens, and the
+> cost basis. Where this document's prose disagrees with its own tables, the
+> errata and the tables prevail.
+
 ## 1. What the pilot decides
 
 The pilot is descriptive on purpose. It answers three questions with money
@@ -487,6 +494,11 @@ questions, the defensible claim is a cost claim:
 > 12 227 tokens for GraphRAG, of which 11 807 are paid; and it costs 4,11 $ to
 > build the corpus against 11,09 $, in 2 h 12 against 21 h 19.
 
+(The later strict refusal reading in §7.0 and §7.1 gives GraphRAG **78.4% on 152
+answered**, 40 declined; the 77.3%/162 figure is the earlier ASCII reading and the
+matched budget point above is stated at that earlier reading. See
+[`../ERRATA.md`](../ERRATA.md).)
+
 That 1 800 is not a chosen point on the curve: 77,27 % is GraphRAG's own coverage
 on the questions it answers, and 7 250 characters is the first budget tested (in
 steps of 250, at the pilot's 4,0 characters per token) at which this layer passes
@@ -497,8 +509,10 @@ it on the same 162 questions.
 actually deploy, pinned at 0.0.8.2 with its own defaults and the pilot's model. On
 the same 192 questions it answers **80,94 %** (170 answered) against GraphRAG's
 77,3 % (162), for **0,00268 $ per question** and **0,8929 $** to build: paired, it
-beats GraphRAG by **+6,47 pp [+1,3; +11,5]**, 22× cheaper per query and 12× cheaper
-to build. The 11,09 $ row is the family's quality floor, not its ceiling.
+beats GraphRAG by **+6,47 pp [+1,3; +11,5]**; it is 12× cheaper to build, while
+the marginal query costs are close ($0.00268 vs $0.0025 — the 22× figure comes
+from amortising GraphRAG's build over 192 questions, see [`../ERRATA.md`](../ERRATA.md)).
+The 11,09 $ row is the family's quality floor, not its ceiling.
 
 So the claim is restated on both members, and it is a three-way statement:
 
@@ -517,20 +531,21 @@ holds against. Four rows beat it, and all four are printed here:
   is denser on precision. A generated answer is a denser artifact; an evidence
   layer that never refuses and costs nothing per query is a different one.
 * **The sentence floor**, above five thousand characters: BM25 over raw sentences,
-  no model, no dollars, and it wins by 1,2 points at ten thousand and 2,1 at
-  fourteen thousand.
+  no model, no dollars; it is level at 5 000 and 10 000 characters (10 000:
+  −1,20 pp [−2,8; +0,3], interval includes zero) and wins significantly at
+  14 830 by 2,1 points ([−3,4; −0,8]).
 * **Nano-GraphRAG, on the build and on nothing else.** 0,8929 $ against 4,1115 $
   for the same corpus, and 0,00268 $ per question where this layer pays nothing —
   but at 16 970 prompt tokens per question against 2 500, and 3,15 points behind
   at 5 000 characters ([−7,6; +1,1], a difference this pilot cannot call).
-* **RAPTOR**, everywhere above two thousand characters, and it builds for **30
-  times less money** on the retrieval path — 0,1047 $ against 3,1292 $, with 66
-  cluster summaries against the 9 104 verified claims the ranker reads. (The
-  full build is 4,1115 $; the 0,9823 $ difference is the conflict pass, which
-  retrieval never reads.) At five thousand characters the two are tied (−0,91
-  [−2,6; +0,8]); the claim layer wins only at two thousand, by 5,8 points
-  ([−8,3; −3,3]), which is where a tight budget makes granularity decide the
-  number.
+* **RAPTOR**, ahead on the point estimate above ten thousand characters, though
+  both intervals include zero; it builds for **30 times less money** on the
+  retrieval path — 0,1047 $ against 3,1292 $, with 66 cluster summaries against
+  the 9 104 verified claims the ranker reads. (The full build is 4,1115 $; the
+  0,9823 $ difference is the conflict pass, which retrieval never reads.) The
+  two are tied at five thousand characters (−0,91 [−2,6; +0,8]); at ten thousand
+  RAPTOR is +0,91 [−0,5; +2,4] and at 14 830 +1,21 [−0,1; +2,6]; the claim layer
+  wins at two thousand by 5,8 points ([−8,3; −3,3]).
 
 So the honest one-line answer to "why pay 4,11 $ instead of 0,10 $" is **not**
 coverage above five thousand characters. It is coverage at a tight budget, plus

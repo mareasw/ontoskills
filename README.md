@@ -47,7 +47,7 @@ OntoSkills compiles natural-language knowledge into **validated, queryable artif
 - **skills** (`SKILL.md`) become a validated **OWL 2 ontology** — typed knowledge nodes, links, SPARQL over an in-memory graph;
 - **document folders** become a **claim graph** — every statement is an atomic claim with a verbatim quote and a locator (document, page, section, URL), validated by a deterministic verifier.
 
-A local MCP runtime, **OntoMCP**, serves both to the agent through a small, fixed tool surface. At query time no model is called: answers are deterministic, cited, and cost zero tokens.
+A local MCP runtime, **OntoMCP**, serves both to the agent through a small, fixed tool surface. At query time no generative model or paid API is called: answers are deterministic, cited, and cost zero paid API tokens. The returned context still occupies tokens (estimated in the pilot), and the optional `--semantic` mode runs a local MiniLM encoder.
 
 **The problem:** LLMs read skills and documents probabilistically, at a token cost that grows with the text. Same question, different answer.
 
@@ -122,7 +122,7 @@ No API key is needed for these steps. Compiling your own skills needs an OpenAI-
 
 The same compiler ingests a **folder of documents** into a knowledge base. Every
 statement is an atomic claim with a verbatim quote and a locator (document, page,
-section, URL), and answers are deterministic — no model is called at query time.
+section, URL), and answers are deterministic — no generative model is called at query time.
 
 Try it with no API key on the prebuilt six-document demo KB:
 
@@ -140,6 +140,10 @@ ontocore ingest . -o kb --resume --semantic  # + local vectors, still no network
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore view --kb kb --questions-file questions.txt
 ```
+
+PDF extraction needs `pdftotext` (poppler) and DOCX/ODT extraction needs headless
+`soffice` (LibreOffice); HTML, Markdown and plain text need no external
+converter.
 
 - the compiler never writes a quote: the model returns span ids, the quote and
   locator are copied from the segmented text; a list item also carries the span
@@ -160,21 +164,37 @@ ontocore view --kb kb --questions-file questions.txt
 - output: `claims.jsonl`, `graph.ttl`, `evidence.csv`, `text/`, and a
   self-contained read-only `view.html` with copy-citation.
 
-Measured on that corpus with `deepseek-v4.1-flash`, one full run: **5,680 claims**
-from 14 documents and 556 pages, **99.8% `ok`** at the verifier (10 `weak`, 0
-`no`), **$1.27**; all three demo questions cite claims from at least two
-documents, one of them with a cross-document tension. Retrieval is measured, not
-assumed: against a 20-question gold set declared before the first run, on the
-current ranker the hybrid hits 16/20 and recalls 0.658 (BM25 hits 14/20); the
-pre-registered gate asks 18/20 and 0.60 recall, so the hit rate still **misses
-the gate**, and `RESULTS.md` records both the original measurement and the
-re-measurement on the current ranker, with the diagnosis. The `weak` breakdown
-and both measurements are in `benchmark/docbench/RESULTS.md`.
+Measured on that corpus with `deepseek-v4.1-flash`: the paid extraction run
+produced **5,680 claims** from 14 documents (10 PDF, 3 DOCX, 1 HTML; **556 PDF
+pages**), with **5,630 `ok` (99.1%) / 23 `weak` / 27 `no`**, priced at **$1.27**
+at the declared $0.15/M input and $0.60/M output table (the gateway reports
+`cost: 0`; this is not an invoice). After three structural repairs and a
+deterministic replay from the reply cache (**$0, 0 API calls**) the result is
+**5,670 `ok` (99.8%) / 10 `weak` / 0 `no`**; 13 of the original 27 `no` are
+structural references (`Clause 8.2`, etc.) reclassified as a `note`, not
+quantities. All three demo questions cite claims from at least two documents,
+one of them with a cross-document tension. The deterministic verifier checks
+verbatim quote, locator, page, section and numbers, not semantic support;
+details are in `benchmark/docbench/RESULTS.md`.
 
-The retrieval layer was then compared, on a 279-document slice of
-EnterpriseRAG-Bench and 192 gold questions, with GraphRAG, Nano-GraphRAG, RAPTOR
-and a BM25 floor at equal context: the claim, the envelope it holds in and the
-rows that beat it are in **`benchmark/layer/README.md`**.
+Retrieval is measured, not assumed: on the 20-question gold set declared before
+the first run, the pre-registered 2026-11-12 measurement gave BM25 hit@12
+13/20 and recall@12 0.467, hybrid hit@12 16/20 and recall@12 0.592 (gate
+hit@12 ≥ 18/20 and recall@12 ≥ 0.60: **FAIL** both). Re-measured on the current
+ranker on 2026-12-15 with MiniLM vectors rebuilt locally: BM25 14/20 and 0.517,
+hybrid 16/20 and 0.658 (recall passes, hit@12 still misses the gate). Retrieval
+variants tried afterwards on the same gold set were not adopted. The `weak`
+breakdown and both measurements are in `benchmark/docbench/RESULTS.md`.
+
+The layer was then compared on a 279-document slice of EnterpriseRAG-Bench and
+192 questions with a gold fact (out of 200 selected): at equal accuracy against
+GraphRAG and Nano-GraphRAG, and along equal character-budget curves against
+RAPTOR and a sentence-BM25 floor. It uses about 6.8× less **estimated** context
+(characters/4.0 against provider-metered prompt tokens) and pays zero paid API
+tokens per query; the strict GraphRAG refusal reading is 78.4% on 152 answered
+versus an earlier 77.3% on 162, and the report contains inconsistencies now
+recorded in **`benchmark/ERRATA.md`**. The claim, the envelope it holds in and
+the rows that beat it are in **`benchmark/layer/README.md`**.
 
 See `docs/phase2-plan.md` for the pipeline and `examples/demo-corpus/` for the
 corpus manifest, licences and sources. Measured extraction results are in

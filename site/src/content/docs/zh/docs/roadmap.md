@@ -13,16 +13,16 @@ sidebar:
 |---|---|
 | **OntoCore**（Python） | 将 `SKILL.md` 编译为经过验证的 OWL 2 本体，并将文档目录编译为声明图——原子声明带逐字引文、定位信息和确定性校验器（`ok` / `weak` / `no`） |
 | **OntoSkills store** | 编译后、带版本的技能 |
-| **OntoMCP**（Rust） | 本地 MCP 运行时：面向编译后的技能本体提供 `skill` / `skill_query` / `graph` / `graph_query`；对文档知识库提供 `documents_ask`、`documents_claim`、`documents_query`，运行在内存 SPARQL 图上。查询时不调用模型 |
+| **OntoMCP**（Rust） | 本地 MCP 运行时：面向编译后的技能本体提供 `skill` / `skill_query` / `graph` / `graph_query`；对文档知识库提供 `documents_ask`、`documents_claim`、`documents_query`，运行在内存 SPARQL 图上。查询时不调用生成式模型 |
 
 ## 已测量
 
-- **文档层**：在 EnterpriseRAG-Bench 的 279 个文档切片和 192 个问题上，以相同上下文大小与 GraphRAG、Nano-GraphRAG、RAPTOR 及 BM25 floor 比较。结论、成立范围以及胜出的行见 `benchmark/layer/README.md`。
-- **文档抽取**：在 14 个文档的演示语料上，5 680 条声明，校验器 99.8 % `ok`，花费 $1.27 —— 见 `benchmark/docbench/RESULTS.md`。
+- **文档层**：在 EnterpriseRAG-Bench 的 279 个文档切片、192 个有 gold fact 的问题（共入选 200 个）上，对 GraphRAG 和 Nano-GraphRAG 做同等准确率比较，对 RAPTOR 和句子级 BM25 floor 做相同字符预算曲线比较。结论、成立范围、胜出的行与报告勘误（`benchmark/ERRATA.md`）见 `benchmark/layer/README.md`。
+- **文档抽取**：在 14 个文档的演示语料上，付费运行得到 5 680 条声明（5 630 条 `ok`，99.1%；23 `weak`、27 `no`），归一化价格 $1.27；经过结构性修复和确定性缓存回放（$0、0 次 API 调用）后为 5 670 条 `ok`（99.8%）、10 `weak`、0 `no` —— 见 `benchmark/docbench/RESULTS.md`。
 
 ## 进行中
 
-- **文档检索**：在 20 个问题的演示金集上，当前排序器为 16/20 命中、召回 0.658（门槛为 18/20 与 0.60），于 2026-12-15 重新测量；命中率门槛仍未达到。诊断见 `benchmark/docbench/RESULTS.md`。
+- **文档检索**：在 20 个问题的演示金集上，预注册的 2026-11-12 运行给出 BM25 13/20、召回 0.467，混合检索 16/20、0.592（两项门槛均未达）；2026-12-15 在当前排序器上复测为 BM25 14/20、0.517，混合检索 16/20、0.658（召回达标，hit@12 仍未达到 18/20）。诊断见 `benchmark/docbench/RESULTS.md`。
 - **OntoStore**：版本管理、团队协作、社区贡献。
 
 ## 计划中

@@ -8,6 +8,13 @@ as exploratory, not as pre-registered.
 
 ## What is already spent, and what that costs
 
+> **Corrections (2026-12-21):** see [`../ERRATA.md`](../ERRATA.md). Context
+> token figures in this protocol are the pilot's 4.0 characters/token estimate
+> unless marked provider-metered; GraphRAG's strict refusal reading is 20.8%
+> (40/152, coverage 78.4% on 152) while the earlier ASCII reading is 15.62%
+> (30/162, 77.3%); "$ per question" in the E18 table is the amortised total for
+> GraphRAG, not the marginal query cost ($0.0025).
+
 The test half (96 questions) was read once, with the frozen ranker
 `dense-cover` (`474dc22`). From here on:
 
@@ -598,8 +605,9 @@ coverage is **77,27 %**. The sentence above that point costs this layer about
 **11 807** API tokens and 420 context tokens. That is the claim in the form the
 pilot can defend:
 
-> **at equal accuracy, this layer consumes about seven times fewer tokens per
-> question — 1 700 against 12 227 — and 2,8 times fewer dollars to build.**
+> **at equal accuracy, this layer consumes about seven times fewer estimated
+> context tokens per question — about 1 700 at the 4.0 characters/token proxy
+> against 12 227 provider prompt tokens — and 2,8 times fewer dollars to build.**
 
 It is a claim about cost at a given accuracy. It is not a claim about accuracy at
 a given size of context, where GraphRAG's generated answer is denser, and it is
@@ -1144,9 +1152,11 @@ That is what happened. On the same 192 questions:
 | build | **0,8929 $** | — | 11,09 $ | 4,1115 $ |
 
 Paired, over the 192: Nano `local` beats GraphRAG by **+6,47 pp [+1,3; +11,5]**,
-at a query 22× cheaper and a build 12× cheaper. The 11,09 $ row is the family's
-quality floor, not its ceiling, and any sentence that called it the reference was
-comparing against the expensive member.
+with a build 12× cheaper ($0.8929 vs $11.0889); the marginal query costs are
+close ($0.00268 vs $0.0025), and the 22× figure in the table compares against
+GraphRAG's amortised total ($0.06025 over 192 questions). The 11,09 $ row is the
+family's quality floor, not its ceiling, and any sentence that called it the
+reference was comparing against the expensive member.
 
 Against this layer, the same pairing: Nano `local` is **−3,15 [−7,6; +1,1]** behind
 at 5 000 characters — not a difference — and **−9,56 [−13,7; −5,6]** behind at
