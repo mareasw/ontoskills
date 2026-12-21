@@ -15,8 +15,9 @@ import Footer from '../../components/landing/Footer.astro';
         <div class="hero-inner">
           <h1>我们测了什么，<span class="accent">代价是多少</span></h1>
           <p class="hero-subtitle">
-            两项测量：文档层在 279 个文档、192 个问题上的试点，在同等准确率下与 GraphRAG、Nano-GraphRAG、RAPTOR 和
-            BM25 floor 对比；以及技能编译的确定性研究——解析覆盖率、类型化知识节点与 OntoMCP 返回的上下文。
+            两项测量：文档层在 279 个文档、192 个有 gold fact 的问题（共入选 200 个）上的试点，对 GraphRAG 与
+            Nano-GraphRAG 做同等准确率对比，对 RAPTOR 与 BM25 floor 做相同字符预算曲线对比；以及技能编译的
+            确定性研究——解析覆盖率、类型化知识节点与 OntoMCP 返回的上下文。
           </p>
         </div>
 
@@ -24,13 +25,13 @@ import Footer from '../../components/landing/Footer.astro';
           <a href="#document-layer" class="study-card">
             <div class="study-top">
               <span class="study-name">文档层试点</span>
-              <span class="study-meta">279 个文档 · 192 个问题</span>
+              <span class="study-meta">279 个文档 · 192 个有 gold fact 的问题</span>
             </div>
             <p class="study-result">
-              以<strong>约 1/7 的上下文</strong>达到 Nano-GraphRAG 的 81 % 准确率，且<strong>每问题 $0</strong>
+              以<strong>约少 6.8 倍的估算上下文</strong>达到 Nano-GraphRAG 的 81 % 准确率，且<strong>每问题 0 个计费令牌</strong>
             </p>
             <p class="study-desc">
-              在同等准确率下，本层返回索引中的带引用声明，索引只需构建一次。它在四个地方输给对手，都列在试点里。
+              在匹配预算下，本层返回索引中的带引用声明，索引只需构建一次。输给对手的地方与报告勘误都列在试点里。
             </p>
             <span class="study-more">阅读试点 <span aria-hidden="true">→</span></span>
           </a>
@@ -57,38 +58,38 @@ import Footer from '../../components/landing/Footer.astro';
       <div class="section-shell">
         <h2>文档层试点</h2>
         <p class="lede">
-          五个系统，同一批 279 个文档，同样的 192 个问题。问题是：谁能用更少的上下文和更少的钱返回答案中的事实？
+          五个系统，同一批 279 个文档，192 个有 gold fact 的问题（从 200 个入选问题中）。问题是：谁能用更少的上下文和更少的钱返回答案中的事实？
         </p>
 
         <div class="meta-chips">
           <span>279 个文档 · EnterpriseRAG-Bench 切片（MIT）</span>
-          <span>192 个问题 · 96 开发 / 96 测试</span>
+          <span>入选 200 个 · 192 个有 gold fact · 96 开发 / 96 测试</span>
           <span>deepseek-v4.1-flash · temperature 0</span>
-          <span>e5-large-v2 · fp32</span>
+          <span>e5-large-v2 · fp32（仅向量类对手）</span>
           <span>以字符数计算的上下文预算</span>
         </div>
 
         <p class="body-copy">
-          每个系统读取相同的文档和问题，使用相同的模型和编码器。指标是返回文本中出现的标准答案事实的比例。
-          本层返回文本；调用方在每个问题上不产生模型调用费用。
+          每个系统读取相同的文档和问题，使用相同的模型（向量类对手使用相同编码器）。指标是返回文本中出现的标准答案事实的比例。
+          本层返回文本；调用方在每个问题上不产生生成式模型调用或付费 API 令牌费用。
         </p>
 
         <div class="subsection">
-          <h3>同等准确率下的结论</h3>
+          <h3>匹配预算下的结论</h3>
           <div class="claim-grid">
             <article class="claim-card">
               <div class="claim-head">
                 <span class="claim-name">GraphRAG 3.3.0</span>
-                <span class="claim-acc">77.3 %<small>162 个回答上</small></span>
+                <span class="claim-acc">78.4 %<small>152 个回答上（严格读数；早期为 162 个回答上 77.3 %——见 ERRATA）</small></span>
               </div>
               <dl class="claim-rows">
                 <div class="claim-row">
                   <dt>他们的成本</dt>
-                  <dd>12 227 个提示令牌（11 807 个计费）· 每问题 $0.06025 · 构建 $11.09</dd>
+                  <dd>12 227 个提示令牌（11 807 个计费）· 边际查询 $0.0025/问题（按 192 问题摊销为 $0.06025）· 构建 $11.09</dd>
                 </div>
                 <div class="claim-row claim-ours">
-                  <dt>本层在同等准确率下</dt>
-                  <dd><strong>7 250 字符</strong> · 1 800 个上下文令牌 · <strong>0 个计费令牌</strong></dd>
+                  <dt>本层在匹配预算下</dt>
+                  <dd><strong>7 250 字符</strong> · 约 1 800 个估算上下文令牌 · <strong>0 个计费令牌</strong>（按早期 77.3 % 读数匹配）</dd>
                 </div>
               </dl>
             </article>
@@ -101,17 +102,21 @@ import Footer from '../../components/landing/Footer.astro';
               <dl class="claim-rows">
                 <div class="claim-row">
                   <dt>他们的成本</dt>
-                  <dd>16 970 个提示令牌 · 每问题 $0.00268 · 构建 $0.8929</dd>
+                  <dd>16 970 个提示令牌 · 边际查询 $0.00268/问题 · 构建 $0.8929</dd>
                 </div>
                 <div class="claim-row claim-ours">
                   <dt>本层在同等准确率下</dt>
-                  <dd><strong>10 000 字符</strong> · 2 500 个上下文令牌 · <strong>0 个计费令牌</strong></dd>
+                  <dd><strong>10 000 字符</strong> · 约 2 500 个估算上下文令牌 · <strong>0 个计费令牌</strong></dd>
                 </div>
               </dl>
             </article>
           </div>
           <p class="fine-print">
-            在两个参照系统上，它们的上下文大约都是本层达到同等准确率所需上下文的七倍。
+            本层的上下文令牌是按试点声明的 4.0 字符/令牌代理得到的估算值；对手令牌为供应商计量。比值约 6.8 倍而非七倍，
+            且只适用于 GraphRAG 与 Nano-GraphRAG。美元数字按声明的 $0.15/M 输入、$0.60/M 输出价格表归一化
+            （网关报告 <code>cost: 0</code>，不是账单）。RAPTOR 与句子级 BM25 floor 按相同字符预算曲线比较。
+            7 250 字符点没有保存在已发布的预算表中；layer 原始运行产物未纳入版本控制。不一致见
+            <a href="https://github.com/mareasw/ontoskills/blob/main/benchmark/ERRATA.md" target="_blank" rel="noopener">benchmark/ERRATA.md</a>。
           </p>
         </div>
 
@@ -129,13 +134,14 @@ import Footer from '../../components/landing/Footer.astro';
             <div class="lose">
               <h4>RAPTOR，宽预算与构建成本</h4>
               <p>
-                5 000 字符时打平（−0.91 [−2.6; +0.8]）；点估计在 10 000 和 14 830 时领先。它在检索路径上的
-                构建成本约低 30 倍：$0.1047 对比 $3.1292。
+                本层在 2 000 字符时胜出；5 000 时打平（−0.91 [−2.6; +0.8]）；RAPTOR 在 10 000
+                （+0.91 [−0.5; +2.4]）和 14 830（+1.21 [−0.1; +2.6]）点估计领先，但两个区间都包含零。
+                它在检索路径上的构建成本约低 30 倍：$0.1047 对比 $3.1292。
               </p>
             </div>
             <div class="lose">
               <h4>句子级 BM25 floor，宽预算下</h4>
-              <p>10 000 字符时领先 1.2 个百分点，14 830 时领先 2.1 个；5 000 时两者持平。</p>
+              <p>5 000 和 10 000 字符时持平（10 000：−1.20 [−2.8; +0.3]）；14 830 时显著领先 2.1 个百分点（[−3.4; −0.8]）。</p>
             </div>
           </div>
         </div>
@@ -143,15 +149,17 @@ import Footer from '../../components/landing/Footer.astro';
         <div class="subsection">
           <h3>试点的局限</h3>
           <ul class="limits-list">
-            <li><strong>192 个问题</strong>（96 开发 / 96 测试）：配对差值大约需要 3 个百分点才能排除零假设。</li>
+            <li><strong>入选 200 个问题，其中 192 个有 gold fact</strong>（96 开发 / 96 测试，8 个不可回答）：配对差值大约需要 3 个百分点才能排除零假设。本层从不弃答（8 个不可回答问题上 0 %）；GraphRAG 的严格读数拒绝 40/192 个可回答题（20.8 % 错误拒绝、不可回答题上 62.5 % 弃答），因此准确率分母不同。</li>
             <li><strong>语料是问题的标准文档</strong>，因此不报告检索指标；每个系统拿到的语料都与某个问题相关。</li>
             <li><strong>指标是词法的</strong>：标准事实的内容令牌出现在返回文本中即得分，这奖励逐字文本而非抽象表述。</li>
-            <li><strong>我方在开发集上调过参；对手使用默认配置。</strong></li>
+            <li><strong>我方在开发集上调过参；对手使用默认配置。</strong><code>E6-PROTOCOL.md</code> 记录了测试半集在已发表比较前已被冻结排序器和预算曲线读取；这不是单次测试。</li>
             <li><strong>单一模型、单一语言、每个系统一次运行。</strong></li>
+            <li><strong>成本是归一化价格，不是账单</strong>（声明的 $0.15/$0.60 价格表；网关报告 <code>cost: 0</code>）；本层上下文令牌按 4.0 字符/令牌估算。</li>
           </ul>
           <p class="source-links">
-            完整协议、表格和未成立的预测：
-            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a>。
+            完整协议、表格、未成立的预测与勘误：
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer" target="_blank" rel="noopener">benchmark/layer</a> ·
+            <a href="https://github.com/mareasw/ontoskills/blob/main/benchmark/ERRATA.md" target="_blank" rel="noopener">benchmark/ERRATA.md</a>。
             工具见<a href="/zh/docs/documents/">文档知识库</a>。
           </p>
         </div>
@@ -164,13 +172,13 @@ import Footer from '../../components/landing/Footer.astro';
         <h2>技能编译研究</h2>
         <p class="lede">
           智能体在回答任务之前要先读取技能。这项确定性研究测量 OntoCore 从 <code>SKILL.md</code> 中保留了什么，
-          以及 OntoMCP 对同一个技能返回多少上下文。不调用模型。
+          以及 OntoMCP 对同一个技能返回多少上下文。不调用生成式模型。
         </p>
 
         <div class="meta-chips">
           <span>408 个公开技能 · 840 个本体模块</span>
           <span>查询 393 个唯一技能 ID</span>
-          <span>不调用模型 · 确定性</span>
+          <span>不调用生成式模型 · 确定性</span>
         </div>
 
         <div class="skill-grid">
@@ -201,15 +209,16 @@ import Footer from '../../components/landing/Footer.astro';
         <div class="subsection">
           <h3>它测量什么，不测量什么</h3>
           <p class="body-copy">
-            全部是确定性的：解析、OWL 2 序列化和 <code>skill</code> 工具的紧凑文本，不调用模型。它测量编译保真度与
+            全部是确定性的：解析、OWL 2 序列化和 <code>skill</code> 工具的紧凑文本，不调用生成式模型。它测量编译保真度与
             上下文大小，不测量任务成功率。已有两次智能体运行（2026 年 5 月 8 日和 5 月 14 日）存在分母不平衡和
             基础设施失败（基线 / 传统 / MCP：8/19、11/18、10/18；随后 9/25、14/24、14/24），因此不作任务准确率声明。
           </p>
           <p class="body-copy">
-            <strong>任务级检查（30 个 SkillsBench 任务，2026 年 12 月）。</strong>合并预注册基线为基线 12/30、
-            传统 <code>SKILL.md</code> 16/30、紧凑前 MCP 17/30（MCP 对传统的配对差 +0.033，95% CI [-0.133, +0.200]）。
-            紧凑视图候选（OntoMCP 1.3.0）为 14/30 / 19/30 / 17/30：MCP 对传统 -0.067（95% CI [-0.200, +0.067]），
-            令牌数 <strong>1.66 倍</strong>，轮数 1.18 倍。它同时未通过两项预注册条件（-0.10 边界下的非劣性与令牌/轮数下降），
+            <strong>任务级检查（30 个 SkillsBench 任务，2026 年 12 月）。</strong>合并预注册基线（原始运行加
+            Amendment 5 重跑叠加，并非单次运行）为基线 12/30、传统 <code>SKILL.md</code> 16/30、紧凑前 MCP 17/30
+            （MCP 对传统的配对差 +0.033，95% CI [-0.133, +0.200]）。紧凑视图候选（OntoMCP 1.3.0）为
+            14/30 / 19/30 / 17/30：MCP 对传统 -0.067（95% CI [-0.200, +0.067]），
+            28 个共同有效任务上令牌数 <strong>1.66 倍</strong>，30 个任务上轮数 1.18 倍。它同时未通过两项预注册条件（-0.10 边界下的非劣性与令牌/轮数下降），
             因此不作任务成功率或效率声明；该基准也存在已披露的校验器、provider 422 与超时缺陷，以及明显的运行间漂移。
             原始产物与完整报告见
             <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>。
@@ -222,6 +231,14 @@ import Footer from '../../components/landing/Footer.astro';
             与 1.3.0 紧凑 MCP 运行在 28 个共同有效任务上相比，通过数持平（17 对 17），令牌为 0.812 倍——
             这是受运行间漂移（传统臂三次运行 16 → 19 → 21 个通过）影响的次要比较。详情见
             <code>benchmark/skills/GRAPH_RESULTS.md</code>。
+          </p>
+          <p class="body-copy">
+            <strong>洁净套件后续（34 个任务）。</strong>合并运行与超时重跑为基线 14/34、传统 23/34、MCP 22/34
+            （MCP 对传统 −0.029，95% CI [−0.147, +0.088]，令牌总和 0.755 倍、中位 1.068 倍、轮数 0.921 倍）。
+            由于基线 6/34 和 MCP 6/34 的尝试超时（各 17.6 %），超过 10 % 的运营失败保护阈值：该运行不可确认，
+            不能作为通过率或效率比较发布。确定性逐技能 v2 探针在任务隔离根上恢复 528/528 条标准探针（0 条未覆盖）；
+            不作任务级 MCP 声明。详情：
+            <code>benchmark/skills/CLEAN_V2_RESULTS.md</code> 与 <code>benchmark/skills/PROBE_SUITE_V2.md</code>。
           </p>
           <p class="body-copy">
             工具并非一律更小：393 个技能中 334 个（85 %）更小或持平，59 个短技能反而变大，因为结构化字段的成本

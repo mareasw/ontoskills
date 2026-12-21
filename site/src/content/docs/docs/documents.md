@@ -1,11 +1,11 @@
 ---
 title: Document knowledge base
-description: Compile a folder of documents into cited claims and query them with no model call
+description: Compile a folder of documents into cited claims and query them with no generative model call
 sidebar:
   order: 5.5
 ---
 
-OntoCore compiles a **folder of documents** (PDF, DOCX/ODT, HTML, Markdown and plain text) into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator. Queries are answered from those claims, with citations — **no model is called at query time**.
+OntoCore compiles a **folder of documents** (PDF, DOCX/ODT, HTML, Markdown and plain text) into a knowledge base where every statement is an atomic claim with a verbatim quote and a locator. Queries are answered from those claims, with citations — **no generative model or paid API is called at query time** (the optional `--semantic` mode runs a local MiniLM encoder).
 
 ## Try it without an API key
 
@@ -56,9 +56,14 @@ questions such as:
 
 `examples/demo-kb/questions.txt` contains the set used by `view`. For the
 end-to-end walkthrough, see the [policy and compliance use case](/use-cases/policy-compliance/).
-The same pipeline on the full 14-document corpus produced 5,680 claims from 556 pages,
-with 99.8 % `ok` at the deterministic verifier, for **$1.27**
-(`deepseek-v4.1-flash`, one run; see `benchmark/docbench/RESULTS.md`). Before
+The same pipeline on the full 14-document corpus (10 PDF, 3 DOCX, 1 HTML; 556
+PDF pages) with `deepseek-v4.1-flash`: the paid extraction run produced 5,680
+claims with **5,630 `ok` (99.1%) / 23 `weak` / 27 `no`**, priced at **$1.27**
+at the declared $0.15/M input and $0.60/M output table (not an invoice). After
+three structural repairs and a deterministic replay from the reply cache ($0,
+0 API calls), the result is **5,670 `ok` (99.8%) / 10 `weak` / 0 `no`**; 13 of
+the original 27 `no` are structural references (`Clause 8.2`, etc.) reclassified
+as `note`. See `benchmark/docbench/RESULTS.md` for the full breakdown. Before
 spending on a new corpus, check the lower-bound estimate first — it makes no API
 calls:
 
@@ -76,8 +81,11 @@ ontocore view --kb kb                          # self-contained read-only HTML v
 ```
 
 Compilation requires an OpenAI-compatible model: set `OPENAI_API_KEY` (and
-optionally `OPENAI_BASE_URL` and `OPENAI_MODEL`). Querying the resulting
-knowledge base does not.
+optionally `OPENAI_BASE_URL` and `OPENAI_MODEL`). PDF extraction needs
+`pdftotext` (poppler-utils on Debian/Ubuntu, poppler on macOS) and DOCX/ODT
+extraction needs headless `soffice` (LibreOffice); HTML, Markdown and plain text
+need no external converter. Querying the resulting knowledge base does not call
+a generative model or paid API.
 
 ## What `ingest` produces
 
@@ -160,4 +168,4 @@ the same demo end to end.
 
 ## Measured envelope
 
-On a 279-document slice of EnterpriseRAG-Bench and 192 questions, this layer was compared with GraphRAG, Nano-GraphRAG, RAPTOR and a BM25 floor at equal context size. The comparison, the claim it licenses and the rows that beat it are in `benchmark/layer/README.md` in the repository.
+On a 279-document slice of EnterpriseRAG-Bench and 192 questions with a gold fact (200 selected), this layer was compared at equal accuracy against GraphRAG and Nano-GraphRAG, and along equal character-budget curves against RAPTOR and a sentence-BM25 floor. The comparison uses about 6.8× less **estimated** context (characters/4.0 against provider-metered prompt tokens) and zero paid query tokens; dollar figures are normalised at the declared price table. The claim, the rows that beat it, the GraphRAG strict-vs-earlier refusal reading (78.4% on 152 vs 77.3% on 162) and the report inconsistencies are in `benchmark/layer/README.md` and `benchmark/ERRATA.md` in the repository.

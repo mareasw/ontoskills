@@ -54,8 +54,9 @@ intents:
 
 $ ontocore ingest ./documents -o kb
 
-  14 个文档 · 556 页
-  5,680 条声明 · 99.8% ok · $1.27`
+  14 个文档 · 556 个 PDF 页
+  付费运行：5,680 条声明 · 99.1% ok · $1.27（归一化价格）
+  修复后回放（$0）：5,670 ok（99.8%）· 10 weak · 0 no`
   },
   {
     number: 3,
@@ -85,11 +86,11 @@ oc:tdd-workflow a oc:Skill ;
     title: 'OntoMCP',
     subtitle: '运行时',
     filename: 'mcp-query',
-    description: 'OntoMCP 是基于 Rust 的本地 MCP 运行时。它加载已编译的本体与文档知识库，通过七个工具作答：skill、skill_query、graph、graph_query、documents_ask、documents_claim 和 documents_query。不调用模型，数据不离开本机。',
+    description: 'OntoMCP 是基于 Rust 的本地 MCP 运行时。它加载已编译的本体与文档知识库，通过七个工具作答：skill、skill_query、graph、graph_query、documents_ask、documents_claim 和 documents_query。不调用生成式模型，数据不离开本机。',
     bullets: [
       'skill、skill_query、graph、graph_query + 三个文档工具',
       '内存图上的 SPARQL 查询',
-      '不调用模型，不联网',
+      '不调用生成式模型，不联网',
       '每次得到相同的答案'
     ],
     code: `# 查找或加载技能
@@ -248,7 +249,7 @@ documents_ask({
               准备好编译你的知识了吗？
             </h2>
             <p class="text-text-secondary mb-8 max-w-xl mx-auto text-lg">
-              从一个 SKILL.md 或一个文档目录开始。编译它，然后通过 MCP 查询。查询时不调用模型。
+              从一个 SKILL.md 或一个文档目录开始。编译它，然后通过 MCP 查询。查询时不调用生成式模型。
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/zh/docs/getting-started/" size="lg">开始使用</Button>

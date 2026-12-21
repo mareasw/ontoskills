@@ -99,7 +99,7 @@ OntoSkills 使用 **描述逻辑 (OWL 2)** 将技能转换为形式化本体：
 |------|------|------|
 | **ontoskills** | CLI | 面向用户的安装器和管理器 |
 | **OntoCore** | Python | 神经符号编译器：`SKILL.md` → OWL 2 本体，文档目录 → 带引用的声明图 |
-| **OntoMCP** | Rust | 统一的 mcp__onto__skill 工具（搜索 + 上下文检索） |
+| **OntoMCP** | Rust | 本地 MCP 运行时：`skill` / `skill_query` / `graph` / `graph_query` 以及文档工具 `documents_ask` / `documents_claim` / `documents_query` |
 | **OntoStore** | GitHub 仓库 | 官方编译技能商店 |
 | `skills/` | Markdown | 人工编写的源技能 |
 | `ontoskills/` | Turtle | 编译后的本体产物 |

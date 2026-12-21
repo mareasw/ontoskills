@@ -1,18 +1,18 @@
 export default {
   hero: {
     badgeTagline: '为 AI 智能体编译知识',
-    badgeTerms: ['OWL 2 本体', '带引用的声明', 'Rust MCP', '查询时不调用模型'],
+    badgeTerms: ['OWL 2 本体', '带引用的声明', 'Rust MCP', '查询时不调用生成式模型'],
     headline: '查得到，',
     headlineAccent: '不用猜。',
-    subheadline: '将技能和文档编译为经过验证的本体与带引用的声明，以确定性方式查询，查询时不调用模型。',
+    subheadline: '将技能和文档编译为经过验证的本体与带引用的声明，以确定性方式查询，查询时不调用生成式模型。',
     cta: '浏览 OntoStore',
     secondaryCta: '开始使用',
     stats: [
-      { value: '0', label: '每次查询的 API 令牌' },
-      { value: '~7×', label: '同等准确率下更少的上下文' },
+      { value: '0', label: '每次查询的付费 API 令牌' },
+      { value: '~6.8×', label: '相对 GraphRAG/Nano 更少的估算上下文' },
       { value: 'OWL 2', label: '本体 + 带引用的声明' },
     ],
-    statsNote: '在 279 个文档和 192 个问题上测量',
+    statsNote: '试点：279 个文档，192 个有 gold fact 的问题（共入选 200 个）',
     statsNoteLink: '测量方法',
   },
   problemSolution: {
@@ -41,7 +41,7 @@ export default {
         agent: '“个人数据泄露必须在多长时间内通知？”',
         sparql: 'documents_ask(q: "breach notification deadline", budget: 5000)',
         result: 'MT_SCH20-0001 · 48 小时',
-        action: '带引用的声明 · 不调用模型',
+        action: '带引用的声明 · 不调用生成式模型',
       },
       tagline: '运行时查出答案，并连同出处一起返回。',
     },
@@ -49,15 +49,15 @@ export default {
   demo: {
     label: '立即试用 · 无需 API key',
     title: '向预构建的文档演示提问',
-    subtitle: '六份公开的政策与合规文档，编译为 528 条通过校验的声明。一条命令，无需 API key，查询时不调用模型。',
+    subtitle: '六份公开的政策与合规文档，编译为 528 条声明（在重新计算的演示子集中全部 ok）。一条命令，无需 API key，查询时不调用生成式模型。',
     commandLabel: '带引用地回答一个问题',
     command: 'ontocore ask "What counts as a voucher in accounting records?" --kb examples/demo-kb -n 1',
-    verifier: '校验器：528 / 528 ok',
+    verifier: '演示子集重算：528 / 528 ok',
     outputHeading: '== Records Management retention scheduling 3 — Accounting records  [TNA_ACCOUNTING]  (1 claim(s))',
     outputStatement: '  TNA_ACCOUNTING-0017  Vouchers are claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on.',
     outputSource: '      source: Records Management retention scheduling 3 — Accounting records, p. 8, Vouchers',
     outputQuote: '      quote: "Vouchers - claims for payment, purchase orders, requisition for goods and services, accounts payable, invoices and so on"',
-    outputNote: '来自 examples/demo-kb 的真实输出摘录（-n 1）；无需 API key，不调用模型。',
+    outputNote: '来自 examples/demo-kb 的真实输出摘录（-n 1）；无需 API key，不调用生成式模型。',
     copy: '复制',
     copied: '已复制',
     copyFailed: '复制失败',
@@ -82,7 +82,7 @@ export default {
       },
       {
         name: 'OntoMCP',
-        description: '运行时。本地 MCP 服务器，基于已编译的知识作答，查询时不调用模型。',
+        description: '运行时。本地 MCP 服务器，基于已编译的知识作答，查询时不调用生成式模型。',
         features: ['skill、skill_query、graph、graph_query + 三个文档工具', '内存图上的 SPARQL 查询', 'Rust 实现，查询时不联网'],
         link: '/zh/docs/mcp/',
       },
@@ -106,7 +106,7 @@ export default {
         label: '已测量',
         items: [
           '文档层对比 GraphRAG、Nano-GraphRAG、RAPTOR 与 BM25 floor，在 279 个文档和 192 个问题上',
-          '演示语料：5 680 条声明，校验器 99.8 % ok，花费 $1.27',
+          '演示语料付费运行：5,680 条声明，99.1 % ok，$1.27（归一化价格）；修复后回放（$0）：5,670 ok（99.8 %），10 weak，0 no',
         ],
       },
       {
@@ -175,7 +175,7 @@ export default {
       },
       {
         title: '3. 查询',
-        description: 'OntoMCP 在编译产物上作答：skill 和 skill_query，以及三个只读文档工具。不调用模型。',
+        description: 'OntoMCP 在编译产物上作答：skill 和 skill_query，以及三个只读文档工具。不调用生成式模型。',
         code: 'skill(q: "create a pdf")\n\ndocuments_ask(q: "breach notification deadline",\n              budget: 5000)',
       },
       {
