@@ -28,7 +28,9 @@ const resourceLinks = [
   { label: t.documents, href: docHref('documents') },
   { label: t.gettingStarted, href: docHref('getting-started') },
   { label: t.cliReference, href: docHref('cli') },
-  { label: t.architecture, href: docHref('architecture') }
+  { label: t.architecture, href: docHref('architecture') },
+  { label: t.pricing, href: pageHref('pricing') },
+  { label: t.contact, href: pageHref('contact') }
 ];
 
 const communityLinks = [
@@ -110,7 +112,7 @@ const communityLinks = [
 
     <!-- Copyright line at bottom -->
     <div class="text-center text-text-muted text-sm pt-8 border-t border-white/5">
-      {t.copyright}
+      {t.copyright} · <a href={pageHref('privacy')} class="hover:text-text-secondary underline underline-offset-4">{t.privacy}</a>
     </div>
   </div>
 </footer>

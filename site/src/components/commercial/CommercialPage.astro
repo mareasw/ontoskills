@@ -1,0 +1,354 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import Header from '../landing/Header.astro';
+import Footer from '../landing/Footer.astro';
+
+type Kind = 'pricing' | 'contact' | 'privacy';
+interface Props {
+  kind: Kind;
+  lang?: 'en' | 'zh';
+}
+
+const { kind, lang = 'en' } = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const page = (subpath: string) => `${prefix}/${subpath}/`;
+const docs = (subpath: string) => `${prefix}/docs/${subpath}/`;
+const EMAIL = 'sales@ontoskills.sh';
+
+const copy = zh
+  ? {
+      pricing: {
+        title: '价格与试点 — OntoSkills',
+        description: 'OntoCore、OntoMCP 与 CLI 以 MIT 许可开源；自有合同与政策文档的合规证据试点按需报价。',
+        kicker: '价格',
+        h1: '开源内核。试点按需报价。',
+        lede: 'OntoCore、OntoMCP 和 CLI 采用 MIT 许可，可免费自行部署。需要从自有合同与政策文件中获得可引用证据的团队，可以从一个范围明确的试点开始。',
+        plans: [
+          {
+            name: '开源版',
+            price: '免费',
+            note: 'MIT 许可 · 自行部署',
+            features: [
+              'OntoCore 编译器与 OntoMCP 运行时',
+              '文档声明图：逐字引文与定位信息',
+              '确定性校验器与只读 MCP 工具',
+              '演示知识库：6 份文档，528 条已校验声明',
+            ],
+            cta: '阅读文档',
+            href: docs('getting-started'),
+          },
+          {
+            name: '合规证据试点',
+            price: '按需报价',
+            note: '按项目范围确定',
+            features: [
+              '最多 30 份供应商合同、DPA 或政策文件',
+              '条款清单：页码、章节与逐字引文',
+              'CSV / JSON / HTML 证据导出',
+              '确定性校验报告与差距导向的审阅',
+            ],
+            cta: `邮件联系 ${EMAIL}`,
+            href: `mailto:${EMAIL}?subject=${encodeURIComponent('OntoSkills pilot')}`,
+          },
+        ],
+        pricingNote: '我们暂时不公布按席位价格：首批试点按项目单独确定范围。试点不构成法律意见或合规认证。',
+        honestyTitle: '购买前先看边界',
+        honesty:
+          '文档引擎的度量是公开的：在 14 份文档的演示语料上，5,680 条声明中 99.8 % 通过确定性校验器；在 20 题演示检索集上命中 16/20，低于预注册的 18/20 门槛。我们会在你购买前说明限制。',
+        honestyLinks: [
+          { label: '文档知识库指南', href: docs('documents') },
+          { label: '基准与限制', href: page('benchmark') },
+        ],
+        privacyNote: '关于邮件与试点文档的处理方式，见',
+        privacyLabel: '隐私声明',
+      },
+      contact: {
+        title: '联系 — OntoSkills',
+        description: '联系 OntoSkills，讨论基于合同与政策文档的合规证据试点。',
+        kicker: '联系',
+        h1: '和我们聊聊试点。',
+        lede: '告诉我们你处理什么文档、需要产出什么证据。我们通过邮件回复。',
+        emailTitle: '销售与试点',
+        emailCta: EMAIL,
+        emailHref: `mailto:${EMAIL}?subject=${encodeURIComponent('OntoSkills pilot')}`,
+        emailNote: '也可以直接在 GitHub 上报告问题或提出功能需求。',
+        githubLabel: '打开 GitHub Issues',
+        includeTitle: '邮件里可以写什么',
+        includeItems: [
+          '文档类型：供应商合同、DPA、政策、标准或内部流程',
+          '大致数量与页数',
+          '希望得到的产出：条款清单、证据包、校验报告等',
+          '部署限制：本地/自托管或托管环境',
+          '时间安排与预期截止日期',
+        ],
+        docsNote: '在发送真实文档前，我们会先书面确认试点范围、数据处理方式与保密安排。详见',
+        privacyLabel: '隐私声明',
+        pricingLabel: '价格与试点',
+      },
+      privacy: {
+        title: '隐私声明 — OntoSkills',
+        description: 'OntoSkills 网站、邮件联系与试点文档处理的隐私说明。',
+        kicker: '隐私',
+        h1: '隐私声明',
+        updated: '最后更新：2026-12-21',
+        sections: [
+          {
+            title: '我们是谁',
+            body: `OntoSkills 是 Marea Software 的项目。就本声明而言，数据控制者是 Marea Software；联系方式：${EMAIL}。`,
+          },
+          {
+            title: '本网站',
+            body: '本网站是部署在 Cloudflare Workers 上的静态站点，没有账户、注册表单或广告追踪器。页面分析使用 Vercel Analytics 的聚合、隐私友好统计。托管服务器可能为安全与运行记录 IP 地址、浏览器信息和请求路径，保留期限遵循托管服务商的默认策略。',
+          },
+          {
+            title: '邮件联系',
+            body: `如果你发送邮件到 ${EMAIL}，我们会收到你的邮箱地址、邮件内容和附件，并仅用于回复和跟进你的咨询。该地址通过 Cloudflare Email Routing 转发到我们的邮箱。`,
+          },
+          {
+            title: '试点文档',
+            body: '试点所需的文档不会通过本网站上传。它们只在书面试点协议约定的目的与期限内处理，并在协议约定或你要求时删除。我们不会将客户文档用于营销。',
+          },
+          {
+            title: '你的权利',
+            body: `你可以通过 ${EMAIL} 请求访问、更正或删除与你相关的数据。我们会根据适用法律处理。`,
+          },
+          {
+            title: '变更',
+            body: '本声明可能更新，最新版本始终发布在本页面。',
+          },
+        ],
+        pricingLabel: '价格与试点',
+        contactLabel: '联系',
+      },
+    }
+  : {
+      pricing: {
+        title: 'Pricing and pilot — OntoSkills',
+        description: 'OntoCore, OntoMCP and the CLI are MIT-licensed open source; compliance evidence pilots on your own contracts and policies are scoped on request.',
+        kicker: 'Pricing',
+        h1: 'Open-source core. Paid pilot on request.',
+        lede: 'OntoCore, OntoMCP and the CLI are MIT-licensed and free to self-host. Teams that need cited evidence from their own contracts and policies can start with a scoped pilot.',
+        plans: [
+          {
+            name: 'Open source',
+            price: 'Free',
+            note: 'MIT license · self-hosted',
+            features: [
+              'OntoCore compiler and OntoMCP runtime',
+              'Document claim graph with verbatim quotes and locators',
+              'Deterministic verifier and read-only MCP tools',
+              'Demo knowledge base: 6 documents, 528 verified claims',
+            ],
+            cta: 'Read the docs',
+            href: docs('getting-started'),
+          },
+          {
+            name: 'Compliance evidence pilot',
+            price: 'On request',
+            note: 'Scoped per engagement',
+            features: [
+              'Up to 30 supplier contracts, DPAs or policy documents',
+              'Clause inventory with page, section and verbatim quote',
+              'CSV / JSON / HTML evidence export',
+              'Deterministic verifier report and gap-oriented review',
+            ],
+            cta: `Email ${EMAIL}`,
+            href: `mailto:${EMAIL}?subject=${encodeURIComponent('OntoSkills pilot')}`,
+          },
+        ],
+        pricingNote: 'We do not publish per-seat prices yet: the first pilots are scoped individually. A pilot is not a legal opinion or a compliance certification.',
+        honestyTitle: 'Limits before you buy',
+        honesty:
+          'The document engine is measured in public: on the 14-document demo corpus, 99.8 % of 5,680 claims pass the deterministic verifier; on the 20-question demo retrieval set it hits 16/20, below its pre-registered 18/20 gate. We state the limits before you buy.',
+        honestyLinks: [
+          { label: 'Document knowledge base guide', href: docs('documents') },
+          { label: 'Benchmark and limits', href: page('benchmark') },
+        ],
+        privacyNote: 'How we handle email and pilot documents:',
+        privacyLabel: 'Privacy notice',
+      },
+      contact: {
+        title: 'Contact — OntoSkills',
+        description: 'Contact OntoSkills about a compliance evidence pilot on contracts and policy documents.',
+        kicker: 'Contact',
+        h1: 'Talk to us about a pilot.',
+        lede: 'Tell us what documents you work with and what evidence you need to produce. We reply by email.',
+        emailTitle: 'Sales and pilots',
+        emailCta: EMAIL,
+        emailHref: `mailto:${EMAIL}?subject=${encodeURIComponent('OntoSkills pilot')}`,
+        emailNote: 'For bugs and feature requests you can also open an issue on GitHub.',
+        githubLabel: 'Open GitHub Issues',
+        includeTitle: 'What to include in your email',
+        includeItems: [
+          'Document types: supplier contracts, DPAs, policies, standards or internal procedures',
+          'Approximate number of files and pages',
+          'The output you need: clause inventory, evidence pack, verification report',
+          'Deployment constraints: local/self-hosted or managed environment',
+          'Timeline and expected deadline',
+        ],
+        docsNote: 'Before real documents are shared, we confirm scope, data handling and confidentiality in writing. See the',
+        privacyLabel: 'Privacy notice',
+        pricingLabel: 'Pricing and pilot',
+      },
+      privacy: {
+        title: 'Privacy — OntoSkills',
+        description: 'Privacy notice for the OntoSkills website, email contact and pilot documents.',
+        kicker: 'Privacy',
+        h1: 'Privacy notice',
+        updated: 'Last updated: 2026-12-21',
+        sections: [
+          {
+            title: 'Who we are',
+            body: `OntoSkills is a project of Marea Software. For this notice, the data controller is Marea Software; contact: ${EMAIL}.`,
+          },
+          {
+            title: 'This website',
+            body: 'This website is a static site hosted on Cloudflare Workers. It has no accounts, sign-up forms or advertising trackers. Page analytics use aggregate, privacy-friendly statistics via Vercel Analytics. Hosting servers may record IP address, user agent and requested path for security and operation, retained per the hosting provider defaults.',
+          },
+          {
+            title: 'Email contact',
+            body: `If you email ${EMAIL}, we receive your address, message and attachments and use them only to reply and follow up on your enquiry. The address is routed to our mailbox through Cloudflare Email Routing.`,
+          },
+          {
+            title: 'Pilot documents',
+            body: 'Documents shared for a pilot are not uploaded through this website. They are processed only for the purpose and period agreed in a written pilot agreement, and deleted as agreed or when you ask. We do not use client documents for marketing.',
+          },
+          {
+            title: 'Your rights',
+            body: `You can request access, correction or deletion of data concerning you by emailing ${EMAIL}. We handle requests under applicable law.`,
+          },
+          {
+            title: 'Changes',
+            body: 'This notice may be updated; the current version is always published on this page.',
+          },
+        ],
+        pricingLabel: 'Pricing and pilot',
+        contactLabel: 'Contact',
+      },
+    };
+
+const c = copy[kind];
+const title = c.title;
+const description = c.description;
+---
+
+<LandingLayout title={title} description={description} lang={lang}>
+  <Header lang={lang} />
+  <main class="pt-8 pb-20 sm:pb-28 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#52c7e8]/[0.05] rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="section-shell relative">
+      {kind === 'pricing' && (
+        <>
+          <div class="max-w-3xl mb-12">
+            <p class="section-kicker mb-4">{c.kicker}</p>
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{c.h1}</h1>
+            <p class="text-lg text-text-secondary leading-relaxed">{c.lede}</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-10">
+            {c.plans.map((plan, index) => (
+              <div class={`rounded-2xl border p-6 sm:p-8 flex flex-col ${index === 0 ? 'border-white/10 bg-bg-elevated' : 'border-[#52c7e8]/40 bg-[#52c7e8]/[0.04]'}`}>
+                <h2 class="text-xl font-bold mb-1">{plan.name}</h2>
+                <p class="text-3xl font-bold text-[#85f496] mb-1">{plan.price}</p>
+                <p class="text-sm text-text-muted mb-6">{plan.note}</p>
+                <ul class="space-y-3 mb-8 text-text-secondary text-sm leading-relaxed flex-1">
+                  {plan.features.map((feature) => (
+                    <li class="flex gap-2">
+                      <span class="text-[#52c7e8] mt-0.5">✓</span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={plan.href}
+                  class={`inline-flex justify-center rounded-lg px-5 py-3 font-semibold transition-colors ${index === 0 ? 'border border-white/15 hover:bg-white/5' : 'bg-[#52c7e8] text-[#090909] hover:bg-[#92eff4]'}`}
+                >
+                  {plan.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+
+          <p class="text-sm text-text-muted mb-10 max-w-3xl">{c.pricingNote}</p>
+
+          <div class="rounded-2xl border border-white/10 bg-bg-elevated p-6 sm:p-8 max-w-4xl">
+            <h2 class="text-xl font-bold mb-3">{c.honestyTitle}</h2>
+            <p class="text-text-secondary leading-relaxed mb-4">{c.honesty}</p>
+            <div class="flex flex-wrap gap-4 text-sm">
+              {c.honestyLinks.map((link) => (
+                <a href={link.href} class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <p class="text-sm text-text-muted mt-8">
+            {c.privacyNote}{' '}
+            <a href={page('privacy')} class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">{c.privacyLabel}</a>.
+          </p>
+        </>
+      )}
+
+      {kind === 'contact' && (
+        <div class="max-w-3xl">
+          <p class="section-kicker mb-4">{c.kicker}</p>
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{c.h1}</h1>
+          <p class="text-lg text-text-secondary leading-relaxed mb-10">{c.lede}</p>
+
+          <div class="rounded-2xl border border-white/10 bg-bg-elevated p-6 sm:p-8 mb-10">
+            <p class="text-sm uppercase tracking-wider text-text-muted mb-2">{c.emailTitle}</p>
+            <a href={c.emailHref} class="text-2xl sm:text-3xl font-bold text-[#85f496] hover:text-[#52c7e8] transition-colors break-all">
+              {c.emailCta}
+            </a>
+            <p class="text-sm text-text-muted mt-4">
+              {c.emailNote}{' '}
+              <a href="https://github.com/mareasw/ontoskills/issues" target="_blank" rel="noopener" class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">{c.githubLabel}</a>.
+            </p>
+          </div>
+
+          <h2 class="text-xl font-bold mb-4">{c.includeTitle}</h2>
+          <ul class="space-y-3 text-text-secondary leading-relaxed mb-10">
+            {c.includeItems.map((item) => (
+              <li class="flex gap-2">
+                <span class="text-[#52c7e8] mt-0.5">→</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p class="text-sm text-text-muted">
+            {c.docsNote}{' '}
+            <a href={page('privacy')} class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">{c.privacyLabel}</a>{' '}
+            ·{' '}
+            <a href={page('pricing')} class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">{c.pricingLabel}</a>.
+          </p>
+        </div>
+      )}
+
+      {kind === 'privacy' && (
+        <div class="max-w-3xl">
+          <p class="section-kicker mb-4">{c.kicker}</p>
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3">{c.h1}</h1>
+          <p class="text-sm text-text-muted mb-10">{c.updated}</p>
+
+          <div class="space-y-8">
+            {c.sections.map((section) => (
+              <section>
+                <h2 class="text-xl font-bold mb-2">{section.title}</h2>
+                <p class="text-text-secondary leading-relaxed">{section.body}</p>
+              </section>
+            ))}
+          </div>
+
+          <p class="text-sm text-text-muted mt-10 flex flex-wrap gap-4">
+            <a href={page('pricing')} class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">{c.pricingLabel}</a>
+            <a href={page('contact')} class="text-[#52c7e8] hover:text-[#92eff4] underline underline-offset-4">{c.contactLabel}</a>
+          </p>
+        </div>
+      )}
+    </div>
+  </main>
+  <Footer lang={lang} />
+</LandingLayout>

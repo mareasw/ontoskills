@@ -140,6 +140,7 @@ export default {
     ontostore: 'OntoStore',
     howItWorks: 'How it works',
     benchmark: 'Benchmark',
+    pricing: 'Pricing',
     docs: 'Docs',
     getStarted: 'Get started',
   },
@@ -153,6 +154,9 @@ export default {
     gettingStarted: 'Getting started',
     cliReference: 'CLI reference',
     architecture: 'Architecture',
+    pricing: 'Pricing and pilot',
+    contact: 'Contact',
+    privacy: 'Privacy',
     copyright: '© 2026 OntoSkills. All rights reserved.',
   },
   howItWorks: {
