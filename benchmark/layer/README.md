@@ -36,23 +36,24 @@ Nano-GraphRAG, how much does a question cost?
 
 | to match the accuracy of… | their query cost | their build | we spend (matched budget) |
 |---|---|---|---|
-| **GraphRAG** (78.4 % on 152 answered; see [ERRATA](../ERRATA.md)) | 12 227 prompt tokens (11 807 paid), $0.0025 marginal; $0.06025 amortised over 192 questions | $11.09 | **7 250 characters (≈1 800 estimated context tokens at 4.0 chars/token), $0 paid tokens** |
+| **GraphRAG** (78.44 % on 152 answered; see [ERRATA](../ERRATA.md)) | 12 227 prompt tokens (11 807 paid), $0.0025 marginal; $0.06025 amortised over 192 questions | $11.09 | **8 000 characters (≈2 000 estimated context tokens at 4.0 chars/token), $0 paid tokens** |
 | **Nano-GraphRAG** (80.94 % on 170 answered) | 16 970 prompt tokens, $0.00268 marginal | **$0.8929** | **10 000 characters (≈2 500 estimated tokens), $0 paid tokens** |
 
-We read about **6.8× less estimated context** (characters/4.0 against
-provider-metered prompt tokens) and pay **no API tokens per question**; the
-returned context still occupies tokens, and the optional semantic mode runs a
-local MiniLM encoder. Dollar figures are normalised at the declared
-`$0.15/$0.60` per-million-token table, not invoices (the gateway reports
-`cost: 0`). What we do not win: Nano-GraphRAG is cheaper to build (the
-difference breaks even at about 1 201 questions); the sentence-BM25 floor is
-level at 5 000 and 10 000 characters and wins significantly at 14 830; RAPTOR is
-ahead on the point estimate at 10 000 and 14 830 characters (intervals include
-zero) and builds its retrieval path for about 30× less; GraphRAG's generated
-answers are shorter. The strict refusal reading and the earlier 77.3%/162
-reading disagree (see [ERRATA](../ERRATA.md)); this layer never abstains, and
-the 8 unanswerable questions are part of the 200-question selection. Every one of
-these is a row in `LAYER.md` §7.0, next to the claim, not below it.
+We read about **6.1× less estimated context than GraphRAG and 6.8× less than
+Nano-GraphRAG** (characters/4.0 against provider-metered prompt tokens) and pay
+**no API tokens per question**; the returned context still occupies tokens, and
+the optional semantic mode runs a local MiniLM encoder. Dollar figures are
+normalised at the declared `$0.15/$0.60` per-million-token table, not invoices
+(the gateway reports `cost: 0`). What we do not win: Nano-GraphRAG is cheaper to
+build (the difference breaks even at about 1 201 questions); the sentence-BM25
+floor is level at 5 000 and 10 000 characters and wins significantly at 14 830;
+RAPTOR is ahead on the point estimate at 10 000 and 14 830 characters (intervals
+include zero) and builds its retrieval path for about 30× less; GraphRAG's
+generated answers are shorter. GraphRAG's strict refusal reading is canonical
+(78.44% on 152 answered); the earlier 77.3%/162 reading is retained in the
+errata. This layer never abstains, and the 8 unanswerable questions are part of
+the 200-question selection. Every one of these is a row in `LAYER.md` §7.0 and
+`benchmark/layer/results/`.
 
 ## Read in this order
 
@@ -66,13 +67,14 @@ these is a row in `LAYER.md` §7.0, next to the claim, not below it.
 
 Cost at equal accuracy, against two members of the same family — the rest of
 `LAYER.md` §7.0 carries the table and the four rows that beat it. GraphRAG's
-strict refusal reading is 78.4% on 152 answered (40 declined); the earlier
-ASCII reading was 77.3% on 162 (30 declined), and the E6 match point is labelled
-at that earlier reading. See [ERRATA](../ERRATA.md).
+strict refusal reading is 78.44% on 152 answered (40 declined); the earlier
+ASCII reading was 77.3% on 162 (30 declined), and the canonical matched point is
+8,000 characters at strict 78.44% (the earlier 7,250/77.3% point is in the
+results tables). See [ERRATA](../ERRATA.md).
 
 | reference | its accuracy | its query cost | its build | this layer at that accuracy |
 |---|---:|---|---|---|
-| GraphRAG 3.3.0 | 78.4% on 152 answered (77.3% on 162 earlier; see ERRATA) | 12 227 prompt tokens, 11 807 paid; $0.0025/q marginal, $0.06025/q amortised over 192 | $11.09 | **7 250 characters — ≈1 800 estimated context tokens, 0 paid tokens** |
+| GraphRAG 3.3.0 | 78.44% on 152 answered (77.3% on 162 earlier; see ERRATA) | 12 227 prompt tokens, 11 807 paid; $0.0025/q marginal, $0.06025/q amortised over 192 | $11.09 | **8 000 characters — ≈2 000 estimated context tokens, 0 paid tokens** |
 | Nano-GraphRAG 0.0.8.2, `local` | 80.94% on 170 answers | 16 970 prompt tokens, $0.00268/q marginal | $0.8929 | **10 000 characters — ≈2 500 estimated context tokens, 0 paid tokens** |
 
 What the layer does not win: build cost against Nano-GraphRAG (breakeven at 1 201

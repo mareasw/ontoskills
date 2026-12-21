@@ -144,7 +144,7 @@ HTML、Markdown 与纯文本不需要外部转换器。
 
 检索同样经过测量：在首次运行前声明的 20 题 gold set 上，预注册测量（2026-11-12）BM25 hit@12 为 13/20、recall@12 0.467，混合检索 16/20、0.592（门槛 hit@12 ≥ 18/20、recall@12 ≥ 0.60：两项均 **FAIL**）。2026-12-15 在当前排序器上重建本地 MiniLM 向量复测：BM25 14/20、0.517，混合检索 16/20、0.658（recall 达标，hit@12 仍未达门槛）。之后在同一 gold set 上尝试的检索变体未被采用。两次测量和 `weak` 明细见 `benchmark/docbench/RESULTS.md`。
 
-随后在 EnterpriseRAG-Bench 的 279 个文档切片、200 个入选问题（其中 192 个有 gold fact）上比较文档层：对 GraphRAG 和 Nano-GraphRAG 做同等准确率比较，对 RAPTOR 和句子级 BM25 floor 做相同字符预算曲线比较。本层使用约少 **6.8 倍**的**估算**上下文（字符数/4.0 对比供应商计量的提示令牌），查询时付费 API token 为 0；GraphRAG 的严格拒绝读数为 152 个回答上 78.4%（早期读数为 162 个回答上 77.3%），报告中的不一致已记录在 **`benchmark/ERRATA.md`**。结论、成立范围以及击败本层的行见 **`benchmark/layer/README.md`**。
+随后在 EnterpriseRAG-Bench 的 279 个文档切片、200 个入选问题（其中 192 个有 gold fact）上比较文档层：对 GraphRAG 和 Nano-GraphRAG 做同等准确率比较，对 RAPTOR 和句子级 BM25 floor 做相同字符预算曲线比较。本层在 GraphRAG 严格 78.4% 准确率下使用约少 **6.1 倍**的**估算**上下文（8,000 字符 / 约 2,000 令牌），在 Nano-GraphRAG 准确率下少 **6.8 倍**（10,000 字符 / 约 2,500 令牌），查询时付费 API token 为 0；GraphRAG 严格拒绝读数为 152 个回答上 78.4%（早期读数为 162 个回答上 77.3%）。报告更正和规范匹配点见 **`benchmark/ERRATA.md`**，评分产物见 **`benchmark/layer/results/`**，结论与击败本层的行见 **`benchmark/layer/README.md`**。
 
 ---
 

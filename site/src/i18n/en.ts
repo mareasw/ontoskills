@@ -9,7 +9,7 @@ export default {
     secondaryCta: 'Get started',
     stats: [
       { value: '0', label: 'paid API tokens per query' },
-      { value: '~6.8×', label: 'less estimated context vs GraphRAG/Nano' },
+      { value: '~6.1–6.8×', label: 'less estimated context vs GraphRAG/Nano' },
       { value: 'OWL 2', label: 'ontologies + cited claims' },
     ],
     statsNote: 'Pilot: 279 documents, 192 questions with gold fact (200 selected)',

@@ -488,21 +488,23 @@ characters and +2,22 at five thousand, both with intervals that exclude zero.
 With those two corrections, over all 192 questions and all systems on the same
 questions, the defensible claim is a cost claim:
 
-> at equal accuracy — 77,3 % of the gold answer facts, on the 162 questions
-> GraphRAG answers — this layer reaches 77,7 % at a budget of 7 250 characters,
-> a median of 1 800 context tokens and **zero** API tokens per question, against
-> 12 227 tokens for GraphRAG, of which 11 807 are paid; and it costs 4,11 $ to
-> build the corpus against 11,09 $, in 2 h 12 against 21 h 19.
+> at equal accuracy — 78.44 % of the gold answer facts, on the 152 questions
+> GraphRAG answers under the strict refusal reading — this layer reaches 78.44 %
+> at a budget of 8 000 characters, a median of 2 000 context tokens and **zero**
+> API tokens per question, against 12 227 tokens for GraphRAG, of which 11 807
+> are paid; and it costs 4,11 $ to build the corpus against 11,09 $, in 2 h 12
+> against 21 h 19.
 
-(The later strict refusal reading in §7.0 and §7.1 gives GraphRAG **78.4% on 152
-answered**, 40 declined; the 77.3%/162 figure is the earlier ASCII reading and the
-matched budget point above is stated at that earlier reading. See
+(The earlier ASCII refusal reading gave 77.3% on 162 answers and matched at
+7,250 characters / ≈1,800 estimated tokens; both points are preserved in
+`results/` — `ontoskills.budget-8000.statement.score.json` is canonical and
+`ontoskills.budget-7250.statement.score.json` is the earlier step. See
 [`../ERRATA.md`](../ERRATA.md).)
 
-That 1 800 is not a chosen point on the curve: 77,27 % is GraphRAG's own coverage
-on the questions it answers, and 7 250 characters is the first budget tested (in
-steps of 250, at the pilot's 4,0 characters per token) at which this layer passes
-it on the same 162 questions.
+That 2 000 is not a chosen point on the curve: 78.44 % is GraphRAG's strict
+coverage on the 152 questions it answers, and 8 000 characters is the first
+budget tested (in steps of 250, at the pilot's 4,0 characters per token) at which
+this layer matches it on those 152 questions.
 
 **The family's cheap member was run afterwards, and it moves the reference.**
 `E6-PROTOCOL.md` §E18 runs Nano-GraphRAG, the lightweight reimplementation people
@@ -519,8 +521,9 @@ So the claim is restated on both members, and it is a three-way statement:
 > **At Nano's accuracy** — 80,94 % on the 170 questions it answers — this layer
 > needs **10 000 characters: 2 500 context tokens and zero paid tokens per
 > question**, against Nano's 16 970 prompt tokens and 0,00268 $ per question, a
-> 6,8× difference in context; **at GraphRAG's accuracy** it needs 7 250 characters
-> against 12 227 tokens of which 11 807 are paid. The one axis Nano wins is the
+> 6,8× difference in context; **at GraphRAG's strict accuracy** it needs 8 000
+> characters (≈2 000 estimated tokens; 6,1× less context) against 12 227 tokens
+> of which 11 807 are paid. The one axis Nano wins is the
 > build: **0,8929 $ against 4,1115 $**, which breaks even at 1 201 questions.
 
 That claim is **against GraphRAG and Nano-GraphRAG**, and it is the only pair it

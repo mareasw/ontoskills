@@ -11,9 +11,11 @@ as exploratory, not as pre-registered.
 > **Corrections (2026-12-21):** see [`../ERRATA.md`](../ERRATA.md). Context
 > token figures in this protocol are the pilot's 4.0 characters/token estimate
 > unless marked provider-metered; GraphRAG's strict refusal reading is 20.8%
-> (40/152, coverage 78.4% on 152) while the earlier ASCII reading is 15.62%
-> (30/162, 77.3%); "$ per question" in the E18 table is the amortised total for
-> GraphRAG, not the marginal query cost ($0.0025).
+> (40 declined, coverage 78.44% on 152 answered) while the earlier ASCII reading
+> was 15.62% (30 declined, 77.3% on 162); the canonical matched point is 8,000
+> statement-rendered characters / 2,000 estimated tokens at 78.44%, with 7,250 /
+> 77.3% kept as the earlier step. "$ per question" in the E18 table is the
+> amortised total for GraphRAG, not the marginal query cost ($0.0025).
 
 The test half (96 questions) was read once, with the frozen ranker
 `dense-cover` (`474dc22`). From here on:

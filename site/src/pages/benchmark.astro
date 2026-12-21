@@ -31,7 +31,7 @@ import Footer from '../components/landing/Footer.astro';
             </div>
             <p class="study-result">
               Matches Nano-GraphRAG's 81 % accuracy with <strong>~6.8× less estimated context</strong>
-              and <strong>$0 paid tokens per query</strong>
+              (~6.1× at GraphRAG's strict accuracy) and <strong>$0 paid tokens per query</strong>
             </p>
             <p class="study-desc">
               At matched budgets the layer returns cited claims from an index it compiled once.
@@ -90,7 +90,7 @@ import Footer from '../components/landing/Footer.astro';
             <article class="claim-card">
               <div class="claim-head">
                 <span class="claim-name">GraphRAG 3.3.0</span>
-                <span class="claim-acc">78.4 %<small>on 152 answered (strict; earlier 77.3 % on 162 — see ERRATA)</small></span>
+                <span class="claim-acc">78.44 %<small>on 152 answered (strict; earlier 77.3 % on 162 — see ERRATA)</small></span>
               </div>
               <dl class="claim-rows">
                 <div class="claim-row">
@@ -99,7 +99,7 @@ import Footer from '../components/landing/Footer.astro';
                 </div>
                 <div class="claim-row claim-ours">
                   <dt>This layer at the matched budget</dt>
-                  <dd><strong>7 250 characters</strong> · ≈1 800 estimated context tokens · <strong>0 paid tokens</strong> (matched at the earlier 77.3 % reading)</dd>
+                  <dd><strong>8 000 characters</strong> · ≈2 000 estimated context tokens · <strong>0 paid tokens</strong> (statement rendering)</dd>
                 </div>
               </dl>
             </article>
@@ -123,12 +123,15 @@ import Footer from '../components/landing/Footer.astro';
           </div>
           <p class="fine-print">
             Context tokens for this layer are estimates at the pilot's declared 4.0 characters/token
-            proxy; rival token counts are provider-metered. The ratio is about 6.8×, not seven, and
-            applies only to GraphRAG and Nano-GraphRAG. Dollars are normalised at the declared
+            proxy; rival token counts are provider-metered. The ratio is about 6.1× against
+            GraphRAG (8 000 / ≈2 000 tokens) and 6.8× against Nano-GraphRAG (10 000 / ≈2 500 tokens),
+            and applies only to those two systems. Dollars are normalised at the declared
             $0.15/M input and $0.60/M output table (the gateway reports <code>cost: 0</code>; not an
             invoice). RAPTOR and the sentence-BM25 floor are compared along equal character-budget
-            curves. The 7 250-character point is not preserved in a published budget table; raw
-            layer runs are not versioned. Inconsistencies are recorded in
+            curves. Score/build summaries and the statement-rendered source rows are in
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer/results" target="_blank" rel="noopener">benchmark/layer/results</a>;
+            raw answer texts, meter logs and competitor indexes are not versioned. Inconsistencies
+            are recorded in
             <a href="https://github.com/mareasw/ontoskills/blob/main/benchmark/ERRATA.md" target="_blank" rel="noopener">benchmark/ERRATA.md</a>.
           </p>
         </div>
