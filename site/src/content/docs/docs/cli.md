@@ -63,6 +63,7 @@ Install the OntoCore compiler (optional).
 
 ```bash
 npx ontoskills install core
+npx ontoskills install core --with-embeddings   # also installs ontocore[embeddings] in the managed venv
 ```
 
 Requires Python 3.10+. Creates `~/.ontoskills/core/` with the compiler runtime.
@@ -86,7 +87,6 @@ npx ontoskills search "office document"
 Install a skill from OntoStore.
 
 ```bash
-npx ontoskills install obra/superpowers/test-driven-development
 npx ontoskills install obra/superpowers/test-driven-development
 ```
 
@@ -389,11 +389,15 @@ npx ontoskills uninstall --all
 |------|---------|
 | 0 | Success |
 | 1 | General error |
-| 2 | Invalid arguments |
-| 3 | Skill not found |
-| 4 | Security error |
-| 5 | Validation error |
-| 6 | Network error |
+| 2 | Invalid arguments (Click) |
+| 3 | Security error |
+| 4 | Extraction error |
+| 5 | Ontology load error |
+| 6 | SPARQL error |
+| 7 | Skill not found |
+| 8 | Ontology validation error (SHACL) |
+| 9 | Drift detected |
+| 10 | Orphan sub-skills |
 
 ---
 

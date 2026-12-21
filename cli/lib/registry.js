@@ -235,8 +235,7 @@ async function readTextFromRef(ref) {
   if (ref.startsWith("http://") || ref.startsWith("https://")) {
     const response = await fetch(ref, { headers: { "User-Agent": "ontoskills" } });
     if (!response.ok) {
-      const { fail } = require("./paths");
-      fail(`Failed to fetch ${ref}: ${response.status} ${response.statusText}`);
+      throw new Error(`Failed to fetch ${ref}: ${response.status} ${response.statusText}`);
     }
     return response.text();
   }
@@ -247,12 +246,11 @@ async function readTextFromRef(ref) {
 }
 
 async function copyRefToFile(ref, destination) {
-  const { fail } = require("./paths");
   await fsp.mkdir(path.dirname(destination), { recursive: true });
   if (ref.startsWith("http://") || ref.startsWith("https://")) {
     const response = await fetch(ref, { headers: { "User-Agent": "ontoskills" } });
     if (!response.ok) {
-      fail(`Failed to download ${ref}: ${response.status} ${response.statusText}`);
+      throw new Error(`Failed to download ${ref}: ${response.status} ${response.statusText}`);
     }
     const buffer = Buffer.from(await response.arrayBuffer());
     await fsp.writeFile(destination, buffer);

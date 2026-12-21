@@ -63,6 +63,7 @@ npx ontoskills install mcp --cursor --vscode --project
 
 ```bash
 npx ontoskills install core
+npx ontoskills install core --with-embeddings   # 同时在托管 venv 中安装 ontocore[embeddings]
 ```
 
 需要 Python 3.10+。创建 `~/.ontoskills/core/` 作为编译器运行时。
@@ -87,14 +88,13 @@ npx ontoskills search "office document"
 
 ```bash
 npx ontoskills install obra/superpowers/test-driven-development
-npx ontoskills install obra/superpowers/test-driven-development
 ```
 
 包 ID 支持多级解析：
 
 | 级别 | 示例 | 安装内容 |
 |------|------|----------|
-| **作者** | `mareasw` | 该作者的所有包 |
+| **作者** | `anthropics` | 该作者的所有包 |
 | **包** | `obra/superpowers` | 该包中的所有技能 |
 | **技能** | `obra/superpowers/test-driven-development` | 单个技能（带依赖检查）|
 
@@ -370,11 +370,15 @@ npx ontoskills uninstall --all
 |----|------|
 | 0 | 成功 |
 | 1 | 一般错误 |
-| 2 | 无效参数 |
-| 3 | 技能未找到 |
-| 4 | 安全错误 |
-| 5 | 验证错误 |
-| 6 | 网络错误 |
+| 2 | 无效参数（Click） |
+| 3 | 安全错误 |
+| 4 | 抽取错误 |
+| 5 | 本体加载错误 |
+| 6 | SPARQL 错误 |
+| 7 | 技能未找到 |
+| 8 | 本体验证错误（SHACL） |
+| 9 | 检测到语义漂移 |
+| 10 | 孤儿子技能 |
 
 ---
 

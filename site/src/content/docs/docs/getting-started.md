@@ -65,7 +65,7 @@ obra/superpowers/test-driven-development - Use when implementing any feature or 
 Installed skill obra/superpowers/test-driven-development
 ```
 
-> **Note:** Install IDs are resolved at three levels: `author/package/skill`, `author/package`, or just `skill`. The CLI finds the best match automatically. Synonyms and longer matches are listed by `npx ontoskills search <query>`.
+> **Note:** `author/package/skill` installs one skill (with its dependencies), and `author/package` installs all skills in that package. A single segment resolves an author or a package short name (for example `obra` or `superpowers`), not a bare skill name; use `npx ontoskills search <query>` to find the qualified id.
 
 ---
 

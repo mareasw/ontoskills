@@ -75,7 +75,7 @@ ontocore ingest ./documents -o kb --estimate
 
 ```bash
 ontocore ingest ./documents -o kb              # compile (paid, one model call per chunk)
-ontocore ingest ./documents -o kb --semantic   # optional local vectors, still no network
+ontocore ingest ./documents -o kb --semantic   # optional local vectors; needs the embeddings extra and cached MiniLM model, no network
 ontocore ask "How quickly must a personal-data breach be notified?" --kb kb
 ontocore view --kb kb                          # self-contained read-only HTML view
 ```

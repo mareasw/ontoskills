@@ -60,6 +60,26 @@ function isNonEmptyFile(filePath) {
   }
 }
 
+function findExecutableOnPath(name) {
+  const fs = require("fs");
+  const path = require("path");
+  for (const dir of (process.env.PATH || "").split(path.delimiter)) {
+    if (!dir) {
+      continue;
+    }
+    const candidate = path.join(dir, name);
+    try {
+      if (fs.statSync(candidate).isFile()) {
+        fs.accessSync(candidate, fs.constants.X_OK);
+        return candidate;
+      }
+    } catch (_error) {
+      // keep searching
+    }
+  }
+  return null;
+}
+
 function findPythonInfo() {
   const { spawnSync } = require("child_process");
   for (const candidate of [process.env.PYTHON, "python3"].filter(Boolean)) {
@@ -158,6 +178,19 @@ async function doctor(logFn = log) {
       errors.push("python3 not found: run ontoskills update core with Python 3.10+ available");
     }
   }
+
+  const pdftotext = findExecutableOnPath("pdftotext");
+  logFn(
+    pdftotext
+      ? `pdf extraction (pdftotext): ok (${pdftotext})`
+      : "pdf extraction (pdftotext): not found (needed for ingest of PDFs)"
+  );
+  const soffice = findExecutableOnPath("soffice");
+  logFn(
+    soffice
+      ? `docx extraction (soffice): ok (${soffice})`
+      : "docx extraction (soffice): not found (needed for ingest of DOCX/ODT)"
+  );
 
   logFn(
     `openai: ${
@@ -277,7 +310,7 @@ async function main() {
     const target = filteredArgs[0];
     if (!target) fail("Missing install target");
     if (target === "mcp" || target === "ontomcp") return installMcpBootstrap(filteredArgs.slice(1));
-    if (target === "core" || target === "ontocore") return installCore();
+    if (target === "core" || target === "ontocore") return installCore({ withEmbeddings });
     if (target.includes("/")) {
       const segments = target.split("/").filter(Boolean);
       if (segments.length === 2) return installPackage(target, { withEmbeddings });

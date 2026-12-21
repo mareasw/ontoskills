@@ -85,7 +85,7 @@ OntoMCP 暴露七个工具：统一的 `skill` 工具（Claude Code 中为 `mcp_
 
 **当 `q` 匹配已知技能 ID 时** → 默认返回 `view: "compact"`：`skill` 元数据、`package`（`root` 及文件清单，含脚本/配置/数据）、受限的 `context`、`chars`、`truncated`、收录计数，以及可通过 `skill_query` 按需取回的其余内容。传 `view: "full"` 获取完整旧版对象（payload、全部知识节点、section）。
 
-**当 `q` 不匹配技能 ID 时** → 回退到搜索模式，使用 **BM25** 关键词排序（始终可用）。对于使用 `--features embeddings` 编译的大规模技能目录，当 BM25 置信度低时会使用语义回退：
+**当 `q` 不匹配技能 ID 时** → 回退到搜索模式，使用 **BM25** 关键词排序（始终可用）。当二进制使用 `--features embeddings` 编译并加载了嵌入引擎时，优先使用语义搜索；语义结果为空时回退到 BM25：
 
 ```json
 {

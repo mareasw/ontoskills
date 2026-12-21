@@ -35,13 +35,13 @@ Examples:
 - `obra/superpowers/systematic-debugging`
 - `anthropics/claude-office-skills/pdf-form-filler`
 
-Install resolution supports three levels:
+Install resolution supports these levels:
 
 | Level | Example | Behavior |
 |-------|---------|----------|
 | Full | `obra/superpowers/test-driven-development` | Installs the exact skill |
 | Package | `obra/superpowers` | Installs all skills in the package |
-| Skill name | `test-driven-development` | Resolves the best match across stores |
+| Author / package short name | `obra`, `superpowers` | Resolves an author or unique package short name; a bare skill name is not resolved — use `search` for the qualified id |
 
 ## Install flow
 

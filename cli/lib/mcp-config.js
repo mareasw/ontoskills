@@ -3,6 +3,7 @@ const path = require("path");
 const os = require("os");
 
 const {
+  HOME_ROOT,
   BIN_DIR,
   commandExists,
   runCommandResult,
@@ -11,7 +12,7 @@ const {
   writeManagedJson,
 } = require("./paths");
 
-const MCP_SERVER_NAME = "ontomcp";
+const MCP_SERVER_NAME = "onto";
 
 const MCP_CLIENT_FLAGS = new Map([
   ["--codex", "codex"],
@@ -74,7 +75,7 @@ function buildStdIoServerSpec() {
   return {
     name: MCP_SERVER_NAME,
     command: path.join(BIN_DIR, "ontomcp"),
-    args: []
+    args: ["--ontology-root", path.join(HOME_ROOT, "ontologies")]
   };
 }
 
@@ -345,8 +346,8 @@ function printMcpBootstrapSummary(results) {
 
 async function installMcpBootstrap(args, cwd = process.cwd()) {
   const { installMcp } = require("./install");
-  await installMcp();
   const options = parseMcpInstallArgs(args);
+  await installMcp();
   if (!options.targets.length) {
     return;
   }
