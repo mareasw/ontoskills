@@ -449,7 +449,7 @@ ontocore init-core
 ontocore compile my-skill
 ```
 
-> **注意：** 嵌入生成是可选的。安装 `pip install ontocore[embeddings]` 可在编译时生成语义搜索向量。未安装时编译正常完成，但跳过嵌入生成。
+> **注意：** 嵌入生成是可选的。安装 `~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'` 可在编译时生成语义搜索向量。未安装时编译正常完成，但跳过嵌入生成。
 
 ### 编译期间发生什么
 

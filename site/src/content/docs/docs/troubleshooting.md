@@ -168,7 +168,7 @@ Use this skill when the user wants to extract text from PDF files.
 Embedding generation is optional. The compiler skips it with a warning when `ontocore[embeddings]` is not installed. To enable semantic search vectors:
 
 ```bash
-pip install ontocore[embeddings]
+~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'
 ```
 
 ### "Skill has no declared intents"

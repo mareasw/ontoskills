@@ -446,7 +446,7 @@ ontocore init-core
 ontocore compile my-skill
 ```
 
-> **Note:** Embedding generation is optional. Install with `pip install ontocore[embeddings]` to produce semantic search vectors alongside each compiled skill. Without it, compilation succeeds but embeddings are skipped.
+> **Note:** Embedding generation is optional. Install with `~/.ontoskills/core/venv/bin/pip install 'ontocore[embeddings]'` to produce semantic search vectors alongside each compiled skill. Without it, compilation succeeds but embeddings are skipped.
 
 ### What happens during compilation
 
