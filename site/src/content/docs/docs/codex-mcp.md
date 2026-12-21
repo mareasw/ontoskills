@@ -45,7 +45,7 @@ Codex-based workflows use the same MCP contract as other local clients:
 
 - launch `ontomcp` as a local `stdio` subprocess
 - point it at the managed ontology home in `~/.ontoskills/ontologies`
-- let the client call the four public tools
+- let the client call the seven public tools (`skill`, `skill_query`, `graph`, `graph_query`, `documents_ask`, `documents_claim`, `documents_query`)
 
 The stable executable to register is:
 

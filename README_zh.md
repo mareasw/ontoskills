@@ -111,7 +111,7 @@ ontocore query 'PREFIX oc: <https://ontoskills.sh/ontology#> SELECT ?intent WHER
 | 组件 | 语言 | 描述 |
 |-----------|----------|-------------|
 | **OntoCore** | Python | 神经符号编译器：SKILL.md → OWL 2 本体；文档目录 → 带引用的声明图 |
-| **OntoMCP** | Rust | 本地 MCP 服务器：`skill` 工具与 `documents_ask` / `documents_claim` / `documents_query`，运行在内存 SPARQL 图上 |
+| **OntoMCP** | Rust | 本地 MCP 服务器：用于编译技能的 `skill` / `skill_query` / `graph` / `graph_query`，以及用于文档知识库的 `documents_ask` / `documents_claim` / `documents_query`，运行在内存 SPARQL 图上 |
 | **OntoStore** | GitHub | 版本化技能注册表 |
 | **CLI** | Node.js | 一键安装器（`npx ontoskills`） |
 

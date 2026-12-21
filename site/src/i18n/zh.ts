@@ -83,7 +83,7 @@ export default {
       {
         name: 'OntoMCP',
         description: '运行时。本地 MCP 服务器，基于已编译的知识作答，查询时不调用模型。',
-        features: ['skill + skill_query + 三个文档工具', '内存图上的 SPARQL 查询', 'Rust 实现，查询时不联网'],
+        features: ['skill、skill_query、graph、graph_query + 三个文档工具', '内存图上的 SPARQL 查询', 'Rust 实现，查询时不联网'],
         link: '/zh/docs/mcp/',
       },
     ],
@@ -97,7 +97,7 @@ export default {
         label: '已交付',
         items: [
           'OntoCore：SKILL.md → OWL 2 本体；文档目录 → 带引用的声明',
-          'OntoMCP：五个工具：skill、skill_query、documents_ask、documents_claim 和 documents_query',
+          'OntoMCP：七个工具：skill、skill_query、graph、graph_query、documents_ask、documents_claim 和 documents_query',
           'OntoStore：带版本的已编译技能',
         ],
       },
