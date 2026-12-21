@@ -5,7 +5,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "ontoskills.sh", "custom_domain": true }
+    { "pattern": "ontoskills.sh", "custom_domain": true },
+    { "pattern": "www.ontoskills.sh", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",
