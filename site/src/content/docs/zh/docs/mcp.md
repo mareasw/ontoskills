@@ -29,17 +29,15 @@ npx ontoskills install mcp --cursor --project
 
 ## OntoMCP 加载什么
 
-**主要来源：**
+未指定覆盖时，OntoMCP 按以下顺序解析本体根：
 
-```text
-~/.ontoskills/ontologies/system/index.enabled.ttl
-```
+1. 当前目录或祖先目录中的 `ontoskills/`；
+2. `~/.ontoskills/ontologies`；
+3. 旧版 `~/.ontoskills/ontoskills`。
 
-**回退（按顺序）：**
-
-1. `~/.ontoskills/ontologies/index.ttl`
-2. 当前目录的 `index.ttl`
-3. `*/ontoskill.ttl` 模式
+在选定的根内，OntoMCP 优先加载 `system/index.enabled.ttl`，否则加载
+`system/index.ttl`，再否则遍历根下所有 `.ttl` 文件。CLI 生成的配置会显式传入
+`--ontology-root <HOME>/ontologies`（`<HOME>` 为 `~/.ontoskills` 或 `ONTOSKILLS_HOME`）。
 
 **覆盖本体根目录：**
 
@@ -232,11 +230,11 @@ return full.map(({ node }) => ({ id: node.id, severity: node.severity, directive
                           ▼                    ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                    ontologies/                               │
-│  ├── index.ttl                                              │
+│  ├── core.ttl                                               │
 │  ├── system/                                                │
 │  │   ├── index.enabled.ttl                                  │
 │  │   └── embeddings/                                        │
-│  └── */ontoskill.ttl                                        │
+│  └── author/**/ontoskill.ttl                                │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -274,7 +272,7 @@ cargo build --release --manifest-path mcp/Cargo.toml
 
 ```bash
 ls ~/.ontoskills/ontologies/
-# 应该显示：index.ttl、system/ 等
+# 应该显示：core.ttl、system/、author/ 等
 
 ls ~/.ontoskills/ontologies/system/
 # 应该显示：index.enabled.ttl、embeddings/ 等

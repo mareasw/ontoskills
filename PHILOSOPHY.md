@@ -140,7 +140,7 @@ Non-deterministic reasoning creates a hidden cost multiplier: **stupid retries**
 When an LLM agent interprets skill metadata, it makes unpredictable mistakes:
 
 **Examples of wasteful retries:**
-- **Wrong tool calls**: Agent calls `list_skills` instead of `find_skills_by_intent`
+- **Wrong tool calls**: Agent loads a whole skill file instead of querying the relevant nodes
 - **Scattershot approach**: Tries 3-4 different skills before finding one that works
 - **Hallucinated capabilities**: "This skill can probably handle images" — when it cannot
 - **Looping on understanding**: Re-reads skill descriptions trying to "get it"
@@ -310,8 +310,8 @@ OntoCore implements **defense-in-depth**:
 
 Every compiled skill carries:
 - `oc:generatedBy` — which LLM model extracted it
-- `oc:hash` — content hash for integrity verification
-- `oc:provenance` — source file reference
+- `oc:contentHash` — content hash for integrity verification
+- `prov:wasDerivedFrom` — source file reference
 
 ---
 

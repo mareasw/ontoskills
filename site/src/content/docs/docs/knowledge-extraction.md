@@ -203,7 +203,7 @@ Each compiled skill is a **self-contained `.ttl` file**:
 ```
 ontoskills/
 ├── core.ttl      # Core TBox (shared)
-├── index.ttl                # Manifest with owl:imports
+├── index.json               # Root package index written by compile
 ├── pdf/
 │   └── ontoskill.ttl        # PDF skill module
 ├── markdown/

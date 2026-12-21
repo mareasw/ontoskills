@@ -145,8 +145,7 @@ Regenerates `~/.ontoskills/ontologies/system/index.enabled.ttl` from all enabled
 ├── core/                   # Compiler runtime (optional)
 ├── ontologies/             # Compiled ontologies
 │   ├── core.ttl
-│   ├── index.ttl
-│   ├── system/             # System-level files
+│   │   ├── system/             # System-level files
 │   │   └── index.enabled.ttl  # Enabled skills manifest
 │   └── */ontoskill.ttl
 ├── skills/                 # Source skills

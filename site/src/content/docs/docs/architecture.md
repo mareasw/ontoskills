@@ -93,8 +93,8 @@ flowchart LR
     A["dependsOnSkill<br/>━━━━━━━━━━<br/>AsymmetricProperty<br/>A needs B"] --> UC1["Prerequisites<br/>━━━━━━━━━━<br/>Install before run"]
     B["extends<br/>━━━━━━━━━━<br/>TransitiveProperty<br/>A → B → C"] --> UC2["Inheritance<br/>━━━━━━━━━━<br/>Override behavior"]
     C["contradicts<br/>━━━━━━━━━━<br/>SymmetricProperty<br/>A ↔ B"] --> UC3["Conflicts<br/>━━━━━━━━━━<br/>Mutually exclusive"]
-    D["implements<br/>━━━━━━━━━━<br/>Interface<br/>compliance"] --> UC4["Contracts<br/>━━━━━━━━━━<br/>Guaranteed API"]
-    E["exemplifies<br/>━━━━━━━━━━<br/>Pattern<br/>demonstration"] --> UC5["Examples<br/>━━━━━━━━━━<br/>Best practices"]
+    D["requiresState<br/>━━━━━━━━━━<br/>ObjectProperty<br/>Skill → State"] --> UC4["Preconditions<br/>━━━━━━━━━━<br/>Check before run"]
+    E["yieldsState<br/>━━━━━━━━━━<br/>ObjectProperty<br/>Skill → State"] --> UC5["Outcomes<br/>━━━━━━━━━━<br/>Composable chains"]
 
     style A fill:#abf9cc,stroke:#2a2a3e,color:#0d0d14
     style B fill:#abf9cc,stroke:#2a2a3e,color:#0d0d14
@@ -108,8 +108,8 @@ flowchart LR
 | `dependsOnSkill` | Asymmetric | A needs B, but B doesn't need A |
 | `extends` | Transitive | If A extends B and B extends C, then A extends C |
 | `contradicts` | Symmetric | If A contradicts B, then B contradicts A |
-| `implements` | Irreflexive | A cannot implement itself |
-| `exemplifies` | Irreflexive | A cannot exemplify itself |
+| `requiresState` | Object property | Skill → State: preconditions that must hold before execution |
+| `yieldsState` | Object property | Skill → State: outcomes produced on success |
 
 ### Metadata fields
 

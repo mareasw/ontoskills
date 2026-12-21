@@ -93,8 +93,8 @@ flowchart LR
     A["dependsOnSkill<br/>━━━━━━━━━━<br/>AsymmetricProperty<br/>A needs B"] --> UC1["Prerequisites<br/>━━━━━━━━━━<br/>Install before run"]
     B["extends<br/>━━━━━━━━━━<br/>TransitiveProperty<br/>A → B → C"] --> UC2["Inheritance<br/>━━━━━━━━━━<br/>Override behavior"]
     C["contradicts<br/>━━━━━━━━━━<br/>SymmetricProperty<br/>A ↔ B"] --> UC3["Conflicts<br/>━━━━━━━━━━<br/>Mutually exclusive"]
-    D["implements<br/>━━━━━━━━━━<br/>Interface<br/>compliance"] --> UC4["Contracts<br/>━━━━━━━━━━<br/>Guaranteed API"]
-    E["exemplifies<br/>━━━━━━━━━━<br/>Pattern<br/>demonstration"] --> UC5["Examples<br/>━━━━━━━━━━<br/>Best practices"]
+    D["requiresState<br/>━━━━━━━━━━<br/>ObjectProperty<br/>Skill → State"] --> UC4["Preconditions<br/>━━━━━━━━━━<br/>Check before run"]
+    E["yieldsState<br/>━━━━━━━━━━<br/>ObjectProperty<br/>Skill → State"] --> UC5["Outcomes<br/>━━━━━━━━━━<br/>Composable chains"]
 
     style A fill:#abf9cc,stroke:#2a2a3e,color:#0d0d14
     style B fill:#abf9cc,stroke:#2a2a3e,color:#0d0d14
@@ -108,8 +108,8 @@ flowchart LR
 | `dependsOnSkill` | 非对称 | A 需要 B，但 B 不需要 A |
 | `extends` | 传递 | 如果 A 扩展 B 且 B 扩展 C，则 A 扩展 C |
 | `contradicts` | 对称 | 如果 A 与 B 矛盾，则 B 与 A 矛盾 |
-| `implements` | 非自反 | A 不能实现自己 |
-| `exemplifies` | 非自反 | A 不能示例自己 |
+| `requiresState` | 对象属性 | Skill → State：执行前必须满足的前置条件 |
+| `yieldsState` | 对象属性 | Skill → State：成功时产生的结果状态 |
 
 ---
 

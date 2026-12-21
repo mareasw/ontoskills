@@ -149,10 +149,10 @@ Compile it:
 ontocore compile my-first-skill -i ./skills
 ```
 
-**Expected output:**
+**Expected output (abridged):**
 ```text
-✓ Compiled my-first-skill
-  Nature: A simple demonstration skill
+Compiled 1 skill(s)
+  Nature: A simple demonstration skill...
   Intents: greet_user
 ```
 

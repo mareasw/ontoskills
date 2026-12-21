@@ -29,17 +29,16 @@ For one-command client bootstrap, see [MCP Bootstrap](/docs/mcp-bootstrap/).
 
 ## What OntoMCP loads
 
-**Primary source:**
+Without an override, OntoMCP resolves the ontology root in this order:
 
-```text
-~/.ontoskills/ontologies/system/index.enabled.ttl
-```
+1. `ontoskills/` in the current directory or an ancestor directory;
+2. `~/.ontoskills/ontologies`;
+3. legacy `~/.ontoskills/ontoskills`.
 
-**Fallbacks (in order):**
-
-1. `~/.ontoskills/ontologies/index.ttl`
-2. `index.ttl` in current directory
-3. `*/ontoskill.ttl` patterns
+Inside the selected root, OntoMCP loads `system/index.enabled.ttl` if present,
+otherwise `system/index.ttl`, otherwise every `.ttl` file under the root.
+Generated CLI configurations pass `--ontology-root <HOME>/ontologies` explicitly
+(where `<HOME>` is `~/.ontoskills` or `ONTOSKILLS_HOME`).
 
 **Override the ontology root:**
 
@@ -232,11 +231,11 @@ Run a read-only SPARQL `SELECT` or `ASK` over the knowledge base's `graph.ttl` (
                           ▼                    ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                    ontologies/                               │
-│  ├── index.ttl                                              │
+│  ├── core.ttl                                               │
 │  ├── system/                                                │
 │  │   ├── index.enabled.ttl                                  │
 │  │   └── embeddings/                                        │
-│  └── */ontoskill.ttl                                        │
+│  └── author/**/ontoskill.ttl                                │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -274,7 +273,7 @@ Ensure compiled `.ttl` files exist:
 
 ```bash
 ls ~/.ontoskills/ontologies/
-# Should show: index.ttl, system/, etc.
+# Should show: core.ttl, system/, author/, etc.
 
 ls ~/.ontoskills/ontologies/system/
 # Should show: index.enabled.ttl, embeddings/, etc.
