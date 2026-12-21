@@ -16,7 +16,7 @@ sidebar:
 - 你的机器可以下载 GitHub 发布资产
 - 没有代理或防火墙阻止 `github.com` 和 `api.github.com`
 
-**错误："Failed to fetch release metadata"**
+**错误："Failed to fetch releases"**
 
 网络连接问题。检查互联网连接并重试。如果在企业代理后面：
 
@@ -25,14 +25,16 @@ export HTTPS_PROXY=http://proxy.example.com:8080
 npx ontoskills install mcp
 ```
 
-**错误："Release does not contain asset"**
+**错误："No published release contains ontomcp-<platform>-<arch>.tar.gz"**
 
-该平台可能不受支持。检查可用平台：
+没有任何已发布版本包含当前平台的二进制，或该平台不受支持。支持的组合为 linux/darwin 上的 x64 或 arm64：
 
 ```bash
-# 支持：darwin-arm64, darwin-x64, linux-arm64, linux-x64
 uname -m && uname -s
+npx ontoskills doctor
 ```
+
+`doctor` 会打印已安装的组件版本，以及每个组件可用的最新发布版本。
 
 ### `ontoskills install core` 失败
 

@@ -8,9 +8,14 @@ Both OntoCore and OntoMCP must support the same ontology format version to work 
 
 ## Tested Combinations
 
-| OntoCore | OntoMCP | Ontology Format | Status   |
-|----------|---------|-----------------|----------|
-| 1.1.0    | 1.2.0   | 1.0             | Current  |
+From 1.5.0 onward, OntoCore, OntoMCP and the CLI share one release version.
+Earlier releases used independent component versions.
+
+| OntoCore | OntoMCP | Ontology Format | Status     |
+|----------|---------|-----------------|------------|
+| 1.5.0    | 1.5.0   | 1.0             | Current    |
+| 1.2.0    | 1.4.0   | 1.0             | Compatible |
+| 1.1.0    | 1.2.0   | 1.0             | Compatible |
 | 1.0.0    | 1.0.0   | 1.0             | Compatible |
 | 0.11.0   | 0.11.0  | 0.11            | Compatible |
 | 0.10.0   | 0.9.1   | 0.10            | Compatible |
@@ -22,6 +27,12 @@ Both OntoCore and OntoMCP must support the same ontology format version to work 
 ## Breaking Changes
 
 When the ontology format changes, both packages must be updated together. Check this table before upgrading if you use both.
+
+### 1.5.0
+- **Unified release version**: OntoCore, OntoMCP and the CLI are all 1.5.0.
+- **Installer asset resolution**: `ontoskills install core` and `install mcp` pick the newest published release that actually contains the required asset, and `doctor` reports each component against its own latest release.
+- **OntoMCP retrieval fix**: `skill_query` with a non-empty query now searches sections as well as knowledge nodes by default, and section retrieval includes nested blocks and prose.
+- **Ontology format**: unchanged (still 1.0). No recompilation needed.
 
 ### 1.2.0
 - **MCP tool renamed**: `ontoskill` → `skill`. Backward compat alias `ontoskill` maintained.
