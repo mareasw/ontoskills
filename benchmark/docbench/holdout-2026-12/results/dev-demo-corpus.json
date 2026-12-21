@@ -1,0 +1,176 @@
+{
+ "summary": {
+  "questions": 20,
+  "hit_rate": 0.95,
+  "mean_recall": 0.95,
+  "mrr": 0.753,
+  "gate": true,
+  "hits": 19,
+  "hit_gate": 0.9,
+  "recall_gate": 0.6
+ },
+ "rows": [
+  {
+   "id": "h01",
+   "question": "What insurance must the Supplier obtain and maintain under the Mid-Tier Contract?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h02",
+   "question": "How long must the Supplier keep records and accounts after the Contract Period?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h03",
+   "question": "What obligation applies to a Party receiving Confidential Information?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.16666666666666666,
+   "missed": []
+  },
+  {
+   "id": "h04",
+   "question": "How must the Supplier process Personal Data under the Mid-Tier Contract?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "missed": []
+  },
+  {
+   "id": "h05",
+   "question": "When is a Variation to the Mid-Tier Contract effective?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h06",
+   "question": "Can the Supplier assign or novate the contract without the Buyer written consent?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h07",
+   "question": "Which six Core Functions organise cybersecurity outcomes in CSF 2.0?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h08",
+   "question": "What does CSF 2.0 require for addressing cybersecurity risks in supply chains?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h09",
+   "question": "What does the DETECT function of the CSF address?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.1,
+   "missed": []
+  },
+  {
+   "id": "h10",
+   "question": "What do the CSF Tiers characterize?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h11",
+   "question": "How should response activities be coordinated with stakeholders under the CSF?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h12",
+   "question": "How long are records of unrecoverable revenue, debts written off and refunds kept?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h13",
+   "question": "How long are assets and equipment registers retained?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.25,
+   "missed": []
+  },
+  {
+   "id": "h14",
+   "question": "How long must records for leavers be kept for pension entitlement?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h15",
+   "question": "How long are VAT receipt books and stamp duty receipt records retained?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h16",
+   "question": "What is the limitation period for special contracts executed under seal?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h17",
+   "question": "How long should records for contracts worth £5,000 or less be kept after the contract ends?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.2,
+   "missed": []
+  },
+  {
+   "id": "h18",
+   "question": "What does the term shall mean in the cyber security standard?",
+   "hit": false,
+   "recall": 0.0,
+   "rr": 0.0,
+   "missed": [
+    "2.1 The cyber security standard contains both mandatory and "
+   ]
+  },
+  {
+   "id": "h19",
+   "question": "What security outcomes must organisations meet for their critical systems?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h20",
+   "question": "How should consumer data transiting networks be protected against tampering and eavesdropping?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  }
+ ]
+}

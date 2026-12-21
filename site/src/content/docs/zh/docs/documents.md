@@ -48,6 +48,8 @@ note: this answer cites one document; the demo's exit criterion is at least two 
 - *What counts as a voucher in accounting records?*
 
 `examples/demo-kb/questions.txt` 是 `view` 使用的问题集合。端到端走查见[政策与合规用例](/zh/use-cases/policy-compliance/)。
+另一套预注册的 40 题 holdout（20 dev / 20 test）在仓库自带的六文档演示知识库上通过测试门槛（20/20 hit@12、recall 1.000），在完整 14 文档知识库上为 19/20 hit@12、recall 0.950；详见 `benchmark/docbench/holdout-2026-12/`。旧的 20 题门槛作为独立的失败记录保留。
+
 同一流水线在完整的 14 文档语料（10 PDF、3 DOCX、1 HTML；556 个 PDF 页）上使用
 `deepseek-v4.1-flash`：付费抽取运行得到 5,680 条声明，其中 **5,630 条 `ok`（99.1%）/ 23 `weak` / 27 `no`**，
 按声明的 $0.15/M 输入、$0.60/M 输出价格表计为 **$1.27**（不是账单）。经过三项结构性修复并从回复缓存做确定性

@@ -36,7 +36,11 @@ started and not finished.
   2026-11-12 run gave BM25 13/20 and recall 0.467, hybrid 16/20 and 0.592 (both
   bars failed); re-measured on the current ranker on 2026-12-15 it gives BM25
   14/20 and 0.517, hybrid 16/20 and 0.658 (recall passes, hit@12 still misses
-  18/20). The diagnosis is in `benchmark/docbench/RESULTS.md`.
+  18/20). The diagnosis is in `benchmark/docbench/RESULTS.md`. A separate
+  pre-registered 40-question holdout (20 dev/20 test) passes hit@12 20/20 and
+  recall 1.000 on the tracked demo KB, and 19/20 and recall 0.950 on the full
+  14-document KB (`benchmark/docbench/holdout-2026-12/`); the old gate is not
+  overwritten.
 - **OntoStore**: version management, team collaboration, community contributions.
 
 ## Planned

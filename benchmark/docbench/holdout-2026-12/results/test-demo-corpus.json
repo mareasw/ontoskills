@@ -1,0 +1,176 @@
+{
+ "summary": {
+  "questions": 20,
+  "hit_rate": 0.95,
+  "mean_recall": 0.95,
+  "mrr": 0.821,
+  "gate": true,
+  "hits": 19,
+  "hit_gate": 0.9,
+  "recall_gate": 0.6
+ },
+ "rows": [
+  {
+   "id": "h21",
+   "question": "What must a Party do to be excused from performance by a Force Majeure Event?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h22",
+   "question": "Can a Party disclose Confidential Information without prior written consent?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h23",
+   "question": "What must the Supplier provide regarding progress meetings and reports when specified in the Award Form?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h24",
+   "question": "What must the Supplier indemnify the Buyer against for a Recall of Goods?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h25",
+   "question": "How are Charges and VAT treated on a valid VAT invoice?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h26",
+   "question": "What must the Supplier provide with a Variation Form when the Supplier requests a Variation?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h27",
+   "question": "What must the Supplier do if Government Data is corrupted, lost or sufficiently degraded?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h28",
+   "question": "What does the GOVERN function address in CSF 2.0?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.5,
+   "missed": []
+  },
+  {
+   "id": "h29",
+   "question": "How must backup integrity be handled during recovery under the CSF?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h30",
+   "question": "What does GV.RR address regarding cybersecurity roles and responsibilities?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h31",
+   "question": "How may an organisation handle risk under the CSF?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h32",
+   "question": "When are periodic financial statements prepared for management destroyed?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "missed": []
+  },
+  {
+   "id": "h33",
+   "question": "How long are irregular remittance books retained?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h34",
+   "question": "Within what period must proceedings to recover money be instituted?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h35",
+   "question": "What should be done before destroying contractual records?",
+   "hit": false,
+   "recall": 0.0,
+   "rr": 0.0,
+   "missed": [
+    "A risk assessment of the destruction of contractual records "
+   ]
+  },
+  {
+   "id": "h36",
+   "question": "What must organisations delivering new digital services comply with under the cyber security standard?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h37",
+   "question": "How is non-compliance with the Government CAF Profiles or cross-government cyber security policies handled?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h38",
+   "question": "What must the service provider ensure about its supply chain under the cloud principles?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 1.0,
+   "missed": []
+  },
+  {
+   "id": "h39",
+   "question": "Who should be allowed to access service interfaces for consumers and providers?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.25,
+   "missed": []
+  },
+  {
+   "id": "h40",
+   "question": "What audit records should consumers be provided under the cloud principles?",
+   "hit": true,
+   "recall": 1.0,
+   "rr": 0.3333333333333333,
+   "missed": []
+  }
+ ]
+}

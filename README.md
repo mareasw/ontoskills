@@ -185,6 +185,11 @@ ranker on 2026-12-15 with MiniLM vectors rebuilt locally: BM25 14/20 and 0.517,
 hybrid 16/20 and 0.658 (recall passes, hit@12 still misses the gate). Retrieval
 variants tried afterwards on the same gold set were not adopted. The `weak`
 breakdown and both measurements are in `benchmark/docbench/RESULTS.md`.
+A separate **pre-registered 40-question holdout** (20 dev / 20 test, frozen
+before the run) passes its test gate on the tracked demo KB (**20/20 hit@12,
+recall 1.000**) and on the full 14-document KB (**19/20 hit@12, recall 0.950**);
+the earlier 20-question gate remains in the record as a separate failed gate.
+See `benchmark/docbench/holdout-2026-12/`.
 
 The layer was then compared on a 279-document slice of EnterpriseRAG-Bench and
 192 questions with a gold fact (out of 200 selected): at equal accuracy against
