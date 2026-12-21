@@ -253,7 +253,7 @@ same JSON output contract. Only the context differs.
 - [x] Phase 1 of the ADR (`PREFLIGHT.md` §10.8): evidence-first prompt, compile-only first pass — **accepted**, D5 296/315 = 93.97%, D6 48/49 = 97.96%, 0 facts absent, 10/10 recall (all three named), $0.145; 20 `weak`, 16 of them the unquoted lead-in (`gold/audit.phase1.md`)
 - [ ] Phase 2 of the ADR: CLI `ingest` + web claim view + public multi-document corpus
 - [ ] Evidence-first pipeline + public demo (`../../docs/adr/0002-evidence-first-extraction.md`): ≤ $0.05 and ≤ 60 s per 60-page document, first-pass support ≥ 90%
-- [ ] Five design-partner conversations (`../../docs/market/beachhead-2026-11.md`)
+- [ ] Five design-partner conversations (internal beachhead memo, not published)
 - [ ] Machine-extracted claims replace the hand-built gold set (the real extraction gate)
 - [ ] Go/no-go decision recorded (technical gate passed; market gate open)
 
