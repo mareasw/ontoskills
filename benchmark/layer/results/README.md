@@ -16,16 +16,20 @@ recompute the published coverage, refusal and paired comparisons.
 | `graphrag-paired-strict.json` | paired coverage reading with refusals counted as zero (n=192) |
 | `ontoskills.score.json` | layer default score (`mode: evidence`, k=10, median 4,948 chars) |
 | `ontoskills.budget-*.score.json` | layer score at the published character budgets (5k/10k/20k/45k) |
+| `ontoskills.budget-7250.statement.score.json`, `ontoskills.budget-8000.statement.score.json` | matched points recomputed from the statement-rendered depth-400 rows (`e14-ours-d400.jsonl.gz`) |
+| `e14-ours-d400.jsonl.gz` | source rows for quote/statement rendering, depth 400, up to 200 claims per question |
 | `floor.budget-*.score.json` | sentence-BM25 floor at the published character budgets |
 | `e6-budget-dev.json`, `e6-budget-test.json` | E6 budget comparison tables |
 | `e16-raptor-comparison.json`, `raptor-score-all-summaries.json` | RAPTOR comparison and scores |
 | `e18-nano-comparison.json`, `nanographrag-score-local-all.json` | Nano-GraphRAG comparison and scores |
 | `ontoskills.build.json`, `graphrag.build.json` | build cost/wall-clock summaries |
 
-Canonical reading: GraphRAG's strict refusal reading is **78.4% coverage on
+Canonical reading: GraphRAG's strict refusal reading is **78.44% coverage on
 152 answered questions** (40 of 192 answerable declined, 5 of 8 unanswerable
 declined); the earlier ASCII refusal flag counted 30 answerable refusals
 (162 answered, 77.3%) and `graphrag.summary.json` records the raw run flag.
-The E6 matched-budget point (7,250 characters at 77.3% on 162) is not preserved
-as a score file in this directory; the four published budget points are. See
-[`../../ERRATA.md`](../../ERRATA.md) for the full list of qualifiers.
+The canonical matched-budget point is **8,000 characters / 2,000 estimated
+context tokens, 78.44% coverage on the same 152 answered questions**
+(`ontoskills.budget-8000.statement.score.json`). The earlier 7,250-character
+point is also published (`ontoskills.budget-7250.statement.score.json`,
+77.82% on those 152). See [`../../ERRATA.md`](../../ERRATA.md).

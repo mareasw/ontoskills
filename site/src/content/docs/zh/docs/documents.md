@@ -142,7 +142,7 @@ Documents answering: 1 (TNA_ACCOUNTING)
 ## 已测量的适用范围
 
 在 EnterpriseRAG-Bench 的 279 个文档切片、192 个有 gold fact 的问题（共入选 200 个）上，本层对 GraphRAG 和
-Nano-GraphRAG 做同等准确率比较，对 RAPTOR 和句子级 BM25 floor 做相同字符预算曲线比较。比较使用约少 6.8 倍的
-**估算**上下文（字符数/4.0 对比供应商计量的提示令牌），查询时付费令牌为 0；美元数字按声明的价格表归一化。
-结论、胜出的行、GraphRAG 严格读数与早期读数的差异（152 个回答上 78.4% 对比 162 个回答上 77.3%）以及报告
-不一致见仓库中的 `benchmark/layer/README.md` 和 `benchmark/ERRATA.md`。
+Nano-GraphRAG 做同等准确率比较，对 RAPTOR 和句子级 BM25 floor 做相同字符预算曲线比较。比较在 GraphRAG 严格 78.4% 准确率下使用约少 6.1 倍的**估算**上下文（8,000 字符 / 约 2,000 令牌），
+在 Nano-GraphRAG 准确率下少 6.8 倍（10,000 字符 / 约 2,500 令牌），查询时付费令牌为 0；美元数字按声明的价格表归一化。
+结论、胜出的行、GraphRAG 严格读数与早期读数的差异（152 个回答上 78.44% 对比 162 个回答上 77.3%）、
+`benchmark/layer/results/` 中的评分产物以及报告不一致见 `benchmark/layer/README.md` 和 `benchmark/ERRATA.md`。

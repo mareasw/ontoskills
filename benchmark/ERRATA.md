@@ -20,15 +20,22 @@ disagreement is stated rather than hidden.
   **152 answered**, coverage **78.4%** (`LAYER.md` §7.0 quality table and
   §7.1 status).
 
-The public pages use the strict reading (**78.4% on 152 answered**) for
+The public pages use the strict reading (**78.44% on 152 answered**) for
 GraphRAG's quality and say so when quoting the earlier 77.3%/162 reading. The
-E6 budget-match point was computed at 77.3% on 162 and is labelled as that
-matched point, not as 78.4%. The underlying score files are now published in
-`benchmark/layer/results/`: `graphrag.summary.json` records the original raw
-flag (`refused: 35`), while `graphrag.score.json` and
-`graphrag.strict.score.json` record the text-refusal recheck (45 refusals in
-total = 40/192 answerable + 5/8 unanswerable). The strict reading is canonical
-for public accuracy; the earlier flag explains the 162-answer denominator.
+underlying score files are published in `benchmark/layer/results/`:
+`graphrag.summary.json` records the original raw flag (`refused: 35`), while
+`graphrag.score.json` and `graphrag.strict.score.json` record the text-refusal
+recheck (45 refusals in total = 40/192 answerable + 5/8 unanswerable). The strict
+reading is canonical for public accuracy; the earlier flag explains the
+162-answer denominator.
+
+The canonical matched-budget point was recomputed from the published
+`e14-ours-d400.jsonl.gz` source with statement rendering: **8,000 characters
+(median 7,947) gives 78.44% coverage on the same 152 answered questions**, i.e.
+exactly matches GraphRAG's strict accuracy, at 2,000 estimated context tokens
+(8,000 / 4.0). The earlier 7,250-character / 77.3% point (7,250 statement gives
+77.82% on those 152) is retained as the earlier step of the 250-character curve
+and is now published too as `ontoskills.budget-7250.statement.score.json`.
 
 ### 2. Cost per question mixes marginal and amortised cost
 
@@ -49,14 +56,15 @@ All dollar figures are **normalised at the declared table** (`$0.15/M` input,
 
 ### 3. Context tokens are estimates, not provider-metered tokens
 
-The 1 800 and 2 500 "context tokens" for this layer are `7 250 / 4.0` and
+The 2 000 and 2 500 "context tokens" for this layer are `8 000 / 4.0` and
 `10 000 / 4.0` using the pilot's declared **4.0 characters/token proxy**.
 GraphRAG's 12 227 (11 807 paid) and Nano's 16 970 are provider-metered prompt
-tokens. The ratio is about **6.8×**, not 7×, and applies only to GraphRAG and
-Nano-GraphRAG. The 7 250-character point is reported as the first step of a
-250-character curve in `LAYER.md`, but the raw curve at that point is not
-present as a published table or versioned artifact; the published tables use
-2 000 / 5 000 / 10 000 / 14 830 characters.
+tokens. The canonical ratio is **12 227 / 2 000 ≈ 6.1×** against GraphRAG and
+**16 970 / 2 500 ≈ 6.8×** against Nano-GraphRAG; the earlier 7,250-character
+point gives ≈1 800 estimated tokens. These ratios apply only to those two
+systems. The statement-rendered, depth-400 source rows (`e14-ours-d400.jsonl.gz`)
+and score files for both 7,250 and 8,000 characters are now in
+`benchmark/layer/results/`.
 
 ### 4. Equal accuracy applies only to GraphRAG and Nano-GraphRAG
 
@@ -91,10 +99,11 @@ not imply a single-shot test evaluation.
 
 ### 7. Raw run artifacts
 
-Score/build summaries are versioned in `benchmark/layer/results/` (with
-`SHA256SUMS` and a file-by-file README). Full raw answer texts, meter logs,
-competitor indexes and the 7,250-character curve point are not versioned; those
-still require the original run workspace or a rerun of the pinned pipeline.
+Score/build summaries and the statement-rendered depth-400 row source are
+versioned in `benchmark/layer/results/` (with `SHA256SUMS` and a file-by-file
+README), including the 7,250- and 8,000-character matched points. Full raw
+answer texts, meter logs and competitor indexes are still not versioned; those
+require the original run workspace or a rerun of the pinned pipeline.
 
 ## DocBench / demo corpus (`benchmark/docbench/RESULTS.md`)
 
@@ -141,7 +150,8 @@ superseded by the `benchmark/skills/results.json` run (target 408 matched skills
 ## Public-page rule
 
 Public pages now separate the paid run from the post-repair replay, separate
-marginal query cost from amortised build cost, call 1 800/2 500 **estimated**
-context tokens, qualify the equal-accuracy comparison as applying to GraphRAG
+marginal query cost from amortised build cost, call 2 000/2 500 **estimated**
+context tokens and use the canonical 8,000-character match at GraphRAG's strict
+78.44% accuracy, qualify the equal-accuracy comparison as applying to GraphRAG
 and Nano-GraphRAG only, and state the lexical-metric, denominator, abstention
 and test-reuse limits.

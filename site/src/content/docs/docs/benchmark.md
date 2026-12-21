@@ -21,14 +21,14 @@ sentence-BM25 floor are compared along equal character-budget curves.
 
 | reference | its accuracy | query cost (marginal) | build | this layer at matched budget |
 |---|---:|---|---|---|
-| GraphRAG 3.3.0 | 78.4 % on 152 answered (strict refusal reading; earlier 77.3 % on 162, see `benchmark/ERRATA.md`) | 12 227 prompt tokens (11 807 paid), $0.0025/q ($0.06025/q amortised over 192) | $11.09 | 7 250 characters, ≈1 800 estimated context tokens (matched at the earlier 77.3 % reading), 0 paid tokens |
+| GraphRAG 3.3.0 | 78.44 % on 152 answered (strict refusal reading; earlier 77.3 % on 162, see `benchmark/ERRATA.md`) | 12 227 prompt tokens (11 807 paid), $0.0025/q ($0.06025/q amortised over 192) | $11.09 | 8 000 characters, ≈2 000 estimated context tokens (statement rendering), 0 paid tokens |
 | Nano-GraphRAG 0.0.8.2 (`local`) | 80.94 % on 170 answers | 16 970 prompt tokens, $0.00268/q | $0.8929 | 10 000 characters, ≈2 500 estimated context tokens, 0 paid tokens |
 
 Context tokens for this layer are **estimates** at the pilot's declared
 4.0 characters/token proxy; rival token counts are provider-metered. Dollar
 figures are normalised at the declared $0.15/M input and $0.60/M output table
 (the gateway reports `cost: 0`; this is not an invoice). The context is about
-**6.8×** smaller against provider-metered prompt tokens.
+**6.1×** smaller than GraphRAG and **6.8×** smaller than Nano-GraphRAG.
 
 What the layer does not win: Nano-GraphRAG builds cheaper (the difference
 breaks even at 1 201 questions); the sentence-BM25 floor is level at 5 000 and
@@ -44,10 +44,12 @@ reading declines 40/192 answerable questions (20.8 % false refusal, 62.5 %
 abstention on unanswerable), so accuracy denominators differ; the corpus is the
 gold documents of the questions; the metric is lexical; our side was tuned on
 dev while the rivals ran their defaults; one model, one language and one run per
-system; `E6-PROTOCOL.md` records repeated reads of the test half; the
-7 250-character point is not preserved in a published budget table; raw layer
-runs are not versioned. The inconsistencies found in the reports are recorded
-in `benchmark/ERRATA.md`.
+system; `E6-PROTOCOL.md` records repeated reads of the test half; raw answer
+texts, meter logs and competitor indexes are not versioned (score/build
+summaries and the statement-rendered source rows are in
+`benchmark/layer/results/`). The inconsistencies found in the reports and the
+canonical 8,000-character / 2,000-token matched point are recorded in
+`benchmark/ERRATA.md`.
 
 The full report is the [benchmark page](/benchmark/); the protocol and tables
 are in `benchmark/layer/`. The tools are described in the

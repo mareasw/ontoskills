@@ -189,12 +189,14 @@ breakdown and both measurements are in `benchmark/docbench/RESULTS.md`.
 The layer was then compared on a 279-document slice of EnterpriseRAG-Bench and
 192 questions with a gold fact (out of 200 selected): at equal accuracy against
 GraphRAG and Nano-GraphRAG, and along equal character-budget curves against
-RAPTOR and a sentence-BM25 floor. It uses about 6.8× less **estimated** context
-(characters/4.0 against provider-metered prompt tokens) and pays zero paid API
-tokens per query; the strict GraphRAG refusal reading is 78.4% on 152 answered
-versus an earlier 77.3% on 162, and the report contains inconsistencies now
-recorded in **`benchmark/ERRATA.md`**. The claim, the envelope it holds in and
-the rows that beat it are in **`benchmark/layer/README.md`**.
+RAPTOR and a sentence-BM25 floor. It uses about 6.1× less **estimated** context
+than GraphRAG at its strict 78.4% accuracy (8,000 characters / ≈2,000 tokens)
+and 6.8× less than Nano-GraphRAG (10,000 characters / ≈2,500 tokens), paying
+zero paid API tokens per query. The strict GraphRAG refusal reading is 78.4% on
+152 answered versus an earlier 77.3% on 162; the report inconsistencies and
+canonical matched point are recorded in **`benchmark/ERRATA.md`**, with score
+artifacts in **`benchmark/layer/results/`**. The claim and the rows that beat it
+are in **`benchmark/layer/README.md`**.
 
 See `docs/phase2-plan.md` for the pipeline and `examples/demo-corpus/` for the
 corpus manifest, licences and sources. Measured extraction results are in

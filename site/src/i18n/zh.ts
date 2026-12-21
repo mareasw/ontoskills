@@ -9,7 +9,7 @@ export default {
     secondaryCta: '开始使用',
     stats: [
       { value: '0', label: '每次查询的付费 API 令牌' },
-      { value: '~6.8×', label: '相对 GraphRAG/Nano 更少的估算上下文' },
+      { value: '~6.1–6.8×', label: '相对 GraphRAG/Nano 更少的估算上下文' },
       { value: 'OWL 2', label: '本体 + 带引用的声明' },
     ],
     statsNote: '试点：279 个文档，192 个有 gold fact 的问题（共入选 200 个）',

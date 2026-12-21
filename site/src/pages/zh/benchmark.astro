@@ -28,7 +28,7 @@ import Footer from '../../components/landing/Footer.astro';
               <span class="study-meta">279 个文档 · 192 个有 gold fact 的问题</span>
             </div>
             <p class="study-result">
-              以<strong>约少 6.8 倍的估算上下文</strong>达到 Nano-GraphRAG 的 81 % 准确率，且<strong>每问题 0 个计费令牌</strong>
+              以<strong>约少 6.8 倍的估算上下文</strong>（GraphRAG 严格准确率下约 6.1 倍）达到 Nano-GraphRAG 的 81 % 准确率，且<strong>每问题 0 个计费令牌</strong>
             </p>
             <p class="study-desc">
               在匹配预算下，本层返回索引中的带引用声明，索引只需构建一次。输给对手的地方与报告勘误都列在试点里。
@@ -80,7 +80,7 @@ import Footer from '../../components/landing/Footer.astro';
             <article class="claim-card">
               <div class="claim-head">
                 <span class="claim-name">GraphRAG 3.3.0</span>
-                <span class="claim-acc">78.4 %<small>152 个回答上（严格读数；早期为 162 个回答上 77.3 %——见 ERRATA）</small></span>
+                <span class="claim-acc">78.44 %<small>152 个回答上（严格读数；早期为 162 个回答上 77.3 %——见 ERRATA）</small></span>
               </div>
               <dl class="claim-rows">
                 <div class="claim-row">
@@ -89,7 +89,7 @@ import Footer from '../../components/landing/Footer.astro';
                 </div>
                 <div class="claim-row claim-ours">
                   <dt>本层在匹配预算下</dt>
-                  <dd><strong>7 250 字符</strong> · 约 1 800 个估算上下文令牌 · <strong>0 个计费令牌</strong>（按早期 77.3 % 读数匹配）</dd>
+                  <dd><strong>8 000 字符</strong> · 约 2 000 个估算上下文令牌 · <strong>0 个计费令牌</strong>（statement 呈现）</dd>
                 </div>
               </dl>
             </article>
@@ -112,10 +112,13 @@ import Footer from '../../components/landing/Footer.astro';
             </article>
           </div>
           <p class="fine-print">
-            本层的上下文令牌是按试点声明的 4.0 字符/令牌代理得到的估算值；对手令牌为供应商计量。比值约 6.8 倍而非七倍，
-            且只适用于 GraphRAG 与 Nano-GraphRAG。美元数字按声明的 $0.15/M 输入、$0.60/M 输出价格表归一化
+            本层的上下文令牌是按试点声明的 4.0 字符/令牌代理得到的估算值；对手令牌为供应商计量。比值对
+            GraphRAG 约 6.1 倍（8 000 / 约 2 000 令牌），对 Nano-GraphRAG 约 6.8 倍（10 000 / 约 2 500 令牌），
+            且只适用于这两个系统。美元数字按声明的 $0.15/M 输入、$0.60/M 输出价格表归一化
             （网关报告 <code>cost: 0</code>，不是账单）。RAPTOR 与句子级 BM25 floor 按相同字符预算曲线比较。
-            7 250 字符点没有保存在已发布的预算表中；layer 原始运行产物未纳入版本控制。不一致见
+            评分/构建摘要和 statement 呈现源文件见
+            <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/layer/results" target="_blank" rel="noopener">benchmark/layer/results</a>；
+            原始回答文本、计量日志与竞争对手索引未纳入版本控制。不一致见
             <a href="https://github.com/mareasw/ontoskills/blob/main/benchmark/ERRATA.md" target="_blank" rel="noopener">benchmark/ERRATA.md</a>。
           </p>
         </div>
