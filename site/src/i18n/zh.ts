@@ -140,6 +140,7 @@ export default {
     ontostore: 'OntoStore',
     howItWorks: '工作原理',
     benchmark: '基准测试',
+    pricing: '价格',
     docs: '文档',
     getStarted: '开始使用',
   },
@@ -153,6 +154,9 @@ export default {
     gettingStarted: '开始使用',
     cliReference: 'CLI 参考',
     architecture: '架构',
+    pricing: '价格与试点',
+    contact: '联系',
+    privacy: '隐私',
     copyright: '© 2026 OntoSkills. 保留所有权利。',
   },
   howItWorks: {
