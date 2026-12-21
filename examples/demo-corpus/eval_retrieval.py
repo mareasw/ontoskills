@@ -25,6 +25,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--kb", type=Path, default=Path("examples/demo-corpus/kb"))
     parser.add_argument("--gold", type=Path, default=Path("examples/demo-corpus/gold/questions.jsonl"))
+    parser.add_argument("--split", choices=("dev", "test"), default=None,
+                        help="evaluate only rows with this split value (for pre-registered holdout sets)")
     parser.add_argument("--limit", type=int, default=12)
     parser.add_argument("--validate", action="store_true", help="only check the gold set against the KB")
     parser.add_argument("--json", action="store_true")
@@ -46,6 +48,10 @@ def main() -> int:
     kb = KnowledgeBase(args.kb)
     claims = kb.claims()
     gold = load_gold(args.gold)
+    if args.split:
+        gold = [row for row in gold if row.get("split") == args.split]
+        if not gold:
+            raise SystemExit(f"no gold rows with split={args.split!r} in {args.gold}")
 
     if args.validate:
         bad = 0
