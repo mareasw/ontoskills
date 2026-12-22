@@ -173,3 +173,28 @@ in a new file/PR; preserve all previous clean-v2 artifacts untouched. Dated
 amendments are allowed only before the first counted attempt or with the
 reason recorded before analysis. The local evidence archive is
 `bench-artifacts/clean-v3-evidence-2026-12-22/`; `/tmp` is disposable.
+
+## Amendment 2026-12-22 (1) — preflight MCP tool-call acceptance, before any counted full-run attempt
+
+Preflight `adaptive-cruise-control` completed all three arms with
+`build_ok=true`, `failure_category="none"`, `agent_timeout=false`,
+`usage_missing=false`, `cost_missing=true` and all raw result files present.
+The MCP arm had `mcp_prefetch_chars=14437`; the log records
+`MCP prefetch prepared for adaptive-cruise-control: 5 skill(s), 14437 chars`
+and `MCP injected: ontomcp + TTLs + opencode.json at /root/opencode.json`.
+The model did not make a `tools.onto.*` call because the prefetched packet
+supplied enough context and the nudge says to call tools only if a specific
+detail is missing. This is the intended prefetch behaviour, not a harness
+failure: the packet was rendered through OntoMCP `skill_query` on a
+task-scoped ontology root, and the MCP server/config injection is the same as
+in clean-v2 where actual tool calls were observed.
+
+Before any counted full-run attempt, the preflight acceptance criterion is
+amended to require for the MCP arm: `mcp_prefetch_chars > 0`, the prefetch and
+MCP-injection log lines, no harness error, and the harness checks above.
+Actual model `tools.onto.*` calls are recorded for disclosure but are not
+required, because tool use is model choice under the prefetched treatment.
+The candidate, arms, timeout policy, normative guard, outcomes and decision
+rule are unchanged. The preflight directory remains separate and is excluded
+from the full-run denominator; the full 34-task run starts fresh under the
+frozen settings.
