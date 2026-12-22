@@ -289,7 +289,7 @@ def test_prefetch_skill_packet_uses_compiled_ids_and_task_instruction(monkeypatc
 
         def tool(self, name, arguments):
             calls.append((name, dict(arguments)))
-            return f"## {arguments['q']}\ncontext for {arguments['q']}"
+            return f"## {arguments['skill_id']}\ncontext for {arguments['skill_id']}"
 
         def close(self):
             calls.append(("close",))
@@ -305,12 +305,19 @@ def test_prefetch_skill_packet_uses_compiled_ids_and_task_instruction(monkeypatc
         task, tmp_path / "root", binary=str(binary), total_chars=1200,
     )
     assert packet == "## d3js-visualization\ncontext for d3js-visualization"
-    assert ("skill", {
-        "q": "d3js-visualization",
-        "task": "solve the real task",
+    assert ("skill_query", {
+        "skill_id": "d3js-visualization",
+        "query": "solve the real task",
+        "scope": "all",
         "budget": 1200,
     }) in calls
     assert calls[-1] == ("close",)
+
+
+def test_prefetch_default_budget_is_calibrated():
+    from benchmark.wrappers.skillsbench import MCP_PREFETCH_TOTAL_CHARS
+
+    assert MCP_PREFETCH_TOTAL_CHARS == 6000
 
 
 def test_agent_instruction_uses_prefetched_skill_packet(tmp_path):

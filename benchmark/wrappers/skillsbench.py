@@ -174,7 +174,7 @@ def _mcp_graph_nudge(tool: str, names: str, snippet: str) -> str:
     )
 
 
-MCP_PREFETCH_TOTAL_CHARS = 3000
+MCP_PREFETCH_TOTAL_CHARS = 6000
 MCP_PREFETCH_MIN_PER_SKILL = 512
 
 
@@ -218,11 +218,13 @@ def _prefetch_skill_packet(
     binary: str | None = None,
     total_chars: int | None = None,
 ) -> str:
-    """Render a compact task-conditioned packet through the local MCP server.
+    """Render a task-conditioned skill packet through the local MCP server.
 
-    Runs on the host (the same ontomcp binary later injected into the task
-    container) so the ACP-MCP agent receives the relevant compiled skill
-    context up-front instead of spending turns discovering it.
+    Uses ``skill_query(scope="all", query=task_instruction)`` per task skill
+    with the calibrated total character budget split across skills. Runs on
+    the host (the same ontomcp binary later injected into the task container)
+    so the ACP-MCP agent receives relevant compiled nodes/sections up-front
+    instead of spending turns discovering them.
     """
     skill_ids = list(task.get("mcp_skill_ids") or task.get("skill_ids") or [])
     if not skill_ids or not ontology_root:
@@ -247,9 +249,10 @@ def _prefetch_skill_packet(
     try:
         client = OntoMcpClient(str(binary_path), Path(ontology_root))
         for skill_id, budget in zip(skill_ids, budgets):
-            contexts.append(client.tool("skill", {
-                "q": skill_id,
-                "task": task.get("instruction", ""),
+            contexts.append(client.tool("skill_query", {
+                "skill_id": skill_id,
+                "query": task.get("instruction", ""),
+                "scope": "all",
                 "budget": budget,
             }))
     except Exception as exc:
