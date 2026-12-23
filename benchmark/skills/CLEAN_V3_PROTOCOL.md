@@ -198,3 +198,23 @@ The candidate, arms, timeout policy, normative guard, outcomes and decision
 rule are unchanged. The preflight directory remains separate and is excluded
 from the full-run denominator; the full 34-task run starts fresh under the
 frozen settings.
+
+## Amendment 2026-12-22 (2) — durable evidence paths after host restart, before any counted attempt of the restarted run
+
+The first launched v3 attempt was terminated by a host/server restart
+(background command exit 143 / SIGTERM) and `/tmp/opencode` was wiped,
+including the preflight artifacts and any partial full-run output. No output
+from that interrupted attempt was inspected, recovered or analysed; it is
+treated as a discarded, non-counted infrastructure abort. The pre-registered
+candidate, frozen task suite, arms, timeout policy, operational guard,
+outcomes and decision rule are unchanged.
+
+To prevent a repeat loss, the restarted attempt writes its preflight and
+full-run outputs and logs directly under the durable evidence archive
+`bench-artifacts/clean-v3-evidence-2026-12-23/` (not `/tmp`), with the mirror
+of the frozen task tree at `/tmp/opencode/skillsbench-clean-v3` and its
+timeout table saved in the durable archive. The preflight is re-run in a
+fresh durable directory with the same settings and acceptance checks; the
+full 34-task run then starts in its own fresh durable output directory. The
+wall-time cap remains 12 hours. Any partial state from the interrupted run is
+ignored; no resume from it is permitted.
