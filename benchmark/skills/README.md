@@ -119,10 +119,24 @@ unrecovered (`skill` compact+task 525/528, live default 521/528, graph limit
 guard in the MCP arm (4/34 timeouts) and is non-confirmatory/unpublishable;
 exploratory pass 22/34 vs traditional 24/34 (diff -0.059, 95 % CI [-0.235,
 +0.088]) and MCP token/turn ratios 1.272/1.218 fail all improvement
-conditions. Raw artifacts:
+conditions. The pre-registered clean-suite v3 run
+([`CLEAN_V3_RESULTS.md`](CLEAN_V3_RESULTS.md), raw results in
+`benchmark/results/task-eval-2026-clean-v3/`) tested a prefetched
+task-conditioned `skill_query` packet. Its operational guard passed (baseline
+3/34 = 8.8 %, traditional 2/34 = 5.9 %, MCP 3/34 = 8.8 %): passes were
+baseline 17/34, traditional 27/34, MCP 23/34; MCP vs traditional paired
+difference **-0.118** (95 % CI [-0.265, +0.029], McNemar p = 0.289), so
+superiority is not demonstrated and non-inferiority fails (lower bound
+< -0.10). Token sum ratio 0.863, median paired ratio 0.835 and turns ratio
+0.954 on 30 shared valid tasks meet the efficiency conditions, but the
+improvement rule fails because pass non-inferiority failed; no MCP
+improvement claim is made. The report discloses one verifier crash in the
+traditional arm and that actual `tools.onto.*` calls occurred in 2/34 MCP
+tasks (the prefetched packet supplied the primary context). Raw artifacts:
 `benchmark/results/oracle-triage-2026-12-17/`,
-`benchmark/results/task-eval-2026-clean/` and
-`benchmark/results/task-eval-2026-clean-rerun/`.
+`benchmark/results/task-eval-2026-clean/`,
+`benchmark/results/task-eval-2026-clean-rerun/` and
+`benchmark/results/task-eval-2026-clean-v3/`.
 
 ## Reproduce
 

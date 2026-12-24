@@ -1,0 +1,245 @@
+{
+  "base_commit": "e3e20fc7ef43328e6ab6116651d6eefa95ca3aac",
+  "task_count": 34,
+  "formula": "max(1800, min(5400, 2 * manifest))",
+  "rows": [
+    {
+      "task_id": "adaptive-cruise-control",
+      "manifest_agent_timeout_sec": 1800.0,
+      "run_timeout_sec": 3600,
+      "source_task_toml_sha256": "d57749ff1a7afc82614725529dd8e794ba9c572f7933828fa562486f80c496b8",
+      "mirror_task_toml_sha256": "ac9424c8d4f78d7eff23978a85ff5fd2846c6557cc7e35f1e1da27e76956ce9c"
+    },
+    {
+      "task_id": "bike-rebalance",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "749e14941cfd0b848724e5a84c38136aa5f951aaccc22dc78db49b9471ea1bc8",
+      "mirror_task_toml_sha256": "20626f1d0777a3d5d7a4585025662ecbfd034dddf09d10a1bc2579c204b8864d"
+    },
+    {
+      "task_id": "civ6-adjacency-optimizer",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "a82891a559b8c99a2bafae3aa170bc140d4c2ae062ab3ca35cc53c897af7792e",
+      "mirror_task_toml_sha256": "ceca77220e87b3a20d7db11b5512e52cd628f1ac8241c89b86d9f5c06180907d"
+    },
+    {
+      "task_id": "dapt-intrusion-detection",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "d449e8bc08b7d8d6a337078c726089ec7d34378d0cc3e645957deb835d59dacb",
+      "mirror_task_toml_sha256": "9027abd17a4f866becd29c7cddf73d899dd1bd1dccbf25a04287132c77aef8ab"
+    },
+    {
+      "task_id": "data-to-d3",
+      "manifest_agent_timeout_sec": 1800.0,
+      "run_timeout_sec": 3600,
+      "source_task_toml_sha256": "93402114d75ef0e76c467bdf0800be4eb5e777b474503dd684dd8e1fb48f8c47",
+      "mirror_task_toml_sha256": "6d8d333d34899a354d42cdf230991e5beb0e4c101e0047ee64793de6d3ed2cf5"
+    },
+    {
+      "task_id": "dialogue-parser",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "065973064f32caefe8b02506480444db35d6820ef3edb37185ca99d461fd953d",
+      "mirror_task_toml_sha256": "651e218f630324389f94a18def773bbe938dd244e176352eda9d0d53959694bf"
+    },
+    {
+      "task_id": "earthquake-plate-calculation",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "bae3296e3241eea05de76dc067f066167be952c04849a5de0b4bae6837a91a75",
+      "mirror_task_toml_sha256": "b3da84a7544cf9de281d365fea912c61635616b65196d6bab93692df823374c9"
+    },
+    {
+      "task_id": "econ-detrending-correlation",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "4ae4c175baf84783b6878b10fc5957273f6074e57dedbe21ff33f6b24448cd45",
+      "mirror_task_toml_sha256": "40c443e972b00426dbeee61ce4ceacafdfc4957443d4b0b2b652d2ffb5979809"
+    },
+    {
+      "task_id": "energy-unit-commitment",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "47bfff083f9bceb082e54552a20a1e0bf65b3eccef19fc3867526a72d2dd4bb4",
+      "mirror_task_toml_sha256": "d0577b5922a8f326fa45def865a32a8a34efe90306d756473b80f17d5241fe76"
+    },
+    {
+      "task_id": "enterprise-information-search",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "eb6e910e304829b9a56c88cc79155122970a59a69efc88b7705ddde038ee9452",
+      "mirror_task_toml_sha256": "3bc3163a05ddf222584a22e1941172300ff57b3159e4b9eae4f772cd0535f1ae"
+    },
+    {
+      "task_id": "exceltable-in-ppt",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "c2bd3bb9e7e957690207e5873348214c062d6b5b91906e7927662d960c34275b",
+      "mirror_task_toml_sha256": "e80006d75b7efe3e450682267f48363a406e2200c0afb01aaa62eedde25b2b05"
+    },
+    {
+      "task_id": "exoplanet-detection-period",
+      "manifest_agent_timeout_sec": 3600.0,
+      "run_timeout_sec": 5400,
+      "source_task_toml_sha256": "5e34b81a0f7f07036109c37a4163b48fd9b3536e05aa48e7660a10f95c734be1",
+      "mirror_task_toml_sha256": "1b0e9358860541d893cd90a2f5c1b9b89faa239d69b297bcd5e9f266b9ebb3c1"
+    },
+    {
+      "task_id": "glm-lake-mendota",
+      "manifest_agent_timeout_sec": 1800.0,
+      "run_timeout_sec": 3600,
+      "source_task_toml_sha256": "329718e3ac23bd01620ddea89040caf7f7d9d560519dab101ef4b5fb4c856802",
+      "mirror_task_toml_sha256": "4659ed71b3c92cfc5df617b2504fd8140eb31e21147422f9a03c0a0687eec112"
+    },
+    {
+      "task_id": "hvac-control",
+      "manifest_agent_timeout_sec": 1800.0,
+      "run_timeout_sec": 3600,
+      "source_task_toml_sha256": "42f2e3036b5f5d1425d027fc34f48579967811ef757c907e11e33aaf33fbae06",
+      "mirror_task_toml_sha256": "f7cae4bad22f4c9b74dc8f4e2c76470815a1ac1b6635ca6fb5b4be7ccc949a62"
+    },
+    {
+      "task_id": "jax-computing-basics",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "7df22c349052f11b45396dce39c8aecf82b762d594b7a1d8cf4e041d511bdbda",
+      "mirror_task_toml_sha256": "e982e67adf1c2e15c3e32bf6cf1709328c14d872850d8c7171a73720d2116e45"
+    },
+    {
+      "task_id": "lab-unit-harmonization",
+      "manifest_agent_timeout_sec": 1800.0,
+      "run_timeout_sec": 3600,
+      "source_task_toml_sha256": "19e655c13c116d296cec9ae4c527c15dbfbb68f60e305a0c393b519279b448ed",
+      "mirror_task_toml_sha256": "24e0970d976f82c4208ca4d873c3984598545a99bd3412ab75e362e0c58be430"
+    },
+    {
+      "task_id": "lake-warming-attribution",
+      "manifest_agent_timeout_sec": 300.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "148e8c38021c95019c7f339265d76d6d0c76871bf2bb1d631bafd52ec53f4a9d",
+      "mirror_task_toml_sha256": "808d624cb3b1cda7d37f8a0cc7dbae6e155113783e67b28a20f66c8b11e41b5d"
+    },
+    {
+      "task_id": "manufacturing-codebook-normalization",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "00c267b4128390de09bbed7c3280868b07f7292d0840dcdcb12960eff2769675",
+      "mirror_task_toml_sha256": "743ace19e7b3bd3701edb25ff01a22c219ca8b602747af868289910ea5deb923"
+    },
+    {
+      "task_id": "manufacturing-fjsp-optimization",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "08ca4c46703567bb29ae934ed3b762143a3bab11443d62c576af5cf87bc035fa",
+      "mirror_task_toml_sha256": "4a3cc98a43838aef215309fb8d6f8a8fd4d2690e9148b03d902b7bd6ddaa6c4f"
+    },
+    {
+      "task_id": "mars-clouds-clustering",
+      "manifest_agent_timeout_sec": 3600.0,
+      "run_timeout_sec": 5400,
+      "source_task_toml_sha256": "87124aadb78e2d9c49a22294dc8c4e7418e1f9bc924386d16c2f24539b84ef1f",
+      "mirror_task_toml_sha256": "f5c57b27f3af8314886467cf35a94e05dc7e24f4269a0b2e3039f8f5e24d8288"
+    },
+    {
+      "task_id": "offer-letter-generator",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "4980fbbc5ce93eaa548f4ad30ecada00782e846a7cad2c0d8bf0b50757c9b6df",
+      "mirror_task_toml_sha256": "6570623d45a197d79613501525b1f967522009b143354bd1cd86778adca788de"
+    },
+    {
+      "task_id": "paratransit-routing",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "8864faa7d9aa0b50a511b6521b95581b0e80209d257f90b84260b056301e33b2",
+      "mirror_task_toml_sha256": "002971d74810b7b30ea87db0e6445a863e700cdb6b0883bbd72393d2b20c1d41"
+    },
+    {
+      "task_id": "pdf-excel-diff",
+      "manifest_agent_timeout_sec": 3600.0,
+      "run_timeout_sec": 5400,
+      "source_task_toml_sha256": "bd62e8f1c0d270ac3cd7ea9fd8775fb3b012f02ebafa58b1fef5c309f9a6bc65",
+      "mirror_task_toml_sha256": "2c48f13729335cd014669431f93bb7613014fc5cebf191a08b21bd7643715b16"
+    },
+    {
+      "task_id": "pptx-reference-formatting",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "d4b2fc5ca07b874b2e003fe893c6c25b7b8d2c2dd7bcd5d5aea4fba13dde82a4",
+      "mirror_task_toml_sha256": "dd9278607653d7c4b699b0f3a3d9b037c617878984d9341f9c31eaf24cd683ec"
+    },
+    {
+      "task_id": "protein-expression-analysis",
+      "manifest_agent_timeout_sec": 1800.0,
+      "run_timeout_sec": 3600,
+      "source_task_toml_sha256": "d1a573ee7b90cf8c0adf33e793443b5dea960039989358691f61740cc2f5f2da",
+      "mirror_task_toml_sha256": "2e8cab3ff7b229791ea2786448f052f2d1c3f22ee98e4890599b8d196af488fd"
+    },
+    {
+      "task_id": "python-scala-translation",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "dead84e1987c24b59fc165a61ec3a8e87b911cb39a501050657934567e90cfff",
+      "mirror_task_toml_sha256": "14f0c525ecc6edd8cbbb8b76ac66e9a6539eef241e1515fe25a785be29fd8361"
+    },
+    {
+      "task_id": "radar-vital-signs",
+      "manifest_agent_timeout_sec": 1200.0,
+      "run_timeout_sec": 2400,
+      "source_task_toml_sha256": "a5a235e1cc61ba97f47cf404b616a7fe51a370f19937b59bb548478978541e76",
+      "mirror_task_toml_sha256": "dd87b778adfa7f7ce6f4521ebfecd6e3c6866b5dd295adfa83451f4b5ca1a355"
+    },
+    {
+      "task_id": "sec-financial-report",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "7074d592f826492c6ec28c907365d33c8ec8ff69798ec57e160a805d92cd1ce3",
+      "mirror_task_toml_sha256": "7171af4213339d5dc4e97fdc4ca2501ea5538ea64cf97a981bde03209ecd1af4"
+    },
+    {
+      "task_id": "software-dependency-audit",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "27ddd3667267c665f3743c9e69398b552bb433c07db3ad05dbb304022f6901f2",
+      "mirror_task_toml_sha256": "31007a47c41cc5327f86c250601d0256e66862b6e95aebb6b060c2875c442a67"
+    },
+    {
+      "task_id": "spring-boot-jakarta-migration",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "7cd0c0478117c3bf45342c34c451dabafe5e25c8680276a701e0c4b6a0db3dc1",
+      "mirror_task_toml_sha256": "87373651d502291279cca7bcf228150437f63e4c67d8ae30bc7891c00ea6dd44"
+    },
+    {
+      "task_id": "taxonomy-tree-merge",
+      "manifest_agent_timeout_sec": 3600.0,
+      "run_timeout_sec": 5400,
+      "source_task_toml_sha256": "d6752e941b7b5849ef31433ad4c9d6da40ea4ddfb264cf6100e3f11a3a76f78c",
+      "mirror_task_toml_sha256": "96a2e1119edc00231120342153725e68cfaf61feed3dd8bcf027f74b8ed74784"
+    },
+    {
+      "task_id": "travel-planning",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "9f9dc61bd9eb298107df844dada3978ef4253c3e80e4bdc862760b9332ef9cab",
+      "mirror_task_toml_sha256": "578278fb123e5dc30e2f88e79a46e8f4b1b37cee560e50728d899af4c6f96680"
+    },
+    {
+      "task_id": "virtualhome-agent-planning",
+      "manifest_agent_timeout_sec": 600.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "430aaa1124adb7afeb91759a321773229ec7f8733ac206096d916366ade13769",
+      "mirror_task_toml_sha256": "45eda124fcf597db6473b13293c12948117c870afa0d5c6a0d80eadba8dc987d"
+    },
+    {
+      "task_id": "weighted-gdp-calc",
+      "manifest_agent_timeout_sec": 900.0,
+      "run_timeout_sec": 1800,
+      "source_task_toml_sha256": "39e2ad7f8e7d20fdcc0013543acd252d28bb6a20a8120ec085a7281fca8f1e35",
+      "mirror_task_toml_sha256": "9b3ebc26df637dcf46c8fbc9895aacd507be9815d2db771356689769ee713889"
+    }
+  ]
+}

@@ -143,3 +143,19 @@ publishable as a pass-rate comparison. Exploratorily, passes were baseline
 was -0.059 (95 % CI [-0.235, +0.088], McNemar p=0.727) with token sum ratio
 1.272 and turns ratio 1.218, failing non-inferiority and all improvement
 conditions; no MCP claim is made.
+
+A pre-registered clean-suite v3 run (`CLEAN_V3_RESULTS.md`, raw artifacts in
+`benchmark/results/task-eval-2026-clean-v3/`) tested a prefetched
+task-conditioned `skill_query` packet. The operational guard passed (baseline
+3/34 = 8.8 %, traditional 2/34 = 5.9 %, MCP 3/34 = 8.8 %). Passes were
+baseline 17/34, traditional 27/34 and MCP 23/34; MCP vs traditional paired
+difference **−0.118** (95 % CI [−0.265, +0.029], McNemar p = 0.289):
+superiority is not demonstrated and non-inferiority fails (CI lower bound
+< −0.10). Token sum ratio **0.863**, median paired ratio **0.835** and turns
+ratio **0.954** on 30 shared valid tasks meet the efficiency conditions, but
+the improvement rule also requires pass non-inferiority, so **no MCP
+improvement claim is made**. The report discloses one verifier crash in the
+traditional arm and that actual `tools.onto.*` calls occurred in only 2/34
+MCP tasks (the prefetched packet supplied the primary context). Limits remain:
+reused tasks (not an independent holdout), one attempt per task/arm, wide CIs,
+internal endpoint with missing dollar cost.

@@ -244,6 +244,17 @@ import Footer from '../../components/landing/Footer.astro';
             <code>benchmark/skills/CLEAN_V2_RESULTS.md</code> 与 <code>benchmark/skills/PROBE_SUITE_V2.md</code>。
           </p>
           <p class="body-copy">
+            <strong>预取候选后续（clean v3，34 个任务）。</strong>预注册 v3 运行通过了运营失败守卫
+            （基线 3/34 = 8.8%、传统 2/34 = 5.9%、MCP 3/34 = 8.8%）。通过数为基线 17/34、
+            传统 27/34、MCP 23/34；MCP 对传统配对差 <strong>−0.118</strong>
+            （95% CI [−0.265, +0.029]，McNemar p = 0.289），未证明优效，且非劣性失败
+            （CI 下界 &lt; −0.10）。30 个共同有效任务上的 token 总和比 <strong>0.863</strong>、
+            中位配对比 <strong>0.835</strong>、轮数比 <strong>0.954</strong> 满足效率条件，但改进规则
+            还要求通过率非劣性，因此不作 MCP 改进声明。报告披露传统臂一次校验器崩溃；
+            实际 <code>tools.onto.*</code> 调用仅出现在 2/34 个 MCP 任务中（主要上下文由预取
+            技能包提供）。详情见 <code>benchmark/skills/CLEAN_V3_RESULTS.md</code>。
+          </p>
+          <p class="body-copy">
             工具并非一律更小：393 个技能中 334 个（85 %）更小或持平，59 个短技能反而变大，因为结构化字段的成本
             高于短原文。逐技能数据和方法见
             <a href="https://github.com/mareasw/ontoskills/tree/main/benchmark/skills" target="_blank" rel="noopener">benchmark/skills</a>。

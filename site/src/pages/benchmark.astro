@@ -274,6 +274,21 @@ import Footer from '../components/landing/Footer.astro';
             <code>benchmark/skills/PROBE_SUITE_V2.md</code>.
           </p>
           <p class="body-copy">
+            <strong>Prefetched-candidate follow-up (clean v3, 34 tasks).</strong> The
+            pre-registered v3 run passed its operational-failure guard (baseline 3/34 =
+            8.8 %, traditional 2/34 = 5.9 %, MCP 3/34 = 8.8 %). Passes were baseline
+            17/34, traditional 27/34 and MCP 23/34; MCP vs traditional paired difference
+            <strong>−0.118</strong> (95 % CI [−0.265, +0.029], McNemar p = 0.289), so
+            superiority is not demonstrated and non-inferiority fails (CI lower bound
+            &lt; −0.10). Token sum ratio <strong>0.863</strong>, median paired ratio
+            <strong>0.835</strong> and turns ratio <strong>0.954</strong> on 30 shared valid
+            tasks meet the efficiency conditions, but the improvement rule also requires
+            pass non-inferiority, so no MCP improvement claim is made. One verifier crash in
+            the traditional arm is disclosed; actual <code>tools.onto.*</code> calls occurred
+            in 2/34 MCP tasks (the prefetched packet supplied the primary context).
+            Details: <code>benchmark/skills/CLEAN_V3_RESULTS.md</code>.
+          </p>
+          <p class="body-copy">
             The tool is not uniformly smaller: 334 of 393 skills (85 %) are smaller or equal, while
             59 short skills expand because structured fields cost more than the short source did.
             Per-skill rows and the method are in
