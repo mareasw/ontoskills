@@ -1,0 +1,91 @@
+{
+  "baseline+nohints": {
+    "tasks": 30,
+    "present": 30,
+    "passed": 17,
+    "pass_rate": 0.5666666666666667,
+    "wilson_low": 0.3919700954540873,
+    "wilson_high": 0.7262276256938489,
+    "mean_reward": 0.64827,
+    "build_failures": 0,
+    "agent_timeouts": 0,
+    "provider_422": 0,
+    "failure_categories": {
+      "none": 30
+    },
+    "missing_usage": 0,
+    "missing_cost": 30,
+    "valid_usage_tasks": 30,
+    "total_tokens": 18903112,
+    "mean_tokens": 630103.7333333333,
+    "median_tokens": 350339,
+    "mean_turns": 17.7,
+    "mean_latency_ms": 322202.95
+  },
+  "acp+hints": {
+    "tasks": 30,
+    "present": 30,
+    "passed": 26,
+    "pass_rate": 0.8666666666666667,
+    "wilson_low": 0.7031831605558306,
+    "wilson_high": 0.9469043057578189,
+    "mean_reward": 0.8666666666666667,
+    "build_failures": 0,
+    "agent_timeouts": 0,
+    "provider_422": 0,
+    "failure_categories": {
+      "none": 30
+    },
+    "missing_usage": 0,
+    "missing_cost": 30,
+    "valid_usage_tasks": 30,
+    "total_tokens": 21009087,
+    "mean_tokens": 700302.9,
+    "median_tokens": 290605,
+    "mean_turns": 16.666666666666668,
+    "mean_latency_ms": 320248.01333333337
+  },
+  "acp-mcp+hints": {
+    "tasks": 30,
+    "present": 30,
+    "passed": 23,
+    "pass_rate": 0.7666666666666667,
+    "wilson_low": 0.5907132766967574,
+    "wilson_high": 0.8820776078949878,
+    "mean_reward": 0.7666666666666667,
+    "build_failures": 0,
+    "agent_timeouts": 0,
+    "provider_422": 0,
+    "failure_categories": {
+      "none": 30
+    },
+    "missing_usage": 0,
+    "missing_cost": 30,
+    "valid_usage_tasks": 30,
+    "total_tokens": 18133848,
+    "mean_tokens": 604461.6,
+    "median_tokens": 208498,
+    "mean_turns": 15.9,
+    "mean_latency_ms": 280415.15
+  },
+  "paired": {
+    "shared_tasks": 30,
+    "ref_passed": 26,
+    "cand_passed": 23,
+    "pass_diff": -0.09999999999999998,
+    "pass_ci_low": -0.2666666666666667,
+    "pass_ci_high": 0.06666666666666665,
+    "ref_only": 5,
+    "cand_only": 2,
+    "mcnemar_p": 0.453125,
+    "valid_token_tasks": 30,
+    "ref_tokens": 21009087,
+    "cand_tokens": 18133848,
+    "token_sum_ratio": 0.8631430770884998,
+    "token_median_ratio": 0.8348846339892106,
+    "cand_fewer_token_tasks": 18,
+    "ref_turns": 500,
+    "cand_turns": 477,
+    "turns_ratio": 0.954
+  }
+}

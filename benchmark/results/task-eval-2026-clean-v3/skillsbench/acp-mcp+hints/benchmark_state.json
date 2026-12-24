@@ -1,0 +1,1420 @@
+{
+  "run_id": "24f5e9df",
+  "mode": "acp-mcp",
+  "skill_hints": true,
+  "engine": "opencode",
+  "model": "cascade/default",
+  "tasks": {
+    "adaptive-cruise-control": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "adaptive-cruise-control",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 31,
+            "read": 2,
+            "write": 4,
+            "edit": 6
+          },
+          "duration_sec": 679.0810205349999,
+          "metrics": {
+            "input_tokens": 50886,
+            "output_tokens": 29737,
+            "reasoning_tokens": 38808,
+            "cache_read_tokens": 2154752,
+            "cache_write_tokens": 0,
+            "total_tokens": 2274183,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 43,
+            "turns": 38,
+            "latency_ms": 637461.9,
+            "total_latency_ms": 679081.0
+          },
+          "mcp_prefetch_chars": 14437,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "bike-rebalance": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "bike-rebalance",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 16,
+            "read": 2,
+            "write": 2
+          },
+          "duration_sec": 1823.163840779,
+          "metrics": {
+            "input_tokens": 82049,
+            "output_tokens": 10048,
+            "reasoning_tokens": 11627,
+            "cache_read_tokens": 862976,
+            "cache_write_tokens": 0,
+            "total_tokens": 966700,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 20,
+            "turns": 20,
+            "latency_ms": 1564108.2,
+            "total_latency_ms": 1823163.8
+          },
+          "mcp_prefetch_chars": 17743,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "dapt-intrusion-detection": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "dapt-intrusion-detection",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "read": 1,
+            "shell": 4
+          },
+          "duration_sec": 115.7095845419999,
+          "metrics": {
+            "input_tokens": 7549,
+            "output_tokens": 2144,
+            "reasoning_tokens": 206,
+            "cache_read_tokens": 42496,
+            "cache_write_tokens": 0,
+            "total_tokens": 52395,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 5,
+            "turns": 5,
+            "latency_ms": 67508.7,
+            "total_latency_ms": 115709.6
+          },
+          "mcp_prefetch_chars": 9659,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "data-to-d3": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "data-to-d3",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 22,
+            "write": 3,
+            "read": 1
+          },
+          "duration_sec": 669.8818615689997,
+          "metrics": {
+            "input_tokens": 174055,
+            "output_tokens": 30722,
+            "reasoning_tokens": 57714,
+            "cache_read_tokens": 999552,
+            "cache_write_tokens": 0,
+            "total_tokens": 1262043,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 26,
+            "turns": 26,
+            "latency_ms": 600731.7,
+            "total_latency_ms": 669881.9
+          },
+          "mcp_prefetch_chars": 9309,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "civ6-adjacency-optimizer": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "civ6-adjacency-optimizer",
+          "reward": 0.0,
+          "rewards": null,
+          "error": "Agent timed out after 1800s: Command timed out after 1800 seconds",
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "agent_timeout",
+          "agent_timeout": true,
+          "n_tool_calls": 0,
+          "tool_calls": {},
+          "duration_sec": 1818.2190304589994,
+          "metrics": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "total_tokens": 0,
+            "usage_missing": true,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 0,
+            "turns": 0,
+            "latency_ms": 1800010.9,
+            "total_latency_ms": 1818219.0
+          },
+          "mcp_prefetch_chars": 11452,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "dialogue-parser": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "dialogue-parser",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 5,
+            "write": 1,
+            "edit": 1
+          },
+          "duration_sec": 107.61100658299983,
+          "metrics": {
+            "input_tokens": 21591,
+            "output_tokens": 3263,
+            "reasoning_tokens": 1530,
+            "cache_read_tokens": 108800,
+            "cache_write_tokens": 0,
+            "total_tokens": 135184,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 7,
+            "turns": 8,
+            "latency_ms": 83546.9,
+            "total_latency_ms": 107611.0
+          },
+          "mcp_prefetch_chars": 5564,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "earthquake-plate-calculation": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "earthquake-plate-calculation",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 8
+          },
+          "duration_sec": 84.73894718799966,
+          "metrics": {
+            "input_tokens": 25234,
+            "output_tokens": 2440,
+            "reasoning_tokens": 1536,
+            "cache_read_tokens": 154624,
+            "cache_write_tokens": 0,
+            "total_tokens": 183834,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 8,
+            "turns": 9,
+            "latency_ms": 52548.5,
+            "total_latency_ms": 84738.9
+          },
+          "mcp_prefetch_chars": 8402,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "econ-detrending-correlation": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "econ-detrending-correlation",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 5
+          },
+          "duration_sec": 58.09147279499848,
+          "metrics": {
+            "input_tokens": 25306,
+            "output_tokens": 1494,
+            "reasoning_tokens": 226,
+            "cache_read_tokens": 38272,
+            "cache_write_tokens": 0,
+            "total_tokens": 65298,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 5,
+            "turns": 6,
+            "latency_ms": 28369.3,
+            "total_latency_ms": 58091.5
+          },
+          "mcp_prefetch_chars": 5413,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "enterprise-information-search": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "enterprise-information-search",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 38
+          },
+          "duration_sec": 279.5727758009998,
+          "metrics": {
+            "input_tokens": 97724,
+            "output_tokens": 6402,
+            "reasoning_tokens": 16335,
+            "cache_read_tokens": 1460608,
+            "cache_write_tokens": 0,
+            "total_tokens": 1581069,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 38,
+            "turns": 39,
+            "latency_ms": 245477.4,
+            "total_latency_ms": 279572.8
+          },
+          "mcp_prefetch_chars": 11314,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "exceltable-in-ppt": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "exceltable-in-ppt",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 11
+          },
+          "duration_sec": 96.94290065099995,
+          "metrics": {
+            "input_tokens": 14302,
+            "output_tokens": 2350,
+            "reasoning_tokens": 1604,
+            "cache_read_tokens": 110592,
+            "cache_write_tokens": 0,
+            "total_tokens": 128848,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 11,
+            "turns": 9,
+            "latency_ms": 47225.9,
+            "total_latency_ms": 96942.9
+          },
+          "mcp_prefetch_chars": 13069,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "exoplanet-detection-period": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "exoplanet-detection-period",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 14
+          },
+          "duration_sec": 526.105443527,
+          "metrics": {
+            "input_tokens": 25700,
+            "output_tokens": 6819,
+            "reasoning_tokens": 6582,
+            "cache_read_tokens": 230144,
+            "cache_write_tokens": 0,
+            "total_tokens": 269245,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 14,
+            "turns": 15,
+            "latency_ms": 381601.1,
+            "total_latency_ms": 526105.4
+          },
+          "mcp_prefetch_chars": 17828,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "energy-unit-commitment": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "energy-unit-commitment",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 12,
+            "write": 2
+          },
+          "duration_sec": 838.5524908200001,
+          "metrics": {
+            "input_tokens": 49679,
+            "output_tokens": 11258,
+            "reasoning_tokens": 19625,
+            "cache_read_tokens": 480768,
+            "cache_write_tokens": 0,
+            "total_tokens": 561330,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 14,
+            "turns": 16,
+            "latency_ms": 746235.4,
+            "total_latency_ms": 838552.5
+          },
+          "mcp_prefetch_chars": 17366,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "hvac-control": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "hvac-control",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 5,
+            "read": 3,
+            "write": 1,
+            "edit": 2
+          },
+          "duration_sec": 149.60810742800004,
+          "metrics": {
+            "input_tokens": 14877,
+            "output_tokens": 4253,
+            "reasoning_tokens": 7608,
+            "cache_read_tokens": 181760,
+            "cache_write_tokens": 0,
+            "total_tokens": 208498,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 11,
+            "turns": 11,
+            "latency_ms": 120062.3,
+            "total_latency_ms": 149608.1
+          },
+          "mcp_prefetch_chars": 13527,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "jax-computing-basics": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "jax-computing-basics",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "read": 5,
+            "shell": 5
+          },
+          "duration_sec": 74.5351541959999,
+          "metrics": {
+            "input_tokens": 12517,
+            "output_tokens": 1911,
+            "reasoning_tokens": 565,
+            "cache_read_tokens": 61184,
+            "cache_write_tokens": 0,
+            "total_tokens": 76177,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 10,
+            "turns": 8,
+            "latency_ms": 37691.0,
+            "total_latency_ms": 74535.2
+          },
+          "mcp_prefetch_chars": 5362,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "glm-lake-mendota": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "glm-lake-mendota",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 12
+          },
+          "duration_sec": 465.98944575500036,
+          "metrics": {
+            "input_tokens": 15717,
+            "output_tokens": 2702,
+            "reasoning_tokens": 1189,
+            "cache_read_tokens": 161536,
+            "cache_write_tokens": 0,
+            "total_tokens": 181144,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 12,
+            "turns": 13,
+            "latency_ms": 423417.1,
+            "total_latency_ms": 465989.4
+          },
+          "mcp_prefetch_chars": 10342,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "lake-warming-attribution": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "lake-warming-attribution",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 5
+          },
+          "duration_sec": 58.666062538999995,
+          "metrics": {
+            "input_tokens": 11080,
+            "output_tokens": 1487,
+            "reasoning_tokens": 457,
+            "cache_read_tokens": 48128,
+            "cache_write_tokens": 0,
+            "total_tokens": 61152,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 5,
+            "turns": 6,
+            "latency_ms": 27619.9,
+            "total_latency_ms": 58666.1
+          },
+          "mcp_prefetch_chars": 10333,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "lab-unit-harmonization": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "lab-unit-harmonization",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 20,
+            "execute": 3,
+            "read": 1,
+            "write": 1,
+            "edit": 1
+          },
+          "duration_sec": 394.26418227500017,
+          "metrics": {
+            "input_tokens": 91202,
+            "output_tokens": 9701,
+            "reasoning_tokens": 45443,
+            "cache_read_tokens": 1216768,
+            "cache_write_tokens": 0,
+            "total_tokens": 1363114,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 26,
+            "turns": 24,
+            "latency_ms": 362730.4,
+            "total_latency_ms": 394264.2
+          },
+          "mcp_prefetch_chars": 9841,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "manufacturing-fjsp-optimization": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "manufacturing-fjsp-optimization",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 14,
+            "execute": 3
+          },
+          "duration_sec": 178.88051352599996,
+          "metrics": {
+            "input_tokens": 15029,
+            "output_tokens": 5734,
+            "reasoning_tokens": 14944,
+            "cache_read_tokens": 349184,
+            "cache_write_tokens": 0,
+            "total_tokens": 384891,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 17,
+            "turns": 17,
+            "latency_ms": 150772.9,
+            "total_latency_ms": 178880.5
+          },
+          "mcp_prefetch_chars": 4765,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "manufacturing-codebook-normalization": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "manufacturing-codebook-normalization",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 44
+          },
+          "duration_sec": 570.1411742369992,
+          "metrics": {
+            "input_tokens": 101880,
+            "output_tokens": 17492,
+            "reasoning_tokens": 30773,
+            "cache_read_tokens": 3056384,
+            "cache_write_tokens": 0,
+            "total_tokens": 3206529,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 44,
+            "turns": 45,
+            "latency_ms": 536881.7,
+            "total_latency_ms": 570141.2
+          },
+          "mcp_prefetch_chars": 4745,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "mars-clouds-clustering": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "mars-clouds-clustering",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 5,
+            "write": 1
+          },
+          "duration_sec": 153.65120455899978,
+          "metrics": {
+            "input_tokens": 25453,
+            "output_tokens": 1991,
+            "reasoning_tokens": 1468,
+            "cache_read_tokens": 70144,
+            "cache_write_tokens": 0,
+            "total_tokens": 99056,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 6,
+            "turns": 6,
+            "latency_ms": 124955.4,
+            "total_latency_ms": 153651.2
+          },
+          "mcp_prefetch_chars": 8695,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "offer-letter-generator": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "offer-letter-generator",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 9
+          },
+          "duration_sec": 67.87010744199961,
+          "metrics": {
+            "input_tokens": 10284,
+            "output_tokens": 1778,
+            "reasoning_tokens": 791,
+            "cache_read_tokens": 84992,
+            "cache_write_tokens": 0,
+            "total_tokens": 97845,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 9,
+            "turns": 10,
+            "latency_ms": 37022.0,
+            "total_latency_ms": 67870.1
+          },
+          "mcp_prefetch_chars": 8608,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "pdf-excel-diff": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "pdf-excel-diff",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 7
+          },
+          "duration_sec": 278.4986121410002,
+          "metrics": {
+            "input_tokens": 13676,
+            "output_tokens": 1711,
+            "reasoning_tokens": 820,
+            "cache_read_tokens": 62208,
+            "cache_write_tokens": 0,
+            "total_tokens": 78415,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 7,
+            "turns": 7,
+            "latency_ms": 234062.1,
+            "total_latency_ms": 278498.6
+          },
+          "mcp_prefetch_chars": 12073,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "pptx-reference-formatting": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "pptx-reference-formatting",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 24
+          },
+          "duration_sec": 206.5240492490002,
+          "metrics": {
+            "input_tokens": 110383,
+            "output_tokens": 7166,
+            "reasoning_tokens": 11591,
+            "cache_read_tokens": 621952,
+            "cache_write_tokens": 0,
+            "total_tokens": 751092,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 24,
+            "turns": 25,
+            "latency_ms": 170756.8,
+            "total_latency_ms": 206524.0
+          },
+          "mcp_prefetch_chars": 9882,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "protein-expression-analysis": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "protein-expression-analysis",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 14
+          },
+          "duration_sec": 142.55218035399957,
+          "metrics": {
+            "input_tokens": 50392,
+            "output_tokens": 3780,
+            "reasoning_tokens": 5068,
+            "cache_read_tokens": 310272,
+            "cache_write_tokens": 0,
+            "total_tokens": 369512,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 14,
+            "turns": 11,
+            "latency_ms": 101457.2,
+            "total_latency_ms": 142552.2
+          },
+          "mcp_prefetch_chars": 10973,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "python-scala-translation": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "python-scala-translation",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "read": 5,
+            "shell": 8,
+            "write": 1
+          },
+          "duration_sec": 503.2041710909998,
+          "metrics": {
+            "input_tokens": 59954,
+            "output_tokens": 7072,
+            "reasoning_tokens": 29112,
+            "cache_read_tokens": 382976,
+            "cache_write_tokens": 0,
+            "total_tokens": 479114,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 14,
+            "turns": 12,
+            "latency_ms": 358581.0,
+            "total_latency_ms": 503204.2
+          },
+          "mcp_prefetch_chars": 12386,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "paratransit-routing": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "paratransit-routing",
+          "reward": 0.0,
+          "rewards": null,
+          "error": "Agent timed out after 1800s: Command timed out after 1800 seconds",
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "agent_timeout",
+          "agent_timeout": true,
+          "n_tool_calls": 0,
+          "tool_calls": {},
+          "duration_sec": 1820.6372245619987,
+          "metrics": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "total_tokens": 0,
+            "usage_missing": true,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 0,
+            "turns": 0,
+            "latency_ms": 1800012.9,
+            "total_latency_ms": 1820637.2
+          },
+          "mcp_prefetch_chars": 11149,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "sec-financial-report": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "sec-financial-report",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 12
+          },
+          "duration_sec": 287.44927207,
+          "metrics": {
+            "input_tokens": 13357,
+            "output_tokens": 2456,
+            "reasoning_tokens": 1489,
+            "cache_read_tokens": 122562,
+            "cache_write_tokens": 0,
+            "total_tokens": 139864,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 12,
+            "turns": 13,
+            "latency_ms": 244390.9,
+            "total_latency_ms": 287449.3
+          },
+          "mcp_prefetch_chars": 5511,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "software-dependency-audit": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "software-dependency-audit",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "read": 1,
+            "shell": 6,
+            "write": 1
+          },
+          "duration_sec": 66.00872136200087,
+          "metrics": {
+            "input_tokens": 20276,
+            "output_tokens": 1798,
+            "reasoning_tokens": 578,
+            "cache_read_tokens": 76800,
+            "cache_write_tokens": 0,
+            "total_tokens": 99452,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 8,
+            "turns": 8,
+            "latency_ms": 29089.2,
+            "total_latency_ms": 66008.7
+          },
+          "mcp_prefetch_chars": 13699,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "radar-vital-signs": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "radar-vital-signs",
+          "reward": 0.0,
+          "rewards": null,
+          "error": "Agent timed out after 2400s: Command timed out after 2400 seconds",
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "agent_timeout",
+          "agent_timeout": true,
+          "n_tool_calls": 0,
+          "tool_calls": {},
+          "duration_sec": 2423.265150667001,
+          "metrics": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "total_tokens": 0,
+            "usage_missing": true,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 0,
+            "turns": 0,
+            "latency_ms": 2400006.6,
+            "total_latency_ms": 2423265.2
+          },
+          "mcp_prefetch_chars": 14336,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "spring-boot-jakarta-migration": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "spring-boot-jakarta-migration",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 8,
+            "edit": 1,
+            "write": 2
+          },
+          "duration_sec": 155.37572449600157,
+          "metrics": {
+            "input_tokens": 18016,
+            "output_tokens": 3277,
+            "reasoning_tokens": 1677,
+            "cache_read_tokens": 141696,
+            "cache_write_tokens": 0,
+            "total_tokens": 164666,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 11,
+            "turns": 9,
+            "latency_ms": 43102.2,
+            "total_latency_ms": 155375.7
+          },
+          "mcp_prefetch_chars": 15239,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "travel-planning": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "travel-planning",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 21
+          },
+          "duration_sec": 174.7645095500011,
+          "metrics": {
+            "input_tokens": 46388,
+            "output_tokens": 5434,
+            "reasoning_tokens": 11489,
+            "cache_read_tokens": 447744,
+            "cache_write_tokens": 0,
+            "total_tokens": 511055,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 21,
+            "turns": 18,
+            "latency_ms": 144541.1,
+            "total_latency_ms": 174764.5
+          },
+          "mcp_prefetch_chars": 8969,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "virtualhome-agent-planning": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "virtualhome-agent-planning",
+          "reward": 0.0,
+          "rewards": {
+            "reward": 0.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 7
+          },
+          "duration_sec": 69.74536499199894,
+          "metrics": {
+            "input_tokens": 29790,
+            "output_tokens": 939,
+            "reasoning_tokens": 211,
+            "cache_read_tokens": 112384,
+            "cache_write_tokens": 0,
+            "total_tokens": 143324,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 7,
+            "turns": 8,
+            "latency_ms": 28819.6,
+            "total_latency_ms": 69745.4
+          },
+          "mcp_prefetch_chars": 3230,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 0.0
+    },
+    "weighted-gdp-calc": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "weighted-gdp-calc",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 13
+          },
+          "duration_sec": 138.1790206049991,
+          "metrics": {
+            "input_tokens": 32907,
+            "output_tokens": 2797,
+            "reasoning_tokens": 4400,
+            "cache_read_tokens": 279552,
+            "cache_write_tokens": 0,
+            "total_tokens": 319656,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 13,
+            "turns": 12,
+            "latency_ms": 87341.8,
+            "total_latency_ms": 138179.0
+          },
+          "mcp_prefetch_chars": 10892,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    },
+    "taxonomy-tree-merge": {
+      "status": "completed",
+      "attempts": [
+        {
+          "task_id": "taxonomy-tree-merge",
+          "reward": 1.0,
+          "rewards": {
+            "reward": 1.0
+          },
+          "error": null,
+          "verifier_error": null,
+          "build_ok": true,
+          "failure_category": "none",
+          "agent_timeout": false,
+          "n_tool_calls": 0,
+          "tool_calls": {
+            "shell": 45,
+            "write": 2
+          },
+          "duration_sec": 1473.415642656999,
+          "metrics": {
+            "input_tokens": 127350,
+            "output_tokens": 21649,
+            "reasoning_tokens": 51046,
+            "cache_read_tokens": 2280448,
+            "cache_write_tokens": 0,
+            "total_tokens": 2480493,
+            "usage_missing": false,
+            "cost_missing": true,
+            "cost_usd": 0.0,
+            "tool_calls": 47,
+            "turns": 39,
+            "latency_ms": 1440580.3,
+            "total_latency_ms": 1473415.6
+          },
+          "mcp_prefetch_chars": 8911,
+          "attempt": 1,
+          "counted": true
+        }
+      ],
+      "best_reward": 1.0
+    }
+  },
+  "rate_limit_count": 0
+}
