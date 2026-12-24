@@ -218,3 +218,35 @@ fresh durable directory with the same settings and acceptance checks; the
 full 34-task run then starts in its own fresh durable output directory. The
 wall-time cap remains 12 hours. Any partial state from the interrupted run is
 ignored; no resume from it is permitted.
+
+## Amendment 2026-12-23 (3) — resume the durable partial run after a second host restart
+
+The durable full run launched on 2026-12-23 10:14 (base commit `3d0a3f7`,
+output under `bench-artifacts/clean-v3-evidence-2026-12-23/full/output/`) was
+terminated by another host/server restart at 13:19 (active wall time 3 h 05 m
+30 s). Because the output directory was durable, its state survives intact:
+baseline 12/34 tasks completed, `acp+hints` 12/34, `acp-mcp+hints` 10/34;
+the attempt-1 log and per-arm state snapshots are archived in the same
+evidence directory. No task/arm with a recorded counted attempt has a
+duplicate; the incomplete attempt in progress was not recorded.
+
+Before any further counted attempt, the protocol is amended to resume in the
+same durable output directory with the identical frozen tasks, mirror timeout
+map, arms, candidate, engine/MCP hashes and settings. The runner's normal
+state resume (`--resume` default) skips completed arm-task pairs, so only
+missing pairs are executed; no completed counted attempt is repeated and no
+rule is changed. The timeout mirror `/tmp/opencode/skillsbench-clean-v3` is
+recreated and its per-task hashes verified against the archived timeout
+table before launch. To respect the pre-registered 12 h active wall cap,
+the resumed run is launched with the remaining active budget of 8 h 50 m
+(host downtime excluded); if it reaches that cap it stops and is reported as
+partial/non-confirmatory. Completed rows already recorded in attempt 1 are
+kept unchanged; any later deviation is a dated amendment before analysis.
+
+One benchmark-side anomaly is already present in the preserved partial
+state and is disclosed, not hidden or re-run: `exoplanet-detection-period`
+in `acp+hints` completed the agent but the verifier crashed (`Failed to add
+tests directory to environment`), yielding reward 0 with `build_ok=true` and
+`failure_category=none` (`verifier_error` recorded). It stays in the 34-task
+denominator and is disclosed in the report; the pre-registered operational
+guard is unchanged.
