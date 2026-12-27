@@ -33,3 +33,11 @@ context tokens, 78.44% coverage on the same 152 answered questions**
 (`ontoskills.budget-8000.statement.score.json`). The earlier 7,250-character
 point is also published (`ontoskills.budget-7250.statement.score.json`,
 77.82% on those 152). See [`../../ERRATA.md`](../../ERRATA.md).
+
+A separate open-corpus distractor check is published under
+[`open-corpus/`](open-corpus/): 279 base documents plus 300 deterministic
+distractors (579 documents), with the pre-registered report in
+[`../OPEN_CORPUS_RESULTS.md`](../OPEN_CORPUS_RESULTS.md). Its retention gate
+passed but the layer-vs-floor gate failed (no open-corpus advantage claim); the
+open-corpus corpus/KB are a different, larger build from the 279-document rows
+above, so the two tables must not be mixed.

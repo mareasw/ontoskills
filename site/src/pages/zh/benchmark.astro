@@ -121,6 +121,12 @@ import Footer from '../../components/landing/Footer.astro';
             原始回答文本、计量日志与竞争对手索引未纳入版本控制。不一致见
             <a href="https://github.com/mareasw/ontoskills/blob/main/benchmark/ERRATA.md" target="_blank" rel="noopener">benchmark/ERRATA.md</a>。
           </p>
+          <p class="fine-print">
+            <strong>开放语料干扰检查（2026-12-27）。</strong>另一项预注册运行加入 300 个确定性干扰文档（共 579 个文档）：
+            已发布词法读取路径的覆盖率保持稳定（73.31% 对基线 73.26%；retention gate PASS），但本层在 8 000 字符
+            预算下未显著超过 BM25 窗口 floor（+0.80 pp，95% CI [−1.28, +2.98] pp；layer-vs-floor gate FAIL）。
+            不作开放语料优势声明；详见 <code>benchmark/layer/OPEN_CORPUS_RESULTS.md</code>。
+          </p>
         </div>
 
         <div class="subsection">
