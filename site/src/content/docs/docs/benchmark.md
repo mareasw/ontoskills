@@ -51,6 +51,13 @@ summaries and the statement-rendered source rows are in
 canonical 8,000-character / 2,000-token matched point are recorded in
 `benchmark/ERRATA.md`.
 
+A separate pre-registered open-corpus check added 300 deterministic distractors
+(579 documents): the shipped lexical read path kept its coverage (73.31 % vs
+73.26 % base; retention gate PASS), but it did not beat the BM25 window floor
+significantly at 8,000 characters (+0.80 pp, 95 % CI [−1.28, +2.98] pp;
+layer-vs-floor gate FAIL), so no open-corpus advantage claim is made. See
+`benchmark/layer/OPEN_CORPUS_RESULTS.md`.
+
 The full report is the [benchmark page](/benchmark/); the protocol and tables
 are in `benchmark/layer/`. The tools are described in the
 [document knowledge base](/docs/documents/).

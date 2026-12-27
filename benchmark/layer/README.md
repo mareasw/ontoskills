@@ -94,6 +94,13 @@ it is in §7.0 and [ERRATA](../ERRATA.md).
   — nor about other models, languages or domains. Score/build summaries are in
   `benchmark/layer/results/`; raw answer texts, meter logs and indexes are not
   versioned, so a full replay requires the original workspace or a rerun.
+* **Open-corpus distractor check (2026-12-27):** a separately pre-registered
+  run added 300 deterministic distractors (579 documents) and kept the shipped
+  lexical read path's coverage (73.31 % vs 73.26 % base; retention gate PASS),
+  but it did not beat the BM25 window floor significantly at 8,000 characters
+  (+0.80 pp, 95 % CI [−1.28, +2.98] pp; layer-vs-floor gate FAIL). No
+  open-corpus advantage claim is made; see
+  [`OPEN_CORPUS_RESULTS.md`](OPEN_CORPUS_RESULTS.md).
 * **The metric is lexical:** a gold fact scores when its content tokens appear in
   the returned text, so it rewards verbatim text over abstraction. The `support`
   column makes that stricter; both are printed wherever either is. The layer never

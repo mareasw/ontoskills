@@ -134,6 +134,14 @@ import Footer from '../components/landing/Footer.astro';
             are recorded in
             <a href="https://github.com/mareasw/ontoskills/blob/main/benchmark/ERRATA.md" target="_blank" rel="noopener">benchmark/ERRATA.md</a>.
           </p>
+          <p class="fine-print">
+            <strong>Open-corpus distractor check (2026-12-27).</strong> A separate pre-registered
+            run added 300 deterministic distractors (579 documents) and kept the shipped lexical
+            read path's coverage (73.31 % vs 73.26 % base; retention gate PASS), but the layer did
+            not beat the BM25 window floor significantly at 8 000 characters (+0.80 pp, 95 % CI
+            [−1.28, +2.98] pp; layer-vs-floor gate FAIL). No open-corpus advantage claim is made;
+            see <code>benchmark/layer/OPEN_CORPUS_RESULTS.md</code>.
+          </p>
         </div>
 
         <div class="subsection">

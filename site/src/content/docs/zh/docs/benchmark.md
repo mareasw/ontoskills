@@ -39,6 +39,11 @@ GraphRAG 的严格读数拒绝 40/192 个可回答题（20.8 % 错误拒绝、�
 `benchmark/layer/results/`）。报告中的不一致与规范的 8,000 字符 / 2,000 令牌匹配点见
 `benchmark/ERRATA.md`。
 
+另有一项预注册的开放语料检查加入 300 个确定性干扰文档（共 579 个文档）：已发布的词法读取路径覆盖率保持稳定
+（73.31% 对基线 73.26%；retention gate PASS），但在 8,000 字符预算下未显著超过 BM25 窗口 floor
+（+0.80 pp，95% CI [−1.28, +2.98] pp；layer-vs-floor gate FAIL），因此不作开放语料优势声明。
+见 `benchmark/layer/OPEN_CORPUS_RESULTS.md`。
+
 完整报告见[基准测试页面](/zh/benchmark/)；协议与表格见 `benchmark/layer/`。工具见
 [文档知识库](/zh/docs/documents/)。
 

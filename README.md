@@ -201,7 +201,12 @@ zero paid API tokens per query. The strict GraphRAG refusal reading is 78.4% on
 152 answered versus an earlier 77.3% on 162; the report inconsistencies and
 canonical matched point are recorded in **`benchmark/ERRATA.md`**, with score
 artifacts in **`benchmark/layer/results/`**. The claim and the rows that beat it
-are in **`benchmark/layer/README.md`**.
+are in **`benchmark/layer/README.md`**. A separate pre-registered open-corpus
+check added 300 deterministic distractors (579 documents): coverage was stable
+(73.31 % vs 73.26 % base) but the layer did not beat the BM25 floor
+significantly at 8,000 characters (+0.80 pp, 95 % CI [−1.28, +2.98] pp), so no
+open-corpus advantage claim is made; see
+**`benchmark/layer/OPEN_CORPUS_RESULTS.md`**.
 
 See `docs/phase2-plan.md` for the pipeline and `examples/demo-corpus/` for the
 corpus manifest, licences and sources. Measured extraction results are in

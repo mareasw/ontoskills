@@ -1,0 +1,88 @@
+{
+ "protocol": "benchmark/layer/OPEN_CORPUS_PROTOCOL.md (including Amendment 1)",
+ "dataset": {
+  "repo": "onyx-dot-app/EnterpriseRAG-Bench",
+  "licence": "MIT",
+  "documents_parquet_sha256": "6b0747bf160af9427b12101537d53056ac592ada9831c1a98ae01fa50a8d2a9f",
+  "questions_parquet_sha256": "e25066f4eff3843dd0f3df0d1348113471e072e75007ffe390a0aa83f2a80af2"
+ },
+ "corpus": {
+  "base_documents": 279,
+  "distractors": 300,
+  "documents": 579,
+  "base_corpus_digest": "a7d3102ee17806b4f72261b762b8177f2451febe0b1c877213445cfe26a47c5f",
+  "open_corpus_digest": "2a4c752e01840aca7e031da0e22674f32355cd1eb97ff24a9ccb3680b669df34",
+  "distractor_chars": 1488529,
+  "distractor_chars_median": 4482,
+  "selection_stats": {
+   "rows": 511962,
+   "duplicate_doc_ids": 4,
+   "gold_rows": 279,
+   "empty_rows": 0,
+   "pool_candidates": 2000,
+   "rejected_exact_dup": 0,
+   "rejected_fact_leak": 0,
+   "selected": 300
+  }
+ },
+ "base_kb": {
+  "documents": 279,
+  "claims": 9295,
+  "verifier": {
+   "ok": 9104,
+   "weak": 108,
+   "no": 83
+  },
+  "truncated_calls": 0,
+  "cost_usd": 3.9023,
+  "replayed_cost_usd": 0.2092,
+  "elapsed_s": 7430.0,
+  "tokens": {
+   "input": 1346942,
+   "output": 6167118
+  },
+  "replayed_tokens": {
+   "input": 71675,
+   "output": 330680
+  }
+ },
+ "open_kb": {
+  "documents": 579,
+  "claims": 14809,
+  "verifier": {
+   "ok": 14566,
+   "weak": 154,
+   "no": 89
+  },
+  "base_documents_claims": 9295,
+  "distractor_claims": 5514,
+  "base_claims_identical_to_base_kb": true,
+  "truncated_calls": 0,
+  "truncated_enrichment": {
+   "conflicts": 6,
+   "localisation": 0
+  },
+  "max_tokens": 20000,
+  "repair_run_cost_usd": 1.085,
+  "repair_run_replayed_cost_usd": 4.9914,
+  "repair_run_tokens": {
+   "input": 438428,
+   "output": 1698738
+  },
+  "repair_run_elapsed_s": 1102.5,
+  "attempt1_new_cost_usd": 3.0641,
+  "attempt1_new_tokens": {
+   "input": 1538635,
+   "output": 4722207
+  },
+  "attempt1_truncated_calls": 20,
+  "attempt1_claims": 14933,
+  "new_distractor_cost_usd": 4.1491,
+  "new_distractor_tokens": {
+   "input": 1977063,
+   "output": 6420945
+  },
+  "combined_unique_build_cost_usd_normalised": 8.2606,
+  "external_api_spend_usd": 0
+ }
+}
