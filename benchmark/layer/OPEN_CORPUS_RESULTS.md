@@ -109,9 +109,11 @@ Paired comparisons on the 192 gold-fact questions:
 ## Reproduce
 
 ```bash
+# Paths below are relative to the repository root; the local base slice lives
+# in the sibling workspace checkout (../pilot-work/layer from this repo).
 # 1. Deterministic open corpus (requires the local parquet and base corpus)
 python3 -m benchmark.layer.open_corpus \
-  --base-corpus pilot-work/layer/corpus \
+  --base-corpus ../pilot-work/layer/corpus \
   --documents-parquet <durable>/dataset/data/documents/test.parquet \
   --out <durable>/corpus-open --distractors 300 --force
 
@@ -122,7 +124,7 @@ python3 -c 'import sys; from compiler.cli import main; sys.argv=["ontocore","ing
 
 # 3. Evaluation (no model call)
 python3 -m benchmark.layer.open_corpus_eval \
-  --base-corpus pilot-work/layer/corpus --base-kb pilot-work/layer/kb \
+  --base-corpus ../pilot-work/layer/corpus --base-kb ../pilot-work/layer/kb \
   --open-corpus <durable>/corpus-open --open-kb <durable>/kb-open \
   --out <durable>/results/open-corpus.json
 ```
