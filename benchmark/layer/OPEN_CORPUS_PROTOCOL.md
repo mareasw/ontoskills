@@ -142,3 +142,19 @@ before any re-run.
   one model and English synthetic corporate documents only; no independent human
   judge. The base/floor comparison is at equal character budget but the layer
   returns fewer than 8,000 characters when ten citations fit, as recorded.
+
+## Amendment 2026-12-27 (1) — repair truncated extraction replies before evaluation
+
+The first combined build compiled all 579 documents and preserved all 9,295
+base-document claims identically (claim IDs, statements, quotes, evidence), but
+it reported 20 extraction replies still truncated after splitting (and 12
+conflict-pass replies truncated, which does not omit claims) at the CLI default
+`--max-tokens 10000`. Truncated distractor extractions would omit claims from
+the distractor documents and bias the corpus against the floor, so the build is
+repaired before any evaluation outcome is inspected: rerun `ingest --resume`
+with the same model, base URL, prompt, chunk size 15, overlap 2, cache and
+concurrency, raising `--max-tokens` to 20000. The cache rule reuses only
+non-truncated replies at the old ceiling and re-calls the truncated ones; base
+document claims must remain identical after the repair. The repair and call
+counts are recorded in the durable build log and manifest. Evaluation settings,
+questions, metrics and gates are unchanged.
